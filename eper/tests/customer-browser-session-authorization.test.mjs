@@ -98,3 +98,34 @@ test("rejects malformed application identifiers before querying stores", async (
   assert.equal(result, null);
   assert.deepEqual(deps.calls, { session: 0, tenant: 0, actor: 0 });
 });
+
+test("rechecks actor assignment and denies access immediately after revocation", async () => {
+  const deps = dependencies();
+  let assigned = true;
+
+  deps.actorAssignments.isAssigned = async (tenantId, actorId, appId) => {
+    deps.calls.actor++;
+    assert.equal(tenantId, session.tenantId);
+    assert.equal(actorId, session.actorId);
+    assert.equal(appId, "app-01");
+    return assigned;
+  };
+
+  const resolve = () => resolveCustomerBrowserIdentity({
+    cookieHeader,
+    applicationId: "app-01",
+    sessionStore: deps.sessionStore,
+    tenantAssignments: deps.tenantAssignments,
+    actorAssignments: deps.actorAssignments,
+  });
+
+  const firstRequest = await resolve();
+  assert.ok(firstRequest, "active assignment should allow access");
+
+  assigned = false;
+
+  const secondRequest = await resolve();
+  assert.equal(secondRequest, null, "revoked assignment must deny the next request");
+
+  assert.deepEqual(deps.calls, { session: 2, tenant: 2, actor: 2 });
+});

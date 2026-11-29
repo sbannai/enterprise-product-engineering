@@ -34,6 +34,17 @@ export interface PeripheralAuditContext {
   correlationId: string;
 }
 
+export interface PeripheralAuthorizationScope extends PeripheralScope {
+  actorId: string;
+}
+
+type PeripheralAuthorizationPermission =
+  | "peripheral.register"
+  | "peripheral.configure"
+  | "peripheral.read"
+  | "peripheral.activate"
+  | "peripheral.suspend";
+
 export interface RegisterPeripheralInput extends PeripheralScope, PeripheralAuditContext {
   peripheralId?: string;
   kind: PeripheralKind;
@@ -52,6 +63,7 @@ export interface TransitionPeripheralInput extends PeripheralScope, PeripheralAu
   peripheralId: string;
   expectedVersion: number;
   nextStatus: PeripheralStatus;
+  authorizationAction: "peripheral.activate" | "peripheral.suspend";
 }
 
 /**
@@ -110,12 +122,13 @@ export class PostgresPeripheralRepository {
     }
   }
 
-  async list(scope: PeripheralScope): Promise<PeripheralRegistration[]> {
-    this.validateScope(scope);
+  async list(scope: PeripheralAuthorizationScope): Promise<PeripheralRegistration[]> {
+    this.validateAuthorizationScope(scope);
     const client = await this.pool.connect();
     try {
       await client.query("BEGIN READ ONLY");
       await this.setScope(client, scope);
+      await this.assertAuthorized(client, scope, "peripheral.read");
       const result = await client.query<PeripheralRow>(
         `SELECT tenant_id, application_id, peripheral_id, peripheral_kind, display_name,
                 adapter_key, adapter_version, lifecycle_status, active_configuration_version, version
@@ -134,13 +147,14 @@ export class PostgresPeripheralRepository {
     }
   }
 
-  async get(scope: PeripheralScope, peripheralId: string): Promise<PeripheralRegistration | null> {
-    this.validateScope(scope);
+  async get(scope: PeripheralAuthorizationScope, peripheralId: string): Promise<PeripheralRegistration | null> {
+    this.validateAuthorizationScope(scope);
     this.validateId(peripheralId, "peripheralId");
     const client = await this.pool.connect();
     try {
       await client.query("BEGIN READ ONLY");
       await this.setScope(client, scope);
+      await this.assertAuthorized(client, scope, "peripheral.read");
       const result = await client.query<PeripheralRow>(
         `SELECT tenant_id, application_id, peripheral_id, peripheral_kind, display_name,
                 adapter_key, adapter_version, lifecycle_status, active_configuration_version, version
@@ -169,6 +183,7 @@ export class PostgresPeripheralRepository {
     try {
       await client.query("BEGIN");
       await this.setScope(client, input);
+      await this.assertAuthorized(client, input, "peripheral.register");
       const result = await client.query<PeripheralRow>(
         `INSERT INTO eper_application_peripheral
           (tenant_id, application_id, peripheral_id, peripheral_kind, display_name,
@@ -218,6 +233,7 @@ export class PostgresPeripheralRepository {
     try {
       await client.query("BEGIN");
       await this.setScope(client, input);
+      await this.assertAuthorized(client, input, "peripheral.configure");
       const selected = await client.query<PeripheralRow>(
         `SELECT tenant_id, application_id, peripheral_id, peripheral_kind, display_name,
                 adapter_key, adapter_version, lifecycle_status, active_configuration_version, version
@@ -280,13 +296,14 @@ export class PostgresPeripheralRepository {
     }
   }
 
-  async getConfiguration(scope: PeripheralScope, peripheralId: string): Promise<PeripheralConfiguration | null> {
-    this.validateScope(scope);
+  async getConfiguration(scope: PeripheralAuthorizationScope, peripheralId: string): Promise<PeripheralConfiguration | null> {
+    this.validateAuthorizationScope(scope);
     this.validateId(peripheralId, "peripheralId");
     const client = await this.pool.connect();
     try {
       await client.query("BEGIN READ ONLY");
       await this.setScope(client, scope);
+      await this.assertAuthorized(client, scope, "peripheral.read");
       const result = await client.query<{
         adapter_key: string; adapter_version: string;
         settings: Record<string, unknown>; secret_reference: string | null;
@@ -326,6 +343,7 @@ export class PostgresPeripheralRepository {
     try {
       await client.query("BEGIN");
       await this.setScope(client, input);
+      await this.assertAuthorized(client, input, input.authorizationAction);
       const selected = await client.query<PeripheralRow>(
         `SELECT tenant_id, application_id, peripheral_id, peripheral_kind, display_name,
                 adapter_key, adapter_version, lifecycle_status, active_configuration_version, version
@@ -387,6 +405,22 @@ export class PostgresPeripheralRepository {
     await client.query("SET LOCAL ROLE eper_application_peripheral_access");
     await client.query("SELECT set_config('eper.tenant_id', $1, true), set_config('eper.application_id', $2, true)",
       [scope.tenantId, scope.applicationId]);
+  }
+
+  private async assertAuthorized(
+    client: AuditSqlClient,
+    input: PeripheralAuthorizationScope,
+    permission: PeripheralAuthorizationPermission,
+  ): Promise<void> {
+    await client.query(
+      "SELECT public.eper_assert_application_peripheral_authorized($1, $2, $3, $4)",
+      [input.tenantId, input.applicationId, input.actorId, permission],
+    );
+  }
+
+  private validateAuthorizationScope(scope: PeripheralAuthorizationScope): void {
+    this.validateScope(scope);
+    this.validateId(scope.actorId, "actorId");
   }
 
   private async audit(

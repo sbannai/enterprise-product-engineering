@@ -26,7 +26,7 @@ function fixture({ connect = async () => {}, disconnect = async () => {}, noRegi
     async get(input, id) { calls.push(["get", id]); return noRegistration ? null : current; },
     async getConfiguration(input, id) { calls.push(["getConfiguration", id]); return noConfiguration ? null : config; },
     async transition(input) {
-      calls.push(["transition", input.nextStatus, input.expectedVersion]);
+      calls.push(["transition", input.nextStatus, input.expectedVersion, input.authorizationAction]);
       if (failDegradedPersist && input.nextStatus === "DEGRADED") throw new Error("database unavailable");
       current = registration({
         status: input.nextStatus,
@@ -98,6 +98,7 @@ test("activation resolves exact configured adapter and connects only after durab
     adapterKey: "synthetic.local", adapterVersion: "1.0.0", kind: "barcode_scanner",
   });
   assert.equal(calls[transition][2], 7);
+  assert.equal(calls[transition][3], "peripheral.activate");
 });
 
 test("failed adapter connection attempts to persist DEGRADED using the new row version", async () => {
@@ -107,7 +108,10 @@ test("failed adapter connection attempts to persist DEGRADED using the new row v
     /EPER_PERIPHERAL_ADAPTER_CONNECT_FAILED/,
   );
   const transitions = calls.filter(call => call[0] === "transition");
-  assert.deepEqual(transitions.map(call => [call[1], call[2]]), [["ACTIVE", 7], ["DEGRADED", 8]]);
+  assert.deepEqual(transitions.map(call => [call[1], call[2], call[3]]), [
+    ["ACTIVE", 7, "peripheral.activate"],
+    ["DEGRADED", 8, "peripheral.activate"],
+  ]);
 });
 
 test("failed DEGRADED persistence is surfaced instead of hiding a stale ACTIVE state", async () => {
@@ -129,7 +133,10 @@ test("suspension persists the inactive state and disconnects the configured adap
   assert.equal(result.status, "SUSPENDED");
   const transitions = calls.map((call, index) => ({ call, index })).filter(x => x.call[0] === "transition");
   const disconnect = calls.findIndex(call => call[0] === "disconnect");
-  assert.deepEqual(transitions.map(x => [x.call[1], x.call[2]]), [["DISCONNECTING", 7], ["SUSPENDED", 8]]);
+  assert.deepEqual(transitions.map(x => [x.call[1], x.call[2], x.call[3]]), [
+    ["DISCONNECTING", 7, "peripheral.suspend"],
+    ["SUSPENDED", 8, "peripheral.suspend"],
+  ]);
   assert.ok(disconnect > transitions[0].index && disconnect < transitions[1].index);
 });
 
@@ -143,7 +150,7 @@ test("failed adapter disconnect remains visibly DISCONNECTING and is not reporte
     /EPER_PERIPHERAL_ADAPTER_DISCONNECT_FAILED_RECONCILIATION_REQUIRED/,
   );
   const transitions = calls.filter(call => call[0] === "transition");
-  assert.deepEqual(transitions.map(call => call[1]), ["DISCONNECTING"]);
+  assert.deepEqual(transitions.map(call => [call[1], call[3]]), [["DISCONNECTING", "peripheral.suspend"]]);
 });
 
 test("a DISCONNECTING peripheral retries adapter shutdown without repeating the state transition", async () => {
@@ -151,7 +158,9 @@ test("a DISCONNECTING peripheral retries adapter shutdown without repeating the 
   const result = await service.suspend({ ...scope, peripheralId: "peripheral-1", expectedVersion: 7 });
   assert.equal(result.status, "SUSPENDED");
   const transitions = calls.filter(call => call[0] === "transition");
-  assert.deepEqual(transitions.map(call => [call[1], call[2]]), [["SUSPENDED", 7]]);
+  assert.deepEqual(transitions.map(call => [call[1], call[2], call[3]]), [
+    ["SUSPENDED", 7, "peripheral.suspend"],
+  ]);
   assert.equal(calls.filter(call => call[0] === "disconnect").length, 1);
 });
 
@@ -320,6 +329,22 @@ const resolverFor = (result = publishedSchema) => ({
     assert.equal(schemaVersion, 2);
     return operation(result);
   },
+});
+
+test("configure authorization denial blocks entitlement lookup and persistence", async () => {
+  const { service, calls } = fixture({
+    authorize: async ({ action }) => {
+      assert.equal(action, "peripheral.configure");
+      throw new Error("EPER_PERIPHERAL_ACTION_FORBIDDEN");
+    },
+  });
+
+  await assert.rejects(
+    service.configure(configureInput),
+    /EPER_PERIPHERAL_ACTION_FORBIDDEN/,
+  );
+
+  assert.deepEqual(calls.map(call => call[0]), ["authorize"]);
 });
 
 test("configure resolves published schema and persists its catalogue binding", async () => {

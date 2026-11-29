@@ -19,7 +19,7 @@ const input = {
   },
 };
 
-function fixture({ failAudit = false } = {}) {
+function fixture({ failAudit = false, failAuthorization = false } = {}) {
   const calls = [];
   const registration = {
     tenant_id: "tenant-a",
@@ -37,6 +37,11 @@ function fixture({ failAudit = false } = {}) {
   const client = {
     async query(sql, values = []) {
       calls.push({ sql: String(sql), values });
+
+      if (failAuthorization &&
+          String(sql).includes("eper_assert_application_peripheral_authorized")) {
+        throw new Error("PERIPHERAL_AUTHORIZATION_DENIED");
+      }
 
       if (String(sql).includes("FROM eper_application_peripheral") &&
           String(sql).includes("FOR UPDATE")) {
@@ -94,6 +99,18 @@ test("configure persists catalogue binding and audit evidence in one transaction
   assert.ok(roleIndex > 0, "dedicated peripheral role must be activated inside the transaction");
   assert.ok(scopeIndex > roleIndex, "tenant/application scope must be set after role activation");
 
+  const authorizationIndex = calls.findIndex(call =>
+    call.sql.includes("eper_assert_application_peripheral_authorized"),
+  );
+  const firstPeripheralQueryIndex = calls.findIndex(call =>
+    /(?:FROM|INSERT INTO|UPDATE) eper_application_peripheral/.test(call.sql),
+  );
+  assert.ok(authorizationIndex > scopeIndex, "database authorization must follow role and scope setup");
+  assert.ok(firstPeripheralQueryIndex > authorizationIndex, "authorization must precede peripheral-table access");
+  assert.deepEqual(calls[authorizationIndex].values, [
+    input.tenantId, input.applicationId, input.actorId, "peripheral.configure",
+  ]);
+
   const snapshot = calls.find(call =>
     call.sql.includes("INSERT INTO eper_application_peripheral_configuration"),
   );
@@ -117,6 +134,25 @@ test("configure persists catalogue binding and audit evidence in one transaction
   );
   assert.ok(auditInsert >= 0 && commit > auditInsert);
   assert.equal(calls.some(call => call.sql === "ROLLBACK"), false);
+});
+
+
+test("configuration authorization denial blocks peripheral persistence and rolls back", async () => {
+  const { repository, calls } = fixture({ failAuthorization: true });
+
+  await assert.rejects(
+    repository.configure(input),
+    /PERIPHERAL_AUTHORIZATION_DENIED/,
+  );
+
+  assert.ok(calls.some(call =>
+    call.sql.includes("eper_assert_application_peripheral_authorized"),
+  ));
+  assert.equal(calls.some(call =>
+    /(?:FROM|INSERT INTO|UPDATE) eper_application_peripheral/.test(call.sql),
+  ), false);
+  assert.ok(calls.some(call => call.sql === "ROLLBACK"));
+  assert.equal(calls.some(call => call.sql === "COMMIT"), false);
 });
 
 test("invalid catalogue references are rejected before database access", async () => {
@@ -147,4 +183,108 @@ test("audit failure rolls back the configuration snapshot transaction", async ()
   assert.ok(calls.some(call => call.sql.includes("INSERT INTO eper_application_peripheral_configuration")));
   assert.ok(calls.some(call => call.sql === "ROLLBACK"));
   assert.equal(calls.some(call => call.sql === "COMMIT"), false);
+});
+
+test("all remaining peripheral repository operations deny before data access and roll back", async () => {
+  const scope = {
+    tenantId: input.tenantId,
+    applicationId: input.applicationId,
+    actorId: input.actorId,
+    environment: input.environment,
+    correlationId: input.correlationId,
+  };
+
+  const scenarios = [
+    {
+      name: "list",
+      permission: "peripheral.read",
+      execute: repository => repository.list(scope),
+    },
+    {
+      name: "get",
+      permission: "peripheral.read",
+      execute: repository => repository.get(scope, input.peripheralId),
+    },
+    {
+      name: "register",
+      permission: "peripheral.register",
+      execute: repository => repository.register({
+        ...input,
+        kind: "barcode_scanner",
+        displayName: "Front desk scanner",
+      }),
+    },
+    {
+      name: "getConfiguration",
+      permission: "peripheral.read",
+      execute: repository => repository.getConfiguration(scope, input.peripheralId),
+    },
+    {
+      name: "activate transition",
+      permission: "peripheral.activate",
+      execute: repository => repository.transition({
+        ...input,
+        nextStatus: "ACTIVE",
+        authorizationAction: "peripheral.activate",
+      }),
+    },
+    {
+      name: "suspend transition",
+      permission: "peripheral.suspend",
+      execute: repository => repository.transition({
+        ...input,
+        nextStatus: "SUSPENDED",
+        authorizationAction: "peripheral.suspend",
+      }),
+    },
+  ];
+
+  for (const scenario of scenarios) {
+    const { repository, calls } = fixture({ failAuthorization: true });
+
+    await assert.rejects(
+      scenario.execute(repository),
+      /PERIPHERAL_AUTHORIZATION_DENIED/,
+      scenario.name,
+    );
+
+    const roleIndex = calls.findIndex(call =>
+      call.sql === "SET LOCAL ROLE eper_application_peripheral_access",
+    );
+    const scopeIndex = calls.findIndex(call =>
+      call.sql.includes("set_config('eper.tenant_id'"),
+    );
+    const authorizationIndex = calls.findIndex(call =>
+      call.sql.includes("eper_assert_application_peripheral_authorized"),
+    );
+
+    assert.ok(roleIndex > 0, `${scenario.name}: dedicated role activated`);
+    assert.ok(scopeIndex > roleIndex, `${scenario.name}: scope set after role`);
+    assert.ok(
+      authorizationIndex > scopeIndex,
+      `${scenario.name}: authorization follows role and scope`,
+    );
+    assert.deepEqual(
+      calls[authorizationIndex].values,
+      [input.tenantId, input.applicationId, input.actorId, scenario.permission],
+      `${scenario.name}: correct permission and trusted scope`,
+    );
+
+    assert.equal(
+      calls.some(call =>
+        /\b(?:FROM|INSERT INTO|UPDATE|DELETE FROM)\s+eper_application_peripheral(?:_configuration)?\b/i.test(call.sql),
+      ),
+      false,
+      `${scenario.name}: no peripheral data access after denied authorization`,
+    );
+    assert.ok(
+      calls.some(call => call.sql === "ROLLBACK"),
+      `${scenario.name}: transaction rolled back`,
+    );
+    assert.equal(
+      calls.some(call => call.sql === "COMMIT"),
+      false,
+      `${scenario.name}: denied transaction never committed`,
+    );
+  }
 });

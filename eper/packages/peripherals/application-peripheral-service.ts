@@ -164,6 +164,7 @@ export class ApplicationPeripheralService {
         peripheralId: input.peripheralId,
         expectedVersion: input.expectedVersion,
         nextStatus: "ACTIVE",
+        authorizationAction: "peripheral.activate",
       });
       const context: PeripheralConnectionContext = {
         tenantId: input.tenantId,
@@ -184,6 +185,7 @@ export class ApplicationPeripheralService {
             peripheralId: input.peripheralId,
             expectedVersion: active.version,
             nextStatus: "DEGRADED",
+            authorizationAction: "peripheral.activate",
           });
         } catch (stateError) {
           // Preserve both failures: the physical connection failed and the
@@ -212,6 +214,7 @@ export class ApplicationPeripheralService {
           peripheralId: input.peripheralId,
           expectedVersion: input.expectedVersion,
           nextStatus: "SUSPENDED",
+          authorizationAction: "peripheral.suspend",
         });
       }
 
@@ -235,6 +238,7 @@ export class ApplicationPeripheralService {
             peripheralId: input.peripheralId,
             expectedVersion: input.expectedVersion,
             nextStatus: "DISCONNECTING",
+            authorizationAction: "peripheral.suspend",
           });
       try {
         await adapter.disconnect({
@@ -252,6 +256,7 @@ export class ApplicationPeripheralService {
         peripheralId: input.peripheralId,
         expectedVersion: disconnecting.version,
         nextStatus: "SUSPENDED",
+        authorizationAction: "peripheral.suspend",
       });
     });
   }
