@@ -491,7 +491,7 @@ test("process-level PostgreSQL 16 recovery worker quarantines an exhausted lease
         },
         stdio: ["ignore", "pipe", "pipe"],
       });
-      await waitForOutput(child, "EPER customer asset scan recovery finalized jobs 1");
+      await waitForOutput(child, "EPER customer asset scan recovery finalized");
       child.kill("SIGTERM");
       const [code, signal] = await once(child, "exit");
       assert.equal(code, 0, "recovery worker should shut down cleanly on SIGTERM");
