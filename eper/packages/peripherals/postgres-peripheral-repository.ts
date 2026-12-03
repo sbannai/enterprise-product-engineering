@@ -45,6 +45,11 @@ type PeripheralAuthorizationPermission =
   | "peripheral.activate"
   | "peripheral.suspend";
 
+type PeripheralReadAuthorizationPermission = Extract<
+  PeripheralAuthorizationPermission,
+  "peripheral.read" | "peripheral.activate" | "peripheral.suspend"
+>;
+
 export interface RegisterPeripheralInput extends PeripheralScope, PeripheralAuditContext {
   peripheralId?: string;
   kind: PeripheralKind;
@@ -147,14 +152,18 @@ export class PostgresPeripheralRepository {
     }
   }
 
-  async get(scope: PeripheralAuthorizationScope, peripheralId: string): Promise<PeripheralRegistration | null> {
+  async get(
+    scope: PeripheralAuthorizationScope,
+    peripheralId: string,
+    authorizationPermission: PeripheralReadAuthorizationPermission = "peripheral.read",
+  ): Promise<PeripheralRegistration | null> {
     this.validateAuthorizationScope(scope);
     this.validateId(peripheralId, "peripheralId");
     const client = await this.pool.connect();
     try {
-      await client.query("BEGIN READ ONLY");
+      await client.query(authorizationPermission === "peripheral.read" ? "BEGIN READ ONLY" : "BEGIN");
       await this.setScope(client, scope);
-      await this.assertAuthorized(client, scope, "peripheral.read");
+      await this.assertAuthorized(client, scope, authorizationPermission);
       const result = await client.query<PeripheralRow>(
         `SELECT tenant_id, application_id, peripheral_id, peripheral_kind, display_name,
                 adapter_key, adapter_version, lifecycle_status, active_configuration_version, version
@@ -296,14 +305,18 @@ export class PostgresPeripheralRepository {
     }
   }
 
-  async getConfiguration(scope: PeripheralAuthorizationScope, peripheralId: string): Promise<PeripheralConfiguration | null> {
+  async getConfiguration(
+    scope: PeripheralAuthorizationScope,
+    peripheralId: string,
+    authorizationPermission: PeripheralReadAuthorizationPermission = "peripheral.read",
+  ): Promise<PeripheralConfiguration | null> {
     this.validateAuthorizationScope(scope);
     this.validateId(peripheralId, "peripheralId");
     const client = await this.pool.connect();
     try {
-      await client.query("BEGIN READ ONLY");
+      await client.query(authorizationPermission === "peripheral.read" ? "BEGIN READ ONLY" : "BEGIN");
       await this.setScope(client, scope);
-      await this.assertAuthorized(client, scope, "peripheral.read");
+      await this.assertAuthorized(client, scope, authorizationPermission);
       const result = await client.query<{
         adapter_key: string; adapter_version: string;
         settings: Record<string, unknown>; secret_reference: string | null;

@@ -135,10 +135,10 @@ export class ApplicationPeripheralService {
   async activate(input: PeripheralActivationInput): Promise<PeripheralRegistration> {
     await this.authorizer.authorize({ ...this.actorScope(input), action: "peripheral.activate" });
     return this.capabilities.withPeripheralManagement(input, async () => {
-      const current = await this.repository.get(input, input.peripheralId);
+      const current = await this.repository.get(input, input.peripheralId, "peripheral.activate");
       if (!current) throw new Error("EPER_PERIPHERAL_NOT_FOUND");
       if (current.status !== "CONFIGURED") throw new Error("EPER_PERIPHERAL_CONFIGURATION_REQUIRED");
-      const configuration = await this.repository.getConfiguration(input, input.peripheralId);
+      const configuration = await this.repository.getConfiguration(input, input.peripheralId, "peripheral.activate");
       if (!configuration) throw new Error("EPER_PERIPHERAL_CONFIGURATION_REQUIRED");
       const adapter = this.adapters.resolve({
         adapterKey: configuration.adapterKey,
@@ -203,7 +203,7 @@ export class ApplicationPeripheralService {
   async suspend(input: PeripheralActivationInput): Promise<PeripheralRegistration> {
     await this.authorizer.authorize({ ...this.actorScope(input), action: "peripheral.suspend" });
     return this.capabilities.withPeripheralManagement(input, async () => {
-      const current = await this.repository.get(input, input.peripheralId);
+      const current = await this.repository.get(input, input.peripheralId, "peripheral.suspend");
       if (!current) throw new Error("EPER_PERIPHERAL_NOT_FOUND");
       const needsDisconnect = current.status === "ACTIVE" ||
         current.status === "DEGRADED" || current.status === "OFFLINE" ||
@@ -221,7 +221,7 @@ export class ApplicationPeripheralService {
       if (current.status === "DISCONNECTING" && current.version !== input.expectedVersion) {
         throw new Error("EPER_PERIPHERAL_VERSION_CONFLICT");
       }
-      const configuration = await this.repository.getConfiguration(input, input.peripheralId);
+      const configuration = await this.repository.getConfiguration(input, input.peripheralId, "peripheral.suspend");
       if (!configuration) throw new Error("EPER_PERIPHERAL_CONFIGURATION_REQUIRED");
       const adapter = this.adapters.resolve({
         adapterKey: configuration.adapterKey,

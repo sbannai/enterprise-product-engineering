@@ -23,8 +23,8 @@ function fixture({ connect = async () => {}, disconnect = async () => {}, noRegi
   const repository = {
     async register(input) { calls.push(["register", input]); return current; },
     async configure(input) { calls.push(["configure", input]); return current; },
-    async get(input, id) { calls.push(["get", id]); return noRegistration ? null : current; },
-    async getConfiguration(input, id) { calls.push(["getConfiguration", id]); return noConfiguration ? null : config; },
+    async get(input, id, permission) { calls.push(["get", id, permission]); return noRegistration ? null : current; },
+    async getConfiguration(input, id, permission) { calls.push(["getConfiguration", id, permission]); return noConfiguration ? null : config; },
     async transition(input) {
       calls.push(["transition", input.nextStatus, input.expectedVersion, input.authorizationAction]);
       if (failDegradedPersist && input.nextStatus === "DEGRADED") throw new Error("database unavailable");
@@ -99,6 +99,11 @@ test("activation resolves exact configured adapter and connects only after durab
   });
   assert.equal(calls[transition][2], 7);
   assert.equal(calls[transition][3], "peripheral.activate");
+  assert.deepEqual(calls.filter(call => call[0] === "get" || call[0] === "getConfiguration")
+    .map(call => [call[0], call[2]]), [
+    ["get", "peripheral.activate"],
+    ["getConfiguration", "peripheral.activate"],
+  ]);
 });
 
 test("failed adapter connection attempts to persist DEGRADED using the new row version", async () => {
@@ -138,6 +143,11 @@ test("suspension persists the inactive state and disconnects the configured adap
     ["SUSPENDED", 8, "peripheral.suspend"],
   ]);
   assert.ok(disconnect > transitions[0].index && disconnect < transitions[1].index);
+  assert.deepEqual(calls.filter(call => call[0] === "get" || call[0] === "getConfiguration")
+    .map(call => [call[0], call[2]]), [
+    ["get", "peripheral.suspend"],
+    ["getConfiguration", "peripheral.suspend"],
+  ]);
 });
 
 test("failed adapter disconnect remains visibly DISCONNECTING and is not reported as suspended", async () => {

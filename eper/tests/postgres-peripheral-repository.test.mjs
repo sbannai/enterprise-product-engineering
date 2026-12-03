@@ -206,6 +206,16 @@ test("all remaining peripheral repository operations deny before data access and
       execute: repository => repository.get(scope, input.peripheralId),
     },
     {
+      name: "get with activate permission",
+      permission: "peripheral.activate",
+      execute: repository => repository.get(scope, input.peripheralId, "peripheral.activate"),
+    },
+    {
+      name: "get with suspend permission",
+      permission: "peripheral.suspend",
+      execute: repository => repository.get(scope, input.peripheralId, "peripheral.suspend"),
+    },
+    {
       name: "register",
       permission: "peripheral.register",
       execute: repository => repository.register({
@@ -218,6 +228,16 @@ test("all remaining peripheral repository operations deny before data access and
       name: "getConfiguration",
       permission: "peripheral.read",
       execute: repository => repository.getConfiguration(scope, input.peripheralId),
+    },
+    {
+      name: "getConfiguration with activate permission",
+      permission: "peripheral.activate",
+      execute: repository => repository.getConfiguration(scope, input.peripheralId, "peripheral.activate"),
+    },
+    {
+      name: "getConfiguration with suspend permission",
+      permission: "peripheral.suspend",
+      execute: repository => repository.getConfiguration(scope, input.peripheralId, "peripheral.suspend"),
     },
     {
       name: "activate transition",
@@ -256,6 +276,22 @@ test("all remaining peripheral repository operations deny before data access and
     );
     const authorizationIndex = calls.findIndex(call =>
       call.sql.includes("eper_assert_application_peripheral_authorized"),
+    );
+
+    const expectedTransaction = scenario.permission === "peripheral.read"
+      ? "BEGIN READ ONLY"
+      : "BEGIN";
+    const transactionCall = calls.find(call =>
+      /^BEGIN(?: READ ONLY)?$/.test(call.sql),
+    );
+    assert.ok(
+      transactionCall,
+      `${scenario.name}: transaction started`,
+    );
+    assert.equal(
+      transactionCall.sql,
+      expectedTransaction,
+      `${scenario.name}: correct transaction mode for authorization permission`,
     );
 
     assert.ok(roleIndex > 0, `${scenario.name}: dedicated role activated`);
