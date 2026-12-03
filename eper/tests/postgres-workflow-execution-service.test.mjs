@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { PostgresWorkflowExecutionService } from "../dist/packages/workflows/postgres-workflow-execution-service.js";
+import { createWorkflowPublicationManifest } from "../dist/packages/workflows/workflow-publication-manifest.js";
 
 const definition = {
   id: "expense-approval",
@@ -31,7 +32,7 @@ function canonical(value) {
 const digest = createHash("sha256").update(canonical(definition)).digest("hex");
 const now = "2026-10-31T12:05:00.000Z";
 
-function fixture({ tenantStatus = "active", actorStatus = "active", roleAllowed = true, outstandingIntent = false, outstandingIntentStatus = "pending", instanceStatus = "running", applicationDataBinding = null } = {}) {
+function fixture({ tenantStatus = "active", actorStatus = "active", roleAllowed = true, outstandingIntent = false, outstandingIntentStatus = "pending", instanceStatus = "running", applicationDataBinding = null, publicationManifestStatus = "verified", publicationManifestOverride = null, publicationManifestDigestOverride = null, pinnedManifestStatus = "legacy_unverified", pinnedManifestOverride = null, pinnedManifestDigestOverride = null } = {}) {
   const calls = [];
   const configuredDefinition = structuredClone(definition);
   if (applicationDataBinding) {
@@ -42,6 +43,13 @@ function fixture({ tenantStatus = "active", actorStatus = "active", roleAllowed 
     ];
   }
   const configuredDigest = createHash("sha256").update(canonical(configuredDefinition)).digest("hex");
+  const publicationManifest = createWorkflowPublicationManifest({
+    tenantId: context.tenantId,
+    applicationId: context.applicationId,
+    workflowId: configuredDefinition.id,
+    definitionVersion: 1,
+    definitionDigest: configuredDigest,
+  }, "1.0.0");
   const row = {
     tenant_id: context.tenantId, application_id: context.applicationId,
     instance_id: "11111111-1111-4111-8111-111111111111", workflow_id: definition.id,
@@ -68,7 +76,12 @@ function fixture({ tenantStatus = "active", actorStatus = "active", roleAllowed 
         return { rows: [], rowCount: 0 };
       }
       if (sql.includes("SELECT * FROM eper_workflow_instances")) return { rows: [row], rowCount: 1 };
-      if (sql.includes("FROM eper_workflow_definition_versions")) return { rows: [{ definition: configuredDefinition }], rowCount: 1 };
+      if (sql.includes("FROM eper_workflow_definition_versions")) return { rows: [{
+        definition: configuredDefinition,
+        publication_manifest_status: pinnedManifestStatus,
+        publication_manifest: pinnedManifestOverride ?? publicationManifest.manifest,
+        publication_manifest_digest: pinnedManifestDigestOverride ?? publicationManifest.manifestDigest,
+      }], rowCount: 1 };
       if (sql.includes("FROM eper_workflow_actor_role_assignment r")) {
         return { rows: roleAllowed ? [{ role_id: "employee" }] : [], rowCount: roleAllowed ? 1 : 0 };
       }
@@ -81,7 +94,10 @@ function fixture({ tenantStatus = "active", actorStatus = "active", roleAllowed 
       if (sql.includes("FROM eper_workflow_publication_events")) {
         return { rows: [{
           event_type: "published", definition_version: 1,
-          definition_digest: digest, definition,
+          definition_digest: configuredDigest, definition: configuredDefinition,
+          publication_manifest_status: publicationManifestStatus,
+          publication_manifest: publicationManifestOverride ?? publicationManifest.manifest,
+          publication_manifest_digest: publicationManifestDigestOverride ?? publicationManifest.manifestDigest,
         }], rowCount: 1 };
       }
       if (sql.includes("INSERT INTO eper_workflow_instances")) return { rows: [row], rowCount: 1 };
@@ -109,6 +125,51 @@ test("workflow start persists pinned definition, first activity, idempotency and
   assert.ok(calls.some(call => call.sql.includes("INSERT INTO eper_workflow_idempotency")));
   assert.ok(calls.some(call => call.sql.includes("INSERT INTO eper_audit_events")));
   assert.equal(calls.at(-2).sql, "COMMIT");
+});
+
+test("workflow start rejects legacy unverified publications before instance insertion", async () => {
+  const { calls, pool } = fixture({ publicationManifestStatus: "legacy_unverified" });
+  await assert.rejects(
+    new PostgresWorkflowExecutionService(pool).start({
+      ...context, workflowId: definition.id, idempotencyKey: "start-key-legacy-0001",
+    }),
+    /WORKFLOW_EXECUTION_PUBLICATION_MANIFEST_VERIFICATION_FAILED/,
+  );
+  assert.equal(calls.some(call => call.sql.includes("INSERT INTO eper_workflow_instances")), false);
+  assert.ok(calls.some(call => call.sql === "ROLLBACK"));
+});
+
+test("workflow start rejects a tampered publication manifest digest", async () => {
+  const { calls, pool } = fixture({ publicationManifestDigestOverride: "0".repeat(64) });
+  await assert.rejects(
+    new PostgresWorkflowExecutionService(pool).start({
+      ...context, workflowId: definition.id, idempotencyKey: "start-key-tampered-0001",
+    }),
+    /WORKFLOW_EXECUTION_PUBLICATION_MANIFEST_VERIFICATION_FAILED/,
+  );
+  assert.equal(calls.some(call => call.sql.includes("INSERT INTO eper_workflow_instances")), false);
+});
+
+test("workflow start rejects a manifest bound to another tenant", async () => {
+  const { calls, pool } = fixture({
+    publicationManifestOverride: {
+      ...createWorkflowPublicationManifest({
+        tenantId: context.tenantId,
+        applicationId: context.applicationId,
+        workflowId: definition.id,
+        definitionVersion: 1,
+        definitionDigest: digest,
+      }, "1.0.0").manifest,
+      tenantId: "another-tenant",
+    },
+  });
+  await assert.rejects(
+    new PostgresWorkflowExecutionService(pool).start({
+      ...context, workflowId: definition.id, idempotencyKey: "start-key-tenant-0001",
+    }),
+    /WORKFLOW_EXECUTION_PUBLICATION_MANIFEST_VERIFICATION_FAILED/,
+  );
+  assert.equal(calls.some(call => call.sql.includes("INSERT INTO eper_workflow_instances")), false);
 });
 
 test("workflow start fails closed for revoked actor application membership", async () => {
@@ -146,6 +207,56 @@ test("workflow execution rejects malformed idempotency keys before database acce
   assert.equal(calls.length, 0);
 });
 
+
+test("legacy pinned workflow instance can continue using its definition digest", async () => {
+  const { calls, pool } = fixture({ pinnedManifestStatus: "legacy_unverified" });
+  const result = await new PostgresWorkflowExecutionService(pool).transition({
+    ...context,
+    instanceId: "11111111-1111-4111-8111-111111111111",
+    expectedVersion: 1,
+    idempotencyKey: "transition-legacy-0001",
+    action: "submit",
+    payload: {},
+  });
+  assert.equal(result.status, "running");
+  assert.equal(result.currentActivityId, "approve-expense");
+  assert.ok(calls.some(call => call.sql.includes("UPDATE eper_workflow_instances")));
+});
+
+test("verified pinned workflow instance can transition with a valid manifest", async () => {
+  const { calls, pool } = fixture({ pinnedManifestStatus: "verified" });
+  const result = await new PostgresWorkflowExecutionService(pool).transition({
+    ...context,
+    instanceId: "11111111-1111-4111-8111-111111111111",
+    expectedVersion: 1,
+    idempotencyKey: "transition-verified-0001",
+    action: "submit",
+    payload: {},
+  });
+  assert.equal(result.status, "running");
+  assert.equal(result.currentActivityId, "approve-expense");
+  assert.ok(calls.some(call => call.sql.includes("UPDATE eper_workflow_instances")));
+});
+
+test("verified pinned workflow instance rejects a tampered manifest before transition", async () => {
+  const { calls, pool } = fixture({
+    pinnedManifestStatus: "verified",
+    pinnedManifestDigestOverride: "0".repeat(64),
+  });
+  await assert.rejects(
+    new PostgresWorkflowExecutionService(pool).transition({
+      ...context,
+      instanceId: "11111111-1111-4111-8111-111111111111",
+      expectedVersion: 1,
+      idempotencyKey: "transition-tampered-0001",
+      action: "submit",
+      payload: {},
+    }),
+    /WORKFLOW_EXECUTION_PUBLICATION_MANIFEST_VERIFICATION_FAILED/,
+  );
+  assert.equal(calls.some(call => call.sql.includes("UPDATE eper_workflow_instances")), false);
+  assert.ok(calls.some(call => call.sql === "ROLLBACK"));
+});
 
 test("workflow transition fails closed while an application-data intent is unreconciled", async () => {
   const { calls, pool } = fixture({ outstandingIntent: true });
