@@ -28,6 +28,7 @@ Apply migrations only to an approved local or disposable integration database, a
 
 ```bash
 npm run migrate:audit
+npm run migrate:workflows
 ```
 
 ## 3. Database role model
@@ -80,7 +81,7 @@ Keep connection strings and credentials out of source control, terminal output, 
 Before enabling F-023 in a local or disposable integration environment, verify:
 
 - [ ] The target is the intended local or disposable PostgreSQL database.
-- [ ] Required baseline migrations, 060 and 061, are applied and recorded in the migration ledger.
+- [ ] Required audit migrations, including 060 and 061, and workflow migration 028 are applied and recorded in their migration ledgers.
 - [ ] Migration repeatability has been verified.
 - [ ] Dedicated application and catalogue-read LOGIN roles exist.
 - [ ] Each login has only its required group-role membership and SET capability.

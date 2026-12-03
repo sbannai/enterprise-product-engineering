@@ -92,3 +92,76 @@ test("rejects non-object settings and excessive schema depth", () => {
     /EPER_PERIPHERAL_CONFIGURATION_SCHEMA_VALIDATION_FAILED/,
   );
 });
+
+test("rejects array schemas without a valid items schema, including empty arrays", () => {
+  assert.throws(
+    () => assertPeripheralConfigurationMatchesSchema([], { type: "array" }),
+    /EPER_PERIPHERAL_CONFIGURATION_SCHEMA_VALIDATION_FAILED/,
+  );
+});
+
+test("rejects malformed required and properties definitions", () => {
+  for (const malformedSchema of [
+    { type: "object", required: "mode", properties: {} },
+    { type: "object", required: [1], properties: {} },
+    { type: "object", properties: [] },
+  ]) {
+    assert.throws(
+      () => assertPeripheralConfigurationMatchesSchema({}, malformedSchema),
+      /EPER_PERIPHERAL_CONFIGURATION_SCHEMA_VALIDATION_FAILED/,
+    );
+  }
+});
+
+test("rejects unsupported and malformed child schemas even when properties are absent", () => {
+  for (const malformedSchema of [
+    { type: "object", properties: { optional: { type: "unsupported" } } },
+    { type: "object", properties: { optional: null } },
+    { type: "object", properties: { optional: { type: "array" } } },
+  ]) {
+    assert.throws(
+      () => assertPeripheralConfigurationMatchesSchema({}, malformedSchema),
+      /EPER_PERIPHERAL_CONFIGURATION_SCHEMA_VALIDATION_FAILED/,
+    );
+  }
+});
+
+test("enforces additionalProperties false on nested objects", () => {
+  const nestedSchema = {
+    type: "object",
+    properties: {
+      device: {
+        type: "object",
+        additionalProperties: false,
+        properties: {
+          deviceId: { type: "string" },
+        },
+      },
+    },
+  };
+
+  assert.throws(
+    () => assertPeripheralConfigurationMatchesSchema(
+      { device: { deviceId: "device-1", unexpected: true } },
+      nestedSchema,
+    ),
+    /EPER_PERIPHERAL_CONFIGURATION_SCHEMA_VALIDATION_FAILED/,
+  );
+});
+
+test("preserves permissive nested-object behavior when additionalProperties is omitted", () => {
+  assert.doesNotThrow(() => assertPeripheralConfigurationMatchesSchema(
+    { device: { deviceId: "device-1", extension: true } },
+    {
+      type: "object",
+      properties: {
+        device: {
+          type: "object",
+          properties: {
+            deviceId: { type: "string" },
+          },
+        },
+      },
+    },
+  ));
+});
