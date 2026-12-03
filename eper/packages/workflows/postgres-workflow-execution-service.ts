@@ -6,6 +6,7 @@ import {
   type AuditSqlPool,
 } from "../audit/audit-event-store.js";
 import { evaluateWorkflowRoutingRules, type WorkflowActivity, type WorkflowDefinition, type WorkflowField } from "./workflow-configuration.js";
+import { verifyWorkflowPublicationManifest } from "./workflow-publication-manifest.js";
 
 export type WorkflowTransitionAction = "submit" | "approve" | "reject" | "cancel";
 export type WorkflowInstanceStatus = "running" | "waiting_for_data" | "completed" | "rejected" | "cancelled" | "failed";
@@ -75,6 +76,9 @@ type DefinitionVersionRow = {
   definition_version: number | string;
   definition_digest: string;
   definition: WorkflowDefinition | string;
+  publication_manifest_status: string;
+  publication_manifest: unknown;
+  publication_manifest_digest: string | null;
 };
 type TransitionRow = {
   request_fingerprint: string;
@@ -426,7 +430,9 @@ export class PostgresWorkflowExecutionService {
       }
 
       const publication = await client.query<DefinitionVersionRow>(
-        `SELECT e.event_type, v.definition_version, v.definition_digest, v.definition
+        `SELECT e.event_type, v.definition_version, v.definition_digest, v.definition,
+                v.publication_manifest_status, v.publication_manifest,
+                v.publication_manifest_digest
            FROM eper_workflow_publication_events e
            JOIN eper_workflow_definition_versions v
              ON v.tenant_id = e.tenant_id AND v.application_id = e.application_id
@@ -439,6 +445,20 @@ export class PostgresWorkflowExecutionService {
       const published = publication.rows[0];
       if (!published || published.event_type !== "published") {
         throw new WorkflowExecutionError("WORKFLOW_EXECUTION_WORKFLOW_NOT_PUBLISHED", 404);
+      }
+      if (published.publication_manifest_status !== "verified" ||
+          !verifyWorkflowPublicationManifest(
+            published.publication_manifest,
+            published.publication_manifest_digest?.trim(),
+            {
+              tenantId: input.tenantId,
+              applicationId: input.applicationId,
+              workflowId: input.workflowId,
+              definitionVersion: Number(published.definition_version),
+              definitionDigest: published.definition_digest.trim(),
+            },
+          )) {
+        throw new WorkflowExecutionError("WORKFLOW_EXECUTION_PUBLICATION_MANIFEST_VERIFICATION_FAILED", 500);
       }
       const definition = parseDefinition(published.definition);
       if (definition.status !== "ACTIVE" || definition.id !== input.workflowId ||
@@ -583,8 +603,15 @@ export class PostgresWorkflowExecutionService {
         throw new WorkflowExecutionError("WORKFLOW_EXECUTION_APPLICATION_DATA_PENDING", 409);
       }
 
-      const definitionResult = await client.query<{ definition: WorkflowDefinition | string }>(
-        `SELECT definition FROM eper_workflow_definition_versions
+      const definitionResult = await client.query<{
+        definition: WorkflowDefinition | string;
+        publication_manifest_status: string;
+        publication_manifest: unknown;
+        publication_manifest_digest: string | null;
+      }>(
+        `SELECT definition, publication_manifest_status, publication_manifest,
+                publication_manifest_digest
+           FROM eper_workflow_definition_versions
           WHERE tenant_id = $1 AND application_id = $2 AND workflow_id = $3
             AND definition_version = $4 AND definition_digest = $5`,
         [input.tenantId, input.applicationId, instance.workflow_id,
@@ -592,6 +619,23 @@ export class PostgresWorkflowExecutionService {
       );
       const definitionRow = definitionResult.rows[0];
       if (!definitionRow) throw new WorkflowExecutionError("WORKFLOW_EXECUTION_PINNED_DEFINITION_NOT_FOUND", 500);
+      if (definitionRow.publication_manifest_status === "verified") {
+        if (!verifyWorkflowPublicationManifest(
+          definitionRow.publication_manifest,
+          definitionRow.publication_manifest_digest?.trim(),
+          {
+            tenantId: input.tenantId,
+            applicationId: input.applicationId,
+            workflowId: instance.workflow_id,
+            definitionVersion: Number(instance.definition_version),
+            definitionDigest: instance.definition_digest.trim(),
+          },
+        )) {
+          throw new WorkflowExecutionError("WORKFLOW_EXECUTION_PUBLICATION_MANIFEST_VERIFICATION_FAILED", 500);
+        }
+      } else if (definitionRow.publication_manifest_status !== "legacy_unverified") {
+        throw new WorkflowExecutionError("WORKFLOW_EXECUTION_PUBLICATION_MANIFEST_STATUS_INVALID", 500);
+      }
       const definition = parseDefinition(definitionRow.definition);
       if (definition.id !== instance.workflow_id || digest(definition) !== instance.definition_digest.trim()) {
         throw new WorkflowExecutionError("WORKFLOW_EXECUTION_PINNED_DEFINITION_INTEGRITY_FAILED", 500);

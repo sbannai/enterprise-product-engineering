@@ -7,6 +7,7 @@ import {
 } from "../audit/audit-event-store.js";
 import { resolveWorkflowNextActivity, WorkflowExecutionError } from "./postgres-workflow-execution-service.js";
 import type { WorkflowDefinition } from "./workflow-configuration.js";
+import { verifyWorkflowPublicationManifest } from "./workflow-publication-manifest.js";
 
 interface ReconciliationRow {
   intent_id: string;
@@ -167,16 +168,41 @@ export class ApplicationDataIntentReconciler {
           instance.current_activity_id !== currentIntent.activity_id) {
         throw new WorkflowExecutionError("WORKFLOW_APPLICATION_DATA_RECONCILIATION_INSTANCE_MISMATCH", 409);
       }
-      const definitionResult = await completion.query<{ definition: WorkflowDefinition | string }>(
-        `SELECT definition FROM eper_workflow_definition_versions
+      const definitionResult = await completion.query<{
+        definition: WorkflowDefinition | string;
+        publication_manifest_status: string;
+        publication_manifest: unknown;
+        publication_manifest_digest: string | null;
+      }>(
+        `SELECT definition, publication_manifest_status, publication_manifest,
+                publication_manifest_digest
+           FROM eper_workflow_definition_versions
           WHERE tenant_id = $1 AND application_id = $2 AND workflow_id = $3
             AND definition_version = $4 AND definition_digest = $5`,
         [tenantId, applicationId, instance.workflow_id, Number(instance.definition_version), instance.definition_digest.trim()],
       );
-      if (!definitionResult.rows[0]) throw new Error("WORKFLOW_EXECUTION_PINNED_DEFINITION_NOT_FOUND");
-      const definition = typeof definitionResult.rows[0].definition === "string"
-        ? JSON.parse(definitionResult.rows[0].definition) as WorkflowDefinition
-        : definitionResult.rows[0].definition;
+      const definitionRow = definitionResult.rows[0];
+      if (!definitionRow) throw new Error("WORKFLOW_EXECUTION_PINNED_DEFINITION_NOT_FOUND");
+      if (definitionRow.publication_manifest_status === "verified") {
+        if (!verifyWorkflowPublicationManifest(
+          definitionRow.publication_manifest,
+          definitionRow.publication_manifest_digest?.trim(),
+          {
+            tenantId,
+            applicationId,
+            workflowId: instance.workflow_id,
+            definitionVersion: Number(instance.definition_version),
+            definitionDigest: instance.definition_digest.trim(),
+          },
+        )) {
+          throw new WorkflowExecutionError("WORKFLOW_EXECUTION_PUBLICATION_MANIFEST_VERIFICATION_FAILED", 500);
+        }
+      } else if (definitionRow.publication_manifest_status !== "legacy_unverified") {
+        throw new WorkflowExecutionError("WORKFLOW_EXECUTION_PUBLICATION_MANIFEST_STATUS_INVALID", 500);
+      }
+      const definition = typeof definitionRow.definition === "string"
+        ? JSON.parse(definitionRow.definition) as WorkflowDefinition
+        : definitionRow.definition;
       if (digest(definition) !== instance.definition_digest.trim()) {
         throw new Error("WORKFLOW_EXECUTION_PINNED_DEFINITION_INTEGRITY_FAILED");
       }

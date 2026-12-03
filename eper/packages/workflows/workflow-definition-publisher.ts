@@ -7,6 +7,10 @@ import {
 } from "../audit/audit-event-store.js";
 import { workflowPermissionGranted, validateWorkflowRuleConfiguration, type WorkflowDefinition, type WorkflowPermission } from "./workflow-configuration.js";
 import { assertWorkflowCapabilityComposition } from "./workflow-capability-adapter.js";
+import {
+  createWorkflowPublicationManifest,
+  type WorkflowPublicationManifest,
+} from "./workflow-publication-manifest.js";
 
 export interface WorkflowPublisherContext {
   tenantId: string;
@@ -24,6 +28,8 @@ export interface PublishedWorkflowDefinition {
   definitionVersion: number;
   definitionDigest: string;
   definition: WorkflowDefinition;
+  publicationManifest: WorkflowPublicationManifest;
+  publicationManifestDigest: string;
   publishedBy: string;
   publishedAt: string;
 }
@@ -128,6 +134,8 @@ type DefinitionRow = {
   definition_version: number | string;
   definition_digest: string;
   definition: WorkflowDefinition | string;
+  publication_manifest: WorkflowPublicationManifest | string;
+  publication_manifest_digest: string;
   published_by: string;
   published_at: string | Date;
 };
@@ -251,14 +259,25 @@ export class WorkflowDefinitionPublisher {
         [context.tenantId, context.applicationId, snapshot.id],
       );
       const definitionVersion = Number(latest.rows[0]?.definition_version ?? 0) + 1;
+      const publicationManifest = createWorkflowPublicationManifest({
+        tenantId: context.tenantId,
+        applicationId: context.applicationId,
+        workflowId: snapshot.id,
+        definitionVersion,
+        definitionDigest,
+      }, capabilityCatalogueVersion);
+
       const inserted = await client.query<DefinitionRow>(
         `INSERT INTO eper_workflow_definition_versions
          (tenant_id, application_id, workflow_id, definition_version, definition, definition_digest,
-          publication_status, published_by)
-         VALUES ($1, $2, $3, $4, $5::jsonb, $6, 'active', $7)
-         RETURNING definition_version, definition_digest, definition, published_by, published_at`,
+          publication_status, published_by, publication_manifest_status, publication_manifest,
+          publication_manifest_digest)
+         VALUES ($1, $2, $3, $4, $5::jsonb, $6, 'active', $7, 'verified', $8::jsonb, $9)
+         RETURNING definition_version, definition_digest, definition, publication_manifest,
+                   publication_manifest_digest, published_by, published_at`,
         [context.tenantId, context.applicationId, snapshot.id, definitionVersion,
-          JSON.stringify(snapshot), definitionDigest, context.principalId],
+          JSON.stringify(snapshot), definitionDigest, context.principalId,
+          JSON.stringify(publicationManifest.manifest), publicationManifest.manifestDigest],
       );
       const row = inserted.rows[0];
       if (!row) throw new Error("WORKFLOW_PUBLISH_INSERT_RETURNED_NO_ROW");
@@ -284,10 +303,19 @@ export class WorkflowDefinitionPublisher {
         operationName: "POST /applications/:applicationId/workflows/:workflowId/publish",
         serviceVersion: context.serviceVersion,
         afterHash: definitionDigest,
-        payload: { workflowId: snapshot.id, definitionVersion, definitionDigest, capabilityCatalogueVersion },
+        payload: {
+          workflowId: snapshot.id,
+          definitionVersion,
+          definitionDigest,
+          capabilityCatalogueVersion,
+          publicationManifestDigest: publicationManifest.manifestDigest,
+        },
       });
       await client.query("COMMIT");
       const storedDefinition = typeof row.definition === "string" ? JSON.parse(row.definition) : row.definition;
+      const storedManifest = typeof row.publication_manifest === "string"
+        ? JSON.parse(row.publication_manifest) as WorkflowPublicationManifest
+        : row.publication_manifest;
       return {
         tenantId: context.tenantId,
         applicationId: context.applicationId,
@@ -295,6 +323,8 @@ export class WorkflowDefinitionPublisher {
         definitionVersion: Number(row.definition_version),
         definitionDigest: row.definition_digest.trim(),
         definition: storedDefinition,
+        publicationManifest: storedManifest,
+        publicationManifestDigest: row.publication_manifest_digest.trim(),
         publishedBy: row.published_by,
         publishedAt: new Date(row.published_at).toISOString(),
       };

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { createPostgresPaymentPool } from "../dist/packages/payments/postgres-payment-runtime.js";
 import { PostgresWorkflowRoleDefinitionStore } from "../dist/packages/workflows/postgres-workflow-role-definition-store.js";
 import { PostgresWorkflowActorRoleAssignmentStore } from "../dist/packages/workflows/postgres-workflow-actor-role-assignment-store.js";
@@ -263,6 +263,182 @@ test("PostgreSQL workflow application-data activity writes once and advances onc
     }
   });
 
+
+
+test("PostgreSQL legacy publication remains reconcilable without a publication manifest",
+  { skip: !databaseConfigured },
+  async () => {
+    const pool = createPostgresPaymentPool();
+    const suffix = randomUUID().replace(/-/g, "");
+    const tenantId = "legacy-reconcile-tenant-" + suffix;
+    const applicationId = "legacy-reconcile-app-" + suffix;
+    const actorId = "legacy-reconcile-actor-" + suffix;
+    const correlationId = "legacy-reconcile-corr-" + suffix;
+    const workflowId = "legacy-reconcile-" + suffix;
+    const instanceId = randomUUID();
+    const intentId = randomUUID();
+    const activityExecutionId = randomUUID();
+    const recordId = "legacy-record-" + suffix;
+    const binding = {
+      entityType: "LegacyRecord",
+      operation: "create",
+      recordIdField: "recordId",
+      dataField: "recordData",
+    };
+    const definition = {
+      id: workflowId,
+      name: "Legacy application-data reconciliation",
+      status: "ACTIVE",
+      activities: [{
+        id: "legacy-data",
+        title: "Legacy data activity",
+        type: "TASK",
+        roleId: "legacy-role",
+        permission: "workflow:act",
+        nextActivityIds: [],
+        fields: [],
+        applicationDataBinding: {
+          requirementId: "LEGACY_RECONCILIATION_TEST",
+          entityType: "LegacyRecord",
+          operation: "create",
+          recordIdField: "recordId",
+          dataField: "recordData",
+        },
+      }],
+    };
+    const canonical = value => {
+      if (Array.isArray(value)) return "[" + value.map(canonical).join(",") + "]";
+      if (value && typeof value === "object") {
+        return "{" + Object.entries(value)
+          .sort(([a], [b]) => a.localeCompare(b))
+          .map(([key, item]) => JSON.stringify(key) + ":" + canonical(item))
+          .join(",") + "}";
+      }
+      return JSON.stringify(value) ?? "null";
+    };
+    const definitionDigest = createHash("sha256")
+      .update(canonical(definition))
+      .digest("hex");
+
+    try {
+      const setup = await pool.connect();
+      try {
+        await setup.query("BEGIN");
+        await setup.query("SELECT set_config('eper.tenant_id', $1, true)", [tenantId]);
+        await setup.query("SELECT set_config('eper.application_id', $1, true)", [applicationId]);
+
+        await setup.query(
+          `INSERT INTO eper_workflow_definition_versions
+            (tenant_id, application_id, workflow_id, definition_version,
+             definition, definition_digest, publication_status, published_by)
+           VALUES ($1,$2,$3,1,$4::jsonb,$5,'active',$6)`,
+          [tenantId, applicationId, workflowId, JSON.stringify(definition), definitionDigest, actorId],
+        );
+
+        await setup.query(
+          `INSERT INTO eper_workflow_instances
+            (tenant_id, application_id, instance_id, workflow_id, definition_version,
+             definition_digest, status, current_activity_id, pending_activity_execution_id,
+             data, version, created_by)
+           VALUES ($1,$2,$3,$4,1,$5,'waiting_for_data','legacy-data',$6,'{}'::jsonb,1,$7)`,
+          [tenantId, applicationId, instanceId, workflowId, definitionDigest,
+            activityExecutionId, actorId],
+        );
+
+        await setup.query(
+          `INSERT INTO eper_workflow_application_data_intents
+            (tenant_id, application_id, intent_id, instance_id, activity_execution_id,
+             activity_id, actor_id, correlation_id, requirement_id, idempotency_key,
+             request_fingerprint, entity_type, operation, binding, input,
+             intent_status, result, completed_at)
+           VALUES ($1,$2,$3,$4,$5,'legacy-data',$6,$7,$8,$9,$10,
+                   'LegacyRecord','create',$11::jsonb,'{}'::jsonb,
+                   'succeeded',$12::jsonb,NOW())`,
+          [tenantId, applicationId, intentId, instanceId, activityExecutionId,
+            actorId, correlationId, "LEGACY_RECONCILIATION_TEST",
+            "legacy-intent-" + suffix, "a".repeat(64),
+            JSON.stringify(binding),
+            JSON.stringify({ result: { id: recordId, data: { label: "legacy" } } })],
+        );
+
+        await setup.query("COMMIT");
+      } catch (error) {
+        try { await setup.query("ROLLBACK"); } catch {}
+        throw error;
+      } finally {
+        setup.release();
+      }
+
+      const publication = await pool.query(
+        `SELECT publication_manifest_status, publication_manifest,
+                publication_manifest_digest
+           FROM eper_workflow_definition_versions
+          WHERE tenant_id=$1 AND application_id=$2 AND workflow_id=$3`,
+        [tenantId, applicationId, workflowId],
+      );
+      assert.equal(publication.rows.length, 1);
+      assert.equal(publication.rows[0].publication_manifest_status, "legacy_unverified");
+      assert.equal(publication.rows[0].publication_manifest, null);
+      assert.equal(publication.rows[0].publication_manifest_digest, null);
+
+      const reconciler = new ApplicationDataIntentReconciler(pool, {
+        workerId: "legacy-reconcile-" + suffix,
+        environment: "uat",
+        maxAttempts: 3,
+      });
+      const advanced = await reconciler.runOnce(tenantId, applicationId);
+
+      assert.deepEqual(advanced, {
+        status: "advanced",
+        intentId,
+        instanceId,
+        resultingVersion: 2,
+      });
+
+      const verify = await pool.connect();
+      try {
+        await verify.query("BEGIN");
+        await verify.query("SELECT set_config('eper.tenant_id', $1, true)", [tenantId]);
+        await verify.query("SELECT set_config('eper.application_id', $1, true)", [applicationId]);
+
+        const instance = await verify.query(
+          `SELECT status, version, current_activity_id,
+                  pending_activity_execution_id, completed_at
+             FROM eper_workflow_instances
+            WHERE tenant_id=$1 AND application_id=$2 AND instance_id=$3`,
+          [tenantId, applicationId, instanceId],
+        );
+        assert.equal(instance.rows.length, 1);
+        assert.equal(instance.rows[0].status, "completed");
+        assert.equal(Number(instance.rows[0].version), 2);
+        assert.equal(instance.rows[0].current_activity_id, null);
+        assert.equal(instance.rows[0].pending_activity_execution_id, null);
+        assert.ok(instance.rows[0].completed_at);
+
+        const intent = await verify.query(
+          `SELECT intent_status, reconciliation_status,
+                  reconciliation_locked_at, reconciliation_locked_by
+             FROM eper_workflow_application_data_intents
+            WHERE tenant_id=$1 AND application_id=$2 AND intent_id=$3`,
+          [tenantId, applicationId, intentId],
+        );
+        assert.equal(intent.rows.length, 1);
+        assert.equal(intent.rows[0].intent_status, "advanced");
+        assert.equal(intent.rows[0].reconciliation_status, "completed");
+        assert.equal(intent.rows[0].reconciliation_locked_at, null);
+        assert.equal(intent.rows[0].reconciliation_locked_by, null);
+
+        await verify.query("COMMIT");
+      } catch (error) {
+        try { await verify.query("ROLLBACK"); } catch {}
+        throw error;
+      } finally {
+        verify.release();
+      }
+    } finally {
+      await pool.end();
+    }
+  });
 
 test("PostgreSQL model authoring enforces versioning and atomically audits schema activation and retirement", { skip: !databaseConfigured }, async () => {
   const pool = createPostgresPaymentPool();
