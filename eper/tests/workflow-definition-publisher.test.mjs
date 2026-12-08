@@ -41,6 +41,8 @@ function fixture({ tenantStatus = "active", actorStatus = "active", roleStatus =
           definition_version: 4,
           definition_digest: values[5],
           definition,
+          publication_manifest: JSON.parse(values[7]),
+          publication_manifest_digest: values[8],
           published_by: "actor-01",
           published_at: "2026-10-31T11:50:00.000Z",
         }], rowCount: 1 };
@@ -67,6 +69,17 @@ test("publisher checks both assignments under lock and commits immutable version
   assert.equal(result.definitionVersion, 4);
   assert.equal(result.workflowId, "expense-approval");
   assert.match(result.definitionDigest, /^[a-f0-9]{64}$/);
+  assert.equal(result.publicationManifest.tenantId, context.tenantId);
+  assert.equal(result.publicationManifest.applicationId, context.applicationId);
+  assert.equal(result.publicationManifest.workflowId, definition.id);
+  assert.equal(result.publicationManifest.definitionVersion, 4);
+  assert.equal(result.publicationManifest.definitionDigest, result.definitionDigest);
+  assert.match(result.publicationManifestDigest, /^[a-f0-9]{64}$/);
+  const publicationInsert = calls.find(call => call.sql.includes("INSERT INTO eper_workflow_definition_versions"));
+  assert.ok(publicationInsert.sql.includes("publication_manifest_status"));
+  assert.equal(publicationInsert.values[5], result.definitionDigest);
+  assert.deepEqual(JSON.parse(publicationInsert.values[7]), result.publicationManifest);
+  assert.equal(publicationInsert.values[8], result.publicationManifestDigest);
   assert.ok(calls.some(call => call.sql.includes("FOR SHARE") && call.sql.includes("eper_tenant_application_assignment")));
   assert.ok(calls.some(call => call.sql.includes("FOR SHARE") && call.sql.includes("eper_actor_application_assignment")));
   assert.ok(calls.some(call => call.sql.includes("pg_advisory_xact_lock(hashtextextended")));

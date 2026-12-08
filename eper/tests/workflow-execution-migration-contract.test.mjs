@@ -148,3 +148,20 @@ test("workflow role permission schema accepts the complete API permission catalo
   }
   assert.equal(new Set(expected).size, 24);
 });
+
+test("workflow publication manifest migration preserves legacy rows and requires complete verified metadata", async () => {
+  const sql = await readFile(
+    new URL("../packages/workflows/migrations/029_workflow_publication_manifest.sql", import.meta.url),
+    "utf8",
+  );
+
+  assert.match(sql, /ADD COLUMN publication_manifest_status varchar\(24\) NOT NULL\s+DEFAULT 'legacy_unverified'/);
+  assert.match(sql, /ADD COLUMN publication_manifest jsonb/);
+  assert.match(sql, /ADD COLUMN publication_manifest_digest char\(64\)/);
+  assert.match(sql, /publication_manifest_status IN \('legacy_unverified', 'verified'\)/);
+  assert.match(sql, /publication_manifest_digest ~ '\^\[a-f0-9\]\{64\}\$'/);
+  assert.match(sql, /publication_manifest_status = 'legacy_unverified'[\s\S]*publication_manifest IS NULL[\s\S]*publication_manifest_digest IS NULL/);
+  assert.match(sql, /publication_manifest_status = 'verified'[\s\S]*publication_manifest IS NOT NULL[\s\S]*jsonb_typeof\(publication_manifest\) = 'object'[\s\S]*publication_manifest_digest IS NOT NULL/);
+  assert.doesNotMatch(sql, /\bUPDATE\s+public?\.?eper_workflow_definition_versions\b/i);
+  assert.doesNotMatch(sql, /\bDELETE\s+FROM\s+public?\.?eper_workflow_definition_versions\b/i);
+});
