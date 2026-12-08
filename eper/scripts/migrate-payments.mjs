@@ -9,6 +9,24 @@ const here = dirname(fileURLToPath(import.meta.url));
 const migrationDirectory = join(here, "..", "packages", "payments", "migrations");
 const connectionString = process.env.EPER_PAYMENT_DATABASE_URL ?? process.env.DATABASE_URL ?? "";
 
+// Normalize line endings for platform-independent migration checksums.
+// Existing LF and CRLF ledger digests remain valid.
+export function getMigrationChecksums(sql) {
+  const rawSha256 = createHash("sha256").update(sql, "utf8").digest("hex");
+  const canonicalSql = sql.replace(/\r\n|\n|\r/g, "\r\n");
+  const canonicalSha256 = createHash("sha256").update(canonicalSql, "utf8").digest("hex");
+  return { rawSha256, canonicalSha256 };
+}
+
+export function isMigrationChecksumCompatible(recordedSha256, checksums) {
+  const recorded = recordedSha256.trim();
+
+  return (
+    recorded === checksums.rawSha256 ||
+    recorded === checksums.canonicalSha256
+  );
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   if (!connectionString.trim()) {
     console.error("EPER_PAYMENT_DATABASE_URL_REQUIRED");
@@ -52,14 +70,18 @@ export async function runMigrations(connectionString, options = {}) {
 
     for (const name of names) {
       const sql = await readFile(join(directory, name), "utf8");
-      const digest = createHash("sha256").update(sql).digest("hex");
+      const { rawSha256, canonicalSha256 } = getMigrationChecksums(sql);
       const prior = await client.query(
         `SELECT sha256 FROM ${ledgerTable} WHERE migration_name = $1`,
         [name],
       );
 
       if (prior.rowCount) {
-        if (prior.rows[0].sha256.trim() !== digest) {
+        const recordedSha256 = prior.rows[0].sha256.trim();
+        if (!isMigrationChecksumCompatible(recordedSha256, {
+          rawSha256,
+          canonicalSha256,
+        })) {
           throw new Error(`EPER_PAYMENT_MIGRATION_CHECKSUM_MISMATCH:${name}`);
         }
         continue;
@@ -77,7 +99,7 @@ export async function runMigrations(connectionString, options = {}) {
         await client.query(body);
         await client.query(
           `INSERT INTO ${ledgerTable} (migration_name, sha256) VALUES ($1, $2)`,
-          [name, digest],
+          [name, canonicalSha256],
         );
         await client.query("COMMIT");
         console.log(`applied ${name}`);
