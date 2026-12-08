@@ -90,7 +90,13 @@ async function assertRuntimeRole(pool) {
         $1::name,
         'SET'
       ) AS can_set_role,
+      has_function_privilege(
+        session_user,
+        'public.eper_assert_application_peripheral_authorized(varchar,varchar,varchar,text)',
+        'EXECUTE'
+      ) AS can_execute_without_set_role,
       r.rolcanlogin AS can_login,
+      r.rolinherit AS inherits_role,
       r.rolsuper AS is_superuser,
       r.rolbypassrls AS bypass_rls,
       EXISTS (
@@ -118,7 +124,9 @@ async function assertRuntimeRole(pool) {
     session_user: runtimeLogin,
     is_member: true,
     can_set_role: true,
+    can_execute_without_set_role: false,
     can_login: true,
+    inherits_role: false,
     is_superuser: false,
     bypass_rls: false,
     owns_protected_tables: false,
