@@ -48,8 +48,8 @@ After migrations are applied to the approved local or disposable database, a dat
 Example login names:
 
 - `eper_application_peripheral_login` → `eper_application_peripheral_access`
-- `eper_peripheral_catalogue_read_login` → `eper_peripheral_type_catalogue_read_access`
-- `eper_peripheral_catalogue_admin_login` → `eper_peripheral_type_catalogue_access` (optional)
+- `eper_peripheral_type_catalogue_read_login` → `eper_peripheral_type_catalogue_read_access`
+- `eper_peripheral_type_catalogue_login` → `eper_peripheral_type_catalogue_access` (optional)
 
 Use separate credentials for each connection. Establish and rotate passwords through the approved secret-management process. Never store credentials in migrations, source control, shell history, chat or CI logs.
 
