@@ -109,6 +109,49 @@ function fixture({ tenantStatus = "active", actorStatus = "active", roleAllowed 
   return { calls, pool: { async connect() { return client; } } };
 }
 
+
+function readinessPool({ manifestColumnsPresent = 3 } = {}) {
+  const calls = [];
+  const client = {
+    async query(sql) {
+      calls.push(sql);
+      return {
+        rows: [{
+          ready_tables: 10,
+          start_key_present: true,
+          manifest_columns_present: manifestColumnsPresent,
+        }],
+        rowCount: 1,
+      };
+    },
+    release() {},
+  };
+  return { calls, pool: { async connect() { return client; } } };
+}
+
+test("workflow execution readiness requires all publication manifest columns", async () => {
+  const { calls, pool } = readinessPool();
+  await new PostgresWorkflowExecutionService(pool).assertReady();
+
+  assert.equal(calls.length, 1);
+  for (const column of [
+    "publication_manifest_status",
+    "publication_manifest",
+    "publication_manifest_digest",
+  ]) {
+    assert.ok(calls[0].includes(column), `readiness query must check ${column}`);
+  }
+});
+
+test("workflow execution readiness fails when a publication manifest column is missing", async () => {
+  const { pool } = readinessPool({ manifestColumnsPresent: 2 });
+
+  await assert.rejects(
+    new PostgresWorkflowExecutionService(pool).assertReady(),
+    /EPER_WORKFLOW_EXECUTION_SCHEMA_NOT_READY/,
+  );
+});
+
 test("workflow start persists pinned definition, first activity, idempotency and audit atomically", async () => {
   const { calls, pool } = fixture();
   const result = await new PostgresWorkflowExecutionService(pool).start({

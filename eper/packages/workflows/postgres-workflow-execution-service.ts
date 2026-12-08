@@ -341,7 +341,11 @@ export class PostgresWorkflowExecutionService {
   async assertReady(): Promise<void> {
     const client = await this.pool.connect();
     try {
-      const result = await client.query<{ ready_tables: number | string; start_key_present: boolean }>(
+      const result = await client.query<{
+        ready_tables: number | string;
+        start_key_present: boolean;
+        manifest_columns_present: number | string;
+      }>(
         `SELECT
            (SELECT count(*)::int
               FROM unnest(ARRAY[
@@ -370,10 +374,23 @@ export class PostgresWorkflowExecutionService {
               WHERE table_schema = 'public'
                 AND table_name = 'eper_workflow_instances'
                 AND column_name = 'start_idempotency_key'
-           ) AS start_key_present`,
+           ) AS start_key_present,
+           (
+             SELECT count(*)::int
+               FROM information_schema.columns
+              WHERE table_schema = 'public'
+                AND table_name = 'eper_workflow_definition_versions'
+                AND column_name = ANY(ARRAY[
+                  'publication_manifest_status',
+                  'publication_manifest',
+                  'publication_manifest_digest'
+                ])
+           ) AS manifest_columns_present`,
       );
       const row = result.rows[0];
-      if (Number(row?.ready_tables) !== 10 || row?.start_key_present !== true) {
+      if (Number(row?.ready_tables) !== 10 ||
+          row?.start_key_present !== true ||
+          Number(row?.manifest_columns_present) !== 3) {
         throw new Error("EPER_WORKFLOW_EXECUTION_SCHEMA_NOT_READY");
       }
     } catch (error) {
