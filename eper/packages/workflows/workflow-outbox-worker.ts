@@ -163,9 +163,18 @@ export class WorkflowOutboxWorker {
       if (heartbeat) clearInterval(heartbeat);
       if (renewalInFlight) await renewalInFlight;
       if (leaseLost) throw new WorkflowOutboxLeaseLostError();
-      await this.store.markDelivered(
-        context, event.eventId, this.options.workerId, this.leaseSeconds, event.claimGeneration,
-      );
+      try {
+        await this.store.markDelivered(
+          context, event.eventId, this.options.workerId, this.leaseSeconds, event.claimGeneration,
+        );
+      } catch (acknowledgementError) {
+        if (acknowledgementError instanceof Error &&
+            acknowledgementError.message === "WORKFLOW_OUTBOX_LEASE_NOT_HELD") {
+          result.leaseLost += 1;
+          return;
+        }
+        throw acknowledgementError;
+      }
       result.delivered += 1;
     } catch (error) {
       if (heartbeat) clearInterval(heartbeat);
@@ -175,8 +184,7 @@ export class WorkflowOutboxWorker {
         result.interrupted += 1;
         return;
       }
-      if (leaseLost || error instanceof WorkflowOutboxLeaseLostError ||
-          (error instanceof Error && error.message === "WORKFLOW_OUTBOX_LEASE_NOT_HELD")) {
+      if (leaseLost || error instanceof WorkflowOutboxLeaseLostError) {
         // The database is authoritative: an expired or replaced claim must not be mutated.
         result.leaseLost += 1;
         return;

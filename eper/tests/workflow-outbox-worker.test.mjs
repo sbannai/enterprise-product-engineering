@@ -161,6 +161,39 @@ test("outbox worker counts an expired delivery acknowledgement as lease loss", a
   });
 });
 
+test("outbox worker retries a dispatcher error matching the lease-loss sentinel", async () => {
+  const event = events[0];
+  const calls = [];
+  const store = {
+    async claim() { return [event]; },
+    async renewLease() { return true; },
+    async markDelivered() {
+      calls.push({ method: "delivered" });
+      throw new Error("markDelivered must not run after dispatch failure");
+    },
+    async markFailed(_context, _eventId, options) {
+      calls.push({ method: "failed", options });
+      return { status: "pending", attempts: event.attempts };
+    },
+  };
+  const worker = new WorkflowOutboxWorker(store, {
+    async dispatch() {
+      throw new Error("WORKFLOW_OUTBOX_LEASE_NOT_HELD");
+    },
+  }, { workerId: "worker-01", leaseSeconds: 10 });
+
+  const result = await worker.runOnce(
+    { tenantId: event.tenantId, applicationId: event.applicationId }, 1,
+  );
+
+  assert.deepEqual(calls.map(call => call.method), ["failed"]);
+  assert.equal(calls[0].options.error, "WORKFLOW_OUTBOX_LEASE_NOT_HELD");
+  assert.equal(calls[0].options.leaseSeconds, 10);
+  assert.deepEqual(result, {
+    claimed: 1, delivered: 0, retried: 1, deadLettered: 0, leaseLost: 0, interrupted: 0,
+  });
+});
+
 test("outbox worker counts an expired failure acknowledgement as lease loss", async () => {
   const event = events[0];
   const calls = [];
