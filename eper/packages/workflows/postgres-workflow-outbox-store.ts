@@ -40,6 +40,7 @@ export interface WorkflowOutboxClaimOptions {
 export interface WorkflowOutboxFailureOptions {
   workerId: string;
   claimGeneration: number;
+  leaseSeconds: number;
   maxAttempts: number;
   retryDelaySeconds: number;
   error: string;
@@ -260,9 +261,18 @@ export class PostgresWorkflowOutboxStore {
     }
   }
 
-  async markDelivered(context: WorkflowOutboxContext, eventId: string, workerId: string, claimGeneration: number): Promise<void> {
+  async markDelivered(
+    context: WorkflowOutboxContext,
+    eventId: string,
+    workerId: string,
+    leaseSeconds: number,
+    claimGeneration: number,
+  ): Promise<void> {
     validateUuid(eventId);
     validateId(workerId, "workerId");
+    if (!Number.isSafeInteger(leaseSeconds) || leaseSeconds < 10 || leaseSeconds > 3600) {
+      throw new Error("WORKFLOW_OUTBOX_LEASE_SECONDS_INVALID");
+    }
     validateClaimGeneration(claimGeneration);
     const client = await this.pool.connect();
     try {
@@ -274,9 +284,10 @@ export class PostgresWorkflowOutboxStore {
                 locked_at = NULL, locked_by = NULL, last_error = NULL, updated_at = NOW()
           WHERE tenant_id = $1 AND application_id = $2 AND event_id = $3
             AND delivery_status = 'processing' AND locked_by = $4
-            AND claim_generation = $5::bigint
+            AND locked_at > clock_timestamp() - ($5::int * INTERVAL '1 second')
+            AND claim_generation = $6::bigint
           RETURNING event_id`,
-        [context.tenantId, context.applicationId, eventId, workerId, claimGeneration],
+        [context.tenantId, context.applicationId, eventId, workerId, leaseSeconds, claimGeneration],
       );
       if (!result.rows[0]) throw new Error("WORKFLOW_OUTBOX_LEASE_NOT_HELD");
       await client.query("COMMIT");
@@ -293,6 +304,9 @@ export class PostgresWorkflowOutboxStore {
   ): Promise<WorkflowOutboxFailureResult> {
     validateUuid(eventId);
     validateId(options.workerId, "workerId");
+    if (!Number.isSafeInteger(options.leaseSeconds) || options.leaseSeconds < 10 || options.leaseSeconds > 3600) {
+      throw new Error("WORKFLOW_OUTBOX_LEASE_SECONDS_INVALID");
+    }
     validateClaimGeneration(options.claimGeneration);
     if (!Number.isSafeInteger(options.maxAttempts) || options.maxAttempts < 1 || options.maxAttempts > 100) {
       throw new Error("WORKFLOW_OUTBOX_MAX_ATTEMPTS_INVALID");
@@ -317,10 +331,12 @@ export class PostgresWorkflowOutboxStore {
                 updated_at = NOW()
           WHERE tenant_id = $1 AND application_id = $2 AND event_id = $3
             AND delivery_status = 'processing' AND locked_by = $7
+            AND locked_at > clock_timestamp() - ($9::int * INTERVAL '1 second')
             AND claim_generation = $8::bigint
           RETURNING delivery_status, attempts`,
         [context.tenantId, context.applicationId, eventId, options.error.slice(0, 2000),
-          options.maxAttempts, options.retryDelaySeconds, options.workerId, options.claimGeneration],
+          options.maxAttempts, options.retryDelaySeconds, options.workerId, options.claimGeneration,
+          options.leaseSeconds],
       );
       if (!result.rows[0]) throw new Error("WORKFLOW_OUTBOX_LEASE_NOT_HELD");
       await client.query("COMMIT");

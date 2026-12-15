@@ -163,7 +163,18 @@ export class WorkflowOutboxWorker {
       if (heartbeat) clearInterval(heartbeat);
       if (renewalInFlight) await renewalInFlight;
       if (leaseLost) throw new WorkflowOutboxLeaseLostError();
-      await this.store.markDelivered(context, event.eventId, this.options.workerId, event.claimGeneration);
+      try {
+        await this.store.markDelivered(
+          context, event.eventId, this.options.workerId, this.leaseSeconds, event.claimGeneration,
+        );
+      } catch (acknowledgementError) {
+        if (acknowledgementError instanceof Error &&
+            acknowledgementError.message === "WORKFLOW_OUTBOX_LEASE_NOT_HELD") {
+          result.leaseLost += 1;
+          return;
+        }
+        throw acknowledgementError;
+      }
       result.delivered += 1;
     } catch (error) {
       if (heartbeat) clearInterval(heartbeat);
@@ -174,7 +185,7 @@ export class WorkflowOutboxWorker {
         return;
       }
       if (leaseLost || error instanceof WorkflowOutboxLeaseLostError) {
-        // Ownership is gone: do not acknowledge or mutate a lease now owned by another worker.
+        // The database is authoritative: an expired or replaced claim must not be mutated.
         result.leaseLost += 1;
         return;
       }
@@ -186,14 +197,24 @@ export class WorkflowOutboxWorker {
         this.baseRetryDelaySeconds * (2 ** Math.max(0, event.attempts - 1)),
         this.maxRetryDelaySeconds,
       );
-      const failure = await this.store.markFailed(context, event.eventId, {
-        workerId: this.options.workerId,
-        claimGeneration: event.claimGeneration,
-        // A missing human approval is deterministic: park immediately for review.
-        maxAttempts: approvalDenied ? event.attempts : this.maxAttempts,
-        retryDelaySeconds: delay,
-        error: message,
-      });
+      let failure;
+      try {
+        failure = await this.store.markFailed(context, event.eventId, {
+          workerId: this.options.workerId,
+          claimGeneration: event.claimGeneration,
+          leaseSeconds: this.leaseSeconds,
+          // A missing human approval is deterministic: park immediately for review.
+          maxAttempts: approvalDenied ? event.attempts : this.maxAttempts,
+          retryDelaySeconds: delay,
+          error: message,
+        });
+      } catch (failureError) {
+        if (failureError instanceof Error && failureError.message === "WORKFLOW_OUTBOX_LEASE_NOT_HELD") {
+          result.leaseLost += 1;
+          return;
+        }
+        throw failureError;
+      }
       if (failure.status === "dead_letter") result.deadLettered += 1;
       else result.retried += 1;
     } finally {
