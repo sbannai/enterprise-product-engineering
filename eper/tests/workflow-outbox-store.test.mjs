@@ -129,15 +129,20 @@ test("lease renewal and acknowledgements are fenced by the exact claim generatio
   const context = { tenantId: "tenant-a", applicationId: "app-a" };
   const eventId = row.event_id;
   assert.equal(await store.renewLease(context, eventId, "worker-a", 60, 7), false);
-  await assert.rejects(() => store.markDelivered(context, eventId, "worker-a", 7), /WORKFLOW_OUTBOX_LEASE_NOT_HELD/);
+  await assert.rejects(() => store.markDelivered(context, eventId, "worker-a", 60, 7), /WORKFLOW_OUTBOX_LEASE_NOT_HELD/);
   await assert.rejects(() => store.markFailed(context, eventId, {
-    workerId: "worker-a", claimGeneration: 7, maxAttempts: 8, retryDelaySeconds: 5, error: "failed",
+    workerId: "worker-a", claimGeneration: 7, leaseSeconds: 60,
+    maxAttempts: 8, retryDelaySeconds: 5, error: "failed",
   }), /WORKFLOW_OUTBOX_LEASE_NOT_HELD/);
   const fenced = calls.filter(call => /claim_generation = \$[0-9]+::bigint/.test(call.sql));
   assert.equal(fenced.length, 3);
-  assert.equal(fenced[0].values.at(-1), 7);
-  assert.equal(fenced[1].values.at(-1), 7);
-  assert.equal(fenced[2].values.at(-1), 7);
+  assert.equal(fenced[0].values.at(-1), 7); // renewLease generation
+  assert.equal(fenced[1].values.at(-1), 7); // markDelivered generation
+  assert.equal(fenced[1].values[4], 60);    // markDelivered lease duration
+  assert.equal(fenced[2].values[7], 7);     // markFailed generation
+  assert.equal(fenced[2].values[8], 60);    // markFailed lease duration
+  assert.match(fenced[1].sql, /locked_at > clock_timestamp\(\) - \(\$5::int \* INTERVAL '1 second'\)/);
+  assert.match(fenced[2].sql, /locked_at > clock_timestamp\(\) - \(\$9::int \* INTERVAL '1 second'\)/);
 });
 
 test("claim generation must be a positive safe integer for lease mutation", async () => {

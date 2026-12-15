@@ -19,7 +19,9 @@ test("outbox worker dispatches, retries transient failures and dead-letters exha
   const store = {
     async claim(context, options) { calls.push({ method: "claim", context, options }); return events; },
     async renewLease(context, eventId, workerId, leaseSeconds, claimGeneration) { calls.push({ method: "renew", eventId, workerId, leaseSeconds, claimGeneration }); return true; },
-    async markDelivered(context, eventId, workerId, claimGeneration) { calls.push({ method: "delivered", eventId, workerId, claimGeneration }); },
+    async markDelivered(context, eventId, workerId, leaseSeconds, claimGeneration) {
+      calls.push({ method: "delivered", eventId, workerId, leaseSeconds, claimGeneration });
+    },
     async markFailed(context, eventId, options) {
       calls.push({ method: "failed", eventId, options });
       return { status: options.maxAttempts <= events.find(event => event.eventId === eventId).attempts ? "dead_letter" : "pending",
@@ -39,6 +41,7 @@ test("outbox worker dispatches, retries transient failures and dead-letters exha
   assert.equal(dispatched.length, 3);
   assert.equal(calls.filter(call => call.method === "delivered").length, 1);
   assert.equal(calls.find(call => call.method === "delivered").claimGeneration, 1);
+  assert.equal(calls.find(call => call.method === "delivered").leaseSeconds, 60);
   assert.equal(calls.filter(call => call.method === "renew").every(call => call.claimGeneration === 1), true);
   const failures = calls.filter(call => call.method === "failed");
   assert.equal(failures.length, 2);
@@ -128,6 +131,67 @@ test("outbox worker aborts dispatch and avoids acknowledging after lease ownersh
   assert.deepEqual(result, { claimed: 1, delivered: 0, retried: 0, deadLettered: 0, leaseLost: 1, interrupted: 0 });
 });
 
+
+test("outbox worker counts an expired delivery acknowledgement as lease loss", async () => {
+  const event = events[0];
+  const calls = [];
+  const store = {
+    async claim() { return [event]; },
+    async renewLease() { return true; },
+    async markDelivered(_context, _eventId, _workerId, leaseSeconds, claimGeneration) {
+      calls.push({ method: "delivered", leaseSeconds, claimGeneration });
+      throw new Error("WORKFLOW_OUTBOX_LEASE_NOT_HELD");
+    },
+    async markFailed() {
+      calls.push({ method: "failed" });
+      throw new Error("markFailed must not run after delivery lease loss");
+    },
+  };
+  const worker = new WorkflowOutboxWorker(store, { async dispatch() {} }, {
+    workerId: "worker-01", leaseSeconds: 10,
+  });
+
+  const result = await worker.runOnce(
+    { tenantId: event.tenantId, applicationId: event.applicationId }, 1,
+  );
+
+  assert.deepEqual(calls, [{ method: "delivered", leaseSeconds: 10, claimGeneration: event.claimGeneration }]);
+  assert.deepEqual(result, {
+    claimed: 1, delivered: 0, retried: 0, deadLettered: 0, leaseLost: 1, interrupted: 0,
+  });
+});
+
+test("outbox worker counts an expired failure acknowledgement as lease loss", async () => {
+  const event = events[0];
+  const calls = [];
+  const store = {
+    async claim() { return [event]; },
+    async renewLease() { return true; },
+    async markDelivered() {
+      calls.push({ method: "delivered" });
+      throw new Error("markDelivered must not run after dispatch failure");
+    },
+    async markFailed(_context, _eventId, options) {
+      calls.push({ method: "failed", options });
+      throw new Error("WORKFLOW_OUTBOX_LEASE_NOT_HELD");
+    },
+  };
+  const worker = new WorkflowOutboxWorker(store, {
+    async dispatch() { throw new Error("provider unavailable"); },
+  }, { workerId: "worker-01", leaseSeconds: 10 });
+
+  const result = await worker.runOnce(
+    { tenantId: event.tenantId, applicationId: event.applicationId }, 1,
+  );
+
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].method, "failed");
+  assert.equal(calls[0].options.leaseSeconds, 10);
+  assert.equal(calls[0].options.claimGeneration, event.claimGeneration);
+  assert.deepEqual(result, {
+    claimed: 1, delivered: 0, retried: 0, deadLettered: 0, leaseLost: 1, interrupted: 0,
+  });
+});
 
 test("outbox worker starts heartbeats for every claimed event without a serial local queue", async () => {
   const renewals = [];

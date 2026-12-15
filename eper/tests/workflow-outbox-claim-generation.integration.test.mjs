@@ -77,19 +77,41 @@ test("PostgreSQL claim generation fences stale acknowledgements after same-worke
       [tenantId, applicationId, eventId],
     );
 
-    const takeover = await store.claim(context, { workerId, limit: 1, leaseSeconds: 10 });
-    assert.equal(takeover.length, 1);
-    assert.equal(takeover[0].claimGeneration, 2);
-
-    assert.equal(await store.renewLease(context, eventId, workerId, 10, first[0].claimGeneration), false);
+    // Expiry alone must fence acknowledgements, even before another worker takes over.
+    assert.equal(
+      await store.renewLease(context, eventId, workerId, 10, first[0].claimGeneration),
+      false,
+    );
     await assert.rejects(
-      () => store.markDelivered(context, eventId, workerId, first[0].claimGeneration),
+      () => store.markDelivered(context, eventId, workerId, 10, first[0].claimGeneration),
       /WORKFLOW_OUTBOX_LEASE_NOT_HELD/,
     );
     await assert.rejects(
       () => store.markFailed(context, eventId, {
         workerId,
         claimGeneration: first[0].claimGeneration,
+        leaseSeconds: 10,
+        maxAttempts: 8,
+        retryDelaySeconds: 1,
+        error: "expired process failure before takeover",
+      }),
+      /WORKFLOW_OUTBOX_LEASE_NOT_HELD/,
+    );
+
+    const takeover = await store.claim(context, { workerId, limit: 1, leaseSeconds: 10 });
+    assert.equal(takeover.length, 1);
+    assert.equal(takeover[0].claimGeneration, 2);
+
+    assert.equal(await store.renewLease(context, eventId, workerId, 10, first[0].claimGeneration), false);
+    await assert.rejects(
+      () => store.markDelivered(context, eventId, workerId, 10, first[0].claimGeneration),
+      /WORKFLOW_OUTBOX_LEASE_NOT_HELD/,
+    );
+    await assert.rejects(
+      () => store.markFailed(context, eventId, {
+        workerId,
+        claimGeneration: first[0].claimGeneration,
+        leaseSeconds: 10,
         maxAttempts: 8,
         retryDelaySeconds: 1,
         error: "stale process failure",
@@ -97,7 +119,7 @@ test("PostgreSQL claim generation fences stale acknowledgements after same-worke
       /WORKFLOW_OUTBOX_LEASE_NOT_HELD/,
     );
 
-    await store.markDelivered(context, eventId, workerId, takeover[0].claimGeneration);
+    await store.markDelivered(context, eventId, workerId, 10, takeover[0].claimGeneration);
     const finalState = await admin.query(
       `SELECT delivery_status, claim_generation, attempts
          FROM public.eper_workflow_outbox_delivery

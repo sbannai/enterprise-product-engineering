@@ -113,13 +113,14 @@ test("two independent restricted PostgreSQL logins cannot claim the same event a
       context, eventId, firstWorkerId, 10, first.claimGeneration,
     ), false);
     await assert.rejects(
-      () => firstStore.markDelivered(context, eventId, firstWorkerId, first.claimGeneration),
+      () => firstStore.markDelivered(context, eventId, firstWorkerId, 10, first.claimGeneration),
       /WORKFLOW_OUTBOX_LEASE_NOT_HELD/,
     );
     await assert.rejects(
       () => firstStore.markFailed(context, eventId, {
         workerId: firstWorkerId,
         claimGeneration: first.claimGeneration,
+        leaseSeconds: 10,
         maxAttempts: 8,
         retryDelaySeconds: 1,
         error: "stale concurrent worker",
@@ -127,7 +128,7 @@ test("two independent restricted PostgreSQL logins cannot claim the same event a
       /WORKFLOW_OUTBOX_LEASE_NOT_HELD/,
     );
 
-    await takeoverStore.markDelivered(context, eventId, takeoverWorkerId, takeover[0].claimGeneration);
+    await takeoverStore.markDelivered(context, eventId, takeoverWorkerId, 10, takeover[0].claimGeneration);
     const final = await admin.query(
       `SELECT delivery_status, claim_generation, attempts
          FROM public.eper_workflow_outbox_delivery
