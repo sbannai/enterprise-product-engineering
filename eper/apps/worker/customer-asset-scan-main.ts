@@ -3,6 +3,7 @@ import { assertAuditStoreReady } from "../../packages/audit/audit-event-store.js
 import { PostgresCustomerAssetRepository } from "../../packages/assets/postgres-customer-asset-repository.js";
 import { runCustomerAssetScanWorker } from "../../packages/assets/customer-asset-scan-worker.js";
 import { runTrustedCustomerAssetScanChild } from "../../packages/assets/customer-asset-scan-child-launcher.js";
+import { assertCustomerAssetScanChildRuntimeReady } from "../../packages/assets/customer-asset-scan-child-runtime-preflight.js";
 import type { AuditEnvironment } from "../../packages/audit/audit-event-store.js";
 
 function required(name: string): string {
@@ -48,6 +49,21 @@ function shutdown(signal: string): void {
 for (const signal of ["SIGINT", "SIGTERM"] as const) process.once(signal, () => shutdown(signal));
 
 const workerDatabaseUrl = required("EPER_CUSTOMER_ASSET_SCAN_DATABASE_URL");
+const childConfiguration = {
+  workloadApiSocket: required("EPER_SCANNER_CHILD_SPIFFE_WORKLOAD_API_SOCKET"),
+  expectedSpiffeId: required("EPER_SCANNER_CHILD_EXPECTED_SPIFFE_ID"),
+  audience: required("EPER_SCANNER_CHILD_SPIFFE_AUDIENCE"),
+  databaseHost: required("EPER_SCANNER_CHILD_PGHOST"),
+  databaseCaFile: required("EPER_SCANNER_CHILD_PGSSLROOTCERT"),
+  databasePort: boundedInteger("EPER_SCANNER_CHILD_PGPORT", 5432, 1, 65535),
+  databaseName: required("EPER_SCANNER_CHILD_PGDATABASE"),
+  databaseUser: required("EPER_SCANNER_CHILD_PGUSER"),
+  compositionModulePath: required("EPER_CUSTOMER_ASSET_SCAN_CHILD_COMPOSITION_MODULE"),
+};
+
+// Do not open the worker database pool until the fixed child runtime is verified.
+await assertCustomerAssetScanChildRuntimeReady();
+
 const pool = createPostgresPaymentPool({
   ...process.env,
   EPER_PAYMENT_DATABASE_URL: workerDatabaseUrl,
@@ -56,17 +72,6 @@ try {
   const repository = new PostgresCustomerAssetRepository(pool);
   await repository.assertReady();
   await assertAuditStoreReady(pool);
-  const childConfiguration = {
-    workloadApiSocket: required("EPER_SCANNER_CHILD_SPIFFE_WORKLOAD_API_SOCKET"),
-    expectedSpiffeId: required("EPER_SCANNER_CHILD_EXPECTED_SPIFFE_ID"),
-    audience: required("EPER_SCANNER_CHILD_SPIFFE_AUDIENCE"),
-    databaseHost: required("EPER_SCANNER_CHILD_PGHOST"),
-    databaseCaFile: required("EPER_SCANNER_CHILD_PGSSLROOTCERT"),
-    databasePort: boundedInteger("EPER_SCANNER_CHILD_PGPORT", 5432, 1, 65535),
-    databaseName: required("EPER_SCANNER_CHILD_PGDATABASE"),
-    databaseUser: required("EPER_SCANNER_CHILD_PGUSER"),
-    compositionModulePath: required("EPER_CUSTOMER_ASSET_SCAN_CHILD_COMPOSITION_MODULE"),
-  };
   console.log("EPER customer asset scan worker started");
   await runCustomerAssetScanWorker({
     repository, childRunner: (start, signal, timeoutMs) => runTrustedCustomerAssetScanChild({
