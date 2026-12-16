@@ -10,6 +10,11 @@ test("scan worker dispatches every attempt to the fixed isolated child and never
   assert.doesNotMatch(source, /createCustomerAssetScanner/);
   assert.doesNotMatch(source, /pathToFileURL\(scannerModulePath/);
   assert.doesNotMatch(source, /CUSTOMER_ASSET_SCAN_CHILD_PROCESS_ISOLATION_REQUIRED/);
+  assert.match(source, /assertCustomerAssetScanChildRuntimeReady/);
+  const preflightIndex = source.indexOf("await assertCustomerAssetScanChildRuntimeReady()");
+  const poolIndex = source.indexOf("const pool = createPostgresPaymentPool(");
+  assert.ok(preflightIndex >= 0 && poolIndex > preflightIndex,
+    "child runtime must be verified before the worker database pool is created");
 });
 
 test("scanner child composition loader checks immutable parent directory and rejects symlinked files", async () => {
