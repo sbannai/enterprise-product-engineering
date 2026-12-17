@@ -655,6 +655,9 @@ test("live PostgreSQL download lookup enforces owner and explicit shared-link vi
       restrictedUrl.password = rolePassword;
       restrictedPool = new Pool({ connectionString: restrictedUrl.toString(), max: 2 });
       const restrictedRepository = new PostgresCustomerAssetRepository(restrictedPool);
+      const listedAssetIds = async (applicationId, tenantScope = tenantId) =>
+        new Set((await restrictedRepository.listForApplication(tenantScope, applicationId))
+          .map(asset => asset.assetId));
 
       const ownerAsset = await createAsset(ownerApplicationId, "application_restricted", "clean");
       const ownerDownload = await restrictedRepository.getDownloadAsset(tenantId, ownerApplicationId, ownerAsset.assetId);
@@ -665,12 +668,20 @@ test("live PostgreSQL download lookup enforces owner and explicit shared-link vi
       }, "owner application receives only the provider upload reference after a clean completed scan");
       assert.notEqual(ownerDownload?.accessReference, ownerAsset.metadataReference,
         "download lookup must never return the metadata placeholder");
+      assert.ok((await listedAssetIds(ownerApplicationId)).has(ownerAsset.assetId),
+        "manifest includes a clean active restricted asset for its owner application");
+      assert.ok(!(await listedAssetIds(otherApplicationId)).has(ownerAsset.assetId),
+        "manifest excludes a restricted asset from another application");
+      assert.ok(!(await listedAssetIds(ownerApplicationId, otherTenantId)).has(ownerAsset.assetId),
+        "manifest excludes an asset when queried under another tenant context");
       assert.equal(await restrictedRepository.getDownloadAsset(tenantId, otherApplicationId, ownerAsset.assetId), null,
         "another application cannot read an application-restricted asset");
       assert.equal(await restrictedRepository.getDownloadAsset(otherTenantId, ownerApplicationId, ownerAsset.assetId), null,
         "another tenant cannot read the asset");
 
       const sharedAsset = await createAsset(ownerApplicationId, "customer_shared", "clean");
+      assert.ok(!(await listedAssetIds(sharedApplicationId)).has(sharedAsset.assetId),
+        "manifest excludes a customer-shared asset before an explicit application link");
       assert.equal(await restrictedRepository.getDownloadAsset(tenantId, sharedApplicationId, sharedAsset.assetId), null,
         "a shared asset is not visible to another application before an explicit link");
       await repository.link({
@@ -686,6 +697,8 @@ test("live PostgreSQL download lookup enforces owner and explicit shared-link vi
         mimeType: "application/pdf",
       }, "explicitly linked customer-shared asset is downloadable from the linked application");
       assert.notEqual(sharedDownload?.accessReference, sharedAsset.metadataReference);
+      assert.ok((await listedAssetIds(sharedApplicationId)).has(sharedAsset.assetId),
+        "manifest includes a clean customer-shared asset after its explicit application link");
 
       const sharedIncompleteAsset = await createAsset(ownerApplicationId, "customer_shared", null);
       await repository.link({
@@ -696,6 +709,8 @@ test("live PostgreSQL download lookup enforces owner and explicit shared-link vi
       });
       assert.equal(await restrictedRepository.getDownloadAsset(tenantId, sharedApplicationId, sharedIncompleteAsset.assetId), null,
         "an explicitly linked but incomplete shared upload cannot be downloaded");
+      assert.ok(!(await listedAssetIds(sharedApplicationId)).has(sharedIncompleteAsset.assetId),
+        "manifest excludes an explicitly linked but incomplete shared upload");
       const hiddenIncompleteSession = await restrictedPool.query(
         `SELECT provider_upload_reference
            FROM eper_customer_asset_upload_sessions
@@ -708,10 +723,14 @@ test("live PostgreSQL download lookup enforces owner and explicit shared-link vi
       const incompleteAsset = await createAsset(ownerApplicationId, "application_restricted", null);
       assert.equal(await restrictedRepository.getDownloadAsset(tenantId, ownerApplicationId, incompleteAsset.assetId), null,
         "an incomplete upload session never produces a download reference");
+      assert.ok(!(await listedAssetIds(ownerApplicationId)).has(incompleteAsset.assetId),
+        "manifest excludes an incomplete restricted upload");
 
       const infectedAsset = await createAsset(ownerApplicationId, "application_restricted", "infected");
       assert.equal(await restrictedRepository.getDownloadAsset(tenantId, ownerApplicationId, infectedAsset.assetId), null,
         "a rejected/quarantined scan result never produces a download reference");
+      assert.ok(!(await listedAssetIds(ownerApplicationId)).has(infectedAsset.assetId),
+        "manifest excludes an infected restricted asset");
 
       const inactiveAsset = await createAsset(ownerApplicationId, "application_restricted", "clean");
       await pool.query(
@@ -722,6 +741,8 @@ test("live PostgreSQL download lookup enforces owner and explicit shared-link vi
       );
       assert.equal(await restrictedRepository.getDownloadAsset(tenantId, ownerApplicationId, inactiveAsset.assetId), null,
         "a deleted/inactive asset never produces a download reference");
+      assert.ok(!(await listedAssetIds(ownerApplicationId)).has(inactiveAsset.assetId),
+        "manifest excludes a deleted/inactive restricted asset");
       assert.equal(await restrictedRepository.getDownloadAsset(tenantId, ownerApplicationId, randomUUID()), null,
         "a missing asset never produces a download reference");
     } finally {

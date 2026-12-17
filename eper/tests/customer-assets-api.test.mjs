@@ -329,6 +329,253 @@ test("customer assets intersect durable tenant ownership with actor application 
 });
 
 
+test("PostgreSQL customer asset manifest uses repository records and never falls back to JSON", async () => {
+  const keys = [
+    "EPER_CUSTOMER_ASSETS_API_ENABLED",
+    "EPER_CUSTOMER_ASSET_UPLOAD_API_ENABLED",
+    "EPER_CUSTOMER_ASSET_METADATA_API_ENABLED",
+    "EPER_CUSTOMER_ACCESS_IDENTITIES_JSON",
+    "EPER_CUSTOMER_WORKSPACE_MODULES_JSON",
+    "EPER_CUSTOMER_APPLICATION_ASSIGNMENTS_JSON",
+    "EPER_CUSTOMER_APPLICATION_ASSETS_JSON",
+  ];
+  const previous = Object.fromEntries(keys.map(key => [key, process.env[key]]));
+  const token = "postgres-manifest-regression-token-00000001";
+  const calls = [];
+
+  process.env.EPER_CUSTOMER_ASSETS_API_ENABLED = "true";
+  process.env.EPER_CUSTOMER_ASSET_METADATA_API_ENABLED = "true";
+  process.env.EPER_CUSTOMER_ACCESS_IDENTITIES_JSON = JSON.stringify({
+    [token]: {
+      tenantId: "tenant-a",
+      actorId: "actor-a",
+      roleKey: "customer",
+      applicationIds: ["app-a"],
+    },
+  });
+  process.env.EPER_CUSTOMER_WORKSPACE_MODULES_JSON = JSON.stringify({
+    "tenant-a": ["client-assets"],
+  });
+  process.env.EPER_CUSTOMER_APPLICATION_ASSIGNMENTS_JSON = JSON.stringify({
+    "tenant-a": ["app-a", "app-b"],
+  });
+
+  // Invalid JSON proves PostgreSQL mode does not parse the legacy manifest.
+  process.env.EPER_CUSTOMER_APPLICATION_ASSETS_JSON = "{invalid-json";
+
+  const repository = {
+    async listForApplication(tenantId, applicationId) {
+      calls.push({ tenantId, applicationId });
+      return [{
+        tenantId,
+        assetId: "pg-asset-1",
+        scope: "application_restricted",
+        ownerApplicationId: applicationId,
+        displayName: "PostgreSQL brief",
+        originalFileName: "brief.pdf",
+        mediaCategory: "document",
+        mimeType: "application/pdf",
+        fileExtension: "pdf",
+        sizeBytes: 2048,
+        checksumSha256: null,
+        storageAdapterKey: "private-adapter",
+        uploadStatus: "available",
+        scanStatus: "clean",
+        lifecycleStatus: "active",
+        version: 1,
+        createdBy: "actor-a",
+        createdAt: "2026-12-17T00:00:00.000Z",
+      }];
+    },
+  };
+
+  const server = createAppServer({ customerAssetRepository: repository });
+
+  try {
+    await new Promise((resolve, reject) => {
+      server.once("error", reject);
+      server.listen(0, "127.0.0.1", resolve);
+    });
+
+    const address = server.address();
+    assert.ok(address && typeof address === "object");
+
+    const response = await fetch(`http://127.0.0.1:${address.port}/customer/assets`, {
+      headers: { authorization: "Bearer " + token },
+    });
+
+    assert.equal(response.status, 200);
+    const body = await response.json();
+
+    assert.deepEqual(calls, [{ tenantId: "tenant-a", applicationId: "app-a" }]);
+    assert.equal(body.total, 1);
+    assert.equal(body.applicationCount, 1);
+    assert.deepEqual(body.assets, [{
+      id: "pg-asset-1",
+      applicationId: "app-a",
+      name: "PostgreSQL brief",
+      type: "document",
+      mimeType: "application/pdf",
+      sizeBytes: 2048,
+    }]);
+    assert.equal("storageAdapterKey" in body.assets[0], false);
+    assert.equal("originalFileName" in body.assets[0], false);
+  } finally {
+    await new Promise(resolve => server.close(resolve));
+    for (const key of keys) {
+      if (previous[key] === undefined) delete process.env[key];
+      else process.env[key] = previous[key];
+    }
+  }
+});
+
+
+async function requestPostgresManifest(repository, path = "/customer/assets") {
+  const keys = [
+    "EPER_CUSTOMER_ASSETS_API_ENABLED",
+    "EPER_CUSTOMER_ASSET_UPLOAD_API_ENABLED",
+    "EPER_CUSTOMER_ASSET_METADATA_API_ENABLED",
+    "EPER_CUSTOMER_ACCESS_IDENTITIES_JSON",
+    "EPER_CUSTOMER_WORKSPACE_MODULES_JSON",
+    "EPER_CUSTOMER_APPLICATION_ASSIGNMENTS_JSON",
+    "EPER_CUSTOMER_APPLICATION_ASSETS_JSON",
+  ];
+  const previous = Object.fromEntries(keys.map(key => [key, process.env[key]]));
+  const token = "postgres-manifest-edge-case-token-00000001";
+
+  process.env.EPER_CUSTOMER_ASSETS_API_ENABLED = "true";
+  process.env.EPER_CUSTOMER_ASSET_UPLOAD_API_ENABLED = "false";
+  process.env.EPER_CUSTOMER_ASSET_METADATA_API_ENABLED = "true";
+  process.env.EPER_CUSTOMER_ACCESS_IDENTITIES_JSON = JSON.stringify({
+    [token]: {
+      tenantId: "tenant-a",
+      actorId: "actor-a",
+      roleKey: "customer",
+      applicationIds: ["app-a"],
+    },
+  });
+  process.env.EPER_CUSTOMER_WORKSPACE_MODULES_JSON = JSON.stringify({
+    "tenant-a": ["client-assets"],
+  });
+  process.env.EPER_CUSTOMER_APPLICATION_ASSIGNMENTS_JSON = JSON.stringify({
+    "tenant-a": ["app-a"],
+  });
+
+  // PostgreSQL mode must work without the legacy JSON manifest variable.
+  delete process.env.EPER_CUSTOMER_APPLICATION_ASSETS_JSON;
+
+  const server = createAppServer({ customerAssetRepository: repository });
+
+  try {
+    await new Promise((resolve, reject) => {
+      server.once("error", reject);
+      server.listen(0, "127.0.0.1", resolve);
+    });
+
+    const address = server.address();
+    assert.ok(address && typeof address === "object");
+
+    const response = await fetch(`http://127.0.0.1:${address.port}${path}`, {
+      headers: { authorization: "Bearer " + token },
+    });
+
+    return {
+      status: response.status,
+      body: await response.json(),
+    };
+  } finally {
+    await new Promise(resolve => server.close(resolve));
+    for (const key of keys) {
+      if (previous[key] === undefined) delete process.env[key];
+      else process.env[key] = previous[key];
+    }
+  }
+}
+
+test("PostgreSQL manifest returns 503 when repository access fails", async () => {
+  const result = await requestPostgresManifest({
+    async listForApplication() {
+      throw new Error("simulated repository failure");
+    },
+  });
+
+  assert.equal(result.status, 503);
+  assert.deepEqual(result.body, { error: "customer_assets_unavailable" });
+});
+
+test("PostgreSQL manifest returns a valid empty result without JSON fallback", async () => {
+  const result = await requestPostgresManifest({
+    async listForApplication() {
+      return [];
+    },
+  });
+
+  assert.equal(result.status, 200);
+  assert.deepEqual(result.body, {
+    assets: [],
+    total: 0,
+    applicationCount: 0,
+    nextCursor: null,
+  });
+});
+
+test("PostgreSQL manifest preserves pagination and all=true response semantics", async () => {
+  const records = Array.from({ length: 101 }, (_, index) => ({
+    tenantId: "tenant-a",
+    assetId: `pg-page-asset-${index + 1}`,
+    scope: "application_restricted",
+    ownerApplicationId: "app-a",
+    displayName: `Document ${index + 1}`,
+    originalFileName: `document-${index + 1}.pdf`,
+    mediaCategory: "document",
+    mimeType: "application/pdf",
+    fileExtension: "pdf",
+    sizeBytes: 1024,
+    checksumSha256: null,
+    storageAdapterKey: "private-adapter",
+    uploadStatus: "available",
+    scanStatus: "clean",
+    lifecycleStatus: "active",
+    version: 1,
+    createdBy: "actor-a",
+    createdAt: "2026-12-17T00:00:00.000Z",
+  }));
+
+  const repository = {
+    async listForApplication() {
+      return records;
+    },
+  };
+
+  const firstPage = await requestPostgresManifest(repository);
+  assert.equal(firstPage.status, 200);
+  assert.equal(firstPage.body.assets.length, 100);
+  assert.equal(firstPage.body.total, 101);
+  assert.equal(firstPage.body.applicationCount, 1);
+  assert.equal(firstPage.body.nextCursor, "100");
+
+  const secondPage = await requestPostgresManifest(repository, "/customer/assets?cursor=100");
+  assert.equal(secondPage.status, 200);
+  assert.equal(secondPage.body.assets.length, 1);
+  assert.equal(secondPage.body.assets[0].id, "pg-page-asset-101");
+  assert.equal(secondPage.body.nextCursor, null);
+
+  const complete = await requestPostgresManifest(repository, "/customer/assets?all=true");
+  assert.equal(complete.status, 200);
+  assert.equal(complete.body.assets.length, 101);
+  assert.equal(complete.body.total, 101);
+  assert.equal(complete.body.nextCursor, null);
+
+  const conflictingPagination = await requestPostgresManifest(
+    repository,
+    "/customer/assets?all=true&cursor=0",
+  );
+  assert.equal(conflictingPagination.status, 400);
+  assert.deepEqual(conflictingPagination.body, {
+    error: "cursor_not_allowed_with_all",
+  });
+});
+
 test("asset downloads enforce durable tenant ownership and actor membership without environment allowlists", async () => {
   const keys = ["EPER_CUSTOMER_ASSETS_API_ENABLED", "EPER_CUSTOMER_ACCESS_IDENTITIES_JSON",
     "EPER_CUSTOMER_WORKSPACE_MODULES_JSON", "EPER_CUSTOMER_APPLICATION_ASSIGNMENTS_JSON",
