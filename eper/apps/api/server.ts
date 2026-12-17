@@ -2216,67 +2216,157 @@ export function createAppServer(options: { capabilityPool?: Pool; invoiceAmountS
       }
       const identity = await resolveCustomerWorkspaceIdentity(request, options);
       if (!identity) { sendJson(request, response, 401, { error: "unauthorized" }); return; }
+      const postgresAssets =
+        process.env.EPER_CUSTOMER_ASSET_UPLOAD_API_ENABLED === "true" ||
+        process.env.EPER_CUSTOMER_ASSET_METADATA_API_ENABLED === "true";
+
       let modulesConfig: unknown;
       let assignmentsConfig: unknown;
       let assetsConfig: unknown;
+
       try {
         modulesConfig = JSON.parse(process.env.EPER_CUSTOMER_WORKSPACE_MODULES_JSON ?? "");
-        if (!options.tenantApplicationAssignmentStore) assignmentsConfig = JSON.parse(process.env.EPER_CUSTOMER_APPLICATION_ASSIGNMENTS_JSON ?? "");
-        assetsConfig = JSON.parse(process.env.EPER_CUSTOMER_APPLICATION_ASSETS_JSON ?? "");
+        if (!options.tenantApplicationAssignmentStore) {
+          assignmentsConfig = JSON.parse(process.env.EPER_CUSTOMER_APPLICATION_ASSIGNMENTS_JSON ?? "");
+        }
+        if (!postgresAssets) {
+          assetsConfig = JSON.parse(process.env.EPER_CUSTOMER_APPLICATION_ASSETS_JSON ?? "");
+        }
       } catch {
-        sendJson(request, response, 503, { error: "customer_assets_unavailable" }); return;
+        sendJson(request, response, 503, { error: "customer_assets_unavailable" });
+        return;
       }
+
       const tenantModules = modulesConfig && typeof modulesConfig === "object" && !Array.isArray(modulesConfig)
         ? (modulesConfig as Record<string, unknown>)[identity.tenantId] : null;
       if (!Array.isArray(tenantModules) || !tenantModules.includes("client-assets")) {
-        sendJson(request, response, 403, { error: "customer_assets_not_enabled" }); return;
+        sendJson(request, response, 403, { error: "customer_assets_not_enabled" });
+        return;
       }
+
       const tenantAssignments = options.tenantApplicationAssignmentStore
         ? await options.tenantApplicationAssignmentStore.listActive(identity.tenantId)
         : assignmentsConfig && typeof assignmentsConfig === "object" && !Array.isArray(assignmentsConfig)
           ? (assignmentsConfig as Record<string, unknown>)[identity.tenantId] : null;
+
       if (!Array.isArray(tenantAssignments) || tenantAssignments.some((id) =>
         typeof id !== "string" || !/^[a-zA-Z0-9._:-]{1,128}$/.test(id))) {
-        sendJson(request, response, 503, { error: "customer_assets_unavailable" }); return;
+        sendJson(request, response, 503, { error: "customer_assets_unavailable" });
+        return;
       }
+
       const actorAssignments = options.actorApplicationAssignmentStore
         ? await options.actorApplicationAssignmentStore.listActive(identity.tenantId, identity.actorId)
         : identity.applicationIds ?? [];
       const actorApplicationSet = new Set(actorAssignments);
-      const tenantAssets = assetsConfig && typeof assetsConfig === "object" && !Array.isArray(assetsConfig)
+
+      const tenantAssets = !postgresAssets && assetsConfig && typeof assetsConfig === "object" && !Array.isArray(assetsConfig)
         ? (assetsConfig as Record<string, unknown>)[identity.tenantId] : null;
-      if (!tenantAssets || typeof tenantAssets !== "object" || Array.isArray(tenantAssets)) {
-        sendJson(request, response, 503, { error: "customer_assets_unavailable" }); return;
+
+      if (postgresAssets && !options.customerAssetRepository) {
+        sendJson(request, response, 503, { error: "customer_assets_unavailable" });
+        return;
       }
+
+      if (!postgresAssets && (!tenantAssets || typeof tenantAssets !== "object" || Array.isArray(tenantAssets))) {
+        sendJson(request, response, 503, { error: "customer_assets_unavailable" });
+        return;
+      }
+
       const allAssets: Record<string, unknown>[] = [];
       const applicationsWithAssets = new Set<string>();
-      for (const assignedId of [...new Set(tenantAssignments as string[])].filter((id) => actorApplicationSet.has(id))) {
-        const applicationAssets = (tenantAssets as Record<string, unknown>)[assignedId];
-        if (applicationAssets === undefined) continue;
-        if (!Array.isArray(applicationAssets) || applicationAssets.length > 10000) {
-          sendJson(request, response, 503, { error: "customer_assets_unavailable" }); return;
-        }
-        for (const item of applicationAssets) {
-          if (!item || typeof item !== "object" || Array.isArray(item)) continue;
-          const asset = item as Record<string, unknown>;
-          if (typeof asset.id !== "string" || !/^[a-zA-Z0-9._:-]{1,128}$/.test(asset.id) ||
-              typeof asset.name !== "string" || !asset.name.trim() || asset.name.length > 200 ||
-              typeof asset.type !== "string" || !["document", "video", "image", "audio", "other"].includes(asset.type) ||
-              typeof asset.accessReference !== "string" || !asset.accessReference.trim() || asset.accessReference.length > 2048) continue;
-          if (requestUrl.searchParams.get("all") === "true" && allAssets.length >= 10000) {
-            sendJson(request, response, 413, { error: "customer_asset_manifest_too_large" }); return;
+
+      try {
+        const authorizedApplications = [...new Set(tenantAssignments as string[])]
+          .filter((id) => actorApplicationSet.has(id));
+
+        for (const assignedId of authorizedApplications) {
+          const applicationAssets = postgresAssets
+            ? await options.customerAssetRepository!.listForApplication(identity.tenantId, assignedId)
+            : (tenantAssets as Record<string, unknown>)[assignedId];
+
+          if (applicationAssets === undefined) continue;
+          if (!Array.isArray(applicationAssets) || applicationAssets.length > 10000) {
+            sendJson(request, response, 503, { error: "customer_assets_unavailable" });
+            return;
           }
-          applicationsWithAssets.add(assignedId);
-          allAssets.push({
-            id: asset.id, applicationId: assignedId, name: asset.name, type: asset.type,
-            ...(typeof asset.mimeType === "string" && asset.mimeType.length <= 128 ? { mimeType: asset.mimeType } : {}),
-            ...(typeof asset.sizeBytes === "number" && Number.isSafeInteger(asset.sizeBytes) && asset.sizeBytes >= 0 ? { sizeBytes: asset.sizeBytes } : {}),
-            ...(typeof asset.updatedAt === "string" && asset.updatedAt.length <= 40 ? { updatedAt: asset.updatedAt } : {}),
-            ...(Array.isArray(asset.tags) ? { tags: asset.tags.filter((tag): tag is string => typeof tag === "string" && tag.length <= 64).slice(0, 20) } : {}),
-            // Storage references stay server-side until an authorized download endpoint exists.
-          });
+
+          for (const item of applicationAssets) {
+            if (!item || typeof item !== "object" || Array.isArray(item)) continue;
+
+            if (postgresAssets) {
+              const asset = item as {
+                assetId: string;
+                displayName: string;
+                mediaCategory: string;
+                mimeType: string;
+                sizeBytes: number;
+                createdAt: string;
+              };
+
+              if (typeof asset.assetId !== "string" ||
+                  !/^[a-zA-Z0-9._:-]{1,128}$/.test(asset.assetId) ||
+                  typeof asset.displayName !== "string" ||
+                  !asset.displayName.trim() || asset.displayName.length > 200 ||
+                  typeof asset.mediaCategory !== "string" ||
+                  !["document", "video", "image", "other"].includes(asset.mediaCategory)) continue;
+
+              if (requestUrl.searchParams.get("all") === "true" && allAssets.length >= 10000) {
+                sendJson(request, response, 413, { error: "customer_asset_manifest_too_large" });
+                return;
+              }
+
+              applicationsWithAssets.add(assignedId);
+              allAssets.push({
+                id: asset.assetId,
+                applicationId: assignedId,
+                name: asset.displayName,
+                type: asset.mediaCategory,
+                ...(typeof asset.mimeType === "string" && asset.mimeType.length <= 128
+                  ? { mimeType: asset.mimeType } : {}),
+                ...(typeof asset.sizeBytes === "number" && Number.isSafeInteger(asset.sizeBytes) && asset.sizeBytes >= 0
+                  ? { sizeBytes: asset.sizeBytes } : {}),
+              });
+              continue;
+            }
+
+            // Preserve the existing legacy JSON manifest contract.
+            const asset = item as Record<string, unknown>;
+            if (typeof asset.id !== "string" || !/^[a-zA-Z0-9._:-]{1,128}$/.test(asset.id) ||
+                typeof asset.name !== "string" || !asset.name.trim() || asset.name.length > 200 ||
+                typeof asset.type !== "string" ||
+                !["document", "video", "image", "audio", "other"].includes(asset.type) ||
+                typeof asset.accessReference !== "string" || !asset.accessReference.trim() ||
+                asset.accessReference.length > 2048) continue;
+
+            if (requestUrl.searchParams.get("all") === "true" && allAssets.length >= 10000) {
+              sendJson(request, response, 413, { error: "customer_asset_manifest_too_large" });
+              return;
+            }
+
+            applicationsWithAssets.add(assignedId);
+            allAssets.push({
+              id: asset.id,
+              applicationId: assignedId,
+              name: asset.name,
+              type: asset.type,
+              ...(typeof asset.mimeType === "string" && asset.mimeType.length <= 128
+                ? { mimeType: asset.mimeType } : {}),
+              ...(typeof asset.sizeBytes === "number" && Number.isSafeInteger(asset.sizeBytes) && asset.sizeBytes >= 0
+                ? { sizeBytes: asset.sizeBytes } : {}),
+              ...(typeof asset.updatedAt === "string" && asset.updatedAt.length <= 40
+                ? { updatedAt: asset.updatedAt } : {}),
+              ...(Array.isArray(asset.tags)
+                ? { tags: asset.tags.filter((tag): tag is string => typeof tag === "string" && tag.length <= 64).slice(0, 20) }
+                : {}),
+            });
+          }
         }
+      } catch {
+        sendJson(request, response, 503, { error: "customer_assets_unavailable" });
+        return;
       }
+
       const includeAll = requestUrl.searchParams.get("all") === "true";
       const pageSize = 100;
       const rawCursor = requestUrl.searchParams.get("cursor") ?? "0";
