@@ -21,7 +21,7 @@ It delegates to `runMigrations()` in `scripts/migrate-payments.mjs`, with:
 
 The runner reads every filename matching `^\d{3}_[a-z0-9_]+\.sql$`, sorts names lexicographically, calculates SHA-256, rejects checksum drift for already-applied migrations, and applies each migration and its ledger insert in one transaction. It strips the standalone outer BEGIN/COMMIT wrappers only for this runner.
 
-## Mainline migration inventory (57 files)
+## Mainline migration inventory (62 files at fixture source commit 07e328ec)
 
 ```text
 001_audit_events.sql
@@ -81,6 +81,11 @@ The runner reads every filename matching `^\d{3}_[a-z0-9_]+\.sql$`, sorts names 
 054_customer_asset_scan_child_authenticated_context.sql
 055_customer_asset_scan_child_legacy_resolver_revocation.sql
 056_customer_asset_scan_supervisor_recovery_error_context.sql
+057_peripheral_type_catalogue.sql
+058_peripheral_type_catalogue_access_role.sql
+059_provider_operation_terminal_timestamp.sql
+060_application_peripheral_catalogue_binding.sql
+061_application_peripheral_access_role.sql
 ```
 
 The duplicate `003` prefix is not a collision for this runner: both full filenames are sorted and tracked independently in the ledger.
@@ -107,7 +112,7 @@ Migration 051 also references the tenant/application assignment table created by
 1. Start only a disposable local PostgreSQL service with a fresh named volume and health check.
 2. Build the EPER package in the fixture runtime and wait for PostgreSQL readiness.
 3. Run `EPER_AUDIT_DATABASE_URL=<fixture-only URL> npm run migrate:audit`.
-4. Assert exactly the expected 57 migration ledger rows and verify every stored checksum against the checked-in migration file.
+4. Assert exactly the expected 62 migration ledger rows and verify every stored checksum against the checked-in migration file.
 5. Assert required scanner tables, functions, roles, policies and grants exist; fail if the context resolver signature is not exactly `(uuid, bigint)`.
 6. Only then create the fixture LOGIN, grant membership in `eper_customer_asset_scan_child_access`, and insert its disabled-by-default synthetic identity binding. Enable it only after the SPIFFE entry and mTLS client-certificate mapping are ready.
 7. Seed only synthetic tenant/application/asset/upload/job rows through an administrative fixture connection. The scanner LOGIN itself receives no direct source-table privileges.
@@ -115,8 +120,19 @@ Migration 051 also references the tenant/application assignment table created by
 
 ## Important caution
 
-The full audit runner applies all 57 audit migrations, not just scanner migrations. Therefore the disposable database must start empty and the runner must be allowed to fail loudly on any missing prerequisite or incompatible PostgreSQL version. Do not cherry-pick only migrations 001/008/021/022/033/046/052–056: that would not reproduce the authoritative mainline schema and would bypass the runner's migration ledger/checksum guarantees.
+The full audit runner applies all 62 audit migrations, not just scanner migrations. Therefore the disposable database must start empty and the runner must be allowed to fail loudly on any missing prerequisite or incompatible PostgreSQL version. Do not cherry-pick only migrations 001/008/021/022/033/046/052–056: that would not reproduce the authoritative mainline schema and would bypass the runner's migration ledger/checksum guarantees.
 
-## Current evidence status
+## Current evidence status — local fixture PASS, 17 Dec 2026
 
-Static repository inspection completed. **No PostgreSQL migration execution has yet been performed by this branch**, and no mTLS scanner child end-to-end pass is claimed. Next code slice is to extend the existing local Compose fixture with PostgreSQL, a health gate, and an isolated migration/bootstrap script; then run and retain the exact output as CI evidence.
+A fresh local fixture run from source commit `07e328ec09f4f5c8d18ee108df98603b94757270` completed with **exit code 0**. Full operator log: `/tmp/eper-issue459-fixture-20261217-132614.log`.
+
+- The complete ordered audit migration chain in this source commit contains **62 SQL files** and all 62 applied to a fresh disposable PostgreSQL 16 database.
+- A second migration-runner invocation was idempotent and preserved the 62-row checksum ledger.
+- Required session-user context resolver and EXECUTE-only scanner-child boundary were verified; scanner-child direct SELECT on the customer asset table was denied.
+- The fixture exercised dynamic signer-issued PostgreSQL client mTLS bound to the verified workload identity and fixed fixture LOGIN.
+- Stale claim generation and cross-tenant asset lookups returned no rows.
+- The production scanner-child entrypoint completed under fixture-owned composition; provider/scanner behavior remained synthetic.
+- Live cancellation waited for child process close and removed the private per-attempt TMPDIR.
+- Post-run Docker checks found no Compose-labelled containers, volumes or networks.
+
+This is local synthetic-fixture evidence only. It does not establish production CA/signer approval, secret-broker integration, real provider/scanner implementations, deployment substrate attestation, image promotion, hosted non-production deployment or Business UAT. The source SHA is part of the evidence boundary: the 62-file inventory above is the inventory at `07e328ec09f4f5c8d18ee108df98603b94757270`, not a claim about later commits.
