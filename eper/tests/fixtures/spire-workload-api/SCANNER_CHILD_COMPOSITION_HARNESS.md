@@ -52,6 +52,17 @@ The TLS bootstrap must return the SPIFFE verifier, database credential issuer an
 
 A passing fixture proves the local scanner child composition and database authorization path with test-only signing and provider/scanner doubles. It does **not** select a production signer/CA, secret broker, real provider driver, malware scanner, deployment platform or substrate attestor. Those remain separate Issue #459 deployment-owner decisions. No cloud provisioning, production credentials, production activation or Business UAT is authorized.
 
-## Current implementation blocker to resolve before declaring the fixture runnable
+## Completed local fixture validation — 17 Dec 2026
 
-The current repository fixture proves SPIRE SDK retrieval only; it does not start PostgreSQL or invoke the child entrypoint. The complete ordered audit migration chain and its prerequisites must be bootstrapped into the disposable database before the mTLS child composition can be exercised. Do not replace those migrations with a reduced schema: that would not prove the deployed resolver contract.
+The local fixture is runnable and passed end to end from source commit `07e328ec09f4f5c8d18ee108df98603b94757270`.
+
+- The complete ordered audit migration chain applied to disposable PostgreSQL 16: **62/62 migrations**; second run was idempotent and preserved the 62-row checksum ledger.
+- Registered SPIRE workload identity, Node SDK JWT-SVID verification, unregistered/sibling UID denial, and missing/permission-denied socket fail-closed cases passed.
+- Credential issuer contract tests: **7/7 passed**.
+- The child generated its local key/CSR; the fixture signer issued a short-lived certificate bound to the verified workload identity and fixed fixture LOGIN; PostgreSQL mTLS authentication succeeded.
+- The real session-user-bound resolver enforced tenant/claim-generation isolation; stale-generation and cross-tenant lookups returned no rows. The scanner child had no direct asset-table SELECT privilege.
+- The production scanner-child entrypoint completed its fixture identity, signer-issued mTLS, resolver, provider-stream verification and scanner execution path.
+- Live cancellation terminated the blocked child, waited for process close, and removed the private per-attempt TMPDIR.
+- The runner exited **0**. Post-run checks found no Compose-labelled containers, volumes or networks.
+
+The provider stream and scanner implementation are deterministic synthetic test doubles. The signer, CA, SPIRE deployment, PostgreSQL instance and seeded data are disposable fixture resources. This validates the local composition contract only; it does not approve or prove production signer/CA, secret broker, provider driver, malware scanner, substrate attestation, image promotion, hosted non-production deployment, production activation or Business UAT. Keep all deployment-owned Issue #459 gates open until their own owner-approved evidence exists.

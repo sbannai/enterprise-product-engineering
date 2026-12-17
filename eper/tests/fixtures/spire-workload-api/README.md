@@ -23,7 +23,7 @@ It verifies:
 - The child access role has no direct SELECT privilege on `eper_customer_assets`.
 - A second invocation of the migration runner is idempotent and preserves the checksum ledger.
 
-The PostgreSQL service is disposable and has no host port published. Its volume is removed by the existing Compose cleanup trap. The fixture then provisions one dedicated LOGIN, maps its certificate CN to that LOGIN, and tests the migration-defined session_user-bound resolver over verified PostgreSQL mTLS. The fixture client certificate is static test material signed by the disposable CA; it is not issued from, nor cryptographically bound to, the live SPIFFE JWT-SVID. This stage therefore proves PostgreSQL certificate authentication and the SQL privilege boundary, not a production SVID-to-client-certificate issuance chain.
+The PostgreSQL service is disposable and has no host port published. Its volume is removed by the existing Compose cleanup trap. The fixture provisions synthetic tenant/application/asset/upload/leased-job data and a dedicated fixture LOGIN. In the successful 17 Dec run, the scanner child obtained a live JWT-SVID, requested a client certificate through the separate fixture signer, and authenticated to PostgreSQL over mTLS. The signer-bound certificate flow and session-user resolver were exercised end to end in the disposable fixture. This is test-CA evidence only; it is not approval of a production CA/signer, identity mapping, or deployment composition.
 
 ## Ephemeral material and cleanup
 
@@ -56,7 +56,7 @@ Observed assertions:
 
 The first combined attempt exposed a race between Agent startup/registration and the SDK probe. The fixture now waits for the registered identity to be confirmed by the Agent CLI before running the Node SDK verifier. The passing run above validates that ordering.
 
-This evidence proves the fresh-schema migration and local SPIRE workload-attestation stages. It still does not prove the scanner child entrypoint, PostgreSQL LOGIN-to-SPIFFE mapping, mTLS database access, production signer, secret broker, live provider driver, or deployment composition.
+This historical 17 Nov evidence predates the expanded end-to-end fixture run recorded below.
 
 ## Hosted Node SDK integration result — 17 Nov 2026
 
@@ -93,4 +93,29 @@ Observed assertions from the completed hosted run:
 
 The migration runner now verifies the disposable PostgreSQL server certificate using the fixture CA and hostname (`sslmode=verify-full`). The earlier failures were caused first by directory traversal permissions and then by the migration container not trusting the disposable CA; both were corrected before this passing run.
 
-**Evidence boundary:** the PostgreSQL client certificate used in this fixture is static test material. Its subject is mapped to the dedicated test LOGIN, but the certificate was not issued in response to a CSR from the verified live SPIFFE process identity. The passing run does not prove SVID-bound certificate issuance, live scanner-child entrypoint composition, tenant/application seeded-data isolation, secret-broker integration, real provider scanning, production deployment, or Business UAT.
+**Evidence boundary:** the PostgreSQL client certificate used in this fixture is static test material. Its subject is mapped to the dedicated test LOGIN, but the certificate was not issued in response to a CSR from the verified live SPIFFE process identity. The passing 17 Nov run did not prove SVID-bound certificate issuance or live scanner-child composition. The later 17 Dec run below adds local synthetic-fixture evidence for those paths; it still does not prove production signer approval, secret-broker integration, real provider scanning, production deployment, or Business UAT.
+
+
+## Mainline SPIRE + PostgreSQL scanner-child fixture result — 17 Dec 2026
+
+A fresh local run completed from the verified `main` source commit `07e328ec09f4f5c8d18ee108df98603b94757270`.
+
+- Runner: `bash "$SOURCE_DIR/eper/tests/fixtures/spire-workload-api/run.sh"`
+- Process result: **exit code 0; all fixture assertions passed**.
+- Full operator log: `/tmp/eper-issue459-fixture-20261217-132614.log`
+- SPIRE 1.16.0: registered UID/GID 20001 received the expected SPIFFE identity; unregistered UID/GID 20002 and sibling UID/GID 20003 did not receive the scanner SVID.
+- Node 24.22.2 SDK probe obtained and EPER verified the current process JWT-SVID. Missing and permission-denied Workload API sockets failed closed.
+- Credential issuer contract tests: **7/7 passed**.
+- Fresh disposable PostgreSQL 16 database: **all 62 checked-in audit migrations applied**; the second migration run was idempotent and retained the 62-row checksum ledger.
+- Dynamic signer/SVID-bound certificate issuance and PostgreSQL mTLS authentication succeeded for the dedicated fixture LOGIN. The session-user-bound resolver returned only authorized context; stale claim generation and cross-tenant asset lookups returned no rows.
+- Scanner-child role had no direct SELECT on the customer asset table; access was through the restricted resolver.
+- The actual production scanner-child entrypoint completed the fixture identity, signer-issued mTLS, resolver, provider-stream verification and scanner execution path. Provider/scanner implementations and data were synthetic test fixtures.
+- Live cancellation: parent AbortSignal terminated the blocked child, waited for process close, and removed the per-attempt private TMPDIR.
+
+### Cleanup
+
+After the run, the operator verified that no containers, volumes or networks remained with Compose project label `eper-spire-459-local`. All three Docker list commands returned empty resource lists.
+
+### Evidence boundary
+
+This is local integration evidence using a disposable SPIRE deployment, PostgreSQL database, fixture signer and synthetic provider/scanner composition. It does not establish a production CA/signer, production secret broker, real provider driver, approved malware scanner, deployment-owned substrate attestation, scanner image promotion, hosted non-production deployment, production activation or Business UAT. Issue #459 remains open for those deployment-owned gates.
