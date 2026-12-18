@@ -186,3 +186,7 @@ See `WORKFLOW-ORCHESTRATION-EXTERNAL-INTEGRATION-EVENT-DRIVEN-ORCHESTRATION-AND-
 ## Security threat model and assurance
 
 See `WORKFLOW-ORCHESTRATION-SECURITY-THREAT-MODEL-ABUSE-CASES-AND-ASSURANCE.md` for protected assets, trust boundaries, threat actors, abuse cases, required mitigations, security assurance lifecycle, incident recovery and 40 proposed acceptance scenarios. This is a design baseline only; no security control implementation, test or risk acceptance is claimed.
+
+## Performance, scalability, capacity and load-test strategy
+
+See [F-001 performance and capacity strategy](WORKFLOW-ORCHESTRATION-PERFORMANCE-SCALABILITY-CAPACITY-AND-LOAD-TEST-STRATEGY.md) and [editable performance validation workflow](workflows/workflow-performance-capacity-and-load-test-strategy.mmd). This is a proposed test strategy only; workload targets and SLOs require owner approval, and no load test or capacity measurement is claimed. Proposed controls WF-437–WF-476 are recorded in the controls catalogue.
