@@ -131,3 +131,8 @@ Until the required product/architecture decisions are ratified, unsupported grap
 The proposed expression, data-schema and deterministic-transformation contract is specified in `WORKFLOW-ORCHESTRATION-EXPRESSION-LANGUAGE-AND-DATA-CONTRACT.md`. It defines a typed declarative AST rather than arbitrary executable source; explicit VALUE/NULL/MISSING semantics; deterministic, side-effect-free function versions; process-data namespaces and field classification; pure schema-validated transformations; evaluation budgets; redaction; and version-pinned replay.
 
 Published instances must retain their expression, evaluator, function, schema and transformation semantic versions. Unsupported functions, unauthorized fields, unknown AST nodes and budget exhaustion fail closed. The exact syntax, type system, null semantics, classification taxonomy and budgets remain decisions for the accountable owners. This supplement is design-only and authorizes no evaluator or schema implementation.
+
+
+## Runtime command, response and event contracts
+
+The proposed command catalogue, common command envelope, durable acceptance/rejection receipts, event envelope/catalogue, idempotency and optimistic-concurrency rules, delivery semantics, authorization boundaries and 24 acceptance scenarios are specified in `WORKFLOW-ORCHESTRATION-RUNTIME-COMMANDS-AND-EVENT-CONTRACTS.md`. Commands distinguish durable acceptance from completed business work; events are immutable facts delivered at least once; retries and compensation require reconciliation and separate policy authority. Exact routes, command scope, event registry, persistence/outbox boundary and consumer obligations remain owner decisions. This supplement authorizes no API or runtime implementation.
