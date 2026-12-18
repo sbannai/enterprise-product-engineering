@@ -154,3 +154,19 @@ This is a bounded content review of the first four F-series packages, not a full
 - A strong specification does not compensate for missing screen designs, responsive assets or runtime proof.
 
 Phase 2 remains **IN PROGRESS**; F-005 through F-023 and FUN-001 through FUN-023 still require equivalent content/traceability review.
+
+
+## 8. Phase 2 content-review sample — F-005 to F-010
+
+| ID | Content findings | Audit disposition |
+|---|---|---|
+| F-005 | Specification separates payment processing from F-006 receipt immutability, F-007 pricing and F-008 provider configuration. It requires independent payment verification before durable recording and receipt issuance. Asset register correctly marks sandbox checkout/callback, receipt/download E2E, reconciliation/restart recovery and business acceptance pending. | **Financial control requirements are explicit.** No sandbox or live provider execution is evidenced by this package; preserve no-production-provider/no-chargeable-cloud constraints. |
+| F-006 | Specification treats receipt integrity as a financial evidence capability: one canonical receipt per qualifying payment, idempotent retries, immutable snapshots, repeat-download byte stability and attributable corrections/refunds. Asset register marks infographic, UI/UX designs, migration reconciliation and execution evidence pending. | **Core integrity invariants are well framed; diagram, responsive UI, persistence/migration and test proof remain open.** |
+| F-007 | Specification distinguishes commercial pricing, FX conversion and payment settlement, and separates pricing from payment execution/provider configuration. It calls for market price resolution and display-to-gateway-to-receipt consistency. Asset register records India-first validation as proposed direction, not legal sign-off or market activation; F007-T01–T54 are proposed, not executed. | **Financial scope separation is useful.** Tax policy and jurisdictional activation require approved policy/legal review; no live market/provider activation implied. |
+| F-008 | Specification defines provider-neutral adapters, controlled tenant/application scope, sandbox/production separation, secrets outside browser/application DB and explicit provider activation. Razorpay, Stripe and Adyen are described as planned adapters, not verified live integrations. | **Provider governance is appropriately fail-closed.** Keep credentials, live calls and production activation disabled until separately approved and evidenced. |
+| F-009 | Specification treats audit as cross-cutting across all six capability families and includes actor/scope, integrity, retrieval, retention, export, backup/restore and operational coverage. Asset register explicitly says runtime-wide coverage, transactional durability, hash-chain verification, authenticated search/export, retention, backup/restore and independent security review are unverified or pending. | **Good control coverage; implementation/runtime completeness remains unproven.** |
+| F-010 | Specification distinguishes customer Help Center from adoption-focused Growth Hub, defines role boundaries and tenant/application/language entitlement controls. Historical baseline is 0% and not tested. Asset register says native infographic, editable responsive UI, detailed scenario catalogue, UI/API/DB traceability, exact-head CI/integration/browser/security evidence and acceptance remain pending. | **Product boundary and roles are clear.** It is not implemented/release-certified on the evidence inspected; keep 0% historical estimate unchanged. |
+
+### Phase 2 status
+
+Content review completed for **F-001 through F-010 (10/46)**. This is a review of repository documentation and its own evidence qualifications, not an implementation verification. F-011 through F-023 and FUN-001 through FUN-023 remain to be reviewed.
