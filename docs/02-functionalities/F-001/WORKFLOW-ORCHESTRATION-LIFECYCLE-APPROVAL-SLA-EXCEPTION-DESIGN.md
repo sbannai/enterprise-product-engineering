@@ -166,3 +166,8 @@ The proposed scope and isolation model is specified in `WORKFLOW-ORCHESTRATION-M
 ## Version governance and active-instance migration
 
 See `WORKFLOW-ORCHESTRATION-VERSION-GOVERNANCE-CHANGE-MANAGEMENT-AND-ACTIVE-INSTANCE-MIGRATION.md` for immutable definition versions, digest-bound approval/publication, dependency closure, active-instance pinning, migration preflight and authorization, bounded execution, recovery and 35 proposed acceptance scenarios. These controls are design-only; publication and migration authorities require owner ratification.
+
+
+## Observability and operational reporting
+
+See `WORKFLOW-ORCHESTRATION-OBSERVABILITY-DASHBOARDS-ALERTING-AND-SERVICE-LEVEL-REPORTING.md` for the proposed telemetry model, metric semantics, SLI/SLO governance, role-based dashboards, alerting, state-aware progress detection, freshness/coverage, privacy, incident response and 35 acceptance scenarios. No numeric SLO or operational target is approved by this design.
