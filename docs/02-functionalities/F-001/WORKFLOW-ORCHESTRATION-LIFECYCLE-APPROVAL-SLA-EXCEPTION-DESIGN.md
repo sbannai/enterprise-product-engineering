@@ -190,3 +190,8 @@ See `WORKFLOW-ORCHESTRATION-SECURITY-THREAT-MODEL-ABUSE-CASES-AND-ASSURANCE.md` 
 ## Performance, scalability, capacity and load-test strategy
 
 See [F-001 performance and capacity strategy](WORKFLOW-ORCHESTRATION-PERFORMANCE-SCALABILITY-CAPACITY-AND-LOAD-TEST-STRATEGY.md) and [editable performance validation workflow](workflows/workflow-performance-capacity-and-load-test-strategy.mmd). This is a proposed test strategy only; workload targets and SLOs require owner approval, and no load test or capacity measurement is claimed. Proposed controls WF-437–WF-476 are recorded in the controls catalogue.
+
+
+## Disaster recovery, high availability and restoration
+
+See [F-001 disaster recovery and restoration strategy](WORKFLOW-ORCHESTRATION-DISASTER-RECOVERY-HA-FAULT-TOLERANCE-BACKUP-AND-RESTORE.md) and [editable recovery workflow](workflows/workflow-disaster-recovery-and-restore.mmd). RTO/RPO remain owner decisions; no HA capability, backup, restore or failover is claimed. Proposed controls WF-477–WF-516 are in the controls catalogue.
