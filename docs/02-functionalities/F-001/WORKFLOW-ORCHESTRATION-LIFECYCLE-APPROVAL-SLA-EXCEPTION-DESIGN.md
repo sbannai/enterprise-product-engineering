@@ -171,3 +171,8 @@ See `WORKFLOW-ORCHESTRATION-VERSION-GOVERNANCE-CHANGE-MANAGEMENT-AND-ACTIVE-INST
 ## Observability and operational reporting
 
 See `WORKFLOW-ORCHESTRATION-OBSERVABILITY-DASHBOARDS-ALERTING-AND-SERVICE-LEVEL-REPORTING.md` for the proposed telemetry model, metric semantics, SLI/SLO governance, role-based dashboards, alerting, state-aware progress detection, freshness/coverage, privacy, incident response and 35 acceptance scenarios. No numeric SLO or operational target is approved by this design.
+
+
+## Workflow administration and delegated controls
+
+See `WORKFLOW-ORCHESTRATION-ADMINISTRATION-CONFIGURATION-TENANT-CONTROLS-AND-DELEGATED-ADMINISTRATION.md` for the proposed scope hierarchy, administrative role boundaries, versioned configuration lifecycle, tenant/application operational controls, delegation/JIT support, bulk administration, break-glass safeguards and 35 acceptance scenarios. Role and permission assignments and emergency authority remain unratified; no operational controls are enabled by this design.
