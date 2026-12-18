@@ -147,3 +147,17 @@ Responsive design: desktop uses a role list and permission detail panel; tablet 
 - Defect views must preserve severity, owner, reproducibility, affected requirement, candidate SHA and retest evidence.
 - Acceptance controls must be permission-gated and record reviewer, date and decision; Business UAT authorization remains a separate gate.
 - Evidence dashboards must distinguish source/test inventory completeness from execution coverage and UI/UX review completion.
+
+
+## Operations and monitoring UX requirements — 18-Dec-2026
+
+- Provide separate views for API liveness/build identity, subsystem readiness and dependency diagnostics; do not conflate them.
+- Show deployed commit SHA, environment, service, probe timestamp and explicit readiness blockers.
+- Operations overview should surface API availability/latency/errors, worker heartbeat and last successful pass, outbox backlog age, retries/dead letters, database pressure and audit verification state.
+- Workflow delivery console must distinguish pending, processing, delivered and dead-letter; show attempts, last safe error, updated time, scope and replay audit reference.
+- Tenant/application filters must be enforced server-side and remain visible in the UI; no cross-scope data may leak through search, pagination or exports.
+- Separate read-only monitoring from privileged replay/configuration actions. Show permission denial without revealing protected queue details.
+- Correlation drill-down must connect request, audit event and worker activity without exposing secrets or raw sensitive payloads.
+- Alerts should display severity, affected subsystem, start time, runbook link, owner and acknowledgement state once the alerting service exists.
+- Responsive operations views must support desktop, tablet and mobile; tables need accessible labels, keyboard navigation, empty/loading/error states and safe confirmation for privileged actions.
+- Proposed metrics, dashboards and alert states must not be presented as live until their telemetry backend is implemented and verified.
