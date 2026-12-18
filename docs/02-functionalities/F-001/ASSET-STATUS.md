@@ -162,3 +162,14 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Captured unresolved deployment platform, availability SLO, RPO/RTO, accessibility target, event schema governance, tenant/application boundary, taxonomy mapping and DB role transition.
 - Register is an index; authoritative source ADRs remain unchanged.
 - No technical decision, approval, deployment, migration, test or UAT status was changed.
+
+
+## Requirement traceability assets — 18-Dec-2026
+
+- Added a registry-derived 228-row CSV, one row for each requirement from REQ-46301 through REQ-50006.
+- Added end-to-end traceability and verification design, plus editable Mermaid evidence-chain workflow.
+- Registry population reconciled: 228 rows, 38 chapters, six patterns with 38 requirements each.
+- Explicitly separated registry-level DATA/API/EVENT IDs from exact requirement-level schema/operation/event locators.
+- Added fields for HLD/LLD, UI journey/screens/responsive evidence, security, implementation, test run/commit, UAT, release, production/OPS and G9 freeze.
+- Exact design/UI/contract evidence remains open where not verified. Test source presence is not a test pass.
+- No tests, UAT, schema changes, deployment or cloud provisioning performed.
