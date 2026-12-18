@@ -202,3 +202,19 @@ Content review completed for **F-001 through F-016 (16/46)**. F-017 through F-02
 ### Phase 2 status
 
 Content review completed for **F-001 through F-022 (22/46)**. F-023 and FUN-001 through FUN-023 remain to be reviewed. This review records package claims and qualifications; it does not independently re-run source tests or establish current runtime state.
+
+
+## 11. Phase 2 content-review sample — F-023 and FUN-001 to FUN-005
+
+| ID | Content findings | Audit disposition |
+|---|---|---|
+| F-023 | Specification distinguishes application peripherals from F-020 scanner child runtime, F-014 conferencing and optional remote desktop; defines application-child navigation, explicit activation, synthetic adapters and trusted gateway/device identity. It identifies missing gateway/certificate lifecycle, verified assignment registries, event replay protection, health/offline/reconciliation and vendor upgrade evidence. | **Detailed partial implementation foundation, not full completion.** Requirement is an additive candidate outside the approved 228/38 baseline pending formal change control. Do not infer a numeric estimate. |
+| FUN-001 | Package correctly classifies overview as static clickable prototype, with illustrative KPI/chart/audit data and no verified live KPI API, authentication or persistence. It separates dashboard aggregation/navigation from FUN-007's authoritative KPI ownership. | **Prototype-only; no numeric estimate carried forward.** Live data, scoped API, states and navigation validation remain open. |
+| FUN-002 | Specification separates application registry identity, tenant assignment and actor assignment. Asset register includes role journeys, Mermaid, architecture SVG and responsive wireframes, but says UI-02–UI-09 screen coverage, native source, exports, design review and acceptance are pending. | **Backend foundation is partial; responsive overview wireframes are not a complete screen package.** |
+| FUN-003 | Specification and asset register describe draft/publish backend foundations and a prototype/initial vertical-slice studio. UI-01–UI-11 journeys and responsive wireframes exist, but detailed screen/state coverage, graph accessibility alternative, native design source, exports and product acceptance remain pending. | **Good separation of authoring, validation, publishing and runtime.** Do not call the visual editor complete or production-ready. |
+| FUN-004 | Durable PostgreSQL workflow execution and transition records are described, but customer-facing run-history/status query experience is not evidenced. Responsive wireframe concepts exist; detailed UI-01–UI-08 screens, exception states, native design source, PDF/PNG exports and acceptance remain pending. | **Write-side durable execution is not equivalent to a complete read/query UX.** Preserve 20% historical simulation baseline. |
+| FUN-005 | Specification separates OIDC authentication, identity binding, authorization and invitation provisioning. It records partial identity foundations, but full invitation lifecycle is not evidenced. Responsive wireframe concepts exist; detailed UI-01–UI-10, exception assets, native design source, exports and product/security/accessibility review remain pending. | **Identity foundations must not be mistaken for invitation completion.** Preserve 20% historical baseline. |
+
+### Phase 2 status
+
+Content review completed for **F-001 through F-023 plus FUN-001 through FUN-005 (28/46)**. FUN-006 through FUN-023 remain to be reviewed.
