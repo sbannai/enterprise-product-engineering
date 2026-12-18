@@ -4,7 +4,7 @@
 **Repository:** `sbannai/enterprise-product-engineering`  
 **Branch:** `docs/eper-functionalities-46`  
 **Pull request:** [#534](https://github.com/sbannai/enterprise-product-engineering/pull/534) — open, draft, unmerged at audit start  
-**Audited tree SHA:** `7a42437d8fece2abb87066e2de1ba03998f54c8b`  
+**Audited tree SHA:** `4465d73cdd3f7a6e3fd8dd1744de9cce45ef42ba`  
 **Audit phase:** Phase 1 — structural inventory and package-file coverage  
 **Scope:** Canonical 46 IDs: F-001–F-023 and FUN-001–FUN-023. Preserve the separate namespaces and the known FUN-022/FUN-024 inventory discrepancy; no renumbering or inferred additions.
 
@@ -18,9 +18,9 @@ All 46 canonical IDs are present in the documentation branch. Every package cont
 | Specification | 46/46 | 100% |
 | Asset-status register | 46/46 | 100% |
 | Mermaid workflow | 46/46 | 100% |
-| UX/UI specification named `UX-UI.md` | 43/46 | 93% |
-| Architecture SVG under `diagrams/` | 43/46 | 93% |
-| Desktop + tablet + mobile SVG variants | 36/46 | 78% |
+| UX/UI specification named `UX-UI.md` | 46/46 | 100% |
+| Architecture SVG under `diagrams/` | 46/46 | 100% |
+| Desktop + tablet + mobile SVG variants | 38/46 | 83% |
 | Test catalogue | 6/46 | 13% |
 | Dependencies/decisions register | 6/46 | 13% |
 
@@ -45,9 +45,9 @@ Legend: ✓ present; — absent as a canonical file/asset in the package tree; `
 | F-011 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
 | F-012 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
 | F-013 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
-| F-014 | ✓ | — | ✓ | ✓ | — | ✓ | — | — |
-| F-015 | ✓ | — | ✓ | ✓ | — | — | — | — |
-| F-016 | ✓ | — | ✓ | ✓ | — | — | — | — |
+| F-014 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
+| F-015 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
+| F-016 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
 | F-017 | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
 | F-018 | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
 | F-019 | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
@@ -83,15 +83,15 @@ Legend: ✓ present; — absent as a canonical file/asset in the package tree; `
 
 ### QA-01 — UX/UI specification coverage
 
-A canonical `UX-UI.md` is now present for **F-001–F-013** and F-017–F-023 plus FUN-001–FUN-023. It remains absent for **F-014–F-016**. F-014 is a qualified exception: it has `ui-ux/F-014-UIUX-DESIGN-SPECIFICATION.md` and separate responsive SVG assets, but not the standard `UX-UI.md` filename. Reconcile rather than duplicate content.
+A canonical `UX-UI.md` is now present for **all 46 packages**. F-014 is a qualified exception: it has `ui-ux/F-014-UIUX-DESIGN-SPECIFICATION.md` and separate responsive SVG assets, but not the standard `UX-UI.md` filename. Reconcile rather than duplicate content.
 
 ### QA-02 — Architecture diagrams
 
-An SVG under `diagrams/` is absent for **F-014 through F-016**. F-014 has other infographic/process assets under `assets/`; those are preserved and are not automatically reclassified as a reviewed architecture diagram.
+An SVG under `diagrams/` is now present for **all 46 packages**. F-014 has other infographic/process assets under `assets/`; those are preserved and are not automatically reclassified as a reviewed architecture diagram.
 
 ### QA-03 — Responsive screen assets
 
-Distinct desktop/tablet/mobile SVG variants are now present for **F-001–F-013**, F-014 and FUN-002–FUN-023. They remain absent for **F-015–F-023 and FUN-001**. F-014 has a responsive trio under `ui-ux/`; other completed trios use `wireframes/`. A single generic wireframe does not satisfy three-viewport coverage.
+Distinct desktop/tablet/mobile SVG variants are now present for **F-001–F-016** and FUN-002–FUN-023. They remain absent for **F-017–F-023 and FUN-001**. F-014 has a responsive trio under `ui-ux/`; other completed trios use `wireframes/`. A single generic wireframe does not satisfy three-viewport coverage.
 
 ### QA-04 — Test catalogue coverage
 
@@ -179,9 +179,9 @@ Content review completed for **F-001 through F-010 (10/46)**. This is a review o
 | F-011 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
 | F-012 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
 | F-013 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
-| F-014 | Specification preserves application-scoped conferencing settings, managed secret references, versioned writes/audit and explicit sharing relationships. Static preview and lack of verified authenticated API/provider runtime are stated. Asset register has Mermaid and Graphviz sources, separate technical-flow and documentation-infographic SVGs, UX/UI specification, desktop/tablet/mobile SVGs and a renderer; generated PDF/PNG exports, high-fidelity states, browser/accessibility/provider-mock tests and approvals remain pending. | **Best documented design-asset exception in this first 16 IDs.** It has a responsive source trio, but not a standard architecture SVG under `diagrams/`; exports are not committed. |
-| F-015 | Specification defines governed KPI catalogue, source provenance, tenant/application scope, freshness and role boundaries. It labels priority P1 as proposed and requires confirmation against the controlled inventory. Asset register marks KPI taxonomy/formula/source ownership, infographic, responsive UI, API/DB, exact-head tests and acceptance pending. | **Inventory/title/priority confirmation is a specific traceability gate.** Do not assume KPI formulas or ownership are approved. |
-| F-016 | Specification preserves the 100 distinct, evidence-backed confirmed-P1 checkpoint, duplicate handling and separation of feedback/questions/features. It identifies ticketing domain/store/migrations/API tests/admin queue foundations on main but explicitly does not certify end-to-end or deployed completion. Asset register says migrations exist but test-bed ledger is unverified and no migration was executed; test sources exist but were not run in this update; P1 count is not established. | **Useful source-to-implementation traceability.** Current persisted P1 count, migration state, customer/admin privacy boundaries, SLA/notifications and end-to-end evidence remain open. |
+| F-014 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
+| F-015 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
+| F-016 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
 
 ### Phase 2 status
 
@@ -341,3 +341,12 @@ All 16 new SVGs were fetched back from the documentation branch and passed light
 Added canonical `UX-UI.md`, an architecture SVG and desktop/tablet/mobile wireframe SVGs for each of F-010 through F-013. The design packages preserve the separate Help Center and Growth Hub journeys (F-010); consent, suppression, maker-checker and pre-dispatch revalidation (F-011); quarantined asset lifecycle and the deferred POS/till scanner boundary (F-012); and encrypted payload/key-reference plus durable worker/lease/fencing/recovery boundaries (F-013).
 
 All 16 new SVG files were fetched back from the branch and passed lightweight root/closing-tag, `viewBox` and text-node presence checks (16/16). Total package-tree SVG count is now **161**. This does not constitute rendered visual QA, accessibility testing or design-owner approval. Historical implementation baselines remain unchanged (F-010 0%, F-011 0%, F-012 35%, F-013 40%). No application code, database, migration, provider activation, deployment or cloud resource changed.
+
+
+## 13. UX/UI and architecture source additions — F-014 to F-016
+
+F-014 now has a canonical `UX-UI.md` reconciliation companion and architecture SVG. Its detailed UI/UX source, desktop/tablet/mobile SVGs, Mermaid and Graphviz workflow sources, technical process SVG and separate documentation infographic already existed; committed PDF/PNG exports and rendered review remain outstanding. F-015 and F-016 each received canonical UX/UI specifications, architecture SVGs and desktop/tablet/mobile wireframe SVGs.
+
+The design packages preserve F-014 application-scoped provider connections and explicit connection-sharing grants; F-015's proposed (not approved) KPI catalogue and source/formula ownership; and F-016's 100 distinct evidence-backed confirmed-P1 checkpoint as a triage/prioritization gate, not automatic authorization for new development. F-016 repository presence and test sources are not treated as execution or deployment evidence.
+
+All 10 newly added SVGs (F-014 architecture plus F-015/F-016 architecture and responsive triplets) are to be checked from the branch. This is source-level structural verification only, not rendered visual QA, accessibility testing or design-owner approval. No application code, database, migration, deployment, provider activation or cloud resource changed.
