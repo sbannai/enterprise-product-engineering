@@ -344,3 +344,11 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Added 20 proposed expression/data acceptance scenarios to the controls catalogue. Reconciled the previously missing GRAPH-020 catalogue entry; the catalogue now covers all 20 graph scenarios and adds 20 expression/data scenarios.
 - All 96 control rows remain PROPOSED, not executed. Expression syntax, null truth tables, type/decimal semantics, function governance, classification taxonomy, declassification authority and evaluation budgets remain owner decisions.
 - Documentation only. No parser/evaluator, schema registry, data store, API, migration, worker, provider, tests, deployment or cloud resource was changed or run. Business UAT remains HOLD — NOT AUTHORIZED.
+
+
+## Reference schemas, AST fixtures and test vectors — 18-Dec-2026
+
+- Added `WORKFLOW-ORCHESTRATION-REFERENCE-SCHEMAS-AST-AND-TEST-VECTORS.md` with illustrative JSON Schema Draft 2020-12 process-input and AST envelopes, canonical AST examples, transformation mapping, 20 deterministic semantic vectors and contract-validation checklist.
+- Extended the control catalogue with WF-077–WF-092 (16 proposed schema, AST, decimal, privacy, transformation, canonicalization and conformance controls). Catalogue now contains 92 proposed rows (WF-001–WF-092); none are claimed executed.
+- Fixtures are not ratified wire contracts. Schema registry ownership, canonicalization/hash profile, full AST schema, decimal representation and classification/declassification rules remain open.
+- Documentation only. No production schema, API, parser/evaluator, transformation runner, DB, migration, test, deployment or cloud resource was created or run. Business UAT remains HOLD — NOT AUTHORIZED.
