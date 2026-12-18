@@ -165,3 +165,5 @@ F-001 may be accepted only when:
 - [Editable security trust-boundary diagram](diagrams/security-trust-boundaries.mmd)
 - [Error handling, resilience and recovery design](ERROR-RESILIENCE-RECOVERY-DESIGN.md)
 - [Editable error recovery workflow](diagrams/error-recovery-flow.mmd)
+- [Testing strategy and acceptance evidence matrix](TESTING-STRATEGY-ACCEPTANCE-EVIDENCE-MATRIX.md)
+- [Editable test evidence governance workflow](diagrams/test-evidence-governance.mmd)
