@@ -176,3 +176,17 @@ Responsive design: desktop uses a role list and permission detail panel; tablet 
 - Provide release-gate states: PASS, BLOCKED, NOT VERIFIED, NOT EXECUTED and NOT APPLICABLE, each with evidence reference and accountable owner.
 - Provide rollback decision and execution views with last-known-good artifact, schema compatibility, restore plan, decision owner, timestamps and verification evidence.
 - Responsive desktop/tablet/mobile layouts must include loading, missing-evidence, blocked, failure, rollback and completed states; never display a false green release state.
+
+
+## Backup, restore and continuity UX requirements — 18-Dec-2026
+
+- Provide a recovery readiness dashboard with backup freshness, checksum/archive verification, last successful restore drill and policy compliance.
+- Display approved RPO/RTO targets beside measured recovery point/time; show PENDING until business owners approve objectives.
+- Provide a backup inventory with environment, source database identity, backup ID, timestamp, size, checksum, encryption/key-version reference and retention/legal-hold state; never show secrets or backup contents.
+- Provide a controlled restore wizard with isolated target selection, source verification, recovery-point confirmation, dependency checklist, operator/reviewer approvals and explicit no-cutover default.
+- Display post-restore checks for schema/migration ledgers, RLS/grants, audit-chain continuity, payment/receipt integrity, workflow/outbox state, application-data intents and external asset reconciliation.
+- Surface uncertain provider/payment outcomes as reconciliation-required, not as successful or failed by assumption.
+- Separate restore completion from traffic cutover and business return-to-service approval.
+- Provide incident timeline, severity, owners, escalation, communications and evidence references.
+- Show blocked states for missing backup, invalid checksum, unavailable encryption key, unverified RPO/RTO, failed tenant isolation or incomplete business acceptance.
+- Responsive desktop/tablet/mobile variants must include loading, no-backup, stale-backup, restore-in-progress, restore-failed, validation-failed, recovery-approved and cutover-blocked states.
