@@ -56,3 +56,9 @@ Semantic headings, labelled controls, non-color status text, visible focus, keyb
 - workflows/business-process-lifecycle.mmd
 
 SVG is editable vector source. Native Figma/equivalent source, PNG/PDF exports, rendered visual review and design-owner approval remain pending.
+
+
+
+## Graph execution and migration UX additions
+
+The graph editor and publication review must display node/edge identity, condition priority and ambiguity findings, parallel branch/join policy, loop bounds, subprocess version pins, variable merge strategy and unsupported-node errors. Migration review must show source/target version digests, eligible/excluded instance counts, per-instance mapping outcomes, dry-run report digest, approval status, batch progress and explicit forward-recovery/compensation state. Never present a migration as reversible when post-migration side effects have occurred.
