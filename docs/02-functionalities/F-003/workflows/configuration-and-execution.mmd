@@ -1,6 +1,17 @@
 flowchart LR
   subgraph CONFIG["CONFIGURE — Workflow Design Lifecycle"]
-    A["Draft workflow"] --> B["Configure activities & transitions"]
+    A["Workflow Studio — user chooses creation mode"] --> A1{"Explicit user request?"}
+  A1 -- Start blank --> A2["Create blank draft"]
+  A1 -- Assisted creation --> A3["Retrieve eligible account workflows"]
+  A3 --> A4["Propose reusable graph / rules with provenance"]
+  A4 --> A5["User reviews, edits and confirms draft"]
+  A1 -- Suggestion only --> A6["Show advisory suggestion; no side effects"]
+  A6 --> A7{"User explicitly accepts?"}
+  A7 -- No --> A8["Dismiss / defer; no draft created"]
+  A7 -- Yes --> A3
+  A2 --> A["Draft workflow"]
+  A5 --> A
+  A["Draft workflow"] --> B["Configure activities & transitions"]
     B --> C["Attach versioned rules"]
     C --> D["Validate graph, roles, rules & exceptions"]
     D --> E["Simulate sample paths — no live side effects"]
