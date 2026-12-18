@@ -382,3 +382,12 @@ Add a restricted privacy case workspace linking verified subject, request type, 
 Desktop: case timeline with domain-level discovery and disposition matrix. Tablet: grouped domain cards and reviewer checklist. Mobile: status and approvals summary, with high-risk export/erase execution limited to explicitly authorized roles. Include unverified identity, clarification requested, in-scope, out-of-scope, legal hold, partial fulfillment, provider unavailable, deletion pending, verification failed, retained exception and closed states. Export artifacts require scoped access, encryption, expiry and download audit. Erasure evidence must not reproduce erased content.
 
 Editable design sources, role-based journeys, responsive variants, interaction/exception states, SVG/PDF/high-resolution PNG exports and design-owner review remain outstanding.
+
+
+## Business continuity and incident management UX requirements — 18-Dec-2026
+
+Add a role-scoped operations command workspace with incident timeline, severity, affected services, assigned commander/technical owners, dependency map, current mitigation, recovery objective, decision approvals, evidence references, communications and corrective actions. Separate operational alert acknowledgement from incident declaration and from recovery authorization.
+
+Desktop: incident command board with service health, dependency graph, UTC event timeline and recovery checklist. Tablet: grouped service-impact and owner cards with approval progress. Mobile: concise incident status, escalation contacts, next update and safe acknowledgement; destructive recovery controls remain unavailable unless explicitly authorized. Include detected, investigating, declared, contained, recovering, monitoring, resolved, reopened, false alarm and postmortem states. Recovery steps require preconditions, abort criteria, dual review where policy requires it, exact build/database identity and immutable evidence links.
+
+Editable design sources, role-based journeys, responsive variants, interaction/exception states, SVG/PDF/high-resolution PNG exports and design-owner review remain outstanding.
