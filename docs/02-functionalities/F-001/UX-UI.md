@@ -409,3 +409,14 @@ Provide role-scoped tenant and application administration with a lifecycle timel
 Desktop: tenant portfolio and lifecycle dashboard, application assignment table, configuration comparison/version diff, catalogue schema and data-quality views. Tablet: tenant/application detail with assignment and configuration review. Mobile: safe status, audit history and issue acknowledgement; high-impact lifecycle and configuration changes require full-context review and delegated authorization. Include request, review, provision, activate, suspend, reactivate, archive, decommission, draft, validate, approve, publish, deprecate, revoke and conflict/rollback states. Show expected/current versions and reject stale updates visibly.
 
 Editable design sources, role-based journeys, responsive variants, interaction/exception states, SVG/PDF/high-resolution PNG exports and design-owner review remain outstanding.
+
+
+## Enterprise integrations UX/UI requirements — 18-Dec-2026
+
+Provide separate Product Admin provider catalogue and Customer Admin connection workspaces. Product Admin screens: provider definition list/detail, adapter/version compatibility, capability/auth-mode registry, schema validation, approval, suspend/deprecate and immutable change history. Customer Admin screens: application-scoped provider catalogue projection, connection list/detail, explicit application binding, safe validation status, credential-reference status/rotation, capability policy and connection version. Never show secret references or values to unauthorized users; never display raw provider payloads or response bodies.
+
+Operations screens: provider operation queue, oldest age, bounded states, retry/dead-letter counts, lease status, safe error code, correlation ID, provider status and audited replay request. Require reason and idempotency key for replay; show clearly that requeue does not mean delivered. Provide integration health and vendor dependency inventory, supported version, mandatory update and evidence freshness.
+
+Desktop: catalogue/connection governance, policy diff and operations dashboards. Tablet: application connection review and delivery operations. Mobile: read-only status/incident acknowledgement with high-risk mutations gated to full-context authorization. Include draft, active, suspended, deprecated, pending validation, degraded, revoked, retrying, ambiguous, dead-letter, replay requested, credential resolver unavailable, provider unavailable, schema mismatch and policy-denied states.
+
+Editable design sources, role-based journeys, responsive variants, exception/interaction states, SVG/PDF/high-resolution PNG exports and design review remain outstanding.
