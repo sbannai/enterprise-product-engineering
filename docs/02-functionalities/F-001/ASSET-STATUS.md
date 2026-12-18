@@ -412,3 +412,14 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Owner decisions remain open for semantic-version and canonicalization policy, change-classification rules, approval authorities/quorums, supported mapping language, in-flight task/timer policy, dependency compatibility windows, batch limits/SLOs, rollback eligibility, emergency withdrawal and retirement/retention criteria.
 - UX specification updated for immutable version registry, semantic diff, digest-bound approval, explicit adoption and migration planning/operations. Rendered responsive design assets, native editable design source, accessibility/visual review and design-owner sign-off remain pending.
 - Documentation only. No runtime code, API, schema, migration runner, worker, policy, role, permission, database, test, CI, deployment or cloud resource was changed or executed. Business UAT remains HOLD — NOT AUTHORIZED.
+
+
+
+## Workflow observability and operational reporting update — 18-Dec-2026
+
+- Added `WORKFLOW-ORCHESTRATION-OBSERVABILITY-DASHBOARDS-ALERTING-AND-SERVICE-LEVEL-REPORTING.md` and editable `workflows/workflow-observability-monitoring-and-incident-response.mmd`.
+- Defined metrics/traces/logs/business events/audit distinctions; metric semantics; candidate SLI/SLO and error-budget governance; role-based dashboards; alert severity/routing; state-aware no-progress detection; freshness/coverage/report lineage; privacy/cardinality and scope isolation; telemetry resilience; incident/runbook safety; capacity reporting.
+- Added 35 proposed OBS scenarios and WF-292–WF-326 (35 proposed controls). Catalogue now contains 326 data rows (WF-001–WF-326); all remain PROPOSED and unexecuted.
+- Owner decisions remain open for service ownership/on-call, metric source catalogue, SLI/SLO targets, wait/no-progress thresholds, alert routing/escalation, cross-scope reporting authority, retention/sampling, privacy/cardinality, report restatement and capacity baselines.
+- UX/UI specification updated for business/process/platform/support dashboards, alert lifecycle, data trust/freshness states and scoped accessible drill-down. Native editable design source, rendered responsive dashboard designs, visual/accessibility review and owner sign-off remain pending.
+- Documentation only. No monitoring agent/platform, exporter, dashboard, alert route, SLO target, retention setting, runtime code, database, tests, CI, deployment or cloud resource was configured, changed or executed. Business UAT remains HOLD — NOT AUTHORIZED.
