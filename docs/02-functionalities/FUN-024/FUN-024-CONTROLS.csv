@@ -34,3 +34,23 @@ FA-032,Outcome-unknown UX,Adapter outcome ambiguous,UI blocks ordinary retry and
 FA-033,Audit timeline,Auditor opens action history,Workflow, decision, execution and audit links visible,Audit timeline review,P2,PROPOSED
 FA-034,Adapter disabled,Integration not enabled,Dispatch blocked with actionable status,Adapter enablement test,P1,PROPOSED
 FA-035,End-to-end lifecycle,Action completes through business adapter,Correlated trace proves trigger to reconciled outcome,E2E evidence,P1,PROPOSED
+FA-036,Ingress authentication,Business event arrives from untrusted producer,Reject or quarantine; never trust caller-supplied scope,Authentication and scope evidence,P1,PROPOSED
+FA-037,Identity propagation,Event advances through workflow transition,Preserve business event, instance, definition digest and correlation IDs,End-to-end identity trace,P1,PROPOSED
+FA-038,Intent deduplication,Same action intent is redelivered,Resolve to same logical proposal mapping,Intent dedupe evidence,P1,PROPOSED
+FA-039,Proposal request fingerprint,Same idempotency key is reused with changed payload,Return stable conflict; do not mutate original proposal,Fingerprint conflict test,P1,PROPOSED
+FA-040,Decision idempotency,Same approval decision request is submitted twice,No duplicate approval grant or audit ambiguity,Decision replay evidence,P1,PROPOSED
+FA-041,Transaction boundary,Workflow transition commits with action intent,No committed transition can silently lose its required intent,Atomicity/failure-injection evidence,P1,PROPOSED
+FA-042,Proposal boundary,Intent consumer crashes during proposal persistence,Redelivery safely resolves one proposal,Crash/replay evidence,P1,PROPOSED
+FA-043,Execution TOCTOU,Approval expires or is revoked during policy checks,Claim boundary recheck blocks stale approval,Claim-time validation evidence,P1,PROPOSED
+FA-044,Dispatch crash window,Worker crashes after provider accepts request,Outcome becomes unknown and is reconciled; no blind new operation,Crash injection evidence,P1,PROPOSED
+FA-045,Provider idempotency retention,Retry occurs beyond receiver dedupe horizon,Block automated retry or require owner-approved reconciliation,Retention compatibility evidence,P1,PROPOSED
+FA-046,Callback authenticity,Forged or replayed provider callback arrives,Reject before workflow mutation,Callback authenticity evidence,P1,PROPOSED
+FA-047,Callback payload conflict,Same provider event identity has different payload,Quarantine and alert; do not overwrite prior evidence,Callback conflict evidence,P1,PROPOSED
+FA-048,Identity chain completeness,Audit timeline is generated,Every lifecycle object links parent and correlation/causation identifiers,Trace completeness report,P1,PROPOSED
+FA-049,Sensitive payload minimization,Event/audit/log payload contains sensitive fields,Redact/minimize and use protected references,Privacy review evidence,P1,PROPOSED
+FA-050,Schema compatibility,Producer sends unsupported contract version,Reject/quarantine with stable compatibility error,Schema compatibility test,P1,PROPOSED
+FA-051,Provider acknowledgement semantics,Provider returns transport acceptance only,Do not mark business operation completed without authoritative evidence,Outcome semantics test,P1,PROPOSED
+FA-052,Reconciliation idempotency,Same external evidence is reconciled repeatedly,Stable disposition without duplicate workflow transition,Reconciliation replay evidence,P1,PROPOSED
+FA-053,Evidence completeness,Acceptance packet assembled,Include exact SHA, tests, CI, provider sandbox and owner approvals,Evidence manifest,P1,PROPOSED
+FA-054,Scope derivation,Payload scope differs from authenticated context,Authenticated scope prevails; mismatch denied and audited,Scope spoofing negative test,P1,PROPOSED
+FA-055,Cross-store atomicity,Workflow and proposal/audit stores are separate,Document durable handoff and demonstrate gap recovery,Failure/reconciliation evidence,P1,PROPOSED
