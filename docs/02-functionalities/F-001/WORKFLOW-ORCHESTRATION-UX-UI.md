@@ -77,3 +77,8 @@ The designer and publication-review experience should show schema ID/version/dig
 ## Runtime command and event UX additions
 
 Process/task screens must distinguish command submission, durable acceptance, queued/pending execution, completed transition, rejected command, conflict, unknown external outcome and consumer delivery/acknowledgement. Show correlation/operation references and safe reason codes. Never label an accepted command as completed or an outbox publish as consumer completion. Retry, reconcile, replay and compensate controls appear only after server-side authority and precondition checks; stale versions preserve safe user input.
+
+
+## Authorization and approval UX additions
+
+Every protected action must show the acting identity (and delegated-by identity where applicable), applicable scope, proposal version/digest, approval stage/quorum progress and safe policy outcome. Approval screens surface material changes and stale-digest warnings. Conflicted, revoked, expired or out-of-scope actions are disabled with safe reason codes; UI state is advisory and server rechecks on submit. Delegation creation/revocation shows scope, expiry, non-subdelegation rule and audit reference. Compensation is visibly separate from retry/rollback and requires its own approval state.
