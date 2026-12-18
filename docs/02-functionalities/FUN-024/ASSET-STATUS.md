@@ -38,3 +38,8 @@ No tests, migrations, runtime changes, provider activation, live dispatch, deplo
 | Role authorization and maker-checker model | FUN-024-ROLE-AUTHORIZATION-AND-MAKER-CHECKER-MATRIX.md | Proposed; no role grants or policy activation |
 | Persona permission matrix | FUN-024-ROLE-PERMISSION-MATRIX.csv | 9 conceptual personas × 7 source-defined operations; all policy proposals |
 | Proposed validation catalogue | FUN-024-CONTROLS.csv | Expanded from 55 to 75 proposed scenarios; none executed |
+
+| Business action and side-effect risk specification | FUN-024-BUSINESS-ACTION-CATALOGUE-AND-RISK.md | 12 proposed action candidates; no adapter or activation claim |
+| Business action catalogue | FUN-024-BUSINESS-ACTION-CATALOGUE.csv | 12 candidates mapped to source side-effect classes and control prompts |
+| Action risk decision workflow | workflows/FUN-024-action-risk-decision.mmd | Editable Mermaid; includes fail-closed and ambiguous-outcome paths |
+| Proposed validation catalogue | FUN-024-CONTROLS.csv | Expanded from 75 to 95 proposed scenarios; none executed |
