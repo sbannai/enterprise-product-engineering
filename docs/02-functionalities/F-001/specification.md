@@ -159,3 +159,5 @@ F-001 may be accepted only when:
 - [RBAC and permission matrix](RBAC-PERMISSION-MATRIX.md)
 - [Data contracts and entity relationship model](DATA-CONTRACT-ENTITY-MODEL.md)
 - [Editable data entity relationship diagram](diagrams/data-entity-relationships.mmd)
+- [Event contracts and integration design](EVENT-CONTRACTS-INTEGRATION-DESIGN.md)
+- [Editable event integration sequence](diagrams/event-integration-sequence.mmd)
