@@ -373,3 +373,12 @@ Add a role-scoped security assurance workspace for threat register, asset/data c
 Desktop: threat/control register with filters and evidence detail. Tablet: grouped findings by severity and owner. Mobile: read-only urgent findings and approval status; risk acceptance actions only where explicitly authorized. Include open, mitigated, accepted exception, overdue, false positive, reopened, evidence missing, scan failed and release blocked states. Security risk acceptance must capture authority, rationale, scope, expiry and compensating controls.
 
 Editable design sources, role-based journeys, responsive variants, interaction/exception states, SVG/PDF/high-resolution PNG exports and design-owner review remain outstanding.
+
+
+## Privacy and data lifecycle UX requirements — 18-Dec-2026
+
+Add a restricted privacy case workspace linking verified subject, request type, jurisdiction, tenant/application scope, discovery status, affected data domains, legal holds, retention exceptions, decision, execution tasks, processor acknowledgements and closure evidence. Separate access/export, rectification, restriction, objection, consent withdrawal and erasure journeys. Enforce least privilege and case-based purpose; never reveal record existence before identity verification.
+
+Desktop: case timeline with domain-level discovery and disposition matrix. Tablet: grouped domain cards and reviewer checklist. Mobile: status and approvals summary, with high-risk export/erase execution limited to explicitly authorized roles. Include unverified identity, clarification requested, in-scope, out-of-scope, legal hold, partial fulfillment, provider unavailable, deletion pending, verification failed, retained exception and closed states. Export artifacts require scoped access, encryption, expiry and download audit. Erasure evidence must not reproduce erased content.
+
+Editable design sources, role-based journeys, responsive variants, interaction/exception states, SVG/PDF/high-resolution PNG exports and design-owner review remain outstanding.
