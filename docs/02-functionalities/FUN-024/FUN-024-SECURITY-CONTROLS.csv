@@ -1,0 +1,21 @@
+security_control_id,domain,requirement,verification_evidence,owner,status,priority
+SEC-001,Ingress,Authenticate producer and bind trusted tenant/application context,Authentication and scope spoof negative tests,Identity/platform,PENDING,P0
+SEC-002,Authorization,Enforce operation-specific host policy at every boundary,Positive and negative operation authorization tests,Security/identity,PENDING,P0
+SEC-003,Isolation,Enforce tenant/application isolation in API stores workers provider mapping UI and exports,Cross-boundary isolation test suite,Platform/security,PENDING,P0
+SEC-004,Proposal integrity,Bind exact action schema target scope requester and payload digest,Mutation and canonicalization tests,Domain/platform,PENDING,P0
+SEC-005,Approval integrity,Prevent forged replayed expired revoked or stale-policy approvals,Approval lifecycle and race tests,Security/business,PENDING,P0
+SEC-006,Separation of duties,Resolve maker-checker quorum delegation and conflict policy,Approved policy ADR and role tests,Business/security,PENDING,P0
+SEC-007,Worker identity,Prevent human impersonation and stale claim writes,Worker identity and fencing fault tests,Platform/security,PENDING,P0
+SEC-008,Idempotency,Preserve same key and digest across retry/reconciliation,Provider sandbox duplicate/conflict tests,Integration,PENDING,P0
+SEC-009,Ambiguous outcomes,Require reconciliation before retry after possible dispatch,Timeout/crash recovery evidence,Integration/domain,PENDING,P0
+SEC-010,Provider credentials,Use least-privilege secret custody and rotation,Credential scope and rotation evidence,Security/integration,PENDING,P0
+SEC-011,Network egress,Restrict endpoints TLS redirects DNS and egress,SSRF redirect DNS and TLS negative tests,Security/platform,PENDING,P0
+SEC-012,Callbacks,Verify signature freshness replay and operation correlation,Callback authenticity/replay/order tests,Security/integration,P0
+SEC-013,Data minimization,Classify fields and exclude secrets/unnecessary personal data,Field inventory redaction and secret-scan results,Privacy/security,PENDING,P1
+SEC-014,Retention,Approve record-specific retention legal hold and deletion rules,Approved retention schedule and lifecycle tests,Compliance/privacy,PENDING,P1
+SEC-015,Audit integrity,Detect tampering gaps and unauthorized evidence mutation,Integrity/gap injection and verification report,Audit/platform,PENDING,P0
+SEC-016,Audit access,Separate audit write read configuration export and verification roles,Access review and permission tests,Audit/security,PENDING,P1
+SEC-017,Evidence export,Require purpose-bound scoped export with manifest and recipient tracking,Export authorization and leakage tests,Compliance,PENDING,P1
+SEC-018,Availability,Bound retries payload sizes quotas and tenant resource use,Abuse/load/noisy-neighbor tests,Platform,PENDING,P1
+SEC-019,Provider drift,Version and recertify capability/schema/mapping changes,Adapter drift and certification evidence,Integration architecture,PENDING,P1
+SEC-020,Security assurance,Review threat model and close/accept findings,Owner-signed threat review and risk register,Security,PENDING,P0
