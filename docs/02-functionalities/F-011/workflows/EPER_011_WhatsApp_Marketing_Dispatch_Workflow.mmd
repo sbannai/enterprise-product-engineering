@@ -1,0 +1,35 @@
+flowchart TD
+  A([Campaign requested]) --> B[Create versioned draft with purpose, tenant, application and channel]
+  B --> C[Resolve authorized audience and snapshot]
+  C --> D[Apply consent, preference and suppression filters]
+  D --> E[Validate template, locale and provider constraints]
+  E --> F{Content and audience valid?}
+  F -- No --> G[Return validation findings]
+  G --> B
+  F -- Yes --> H{Maker-checker approval required?}
+  H -- Yes --> I[Submit for independent review]
+  I --> J{Approved by authorized approver?}
+  J -- No --> K[Reject or request changes]
+  K --> B
+  J -- Yes --> L[Schedule durable dispatch intent]
+  H -- No --> L
+  L --> M[At dispatch time recheck authority, consent, opt-out, approval and provider readiness]
+  M --> N{All policy checks pass?}
+  N -- No --> O[Suppress or cancel; audit reason]
+  O --> Z([End])
+  N -- Yes --> P[Write idempotent outbox job]
+  P --> Q[Worker claims job and dispatches via approved adapter]
+  Q --> R{Definitive provider response?}
+  R -- No / unknown --> S[Mark uncertain and reconcile; do not blind retry]
+  S --> T{Safe retry proven?}
+  T -- No --> U[Escalate to controlled reconciliation]
+  T -- Yes --> V[Retry within bounded policy]
+  V --> Q
+  R -- Yes --> W[Persist provider result]
+  W --> X[Verify callback signature, replay window and event schema]
+  X --> Y{Callback valid and new?}
+  Y -- No --> AA[Reject or deduplicate and audit]
+  Y -- Yes --> AB[Update delivery state and process opt-out]
+  AA --> Z
+  AB --> AC[Publish tenant-scoped delivery analytics and audit]
+  AC --> Z([End])
