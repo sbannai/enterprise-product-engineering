@@ -250,3 +250,29 @@ Content review completed for **FUN-001 through FUN-015** in addition to all F-se
 ### Phase 2 status
 
 Content review completed for **FUN-001 through FUN-017**. FUN-018 through FUN-023 remain for the final content pass.
+
+
+## 14. Phase 2 content-review sample — FUN-018 to FUN-023
+
+| ID | Content findings | Audit disposition |
+|---|---|---|
+| FUN-018 | Specification separates durable PostgreSQL scheduling/worker execution from CRM/Sales/Marketing draft agents; approval does not authorize external dispatch or CRM writes. Source review includes store, worker, wake listener and governance boundaries, but exact main SHA was not captured; migration ledger, exact-head tests, concurrency, provider/agent runtime, responsive/browser validation and exports remain open. | **Capture exact main SHA before any new test/evidence run.** Preserve 40% historical estimate; no live dispatch or agent autonomy claimed. |
+| FUN-019 | Specification maps 228 bindings across 38 chapters to six families and a deterministic router. It records memory as default, JSON local/single-process, PostgreSQL opt-in with explicit pool, five family stores, and XX03 BusinessValidation remaining in-process rather than a persisted domain store. Historical smoke pass is not freshly rerun. | **Traceability and architecture are strong; persistence mode distinctions are material.** Preserve 60% historical automated-smoke baseline; do not imply all six families persist to PostgreSQL or that fresh tests passed. |
+| FUN-020 | Specification includes a source-extracted 228-row catalogue, 38 chapters and six patterns, but explicitly states that registry strings do not prove approved BRD/SRS source artifacts or resolve all 684 data/API/event contract references. Native design source, PDF/PNG, exact-head invariant/parity and capability tests, requirements-owner approval and business acceptance remain pending. | **Registry integrity and downstream contract/approval evidence are separate.** Preserve 50% historical traceability/pilot baseline. |
+| FUN-021 | Package preserves 0% blocked/not-authorized and correctly refuses to invent B01 cases, E1–E13 names, owners or locators. However, its current asset register still calls the official B01/E1–E13 definitions unavailable/placeholders. FUN-022 source review records the authoritative mainline checklist `eper/uat/B01_E1_E13_GATE_VERIFICATION_CHECKLIST.csv` with exact gate IDs/titles/criteria and the B01 48-case scope. | **Content reconciliation required:** update FUN-021's gate register against the authoritative checklist and link the official case source; do not leave a stale “definitions unavailable” statement. This does not pass any gate or authorize UAT. |
+| FUN-022 | Specification distinguishes API hosting foundation from release readiness and preserves UAT disabled by default, exact build-SHA health checks, Render Free ephemeral storage/in-memory limitations, explicit migrations, rollback and business authorization. Asset register records historical RC4 artifact integrity evidence but platform selection, durable persistence, target DB/migrations, platform-specific deployment/rollback, rehearsal and release authorization remain blocked. | **Release blocked; no numeric baseline invented.** Artifact integrity and historical smoke are not production readiness. Preserve no-chargeable-cloud/no-second-deployment constraints and UAT HOLD. |
+| FUN-023 | Specification identifies eight canonical screens and a ninth Feedback & Ticketing route in mainline; the existing source-level test asserts the eight canonical labels only. The shared handler synchronizes active screen, navigation item, title and breadcrumb. Browser/device, accessibility and export/design review remain pending. | **Scope reconciliation required:** owner must disposition the ninth route; do not silently change the eight-screen historical scope. Preserve 20% prototype baseline. |
+
+### Phase 2 status
+
+Content review completed for **all 46 canonical IDs (46/46)**. This is a review of documentation content and its stated source/evidence boundaries. It is not a fresh implementation audit, test run, database verification, rendered-asset review, accessibility sign-off or business acceptance.
+
+## 15. Consolidated content-level follow-up actions
+
+1. **FUN-021 source reconciliation:** update its E1–E13 register to the exact authoritative checklist in main and link the official B01 48-case catalogue; keep all gate outcomes unverified until evidence is inspected.
+2. **FUN-018 exact source identity:** record the exact main SHA used for source review before any targeted tests.
+3. **F-015 inventory authority:** confirm canonical priority/title and KPI catalogue owner against the controlled functionality inventory.
+4. **F-023 change control:** obtain formal additive-requirement disposition against the approved 228/38 baseline; do not silently add requirement IDs.
+5. **F-001 family naming:** reconcile working family labels to the controlled capability registry.
+6. **FUN-023 route scope:** owner decision on Feedback & Ticketing ninth route.
+7. **All packages:** reconcile role matrices to approved RBAC; trace requirements without invented IDs; inspect screen/state completeness, editable source/export availability and actual rendered appearance.
