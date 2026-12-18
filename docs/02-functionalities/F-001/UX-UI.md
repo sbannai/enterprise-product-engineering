@@ -218,3 +218,15 @@ Responsive design: desktop uses a role list and permission detail panel; tablet 
 - Show correlation, causation, request, operation and event references in a unified trace view.
 - Include conflict, unauthorized, tenant mismatch, rate-limited, dependency unavailable, timeout, retrying, dead-lettered and reconciliation-required states.
 - Support responsive desktop/tablet/mobile variants for API catalogue, operation detail, event detail, integration configuration and audit trace; include empty/loading/error/permission-denied states.
+
+
+## NFR-driven UX and accessibility requirements — 18-Dec-2026
+
+- Proposed WCAG 2.2 AA as the target, pending product/design authority approval and independent assessment.
+- Include keyboard-only operation, visible focus, semantic structure, accessible names, error associations, screen-reader announcements and non-color status cues.
+- Include zoom/reflow, responsive desktop/tablet/mobile, touch-target and reduced-motion requirements.
+- Ensure charts, diagrams, status dashboards and data tables have accessible text equivalents.
+- Design explicit loading, empty, stale, error, retrying, offline/dependency-unavailable and permission-denied states.
+- Include timeout/session-expiry warnings and accessible recovery paths for interrupted work.
+- Track accessibility defects separately from visual design completeness; automated scans alone cannot establish conformance.
+- No accessibility audit or responsive usability test was performed in this documentation increment.
