@@ -82,3 +82,8 @@ Process/task screens must distinguish command submission, durable acceptance, qu
 ## Authorization and approval UX additions
 
 Every protected action must show the acting identity (and delegated-by identity where applicable), applicable scope, proposal version/digest, approval stage/quorum progress and safe policy outcome. Approval screens surface material changes and stale-digest warnings. Conflicted, revoked, expired or out-of-scope actions are disabled with safe reason codes; UI state is advisory and server rechecks on submit. Delegation creation/revocation shows scope, expiry, non-subdelegation rule and audit reference. Compensation is visibly separate from retry/rollback and requires its own approval state.
+
+
+## SLA, calendar and timer UX additions
+
+Display due instant with timezone, clock type (elapsed/business), remaining duration, pinned policy/calendar versions and calculation trace for authorized users. Distinguish paused, warning, breached, met, waived and cancelled states. Show pause reason/initiator/expiry, escalation stage and delivery outcome, and scheduler lag separately from business lateness. Approved policy migration must show old/new due instants and approval evidence. UI actions never pause, waive or reschedule an SLA without server-side authorization and durable confirmation.
