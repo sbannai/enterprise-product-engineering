@@ -377,3 +377,11 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Added WF-141–WF-166 (26 proposed SLA/calendar/timer controls). Catalogue now contains 166 rows (WF-001–WF-166); all remain PROPOSED and unexecuted.
 - Business/platform owner decisions remain open for target values, calendar ownership and holiday sources, timezone/DST rules, pause eligibility/caps, warning/grace thresholds, escalation recipients/channels, breach waiver authority, active-instance migration and timer operational SLOs.
 - Documentation only. No calendars, SLA policies, timers, scheduler services, workers, notifications, APIs, DB, migrations, tests, CI, deployments or cloud resources were changed or executed. Business UAT remains HOLD — NOT AUTHORIZED.
+
+
+## Exception/recovery policy update — 18-Dec-2026
+
+- Added `WORKFLOW-ORCHESTRATION-EXCEPTION-RECOVERY-RECONCILIATION-AND-COMPENSATION.md` covering classification, lifecycle, bounded retries, idempotency, unknown external outcomes, reconciliation, dead-letter/quarantine, authorized replay, compensation, operator intervention, worker fencing and evidence.
+- Added WF-167–WF-194 (28 proposed exception/recovery controls). Catalogue now contains 194 rows (WF-001–WF-194); all remain PROPOSED and unexecuted.
+- Owner decisions remain open for retry budgets, provider idempotency/lookup guarantees, unknown-outcome escalation, dead-letter retention/replay authority, quarantine roles, compensation thresholds/order, operator dual-control, evidence retention and recovery SLOs.
+- Documentation only. No exception services, retry policies, queues, dead-letter stores, reconciliation workers, compensation handlers, operator commands, APIs, DB, migrations, tests, CI, deployments or cloud resources were changed or executed. Business UAT remains HOLD — NOT AUTHORIZED.
