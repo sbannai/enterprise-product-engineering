@@ -263,3 +263,10 @@ Acceptance requires service-specific readiness semantics, safe low-cardinality t
 The configuration governance package is maintained in `CONFIGURATION-FEATURE-FLAG-CHANGE-GOVERNANCE.md`, `CONFIGURATION-FEATURE-FLAG-CHANGE-CONTROLS.csv` (28 controls) and editable `diagrams/configuration-change-governance-flow.mmd`.
 
 Source review confirms tenant-scoped durable admin configuration with expected-version checks and transactional audit events; component-level default-off flags and strict parsing; worker activation gates; production rejection of synthetic provider adapters; and documented protected UAT/release boundaries. These do not yet establish a universal configuration catalogue, central flag lifecycle, secret-manager integration/rotation, environment promotion standard, drift detector or tested rollback process. Platform selection remains unresolved and deployment/Business UAT are not authorized.
+
+
+## 16. Identity, authentication, authorization and tenant isolation
+
+The identity assurance package is maintained in `IDENTITY-AUTHENTICATION-AUTHORIZATION-TENANT-ISOLATION.md`, `IDENTITY-AUTHORIZATION-TENANT-ISOLATION-CONTROLS.csv` (32 controls) and editable `diagrams/identity-authentication-authorization-flow.mmd`.
+
+Source review confirms provider-neutral OIDC Authorization Code + PKCE, browser-bound state/nonce, signature and claims validation, durable hashed opaque sessions, CSRF controls, explicit subject binding, independent tenant-application and actor-application checks, scoped workflow roles, RLS/FORCE RLS and separate platform-admin credentials. Production IdP setup, route-wide enforcement, effective DB grants/RLS, lifecycle operations, recertification and exact-head end-to-end evidence remain open. No production identity certification is claimed.
