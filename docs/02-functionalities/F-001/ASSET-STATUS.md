@@ -152,3 +152,13 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Recorded candidate p95/p99 and RPO/RTO as unapproved targets, not measured service guarantees.
 - Added explicit accessibility, security, scalability, availability, maintainability, observability and compatibility acceptance requirements.
 - No benchmark, load/soak, failover, restore, accessibility assessment or deployment was performed.
+
+
+## Architecture decision governance update — 18-Dec-2026
+
+- Added `ARCHITECTURE-DECISIONS-TECHNICAL-GOVERNANCE-REGISTER.md` with 25 indexed decision records and constraints.
+- Added editable `diagrams/architecture-decision-governance-flow.mmd`.
+- Distinguished accepted owner decisions, accepted technical directions, proposed targets, pending decisions and explicit holds.
+- Captured unresolved deployment platform, availability SLO, RPO/RTO, accessibility target, event schema governance, tenant/application boundary, taxonomy mapping and DB role transition.
+- Register is an index; authoritative source ADRs remain unchanged.
+- No technical decision, approval, deployment, migration, test or UAT status was changed.
