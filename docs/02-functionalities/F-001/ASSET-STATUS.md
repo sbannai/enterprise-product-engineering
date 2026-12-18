@@ -446,3 +446,15 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Owner decisions remain open for supported protocols/authentication, connector owners/reviewers, egress policy, provider idempotency/reconciliation guarantees, callback signature/replay policy, retry/rate/timeout budgets, circuit-breaker thresholds, data-flow approvals, sandbox isolation and manual resolution authority.
 - UX/UI specification updated for connector catalogue, approved workflow actions, webhook registry, operation timeline, unknown-outcome reconciliation and scoped integration reporting. Native editable design source, rendered responsive integration screens, visual/accessibility review and owner sign-off remain pending.
 - Documentation only. No provider integration, endpoint, credential, webhook, network rule, queue, worker, schema, API, runtime code, test, CI, deployment or cloud resource was configured, changed or executed. Business UAT remains HOLD — NOT AUTHORIZED.
+
+
+
+
+## Security threat model and assurance update — 18-Dec-2026
+
+- Added `WORKFLOW-ORCHESTRATION-SECURITY-THREAT-MODEL-ABUSE-CASES-AND-ASSURANCE.md` and editable `workflows/workflow-security-threat-model-and-assurance.mmd`.
+- Threat coverage spans identity/session, authorization, tenant/application isolation, expression/definition abuse, runtime concurrency, approvals/separation of duties, integrations/webhooks/SSRF, data/files, audit/evidence, administration/support/break-glass, supply chain, incident response and restore.
+- Added 40 proposed SEC scenarios and WF-397–WF-436 (40 proposed controls). Catalogue now contains 436 data rows (WF-001–WF-436); all remain PROPOSED and unexecuted.
+- Security-owner/architecture-owner decisions remain open for risk method and severity thresholds, trust-boundary inventory, token/session profiles, authorization enforcement, isolation proof, file policy, secret/key custody, egress controls, telemetry, incident ownership, vulnerability SLAs, assurance toolchain and evidence retention.
+- UX/UI specification updated for identity/scope visibility, approval integrity, safe denials, security event timelines, high-risk states and break-glass review. Native editable design source, rendered responsive security screens, visual/accessibility review and owner sign-off remain pending.
+- Documentation only. No security control was implemented or tested; no penetration test, vulnerability clearance, certification or residual-risk acceptance is claimed. No runtime code, schema, database, credential, network rule, test, CI execution, deployment or cloud resource was changed. Business UAT remains HOLD — NOT AUTHORIZED.
