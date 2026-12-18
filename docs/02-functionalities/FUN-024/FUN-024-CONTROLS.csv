@@ -154,3 +154,28 @@ FA-152,Replay preserves identity,Authorized replay is requested,Preserve event e
 FA-153,Pause versus in-flight request,Operator pauses dispatch while request is in flight,Pause blocks new claims but does not misrepresent or cancel in-flight send,Pause semantics fault test,P1,PROPOSED
 FA-154,Cancel cutoff,Operator requests cancellation after possible dispatch,Require reconciliation; cancellation allowed only when pre-dispatch is established,Cancel boundary test,P1,PROPOSED
 FA-155,Compensation linkage,Compensating action is proposed or completed,Keep original outcome immutable and link distinct approval/execution/audit chain,Compensation trace test,P1,PROPOSED
+FA-156,Ingress producer forgery,Unauthenticated or forged business event is submitted,Reject before workflow/action creation and audit safe metadata,Ingress authentication negative test,P0,PROPOSED
+FA-157,Tenant scope spoofing,Caller supplies another tenant/application identifier,Trusted authenticated scope prevails and mismatch is denied,Cross-scope spoof test,P0,PROPOSED
+FA-158,Worker confused deputy,Worker attempts action outside its explicit service authority,Execution denied and actor type preserved,Worker authorization test,P0,PROPOSED
+FA-159,Approval forgery or replay,Approval reference or decision is forged/replayed,Reject and preserve approval/proposal binding,Approval tamper/replay test,P0,PROPOSED
+FA-160,Maker-checker collusion,One actor attempts to satisfy multiple independent approval roles,Apply owner-approved independence and quorum rules,Separation-of-duties test,P0,PROPOSED
+FA-161,Provider account mapping,Provider account belongs to another tenant/application,Reject before network request,Provider account isolation test,P0,PROPOSED
+FA-162,Credential scope,Credential audience/scope is too broad or incorrect,Fail closed and use approved secret custody,Credential scope test,P0,PROPOSED
+FA-163,Endpoint SSRF or redirect,Provider endpoint resolves/redirects to prohibited destination,Block request and prevent credential forwarding,SSRF DNS redirect and egress tests,P0,PROPOSED
+FA-164,Callback forgery,Callback signature is invalid or missing,Reject before any workflow state mutation,Callback signature negative test,P0,PROPOSED
+FA-165,Callback replay/order,Callback is replayed or arrives out of order,Deduplicate and reject state regression,Callback replay/order test,P0,PROPOSED
+FA-166,Audit tampering,Audit event or digest is modified/deleted,Integrity verifier detects and raises security event,Tamper/gap injection test,P0,PROPOSED
+FA-167,Audit writer privilege,Application operator attempts direct audit mutation,Access denied and attempt audited,Audit writer separation test,P0,PROPOSED
+FA-168,Sensitive log leakage,Secret or restricted payload appears in logs/telemetry,Redact/prevent persistence and trigger incident process,Secret scan and log review,P0,PROPOSED
+FA-169,Privacy overcollection,Action/event stores fields beyond declared purpose,Reject or omit unapproved fields and minimize,Field inventory and minimization test,P1,PROPOSED
+FA-170,Retention expiry,Record reaches approved retention expiry without legal hold,Apply approved disposition and retain required audit linkage,Retention lifecycle test,P1,PROPOSED
+FA-171,Legal hold conflict,Deletion request targets evidence under valid legal hold,Preserve under approved authority and record decision,Legal hold negative test,P1,PROPOSED
+FA-172,Evidence export authorization,Actor requests export outside purpose/scope,Reject and audit export request,Export scope/permission test,P1,PROPOSED
+FA-173,Evidence export leakage,Export includes secret or unnecessary personal data,Redact/minimize and verify manifest,Export DLP and manifest test,P1,PROPOSED
+FA-174,Clock/timestamp integrity,Source clocks are skewed or timestamps manipulated,Preserve source context and apply approved trusted-time policy,Clock skew test,P1,PROPOSED
+FA-175,Audit outage,Audit evidence store unavailable during sensitive operation,Fail closed and create safe recoverable gap evidence,Audit outage/recovery test,P0,PROPOSED
+FA-176,Queue resource exhaustion,One tenant floods action/outbox workloads,Apply bounded payload/quota/fairness controls,Noisy-neighbor load test,P1,PROPOSED
+FA-177,Capability drift,Provider mapping or schema changes without approval,Block capability until versioned review and recertification,Drift detection test,P0,PROPOSED
+FA-178,Compensation abuse,Operator requests reversal without new proposal/approval,Reject; compensation must be independently governed,Compensation authorization test,P0,PROPOSED
+FA-179,Security evidence completeness,Security readiness review is requested,Require threat review exact-head scans tests owner approvals and residual risk register,Security gate checklist,P0,PROPOSED
+FA-180,Data classification enforcement,Restricted field enters general proposal/event/audit/log,Reject or protect via approved reference and record violation,Classification enforcement test,P1,PROPOSED
