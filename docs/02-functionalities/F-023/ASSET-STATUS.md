@@ -59,3 +59,10 @@ The gap at 059 is not interpreted as an error; migration numbering must be recon
 ## Change boundary
 
 No application code, database, migration ledger, role/credential, hardware, gateway, vendor adapter, provider, deployment, cloud resource or UAT state was changed by this documentation package. Business UAT remains HOLD — NOT AUTHORIZED.
+
+
+## Responsive design source update — 18-Dec-2026
+
+Added editable SVG wireframes for desktop, tablet and mobile under `wireframes/`, supplementing the original conceptual wireframe. They are not production components or high-fidelity approved screens. Rendered visual inspection, native design project, PNG/PDF exports, browser/accessibility validation and design-owner approval remain outstanding.
+
+The responsive variants preserve Customer → Application → Peripheral Management, explicit activation, trusted gateway identity and verified assignment principals. Real hardware/vendor adapters, gateway/certificate lifecycle, assignment registry and replay-safe event ingestion remain open; additive requirement status remains subject to formal change control.
