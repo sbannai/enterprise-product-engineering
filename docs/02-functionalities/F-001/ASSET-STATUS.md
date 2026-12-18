@@ -99,3 +99,11 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Test source presence is recorded separately from execution, pass/fail/skip, independent review and acceptance.
 - Live PostgreSQL and two-worker integration suites are environment-gated; skipped tests are not passes.
 - No tests were executed in this documentation update. Runtime evidence, responsive UI/UX review, operational monitoring validation and business acceptance remain open.
+
+
+## Operational monitoring and administration update — 18-Dec-2026
+
+- Added `OPERATIONAL-MONITORING-OBSERVABILITY-ADMIN-DESIGN.md` and editable `diagrams/operations-observability-flow.mmd`.
+- Source-mapped `/health`, `/readyz/payments`, structured workflow outbox worker logs/counters, local-only PostgreSQL capacity observer, audit chain verification and tenant/application-scoped dead-letter administration.
+- Clearly separated existing probes/logging/utility from proposed central metrics, tracing, dashboards, alert routing, SLOs and runbooks.
+- No monitoring agent, exporter, dashboard, alert, worker, observer, database or deployment was started or changed.
