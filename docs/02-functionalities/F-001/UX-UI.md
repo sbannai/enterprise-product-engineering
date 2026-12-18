@@ -62,3 +62,19 @@ The failure catalogue and proposed acceptance scenarios are maintained in `FAILU
 For each state, show a stable error category, correlation/request reference where safe, last confirmed stage, and a clear next action. Do not expose stack traces, credentials, raw policy rules, SQL errors or unredacted payloads. Retry buttons must be hidden/disabled unless the server contract confirms the operation is safe to retry; UI controls never replace server-side authorization.
 
 Responsive behavior: on mobile, render the stage history as a vertical timeline; keep the state label and next safe action visible without horizontal scrolling. On tablet and desktop, show the stage timeline beside the redacted request summary. Screen-reader announcements must distinguish denied, pending, unknown and completed states.
+
+
+## RBAC and permission-management interaction design — 18-Dec-2026
+
+The approved target UX must keep authentication, tenant/application assignment, application role grants, operation authorization, module entitlement and resource-level scope visibly distinct. See `RBAC-PERMISSION-MATRIX.md`.
+
+- Keep the active tenant/application scope visible on routing, role and trace screens.
+- Show effective operation access as permitted, denied, entitlement missing, assignment missing, configuration unavailable or unknown.
+- Role management presents scope, role status, version, explicit permission groups, delegable flag and assignment history.
+- Permission changes require a before/after review and confirmation; stale versions show a conflict instead of overwriting.
+- Support and auditor screens are read-only by default, with different field-redaction and export permissions.
+- Hiding a button is not authorization: all actions must be enforced server-side.
+- A role grant does not imply the independent `capability.execute` module entitlement.
+- Do not display a global Platform Admin role or cross-tenant controls until the platform identity and governance boundary are approved.
+
+Responsive design: desktop uses a role list and permission detail panel; tablet stacks role and permission sections; mobile uses single-column role cards with collapsible permission groups. Keep scope, status and save/conflict feedback accessible at every breakpoint.
