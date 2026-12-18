@@ -37,3 +37,10 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Added editable Mermaid source `workflows/failure-recovery.mmd`.
 - Extended `UX-UI.md` with denied, rejected, retryable, outcome-unknown, pending-delivery, recovery-required and terminal-failure interaction states.
 - These are design artifacts, not proof of implementation or test execution. Engineering/security/design review and exact-head local test evidence remain outstanding.
+
+
+## RBAC / permission matrix package update — 18-Dec-2026
+
+- Added `RBAC-PERMISSION-MATRIX.md`: distinct authorization layers, mainline permission vocabulary, proposed persona matrix, operation-level permission mapping, role lifecycle, UI behavior, 18 negative acceptance scenarios and open evidence gates.
+- Extended `UX-UI.md` with role management, effective access, tenant/application scope, redaction and responsive interaction requirements.
+- Design matrix is proposed, not an assertion of seeded role names or complete route enforcement. Engineering/security/product-owner review and exact-head negative test evidence remain outstanding.
