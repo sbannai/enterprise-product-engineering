@@ -1,0 +1,36 @@
+id,control_area,precondition,expected_outcome,evidence_required,priority,status
+FA-001,Workflow binding,Action intent emitted by workflow,Correct instance transition and definition version/digest referenced,Workflow/action trace,P1,PROPOSED
+FA-002,Proposal validation,Proposal malformed or missing fields,Invalid envelope rejected with stable diagnostic,Proposal validation,P1,PROPOSED
+FA-003,Canonical hash,Equivalent canonical payload submitted,Stable digest for equivalent canonical values,Hash test,P1,PROPOSED
+FA-004,Payload mutation,Payload target or scope changes after proposal,Digest mismatch invalidates prior approval,Mutation negative test,P1,PROPOSED
+FA-005,Scope isolation,Proposal references another tenant/application,Denied without cross-scope disclosure,Scope denial evidence,P1,PROPOSED
+FA-006,Requester attribution,Human/service/system requester types used,Actor type and identity preserved accurately,Attribution evidence,P1,PROPOSED
+FA-007,Approval separation,Requester attempts own approval,Host maker-checker policy denies where required,Policy decision,P1,PROPOSED
+FA-008,Policy unavailable,Host authorization callback unavailable,Action fails closed,Authorization failure,P1,PROPOSED
+FA-009,Policy version,Approval policy version differs at execution,Execution blocked,Policy mismatch,P1,PROPOSED
+FA-010,Approval expiry,Approval expires before execution claim,Execution blocked,Expiry negative test,P1,PROPOSED
+FA-011,Approval revocation,Approval revoked before execution,Execution blocked,Revocation negative test,P1,PROPOSED
+FA-012,Approval hash binding,Approval references different proposal hash,Execution blocked,Hash binding evidence,P1,PROPOSED
+FA-013,Independent controls,Consent or domain control denies action,No execution claim/dispatch,Control denial evidence,P1,PROPOSED
+FA-014,Audit dependency,Mandatory audit persistence unavailable,Sensitive decision/dispatch fails closed,Audit failure evidence,P1,PROPOSED
+FA-015,Dispatch disabled,Host composition does not enable dispatch,Execution service rejects dispatch,Disabled-by-default test,P1,PROPOSED
+FA-016,Worker identity,Human audit identity supplied for worker,Worker construction/claim rejected,Worker identity evidence,P1,PROPOSED
+FA-017,Execution claim,Two workers race for same proposal,Only one valid claim owns execution,Claim concurrency evidence,P1,PROPOSED
+FA-018,Outbox duplicate,Same event delivered more than once,Consumer deduplicates without repeating side effect,Duplicate delivery evidence,P1,PROPOSED
+FA-019,Outbox fencing,Old worker acknowledges after lease takeover,Stale claim generation rejected,Fencing evidence,P1,PROPOSED
+FA-020,Retry budget,Delivery repeatedly fails,Bounded attempts lead to dead-letter,Retry/dead-letter evidence,P1,PROPOSED
+FA-021,Dead-letter replay,Operator requests replay without authorization,Replay denied and audited,Replay authorization,P1,PROPOSED
+FA-022,Replay identity,Authorized replay requested,Original event identity and digest preserved,Replay integrity,P1,PROPOSED
+FA-023,Idempotency,Adapter times out after possible side effect,Same key retained; no blind new dispatch,Ambiguous outcome evidence,P1,PROPOSED
+FA-024,Provider reconciliation,External outcome unknown,Reconciliation precedes retry,Provider reconciliation,P1,PROPOSED
+FA-025,Duplicate callback,Provider callback repeated,Dedupe prevents duplicate transition,Callback dedupe,P1,PROPOSED
+FA-026,Conflicting callback,Callback conflicts with stored outcome,Quarantined for authorized review,Conflict evidence,P1,PROPOSED
+FA-027,Unsupported routing,Legacy priority cannot map to capability graph,Adapter rejects rather than reinterprets,Compatibility diagnostic,P1,PROPOSED
+FA-028,Version pinning,Definition changes while instance runs,Instance remains bound to original version/digest,Version pin evidence,P1,PROPOSED
+FA-029,Correlation,Action passes through workflow, approval and execution,One trace links all lifecycle records,Traceability report,P1,PROPOSED
+FA-030,Tenant/application UI,User opens queue/detail/export,Only authorized scope visible,UI scope review,P1,PROPOSED
+FA-031,Approved-not-dispatched UX,Approved action not yet claimed,UI shows approved-not-dispatched, not completed,UX state review,P1,PROPOSED
+FA-032,Outcome-unknown UX,Adapter outcome ambiguous,UI blocks ordinary retry and directs reconciliation,UX exception review,P1,PROPOSED
+FA-033,Audit timeline,Auditor opens action history,Workflow, decision, execution and audit links visible,Audit timeline review,P2,PROPOSED
+FA-034,Adapter disabled,Integration not enabled,Dispatch blocked with actionable status,Adapter enablement test,P1,PROPOSED
+FA-035,End-to-end lifecycle,Action completes through business adapter,Correlated trace proves trigger to reconciled outcome,E2E evidence,P1,PROPOSED
