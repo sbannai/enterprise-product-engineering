@@ -262,3 +262,12 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Confirmed at-least-once delivery, bounded retries, lease recovery, stale-worker fencing, double authorization checks and audited replay at source level. Worker remains disabled pending approved dispatcher, dedicated restricted LOGIN, secret resolver and external supervision. No exactly-once guarantee is claimed.
 - Enterprise event catalogue/schema registry, strict aggregate ordering, provider webhook intake, production consumer idempotency and connected observability remain open.
 - No worker start, dispatcher, DB role, credential, migration, test, replay, event delivery, CI, deployment or cloud resource was performed. Business UAT remains unauthorized.
+
+
+## Security threat model and secure SDLC evidence update — 18-Dec-2026
+
+- Added `SECURITY-THREAT-MODEL-SECURE-SDLC.md`, `SECURITY-THREAT-CONTROLS.csv` (30 controls) and editable `diagrams/security-threat-boundaries-and-sdlc-gates.mmd`.
+- Reviewed CI, integrated validation, release-candidate and local developer workflows; customer browser security primitives/tests; tenant-isolation and policy-injection tests; worker restricted-role verifier; AWS security review; hosted UAT security proposal.
+- Source-level controls include secure host cookies, session-bound CSRF, exact origin checks, tenant-scoped authorization/RLS patterns, worker role verification, selected negative tests, ephemeral PostgreSQL CI and release-candidate checksum/build identity.
+- Gaps: complete route authorization map, live RLS/privilege certification, platform-wide rate limiting, secret scanning/rotation evidence, explicit SAST/dependency/IaC/container scan evidence, SBOM/signed provenance, webhook signature/inbox, SSRF controls, penetration test and incident exercise. Repository review did not identify checked-in CodeQL/Dependabot config; org-level settings were not inspected.
+- Documentation-only. No code/settings/credentials changed; no tests, scans, CI, DB, cloud, deployment or UAT executed. Business UAT remains unauthorized.
