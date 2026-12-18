@@ -44,3 +44,11 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Added `RBAC-PERMISSION-MATRIX.md`: distinct authorization layers, mainline permission vocabulary, proposed persona matrix, operation-level permission mapping, role lifecycle, UI behavior, 18 negative acceptance scenarios and open evidence gates.
 - Extended `UX-UI.md` with role management, effective access, tenant/application scope, redaction and responsive interaction requirements.
 - Design matrix is proposed, not an assertion of seeded role names or complete route enforcement. Engineering/security/product-owner review and exact-head negative test evidence remain outstanding.
+
+
+## API contract catalogue update — 18-Dec-2026
+
+- Added `API-CONTRACT-ERROR-CATALOGUE.md` with source-mapped registry list/detail and local/UAT execution routes, query/body constraints, auth/configuration gates, observed status/error values, legacy/versioned response behavior, request-ID propagation and API maturity gaps.
+- Reviewed source files: `eper/apps/api/server.ts`, `eper/apps/api/api-response.ts`, `eper/packages/requirements/registry.ts`, `eper/packages/capability-router.ts`.
+- Identified request/correlation ID mismatch: response helper resolves `X-Request-Id`, while the execution route creates a separate UUID for capability context. Remediation and exact-head verification remain open.
+- No endpoint invocation or tests were performed; no runtime availability or UAT status is claimed.
