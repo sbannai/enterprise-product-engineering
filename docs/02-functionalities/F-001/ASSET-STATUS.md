@@ -173,3 +173,13 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Added fields for HLD/LLD, UI journey/screens/responsive evidence, security, implementation, test run/commit, UAT, release, production/OPS and G9 freeze.
 - Exact design/UI/contract evidence remains open where not verified. Test source presence is not a test pass.
 - No tests, UAT, schema changes, deployment or cloud provisioning performed.
+
+
+## Physical data model update — 18-Dec-2026
+
+- Added source-derived PostgreSQL inventory of 29 tables across capability, workflow, identity, application-data, customer-asset, audit, payment and ticketing packages.
+- Added migration-to-table, primary-key, tenant/application scope, RLS/integrity and evidence-status columns in CSV.
+- Added detailed physical data model traceability design and editable Mermaid workflow.
+- Recorded capability XX03 as stateless at the reviewed capability persistence boundary; no validation table invented.
+- Identified scope differences: capability tenant-only; workflow/application-data tenant+application; identity service-context exception; audit/payment/ticketing isolation requires further migration/role review.
+- Source inspection only. No live database catalog inspection, migration execution, test, role change or data mutation performed.
