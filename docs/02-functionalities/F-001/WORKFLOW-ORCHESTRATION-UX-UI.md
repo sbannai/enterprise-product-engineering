@@ -87,3 +87,8 @@ Every protected action must show the acting identity (and delegated-by identity 
 ## SLA, calendar and timer UX additions
 
 Display due instant with timezone, clock type (elapsed/business), remaining duration, pinned policy/calendar versions and calculation trace for authorized users. Distinguish paused, warning, breached, met, waived and cancelled states. Show pause reason/initiator/expiry, escalation stage and delivery outcome, and scheduler lag separately from business lateness. Approved policy migration must show old/new due instants and approval evidence. UI actions never pause, waive or reschedule an SLA without server-side authorization and durable confirmation.
+
+
+## Exception and recovery UX additions
+
+The operator experience must separate confirmed failure, confirmed applied, confirmed not applied and still-unknown outcomes. Display classification, attempt history/budget, idempotency and external references, last reconciliation time/evidence, dead-letter/quarantine disposition and residual compensation exposure. Retry/replay controls appear only when policy eligibility, current state and action-time authorization pass. Compensation is a distinct proposal/approval/execution flow. Operator assertions require evidence and justification; UI must never present a suggested or queued recovery as completed.
