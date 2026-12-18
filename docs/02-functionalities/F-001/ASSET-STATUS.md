@@ -326,3 +326,12 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Canonical F-001 title updated in `specification.md`; prior capability-family/execution-routing content is retained as a related architecture dimension, not conflated with the business-process lifecycle scope.
 - Native Figma/equivalent source, PNG/PDF exports, rendered cross-device visual review, accessibility review and design-owner sign-off remain pending.
 - Product/architecture/security decisions, canonical requirement mapping, exact-head CI and local PostgreSQL integration evidence remain outstanding. No application code, database, migration, worker, deployment or cloud resource changed. Business UAT remains **HOLD — NOT AUTHORIZED**.
+
+
+## F-001 graph execution and version migration supplement — 18-Dec-2026
+
+- Added `WORKFLOW-ORCHESTRATION-GRAPH-EXECUTION-AND-VERSION-MIGRATION.md`.
+- Defines supported node classes and edge contracts; exclusive conditional routing and ambiguity handling; parallel split/join policies (ALL, ANY, N_OF_M); bounded loops; subprocess version pinning; deterministic data merge; cancellation/suspension/timer semantics; compatibility classes; and dry-run-first, approved active-instance migration.
+- Added 20 proposed GRAPH acceptance scenarios covering branch duplication/concurrency, joins, late results, loops, variable conflicts, subprocess version pinning, timer/cancellation races and migration safety.
+- Open design decisions remain: expression/null semantics, whether parallelism is in initial release, permitted join types, loop budget, merge strategy, subprocess recursion/depth, in-flight side-effect cancellation, timer behavior during suspension and migration approval roles.
+- No source code, schema, migration, runtime setting, worker, provider, deployment or cloud resource changed. Scenarios not executed. Design review and canonical requirement mapping remain pending; Business UAT remains HOLD — NOT AUTHORIZED.
