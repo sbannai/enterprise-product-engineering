@@ -88,3 +88,14 @@ Responsive design: desktop uses a role list and permission detail panel; tablet 
 - Display a safe request ID for support correlation; never expose bearer tokens, internal exception messages or sensitive payloads.
 - Do not show execution history, health, cancellation, retries or idempotency controls as available until their APIs/contracts are implemented and evidenced.
 - The current execution result is opaque at the HTTP route; detailed result rendering remains dependent on approved per-capability response schemas.
+
+
+## Data contracts and entity relationship UX — 18-Dec-2026
+
+- Data views must show trusted tenant/application scope and avoid implying application-level isolation where the underlying capability entity is tenant-only.
+- Requirement detail screens should link the canonical requirement ID to its data/API/event contract identifiers and mapped persistence owner.
+- Execution trace views must distinguish capability audit evidence, cross-cutting audit events, immutable outbox event facts and mutable delivery status.
+- Record and role edits must expose version/conflict states; workflow and approval histories are read-only evidence ledgers.
+- Report screens must show source requirement lineage and publication identity; do not invent report definitions or refresh status until corresponding contracts exist.
+- Use field-level redaction and scoped query results for all entity lists, detail screens, exports and relationship visualizations.
+- The ER diagram is an architecture aid; only solid FK relationships are enforced database references. Dashed links are logical references.
