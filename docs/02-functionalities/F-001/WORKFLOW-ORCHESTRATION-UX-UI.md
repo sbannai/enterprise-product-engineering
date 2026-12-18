@@ -168,3 +168,8 @@ Application context must be explicit and visible wherever users switch among aut
 - **High-risk states:** make unknown external outcomes, quarantined callbacks, stale worker ownership, audit integrity alarms and break-glass sessions visibly distinct; never offer unsafe generic retry/override controls.
 - **Administrative safety:** show immutable change previews, requester/approver/executor separation, bulk per-item outcomes, emergency case/expiry and post-use review.
 - **Accessibility and responsive design:** use non-color status indicators, keyboard operability, clear confirmation language and desktop/tablet/mobile layouts; do not reveal secrets in tooltips, exports or screen-reader labels.
+
+
+## Performance-aware UX states and feedback
+
+The F-001 UI must distinguish queued, accepted, executing, waiting on provider, throttled, delayed, retry scheduled, reconciling, quarantined and completed states. Show meaningful freshness/last-updated timestamps, queue or SLA delay only where the value is trustworthy, and explain safe retry guidance without inviting duplicate submissions. Under overload, communicate explicit defer/reject outcomes and retry-after guidance; never imply that a durable command was accepted unless persistence confirms it. Task inboxes and dashboards require bounded pagination, filters, accessible loading/empty/error states and scoped aggregate views. Performance indicators must not leak cross-tenant/application data or expose raw provider errors/secrets.
