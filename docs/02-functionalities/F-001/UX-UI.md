@@ -268,3 +268,13 @@ Responsive design: desktop uses a role list and permission detail panel; tablet 
 - Hide or disable actions when permissions are absent, but also enforce authorization server-side and database-side; record denied outcomes where required.
 - Do not expose database role names, secrets, raw provider payloads, session hashes or privileged connection details in end-user screens.
 - These are design constraints, not proof of route authorization or live database enforcement.
+
+
+## Migration and schema-change UX constraints — 18-Dec-2026
+
+- Administrative migration status views must distinguish source baseline, applied ledger, live schema drift and target environment.
+- Show migration family, version, checksum, applied timestamp, runner, lock state, operator and execution result as separate evidence fields.
+- Display duplicate or missing version identifiers and checksum mismatches as blocking exceptions, not warnings that can be silently dismissed.
+- Separate reversible, forward-only/compensating and irreversible changes; require named approvals and recovery evidence for destructive operations.
+- Never expose database connection strings, credentials or raw secret values in the interface.
+- These are UX requirements, not evidence that a migration dashboard or live drift detector currently exists.
