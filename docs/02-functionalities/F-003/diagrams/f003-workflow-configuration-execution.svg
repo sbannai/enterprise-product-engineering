@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1180" viewBox="0 0 1800 1180" role="img" aria-labelledby="title desc">
+<title id="title">EPER F-003 Workflow Configuration and Execution</title>
+<desc id="desc">Two separate lifecycles. Configure drafts, activities, versioned rules, validates and simulates, reviews and publishes immutable versions. Execute authorizes starts, checks scope, evaluates pinned rules, atomically persists state, transition, idempotency, audit and outbox, dispatches events and recovers through retry and dead-letter operations.</desc>
+<defs>
+ <linearGradient id="navy" x2="1" y2="0"><stop stop-color="#092c49"/><stop offset="1" stop-color="#15517b"/></linearGradient>
+ <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#e8f5fc"/><stop offset="1" stop-color="#d8edf8"/></linearGradient>
+ <linearGradient id="teal" x2="0" y2="1"><stop stop-color="#e8f8f4"/><stop offset="1" stop-color="#d9f1e9"/></linearGradient>
+ <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#16415e"/></marker>
+ <style>
+ .head{font:700 42px Arial,sans-serif;fill:white}.tag{font:600 23px Arial,sans-serif;fill:#0c3452}
+ .paneltitle{font:700 27px Arial,sans-serif;fill:white}.node{fill:#fff;stroke:#1b5277;stroke-width:2;rx:15}
+ .nt{font:700 19px Arial,sans-serif;fill:#0c2b44;text-anchor:middle}.st{font:16px Arial,sans-serif;fill:#173e59;text-anchor:middle}
+ .arrow{stroke:#16415e;stroke-width:3;fill:none;marker-end:url(#arr)}
+ .foot{font:600 20px Arial,sans-serif;fill:#103451}
+ </style>
+</defs>
+<rect width="1800" height="1180" fill="#f7fbfe"/>
+<rect width="1800" height="86" fill="url(#navy)"/>
+<text x="48" y="57" class="head">EPER  |  F-003 — Workflow Configuration &amp; Execution</text>
+<rect x="70" y="105" width="1660" height="58" rx="16" fill="#e3f2fa"/>
+<text x="900" y="142" class="tag" text-anchor="middle">Define, version, approve and publish workflows; execute securely with durable, audited and recoverable processing</text>
+
+<rect x="28" y="190" width="850" height="720" rx="24" fill="url(#blue)" stroke="#b8d8e9"/>
+<rect x="28" y="190" width="850" height="72" rx="22" fill="url(#navy)"/>
+<text x="453" y="237" class="paneltitle" text-anchor="middle">CONFIGURE — Workflow Design Lifecycle</text>
+<text x="453" y="293" class="tag" text-anchor="middle">Customer Admin designs within assigned application scope</text>
+<g>
+ <rect class="node" x="55" y="340" width="230" height="105"/><text class="nt" x="170" y="382"><tspan x="170">1. Draft workflow</tspan><tspan x="170" dy="27">Create / edit draft</tspan></text>
+ <rect class="node" x="335" y="340" width="230" height="105"/><text class="nt" x="450" y="382"><tspan x="450">2. Configure graph</tspan><tspan x="450" dy="27">Activities &amp; transitions</tspan></text>
+ <rect class="node" x="615" y="340" width="230" height="105"/><text class="nt" x="730" y="382"><tspan x="730">3. Attach rules</tspan><tspan x="730" dy="27">Versioned rule sets</tspan></text>
+ <path class="arrow" d="M285 392H330 M565 392H610"/>
+ <rect class="node" x="55" y="505" width="230" height="105"/><text class="nt" x="170" y="545"><tspan x="170">4. Validate</tspan><tspan x="170" dy="26">Graph, roles, rules, paths</tspan></text>
+ <rect class="node" x="335" y="505" width="230" height="105"/><text class="nt" x="450" y="545"><tspan x="450">5. Simulate</tspan><tspan x="450" dy="26">Sample data, no side effects</tspan></text>
+ <rect class="node" x="615" y="505" width="230" height="105"/><text class="nt" x="730" y="545"><tspan x="730">6. Review / approve</tspan><tspan x="730" dy="26">Governed change control</tspan></text>
+ <path class="arrow" d="M730 445V480H170V500 M285 557H330 M565 557H610"/>
+ <rect x="250" y="690" width="350" height="115" rx="18" fill="#e7f8ed" stroke="#16834c" stroke-width="2.5"/>
+ <text class="nt" x="425" y="735"><tspan x="425">7. Publish immutable</tspan><tspan x="425" dy="28">version + digest + audit</tspan></text>
+ <path class="arrow" d="M730 610V650H425V685"/>
+ <text x="450" y="858" class="st">Edit creates a new draft/version; published definitions never mutate.</text>
+</g>
+
+<rect x="922" y="190" width="850" height="720" rx="24" fill="url(#teal)" stroke="#b9e0d5"/>
+<rect x="922" y="190" width="850" height="72" rx="22" fill="#08745f"/>
+<text x="1347" y="237" class="paneltitle" text-anchor="middle">EXECUTE — Workflow Execution Lifecycle</text>
+<text x="1347" y="293" class="tag" text-anchor="middle">Run approved versions with policy, persistence, audit and recovery</text>
+<g>
+ <rect class="node" x="1000" y="330" width="690" height="65"/><text class="nt" x="1345" y="370">Authorized start — user / API / scheduled</text>
+ <rect class="node" x="1000" y="420" width="690" height="65"/><text class="nt" x="1345" y="460">Check tenant / application / actor scope</text>
+ <rect class="node" x="1000" y="510" width="690" height="65"/><text class="nt" x="1345" y="550">Pin published version + digest; evaluate rules</text>
+ <rect class="node" x="1000" y="600" width="690" height="85"/><text class="nt" x="1345" y="635"><tspan x="1345">Atomic durable commit</tspan><tspan x="1345" dy="27">State + transition + idempotency + audit + outbox</tspan></text>
+ <rect class="node" x="1000" y="710" width="690" height="65"/><text class="nt" x="1345" y="750">Dispatch event via authorized worker / integration</text>
+ <rect x="1000" y="800" width="330" height="70" rx="15" fill="#fff4e5" stroke="#b7791f" stroke-width="2"/><text class="nt" x="1165" y="830"><tspan x="1165">Bounded retry</tspan><tspan x="1165" dy="23">Lease fencing</tspan></text>
+ <rect x="1360" y="800" width="330" height="70" rx="15" fill="#fce9e9" stroke="#b42318" stroke-width="2"/><text class="nt" x="1525" y="830"><tspan x="1525">Dead letter</tspan><tspan x="1525" dy="23">Audited requeue</tspan></text>
+ <path class="arrow" d="M1345 395V415 M1345 485V505 M1345 575V595 M1345 685V705 M1345 775V790 M1330 835H1355"/>
+ <path class="arrow" d="M1165 800V740H990V455"/>
+</g>
+
+<rect x="65" y="950" width="1670" height="92" rx="18" fill="#e8f1f7" stroke="#b8cfdd"/>
+<text x="900" y="988" class="foot" text-anchor="middle">SECURITY INVARIANTS</text>
+<text x="900" y="1020" class="tag" text-anchor="middle">Trusted server identity • tenant/application isolation • deny by default • version pinning • idempotency • authorization recheck before side effects</text>
+<text x="900" y="1100" class="st">Execution foundations have evidence for selected slices; full designer, rule engine, split-store/MongoDB runtime and production operations remain open.</text>
+</svg>
