@@ -1,25 +1,27 @@
 # F-014 — Asset and Evidence Status
 
-**Specification:** Draft added from supplied source material; product/architecture review pending.  
-**Historical baseline:** 0% (historical; not remeasured); preserved without recalculation.  
-**Implementation:** Not certified by this documentation update.  
-**Tests:** Proposed catalogue only; not executed by this change.  
-**Technical workflow:** Editable Mermaid source included; native SVG/PDF/PNG rendering not included in this text-only check-in.  
-**Documentation infographic:** Pending. Must remain separate from the technical process flowchart.  
-**UI/UX:** Screen/role requirements are described in the specification; editable source, role journeys, wireframes, high-fidelity screens, desktop/tablet/mobile variants and interaction/exception states remain pending unless separately evidenced in Git.  
-**Scenarios:** Representative scenarios included; detailed scenario catalogue and UI-to-API-to-database traceability require review.  
-**Evidence:** Exact-head CI, integration tests, browser tests, security review and acceptance evidence pending.  
-**Open decisions:** Retained in specification; no implied approval.  
+**Specification:** Draft; product/architecture review pending.  
+**Historical baseline:** 0% (historical; not remeasured).  
+**Implementation:** Not certified.  
+**Tests:** Proposed catalogue only; not executed by this documentation update.  
 **Business UAT:** **HOLD — NOT AUTHORIZED.**
 
-## Closure work
-1. Reconcile against BRD, HLD, LLD, SRS and canonical requirements.
-2. Review current-main implementation and migrations; do not infer from historical PR references.
-3. Complete infographic assets and preserve source plus SVG/vector PDF/high-resolution PNG.
-4. Complete editable UI/UX source, role journeys, screen designs and responsive/exception states.
-5. Map scenarios, APIs, database entities, tests and evidence.
-6. Run tests on approved local test bed and attach exact commit/evidence references.
-7. Obtain product, architecture, security and UI/UX review.
-8. Update master functionality and evidence trackers only from verified evidence.
+## Checked-in design assets
+- Editable Mermaid technical process source: `workflows/meeting-lifecycle.mmd`.
+- Editable Graphviz layout source: `workflows/meeting-lifecycle.dot`.
+- Technical process-flow SVG: `assets/EPER_F014_Technical_Process_Flow.svg`.
+- Separate documentation infographic SVG: `assets/EPER_F014_Documentation_Infographic.svg`.
+- UI/UX design specification: `ui-ux/F-014-UIUX-DESIGN-SPECIFICATION.md`.
+- Editable responsive screen sources: desktop, tablet and mobile SVGs in `ui-ux/`.
+- Reproducible SVG-to-PNG/PDF renderer: `assets/render-assets.py`.
+- Detailed asset addendum: `ASSET-STATUS-ADDENDUM.md`.
 
-No code, schema, migration, deployment, provider activation, cloud provisioning or merge authorization is implied.
+## Still outstanding
+- Commit generated PDF/PNG exports (renderer is supplied; binary exports are not included in this commit).
+- Verify native Mermaid renderer parity for the technical SVG/PDF/PNG exports.
+- Complete high-fidelity interaction prototypes and complete exception-state screen coverage.
+- Reconcile all UI/API/database contracts with canonical implementation.
+- Execute browser/accessibility/provider-mock tests and attach exact-head evidence.
+- Obtain product, architecture, security and UI/UX approvals.
+
+A present file is not proof of review, execution or acceptance. Documentation, UI/UX, implementation, tests and acceptance remain separate statuses. No code, schema, migration, production credentials, provider activation, deployment, chargeable cloud resource or UAT authorization is included.
