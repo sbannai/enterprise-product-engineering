@@ -45,3 +45,20 @@ Use semantic headings, labelled controls, visible keyboard focus, non-color stat
 
 ## Source assets
 Editable SVG sources are in `wireframes/` for desktop, tablet and mobile. These are vector source assets, not a native Figma project. PNG/PDF exports and design-owner approval remain outstanding.
+
+
+## Failure and recovery interaction design — 18-Dec-2026
+
+The failure catalogue and proposed acceptance scenarios are maintained in `FAILURE-RECOVERY.md`. The UI must distinguish these outcomes rather than using one generic error banner:
+
+- **Rejected:** request did not dispatch or the requested transition was not accepted.
+- **Denied:** policy/entitlement prevented dispatch; show only safe reason categories.
+- **Retryable failure:** transient failure is known and retry is safe under the operation's idempotency contract.
+- **Outcome unknown:** dispatch or commit may have occurred; disable duplicate submission and offer status reconciliation where supported.
+- **Pending delivery:** durable work is queued, but provider delivery/completion is not yet confirmed.
+- **Recovery required:** automated recovery stopped or evidence is incomplete; show an authorized support reference.
+- **Terminal failure:** no further automatic retry; expose only authorized remediation actions.
+
+For each state, show a stable error category, correlation/request reference where safe, last confirmed stage, and a clear next action. Do not expose stack traces, credentials, raw policy rules, SQL errors or unredacted payloads. Retry buttons must be hidden/disabled unless the server contract confirms the operation is safe to retry; UI controls never replace server-side authorization.
+
+Responsive behavior: on mobile, render the stage history as a vertical timeline; keep the state label and next safe action visible without horizontal scrolling. On tablet and desktop, show the stage timeline beside the redacted request summary. Screen-reader announcements must distinguish denied, pending, unknown and completed states.
