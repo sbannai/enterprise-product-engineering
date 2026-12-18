@@ -52,3 +52,17 @@ No tests, migrations, runtime changes, provider activation, live dispatch, deplo
 | Provider adapter and integration contract | FUN-024-PROVIDER-ADAPTER-AND-INTEGRATION-CONTRACT.md | Proposed provider-neutral contract; no adapter or credentials |
 | Provider certification matrix | FUN-024-PROVIDER-CERTIFICATION-MATRIX.csv | 12 provider lifecycle gates and required evidence; not certified |
 | Proposed validation catalogue | FUN-024-CONTROLS.csv | Expanded from 115 to 135 proposed scenarios; none executed |
+
+| Operational state machine and recovery runbooks | FUN-024-OPERATIONAL-STATE-MACHINE-AND-RECOVERY-RUNBOOKS.md | Proposed operational controls and runbooks; no runtime implementation |
+| Operational runbook matrix | FUN-024-OPERATIONAL-RUNBOOK-MATRIX.csv | 12 proposed incident/operations runbooks; not executed |
+| Operational state diagrams | workflows/FUN-024-operational-state-machines.mmd | Editable Mermaid execution and outbox state machines |
+| Proposed validation catalogue | FUN-024-CONTROLS.csv | Expanded from 135 to 155 proposed scenarios; none executed |
+
+## Current evidence status — operational increment
+
+- Documentation files committed to the FUN-024 branch; PR #535 remains draft/open/unmerged.
+- Proposed validation catalogue: 155 scenarios, all PROPOSED; none executed.
+- Owner decisions remain open for persisted-state mapping, lease/backoff/retention values, replay authority, cancellation cutoff, escalation and service objectives.
+- No runtime, DB, worker, queue, provider, credential, network, deployment or cloud changes.
+- Exact-head CI status must be checked separately; no test pass or business acceptance is implied.
+- Business UAT remains **HOLD — NOT AUTHORIZED**.
