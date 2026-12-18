@@ -136,3 +136,8 @@ Published instances must retain their expression, evaluator, function, schema an
 ## Runtime command, response and event contracts
 
 The proposed command catalogue, common command envelope, durable acceptance/rejection receipts, event envelope/catalogue, idempotency and optimistic-concurrency rules, delivery semantics, authorization boundaries and 24 acceptance scenarios are specified in `WORKFLOW-ORCHESTRATION-RUNTIME-COMMANDS-AND-EVENT-CONTRACTS.md`. Commands distinguish durable acceptance from completed business work; events are immutable facts delivered at least once; retries and compensation require reconciliation and separate policy authority. Exact routes, command scope, event registry, persistence/outbox boundary and consumer obligations remain owner decisions. This supplement authorizes no API or runtime implementation.
+
+
+## Authorization, approval policy and separation-of-duties contract
+
+The proposed authorization and approval control model is specified in `WORKFLOW-ORCHESTRATION-AUTHORIZATION-APPROVAL-AND-SEPARATION-OF-DUTIES.md`. It covers server-derived subject/scope, deny-by-default policy decisions, action-time enforcement, maker/checker, conflicted-party exclusions, distinct-human quorum, immutable proposal-digest-bound approvals, bounded delegation, revocation, worker authority, break-glass and audit-export permissions. The permission vocabulary and policy examples are proposals; role mapping, quorum denominator, material-field definitions and exception authority require owner ratification. This supplement authorizes no role, policy or implementation changes.
