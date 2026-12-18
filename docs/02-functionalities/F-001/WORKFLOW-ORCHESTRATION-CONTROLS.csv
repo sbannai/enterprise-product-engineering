@@ -165,3 +165,31 @@ WF-163,Durable timer,Queue redelivers timer event,Consumer deduplicates by occur
 WF-164,Clock integrity,Clock skew exceeds configured bound,Side effects held; operational alert raised,Clock skew fault test,P0,PROPOSED
 WF-165,Policy migration,Policy migration changes due date,Simulation, approval and versioned migration required,SLA migration test,P0,PROPOSED
 WF-166,Timer recovery,Poison timer repeatedly fails,Bounded dead-letter/reconciliation path; not silently dropped,Poison timer test,P1,PROPOSED
+WF-167,Exception classification,Validation error is classified,Correction route; no blind retry,Classification disposition test,P0,PROPOSED
+WF-168,Retry policy,Transient dependency failure occurs,Bounded policy-controlled retry,Retry policy test,P0,PROPOSED
+WF-169,Retry policy,Retry budget exhausted,Operator or configured terminal route,Retry budget exhaustion test,P0,PROPOSED
+WF-170,Unknown outcome,Provider timeout occurs after request transmission,Outcome marked unknown; replay frozen,Unknown outcome containment test,P0,PROPOSED
+WF-171,Reconciliation,Reconciliation confirms operation applied,Workflow continues without duplicate side effect,Applied outcome reconciliation test,P0,PROPOSED
+WF-172,Reconciliation,Reconciliation confirms operation not applied,Retry considered only after eligibility checks,Not-applied reconciliation test,P0,PROPOSED
+WF-173,Reconciliation,Eventually consistent provider lookup returns not found,Remains unknown absent proof of non-application,Provider consistency contract test,P0,PROPOSED
+WF-174,Idempotency,Same idempotency key reused with different payload digest,Conflict; no second operation,Idempotency digest conflict test,P0,PROPOSED
+WF-175,Recovery,Worker crashes after provider success before local persistence,Reconciliation discovers applied outcome,Crash-window recovery test,P0,PROPOSED
+WF-176,Idempotency,Duplicate retry delivery arrives,One logical operation outcome,Duplicate retry delivery test,P0,PROPOSED
+WF-177,Authorization,Authorization revoked before retry worker runs,Action denied at execution time,Retry worker authorization test,P0,PROPOSED
+WF-178,Cancellation,Process cancelled while retry is scheduled,Retry suppressed; history retained,Cancelled retry suppression test,P0,PROPOSED
+WF-179,Integrity,Integrity/checksum failure occurs,Quarantine; no automatic replay,Integrity quarantine test,P0,PROPOSED
+WF-180,Dead letter,Poison event exceeds retry policy,Dead-letter with complete provenance,Dead-letter exhaustion test,P1,PROPOSED
+WF-181,Replay authorization,Unauthorized operator attempts replay,Denied and audited,Replay authorization test,P0,PROPOSED
+WF-182,Replay validation,Authorized replay uses incompatible schema,Rejected before side effect,Replay schema compatibility test,P0,PROPOSED
+WF-183,Compensation,Compensation proposed before original outcome reconciled,Proposal blocked,Compensation precondition test,P0,PROPOSED
+WF-184,Compensation,Compensation proposed for confirmed-not-applied operation,Rejected,Compensation eligibility test,P0,PROPOSED
+WF-185,Compensation SoD,Compensation maker attempts sole approval,Denied by separation of duties,Compensation approval SoD test,P0,PROPOSED
+WF-186,Compensation,Compensation provider outcome is unknown,Reconcile before compensation retry,Compensation unknown outcome test,P0,PROPOSED
+WF-187,Compensation,Compensation partially succeeds,Partial state and residual exposure recorded,Partial compensation test,P0,PROPOSED
+WF-188,Compensation,Compensation fails,Incident/operator path; original outcome retained,Compensation failure test,P0,PROPOSED
+WF-189,Worker fencing,Stale worker commits after lease expiry,Fencing rejects commit,Recovery worker fencing test,P0,PROPOSED
+WF-190,Recovery fairness,Recovery batch exceeds per-tenant budget,Backpressure and fair scheduling,Tenant recovery budget test,P1,PROPOSED
+WF-191,Operator evidence,Operator marks outcome applied without evidence,Denied or remains unresolved,Operator evidence gate test,P0,PROPOSED
+WF-192,Exception closure,Operator closes exception with open dependent work,Closure blocked,Exception closure precondition test,P0,PROPOSED
+WF-193,Privacy,Sensitive provider payload appears in error/log,Redaction prevents disclosure,Exception payload redaction test,P0,PROPOSED
+WF-194,Audit durability,Recovery service cannot persist audit record,Protected side effect fails closed,Recovery audit fail-closed test,P0,PROPOSED
