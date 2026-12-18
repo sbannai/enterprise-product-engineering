@@ -132,3 +132,25 @@ SVG syntax/rendering, Mermaid rendering, link/path validity, duplicate or orphan
 ## 6. Audit disposition
 
 **Phase 1 result: STRUCTURAL GAPS FOUND.** The 46-ID inventory and baseline package files are present, but standard UI/UX, responsive variants, test catalogues and dependency registers are incomplete by package. Do not close the audit or mark all 46 documentation/UI/UX complete. Phase 2 is content/traceability review; Phase 3 is asset render/accessibility review; Phase 4 is evidence and acceptance reconciliation.
+
+
+## 7. Phase 2 content-review sample — F-001 to F-004
+
+This is a bounded content review of the first four F-series packages, not a full 46-item content pass.
+
+| ID | Content findings | Audit disposition |
+|---|---|---|
+| F-001 | Specification explicitly calls its architecture a draft and six family names working labels pending reconciliation to the controlled capability registry. Asset register says implementation traceability and canonical requirement links are pending; screen-level UX/UI and exported UI assets are pending. Twelve validation scenarios are defined, but execution evidence is pending. | **Content qualification is sound; traceability and UX/UI remain open.** Do not treat proposed scenarios or architecture diagram as implementation proof. |
+| F-002 | Specification and asset register distinguish Platform Admin and Customer Admin journeys. Screen designs and desktop/tablet/mobile variants are pending; exception states are specified but detailed designs remain pending. F002-T01–T16 are draft validation scenarios, not executed results. Mainline implementation reconciliation and browser/database E2E evidence are pending. | **Useful role/journey baseline; screen package and runtime traceability incomplete.** |
+| F-003 | Specification distinguishes workflow configuration from workflow execution, includes human review/approval and immutable published versions, and describes server-side authorization, pinned workflow version/digest, atomic state/audit/outbox persistence and bounded retry/recovery. | **Strong lifecycle/controls content in the inspected specification/workflow.** This does not close missing canonical UX/UI/responsive assets, test catalogue, dependency register or exact-head execution evidence. |
+| F-004 | Specification defines trusted identity, tenant/application scope, permission and policy checks, and separates Platform Admin from Customer Admin. The role matrix is explicitly illustrative and not a canonical entitlement registry. Asset register reports 125/125 targeted local tests as supplied historical evidence, not a new run; migration 030 was not executed in that evidence snapshot; Issue #459 changes were uncommitted in that snapshot; full UI/API/DB/worker parity and business acceptance remain pending. | **Security model is detailed but approval and evidence boundaries must remain explicit.** Do not promote illustrative roles/matrix or historical test results into current acceptance. |
+
+### Phase 2 controls reinforced
+
+- Never convert a proposed scenario into a passed test.
+- Preserve each evidence snapshot's commit, environment and timestamp; stale/uncommitted evidence cannot be presented as current mainline proof.
+- Distinguish illustrative role matrices from owner-approved permission catalogues.
+- Reconcile architecture family labels and requirement references against controlled registries; do not invent mappings.
+- A strong specification does not compensate for missing screen designs, responsive assets or runtime proof.
+
+Phase 2 remains **IN PROGRESS**; F-005 through F-023 and FUN-001 through FUN-023 still require equivalent content/traceability review.
