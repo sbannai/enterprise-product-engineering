@@ -1,0 +1,19 @@
+flowchart TD
+    A[Proposed change, risk, exception or decision] --> B[Register ID, scope and requester]
+    B --> C[Impact assessment: requirements, security, privacy, data, operations, finance]
+    C --> D[Assign accountable owner and independent reviewers]
+    D --> E{Authority and evidence complete?}
+    E -->|No| F[Pending / blocked; request evidence or escalate]
+    E -->|Yes| G{Decision}
+    G -->|Reject / defer| H[Record rationale, owner and next action]
+    G -->|Approve| I[Record versioned decision and conditions]
+    G -->|Exception| J[Time-bound risk acceptance with compensating controls]
+    I --> K[Implement under controlled change process]
+    J --> K
+    K --> L[Exact SHA, tests, environment and operational evidence]
+    L --> M[Independent assurance and effectiveness review]
+    M --> N{Acceptance criteria met?}
+    N -->|No| O[Remediation / revoke / expire / escalate]
+    N -->|Yes| P[Update risk, control and evidence registers]
+    P --> Q[Authorized gate decision]
+    O --> B
