@@ -157,3 +157,5 @@ F-001 may be accepted only when:
 - [Asset and evidence status](ASSET-STATUS.md)
 - [API contract and error-response catalogue](API-CONTRACT-ERROR-CATALOGUE.md)
 - [RBAC and permission matrix](RBAC-PERMISSION-MATRIX.md)
+- [Data contracts and entity relationship model](DATA-CONTRACT-ENTITY-MODEL.md)
+- [Editable data entity relationship diagram](diagrams/data-entity-relationships.mmd)
