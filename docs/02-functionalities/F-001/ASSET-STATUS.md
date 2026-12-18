@@ -236,3 +236,11 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Reviewed durable tenant-scoped admin configuration, expected-version concurrency, transactional audit writes, provider storage default-off/environment guards, worker activation requirements, secret-handling runbooks and protected UAT/deployment decision records.
 - Confirmed local component safeguards but no universal configuration/feature-flag registry, scheduled drift detector, centralized secret rotation, cross-environment promotion contract or tested rollback mechanism in reviewed sources.
 - No flags or environment variables changed; no secrets accessed or rotated; no migrations, tests, deployments, infrastructure or rollback exercises performed. Platform selection and Business UAT remain HOLD.
+
+
+## Identity and tenant-isolation evidence update — 18-Dec-2026
+
+- Added `IDENTITY-AUTHENTICATION-AUTHORIZATION-TENANT-ISOLATION.md`, `IDENTITY-AUTHORIZATION-TENANT-ISOLATION-CONTROLS.csv` (32 controls) and editable `diagrams/identity-authentication-authorization-flow.mmd`.
+- Reviewed accepted OIDC/session ADR, provider-neutral OIDC client, browser state/CSRF helpers, PostgreSQL identity/session store, subject binding, tenant/application and actor/application assignment stores, workflow role assignment/RLS migrations, platform-admin principal and credential service, and related test sources.
+- Confirmed source-level OIDC validation, hashed sessions, revocation, per-request dual assignment checks and scoped roles. Production IdP/key setup, complete protected-route coverage, effective DB privilege/RLS verification, JML/recertification and system-wide revocation propagation remain unverified.
+- Tests and browser E2E were not run in this increment. No identity-provider settings, credentials, assignments, roles, migrations, databases, deployments or infrastructure were changed. UAT remains unauthorized.
