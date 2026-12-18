@@ -458,3 +458,13 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Security-owner/architecture-owner decisions remain open for risk method and severity thresholds, trust-boundary inventory, token/session profiles, authorization enforcement, isolation proof, file policy, secret/key custody, egress controls, telemetry, incident ownership, vulnerability SLAs, assurance toolchain and evidence retention.
 - UX/UI specification updated for identity/scope visibility, approval integrity, safe denials, security event timelines, high-risk states and break-glass review. Native editable design source, rendered responsive security screens, visual/accessibility review and owner sign-off remain pending.
 - Documentation only. No security control was implemented or tested; no penetration test, vulnerability clearance, certification or residual-risk acceptance is claimed. No runtime code, schema, database, credential, network rule, test, CI execution, deployment or cloud resource was changed. Business UAT remains HOLD — NOT AUTHORIZED.
+
+
+## Performance/capacity package — 18-Dec-2026
+
+- Strategy: `WORKFLOW-ORCHESTRATION-PERFORMANCE-SCALABILITY-CAPACITY-AND-LOAD-TEST-STRATEGY.md`.
+- Editable workflow: `workflows/workflow-performance-capacity-and-load-test-strategy.mmd`.
+- Controls: WF-437–WF-476 (40 proposed scenarios; none executed).
+- UX/UI: performance-aware queued/delayed/throttled/reconciling/overload states specified.
+- Outstanding: approved workload profiles and SLOs; named service/test/environment owners; native editable design source; complete responsive screen assets; visual/accessibility review; executable test harness and isolated environment; actual test reports and owner sign-off.
+- Status boundary: design-only. No measured capacity, load test, runtime change, database/schema change, deployment or cloud provisioning is claimed.
