@@ -393,3 +393,11 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Added WF-195–WF-224 (30 proposed audit/evidence controls). Catalogue now contains 224 rows (WF-001–WF-224); all remain PROPOSED and unexecuted.
 - Security/privacy/legal/compliance decisions remain open for event coverage, canonicalization and cryptographic algorithms, key custody, checkpoint boundary, redaction/classification, retention/hold authority, export dual control, report definitions and verification tooling.
 - Documentation only. No audit store, evidence vault, keys, signing service, retention policy, report/exporter, outbox, APIs, DB, migrations, tests, CI, deployments or cloud resources were changed or executed. No certification is claimed. Business UAT remains HOLD — NOT AUTHORIZED.
+
+
+## Multi-tenancy/application isolation update — 18-Dec-2026
+
+- Added `WORKFLOW-ORCHESTRATION-MULTITENANCY-APPLICATION-ISOLATION-AND-CROSS-APPLICATION-BOUNDARIES.md` covering platform/tenant/application/resource scope, ownership, identity membership, trusted request scope, database constraints/RLS, workflow ownership, cross-application federation, shared templates, queue/cache/storage/search isolation, lifecycle and support access.
+- Added WF-225–WF-256 (32 proposed multi-tenancy/isolation controls). Catalogue now contains 256 rows (WF-001–WF-256); all remain PROPOSED and unexecuted.
+- Explicit blocker retained: capability records with tenant-only scope do not prove application isolation where workflow/identity records are tenant/application scoped. Requires entity inventory and owner-approved architecture decision; no schema change authorized.
+- Documentation only. No tenant/application schema, ownership data, roles, permissions, RLS, federation grants, APIs, queries, caches, queues, storage, search, migrations, tests, deployments or cloud resources were changed or executed. Business UAT remains HOLD — NOT AUTHORIZED.
