@@ -195,3 +195,9 @@ F-001 may be accepted only when:
 
 - [Non-functional requirements and quality attribute engineering design](NON-FUNCTIONAL-REQUIREMENTS-QUALITY-ATTRIBUTES-DESIGN.md)
 - [Editable NFR quality-gate workflow](diagrams/nfr-quality-gates-flow.mmd)
+
+
+## Architecture decision governance
+
+- [Architecture decisions, technical decisions and engineering governance register](ARCHITECTURE-DECISIONS-TECHNICAL-GOVERNANCE-REGISTER.md)
+- [Editable ADR governance workflow](diagrams/architecture-decision-governance-flow.mmd)
