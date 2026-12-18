@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" role="img" aria-labelledby="title desc">
+<title id="title">F-021 admin theme and receipt presentation wireframe</title>
+<desc id="desc">Conceptual desktop admin screen with responsive navigation, theme editor, receipt branding controls and synthetic watermarked preview.</desc>
+<defs><style>
+.bg{fill:#f4f8f7}.nav{fill:#123f43}.white{fill:#fff}.panel{fill:#fff;stroke:#c6d7d4;stroke-width:2}.teal{fill:#167c80}.soft{fill:#e8f3f1}.ink{fill:#183638}.muted{fill:#617b7b}.line{stroke:#d3e0de;stroke-width:2}
+.h{font:700 23px Arial;fill:#fff}.title{font:700 22px Arial;fill:#183638}.label{font:700 14px Arial;fill:#183638}.small{font:13px Arial;fill:#617b7b}.btn{font:700 13px Arial;fill:#fff}
+</style></defs>
+<rect class="bg" width="1200" height="820"/>
+<rect class="nav" width="235" height="820"/>
+<text class="h" x="28" y="48">EPER</text><text x="28" y="76" style="font:12px Arial;fill:#b9d9d5">ADMIN WORKSPACE</text>
+<rect x="18" y="115" width="199" height="40" rx="8" fill="#1b6265"/><text x="34" y="140" style="font:14px Arial;fill:#fff">Tenant profile</text>
+<text x="34" y="190" style="font:14px Arial;fill:#d6e9e6">Overview</text><text x="34" y="232" style="font:14px Arial;fill:#d6e9e6">Users &amp; access</text><text x="34" y="274" style="font:14px Arial;fill:#d6e9e6">Applications</text><text x="34" y="316" style="font:14px Arial;fill:#d6e9e6">Appearance</text><text x="34" y="358" style="font:14px Arial;fill:#d6e9e6">Receipts</text><text x="34" y="400" style="font:14px Arial;fill:#d6e9e6">Configuration history</text>
+<rect class="white" x="235" width="965" height="76"/>
+<text class="title" x="270" y="47">Appearance &amp; receipt presentation</text><text class="small" x="1015" y="46">Tenant: Acme (sample)</text>
+<text class="small" x="270" y="110">Tenant profile / Appearance</text>
+<rect class="panel" x="270" y="132" width="435" height="270" rx="12"/>
+<text class="label" x="295" y="166">Theme settings</text><text class="small" x="295" y="190">Current version · v3 · Teal Horizon (inherited)</text>
+<text class="label" x="295" y="230">Approved preset</text>
+<rect class="soft" x="295" y="244" width="180" height="42" rx="7"/><text class="label" x="310" y="270">Teal Horizon ✓</text>
+<rect class="panel" x="485" y="244" width="190" height="42" rx="7"/><text class="small" x="500" y="270">Emerald Executive</text>
+<text class="label" x="295" y="318">Appearance</text><rect class="soft" x="295" y="330" width="110" height="36" rx="7"/><text class="label" x="320" y="353">Light</text><rect class="panel" x="412" y="330" width="110" height="36" rx="7"/><text class="small" x="440" y="353">Dark</text><rect class="panel" x="529" y="330" width="146" height="36" rx="7"/><text class="small" x="550" y="353">System</text>
+<rect class="panel" x="730" y="132" width="440" height="270" rx="12"/>
+<text class="label" x="755" y="166">Live preview · responsive</text>
+<rect class="nav" x="755" y="188" width="390" height="48" rx="6"/><text x="775" y="218" style="font:700 16px Arial;fill:#fff">Customer workspace</text>
+<rect class="soft" x="755" y="250" width="115" height="112" rx="7"/><rect class="soft" x="882" y="250" width="115" height="112" rx="7"/><rect class="soft" x="1009" y="250" width="136" height="112" rx="7"/>
+<text class="small" x="775" y="300">Dashboard</text><text class="small" x="900" y="300">Payments</text><text class="small" x="1025" y="300">Receipts</text>
+<rect class="panel" x="270" y="425" width="435" height="315" rx="12"/>
+<text class="label" x="295" y="460">Receipt branding</text><text class="small" x="295" y="490">Approved business identity · logo · footer</text>
+<rect class="soft" x="295" y="510" width="385" height="54" rx="7"/><text class="label" x="312" y="543">Business name / verified profile</text>
+<rect class="panel" x="295" y="578" width="180" height="45" rx="7"/><text class="small" x="312" y="605">Logo asset reference</text>
+<rect class="panel" x="485" y="578" width="195" height="45" rx="7"/><text class="small" x="500" y="605">Receipt template</text>
+<rect class="panel" x="295" y="638" width="385" height="48" rx="7"/><text class="small" x="312" y="667">Footer text · bounded length</text>
+<text class="small" x="295" y="715">Financial values and issued documents are read-only.</text>
+<rect class="panel" x="730" y="425" width="440" height="315" rx="12"/>
+<text class="label" x="755" y="460">Receipt preview</text>
+<rect x="755" y="480" width="390" height="224" rx="4" fill="#fff" stroke="#d3e0de" stroke-width="2"/>
+<text class="label" x="780" y="515">SAMPLE BUSINESS</text><text class="small" x="780" y="540">Receipt preview · synthetic data only</text>
+<line class="line" x1="780" y1="555" x2="1120" y2="555"/>
+<text class="small" x="780" y="582">Item A</text><text class="small" x="1090" y="582">₹ 100.00</text><text class="small" x="780" y="610">Tax (sample)</text><text class="small" x="1090" y="610">₹ 18.00</text>
+<line class="line" x1="780" y1="625" x2="1120" y2="625"/><text class="label" x="780" y="654">TOTAL · SAMPLE</text><text class="label" x="1080" y="654">₹ 118.00</text>
+<text x="820" y="685" style="font:700 15px Arial;fill:#b45a70">PREVIEW — NOT A VALID RECEIPT</text>
+<rect class="teal" x="945" y="765" width="105" height="38" rx="7"/><text class="btn" x="970" y="789">Save</text><rect x="1060" y="765" width="110" height="38" rx="7" fill="#dce9e6"/><text x="1080" y="789" style="font:700 13px Arial;fill:#183638">Cancel</text>
+</svg>
