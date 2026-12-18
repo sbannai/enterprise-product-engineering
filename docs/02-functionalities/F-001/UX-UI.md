@@ -161,3 +161,18 @@ Responsive design: desktop uses a role list and permission detail panel; tablet 
 - Alerts should display severity, affected subsystem, start time, runbook link, owner and acknowledgement state once the alerting service exists.
 - Responsive operations views must support desktop, tablet and mobile; tables need accessible labels, keyboard navigation, empty/loading/error states and safe confirmation for privileged actions.
 - Proposed metrics, dashboards and alert states must not be presented as live until their telemetry backend is implemented and verified.
+
+
+## Deployment and release UX requirements — 18-Dec-2026
+
+- Provide an environment promotion view showing local, CI, release candidate, controlled technical UAT, Business UAT and production as distinct stages.
+- Display source commit, workflow/run ID, artifact ID, SHA-256 digest, build ID, migration baseline and configuration manifest revision at every stage.
+- Block promotion if artifact identity changes or required evidence/approval is missing.
+- Show configuration readiness by variable name, owner, validation state and dependency; never reveal secret values.
+- Separate feature-flag visibility from authorization and clearly show safe default/off states and dependency blockers.
+- Display migration plan, target database identity, backup/recovery point, applied ledger, compatibility decision and operator/approver references before execution.
+- Keep deployment execution, database migration and rollback as separate privileged operations with explicit confirmation and audit evidence.
+- Present technical preflight separately from Business UAT acceptance and production release approval.
+- Provide release-gate states: PASS, BLOCKED, NOT VERIFIED, NOT EXECUTED and NOT APPLICABLE, each with evidence reference and accountable owner.
+- Provide rollback decision and execution views with last-known-good artifact, schema compatibility, restore plan, decision owner, timestamps and verification evidence.
+- Responsive desktop/tablet/mobile layouts must include loading, missing-evidence, blocked, failure, rollback and completed states; never display a false green release state.
