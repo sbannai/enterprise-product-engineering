@@ -122,3 +122,16 @@ Responsive design: desktop uses a role list and permission detail panel; tablet 
 - Event and audit inspectors must enforce field-level redaction and separate immutable evidence from mutable delivery status.
 - Exports must repeat server-side authorization and redaction; hiding a field in the browser is not a security boundary.
 - Provide clear session-expired, re-authentication-required, assignment-revoked, entitlement-denied and policy-unavailable states without leaking sensitive internals.
+
+
+## Error and recovery UX requirements — 18-Dec-2026
+
+- Present stable error code, safe explanation and request/correlation reference; never display stack traces, credentials or raw provider responses.
+- Separate validation errors, access denial, not-found, concurrency conflict, dependency unavailable and unexpected failure states.
+- For optimistic concurrency, preserve user input and offer refresh/reconcile rather than silently overwriting newer data.
+- Exception workspace should show state, owner, age, retry count, last safe error, version and next permitted action.
+- Outbox monitoring must distinguish pending, processing, delivered and dead-letter states and show attempts, next retry time, lease/claim generation and safe failure reason.
+- Dead-letter replay requires authorized role, explicit reason and idempotency key; show prior attempt history and audit reference.
+- Clearly distinguish cancellation/interruption and ambiguous provider outcome from confirmed failure or confirmed success.
+- Never offer a generic retry control for non-idempotent actions unless the operation's retry/reconciliation contract explicitly permits it.
+- Display circuit-breaker status only after a real dependency-specific breaker is implemented; do not simulate an operational state in the UI.
