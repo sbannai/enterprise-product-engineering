@@ -48,3 +48,7 @@ No tests, migrations, runtime changes, provider activation, live dispatch, deplo
 | Action payload field matrix | FUN-024-ACTION-PAYLOAD-FIELD-MATRIX.csv | Proposed field-level types, requiredness and validation sources |
 | Action error taxonomy | FUN-024-ACTION-ERROR-TAXONOMY.csv | 21 proposed stable error/recovery dispositions; not runtime codes |
 | Proposed validation catalogue | FUN-024-CONTROLS.csv | Expanded from 95 to 115 proposed scenarios; none executed |
+
+| Provider adapter and integration contract | FUN-024-PROVIDER-ADAPTER-AND-INTEGRATION-CONTRACT.md | Proposed provider-neutral contract; no adapter or credentials |
+| Provider certification matrix | FUN-024-PROVIDER-CERTIFICATION-MATRIX.csv | 12 provider lifecycle gates and required evidence; not certified |
+| Proposed validation catalogue | FUN-024-CONTROLS.csv | Expanded from 115 to 135 proposed scenarios; none executed |
