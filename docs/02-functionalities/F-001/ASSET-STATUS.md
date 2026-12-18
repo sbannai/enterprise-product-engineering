@@ -70,3 +70,13 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Clearly distinguished implemented event producers from registry identifiers and candidate events. XX03 validation outcome publication and standalone XX04 audit evidence publication are not evidenced as implemented producers in inspected source.
 - Workflow outbox delivery controls are documented separately from the generic capability outbox; no guarantee is transferred between them.
 - Source inspection only; no worker, broker, consumer, database, migration or test was run.
+
+
+## Security, privacy and data protection update — 18-Dec-2026
+
+- Added `SECURITY-PRIVACY-DATA-PROTECTION.md`: source-mapped authentication, authorization, tenant/application isolation, data classification, redaction, encryption/key-management, audit, API/event security, threat scenarios and proposed acceptance/evidence gates.
+- Added editable trust-boundary diagram `diagrams/security-trust-boundaries.mmd`.
+- Captured implemented OIDC/browser session and CSRF controls, timing-safe bearer comparisons, transaction-local tenant RLS and workflow tenant/application RLS.
+- Identified unverified production controls: secret manager/rotation, PKCE ciphertext key lifecycle, TLS/backup encryption configuration, route-wide auth coverage, event payload allowlists, WAF/rate limiting and retention.
+- Explicitly preserved tenant-only capability persistence versus tenant/application-scoped workflow and identity boundary as a design-authority decision.
+- Source inspection only; no security tests, scans, login, credential inspection, DB operation or deployment performed.
