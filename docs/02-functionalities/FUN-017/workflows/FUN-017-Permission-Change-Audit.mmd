@@ -1,0 +1,20 @@
+flowchart TD
+    A[Permission change request] --> B[Authenticate actor and resolve trusted scope]
+    B --> C{Context valid?}
+    C -- No --> D[Record safe denial evidence]
+    C -- Yes --> E[Evaluate policy and current authorization]
+    E --> F{Decision}
+    F -- DENY --> D
+    F -- ALLOW --> G[Validate target and requested state]
+    G --> H{Mutation required?}
+    H -- No --> I[Record unchanged / no-op outcome]
+    H -- Yes --> J[Apply permission state change]
+    J --> K[Append audit event in same transaction]
+    K --> L{Commit successful?}
+    L -- No --> M[Rollback mutation; follow audit failure policy]
+    L -- Yes --> N[Verify event identity and integrity metadata]
+    I --> N
+    D --> O[Persist denial event where required]
+    O --> P[Return safe denial]
+    M --> Q[Alert / reconcile; never claim applied]
+    N --> R[Scoped audit retrieval and monitoring]
