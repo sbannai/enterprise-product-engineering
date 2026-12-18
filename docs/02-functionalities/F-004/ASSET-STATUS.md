@@ -24,3 +24,8 @@
 - The supplied source says migration 030 was not executed and Issue #459 changes were uncommitted at its evidence snapshot.
 - No code, schema, migration, deployment or cloud resource changes are included.
 - Do not mark F-004 complete or authorize Business UAT without mainline, migration, runtime, UI/UX and acceptance evidence.
+
+
+## UX/UI source package update — 18-Dec-2026
+
+Added `UX-UI.md` and editable desktop/tablet/mobile SVG wireframe sources under `wireframes/`. The package records role-based journeys, screen inventory, responsive behavior, key interaction/exception states and accessibility review requirements. These are conceptual design assets, not implementation evidence or design-owner approval. Native Figma/equivalent source, PNG/PDF exports, rendered visual review and sign-off remain outstanding.
