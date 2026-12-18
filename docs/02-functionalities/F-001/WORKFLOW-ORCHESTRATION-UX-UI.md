@@ -173,3 +173,14 @@ Application context must be explicit and visible wherever users switch among aut
 ## Performance-aware UX states and feedback
 
 The F-001 UI must distinguish queued, accepted, executing, waiting on provider, throttled, delayed, retry scheduled, reconciling, quarantined and completed states. Show meaningful freshness/last-updated timestamps, queue or SLA delay only where the value is trustworthy, and explain safe retry guidance without inviting duplicate submissions. Under overload, communicate explicit defer/reject outcomes and retry-after guidance; never imply that a durable command was accepted unless persistence confirms it. Task inboxes and dashboards require bounded pagination, filters, accessible loading/empty/error states and scoped aggregate views. Performance indicators must not leak cross-tenant/application data or expose raw provider errors/secrets.
+
+
+## Recovery and degraded-mode UX additions
+
+- Distinguish service unavailable, degraded/read-only, command not durably accepted, accepted/queued, recovery pending, reconciliation required, quarantined and restored states.
+- Display incident/recovery reference, affected scope, last verified update, operator-approved service mode and user action required without exposing infrastructure secrets.
+- Never show “submitted” or “accepted” until durable acceptance is confirmed. If acceptance is unknown, show a distinct outcome-checking state and prevent duplicate resubmission until idempotency resolution.
+- Show task/timer delay and backlog freshness only when measured from trustworthy sources; label stale or partial dashboards clearly.
+- Recovery operators need scoped restore preview, selected recovery point, integrity results, approval chain, fencing status, reconciliation counts, unresolved provider outcomes and sign-off checklist.
+- Clearly separate restored internal processing from separately authorized external provider dispatch. Keep external side effects disabled until explicit readiness and approval.
+- Provide accessible, responsive incident timelines, restore progress, exception/quarantine queues and post-recovery evidence views. Never expose another tenant/application's recovery status.
