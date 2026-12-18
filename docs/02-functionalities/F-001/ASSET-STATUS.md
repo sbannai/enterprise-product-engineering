@@ -307,3 +307,12 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Confirmed source patterns for tenant/application scope, version conflict rejection, transactional audit, secret-free settings, versioned tariffs/acceptance, provider secret references, immutable peripheral schemas and append-only catalogue events.
 - Gaps: CP-001 lifecycle vocabulary differs from durable account-status enum; no complete enterprise master-data owner/steward matrix, data dictionary, lineage or quality rules; common configuration schema policy incomplete; tenant-wide decommission/erasure not evidenced; full live RLS/grant and runtime route coverage not inspected.
 - Tests were inspected, not executed. No live database catalog, migration, tenant, setting, tariff, credential, catalogue or production operation was performed.
+
+
+## Enterprise integration governance evidence update — 18-Dec-2026
+
+- Added `ENTERPRISE-INTEGRATION-GOVERNANCE-PROVIDER-LIFECYCLE-AND-INTEROPERABILITY.md`, `ENTERPRISE-INTEGRATION-GOVERNANCE-CONTROLS.csv` (40 controls) and editable `diagrams/enterprise-integration-provider-lifecycle-and-dispatch.mmd`.
+- Reviewed provider catalogue and connection API contracts, payload handoff and retention contracts, outbox operations/worker/admin runbooks, provider repositories, dispatch configuration, runtime deployment policy and migrations 012/013/018/019/040/044/051.
+- Source evidence: platform provider catalogue lifecycle/versioning; tenant-owned connections and application bindings; synthetic-only validation; secret-reference handling; encrypted payload store/keyring/tombstone; lease/fencing/retry/dead-letter/replay; vendor dependency policy/inventory and append-only notice evidence.
+- Gaps: real provider adapters and secret manager, webhook signature/durable inbox processing, provider-side idempotency evidence, worker host configuration/supervision/metrics, payload retention resolver/purge, vendor residency/exit plans and production operational evidence.
+- Source and test definitions were inspected, not executed. No provider call, credential operation, worker launch, replay, DB query/migration, deployment or cloud resource was performed.
