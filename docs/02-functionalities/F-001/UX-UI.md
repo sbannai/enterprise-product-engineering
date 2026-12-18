@@ -289,3 +289,17 @@ Responsive design: desktop uses a role list and permission detail panel; tablet 
 - Restore and failover actions must require target identity confirmation, explicit authorization, named operator and independent reviewer where required.
 - Preserve drill evidence links, timestamps, validation results, exceptions and remediation owners; never expose secrets or connection strings.
 - These are UX requirements; no live recovery dashboard or operational control panel is claimed to exist.
+
+
+## Audit evidence and governance UX — 18-Dec-2026
+
+Add a dedicated audit governance workspace to the F-001 design package. Required role journeys: scoped auditor read-only review; security operator integrity incident response; data-governance owner retention/legal-hold review; and authorized administrator export approval. Screens must include:
+
+- **Audit search:** tenant/application scope, time range, actor, action, outcome, resource, correlation and requirement filters; explicit empty/loading/error/denied states.
+- **Event detail:** immutable event identity, trusted actor context, authorization/approval references, before/after hashes, predecessor/event hashes, schema version and redacted payload.
+- **Integrity monitor:** last verified range/time, event count, chain head, independent checkpoint reference, verifier status, lag and incident reference. Never display “verified” without a real verifier result.
+- **Export review:** purpose, requester, scope, field-redaction preview, approval status, manifest/checksum, encryption and expiry; download access is audited.
+- **Retention and legal hold:** policy class, jurisdiction, effective date, retention clock, hold scope/status/review date, expiry eligibility and purge approval. No destructive control is available without server-side authorization and policy evaluation.
+- **Recovery review:** source backup/archive identity, restore boundary, expected/actual event counts, chain continuity, checkpoint match and reviewer disposition.
+
+Responsive requirements: desktop uses filter rail plus event table/detail; tablet stacks filters and results; mobile uses filter drawer and vertical event/verification timeline. Provide keyboard navigation, screen-reader status announcements, non-color integrity labels and visible scope at every breakpoint. All designs remain conceptual until complete editable screen sources, desktop/tablet/mobile variants, exception states, SVG/PDF/high-resolution PNG exports and design-owner review are committed. No live dashboard, export or retention control is claimed.
