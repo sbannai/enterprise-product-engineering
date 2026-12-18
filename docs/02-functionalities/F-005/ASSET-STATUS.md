@@ -23,3 +23,8 @@
 - No production provider calls, production credentials, migrations, code changes, merges or deployments.
 - No chargeable AWS resources or second deployment.
 - Do not mark F-005 complete or authorize Business UAT without canonical-main sandbox, callback, persistence, receipt/download, operational and acceptance evidence.
+
+
+## UX/UI source package update — 18-Dec-2026
+
+Added `UX-UI.md` and editable desktop/tablet/mobile SVG wireframe sources under `wireframes/`. The package records role-based journeys, screen inventory, responsive behavior, key interaction/exception states and accessibility review requirements. These are conceptual design assets, not implementation evidence or design-owner approval. Native Figma/equivalent source, PNG/PDF exports, rendered visual review and sign-off remain outstanding.
