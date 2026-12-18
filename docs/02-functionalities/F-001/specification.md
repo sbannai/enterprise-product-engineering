@@ -167,3 +167,5 @@ F-001 may be accepted only when:
 - [Editable error recovery workflow](diagrams/error-recovery-flow.mmd)
 - [Testing strategy and acceptance evidence matrix](TESTING-STRATEGY-ACCEPTANCE-EVIDENCE-MATRIX.md)
 - [Editable test evidence governance workflow](diagrams/test-evidence-governance.mmd)
+- [Operational monitoring, observability and administration design](OPERATIONAL-MONITORING-OBSERVABILITY-ADMIN-DESIGN.md)
+- [Editable operations observability workflow](diagrams/operations-observability-flow.mmd)
