@@ -364,3 +364,12 @@ Add a tenant/application-scoped event delivery workspace showing event ID/type/v
 Desktop: delivery queue table with event detail, timeline and replay panel. Tablet: grouped event cards with compact history. Mobile: read-only status cards; replay controls only if security review approves. Include pending, processing, lease expired, retry scheduled, delivered, dead-lettered, replay pending, replay conflict, approval revoked, provider unavailable, duplicate delivery, ambiguous outcome and audit failure states. Do not expose raw sensitive payloads, tokens or secrets.
 
 Editable design sources, role-based journeys, responsive variants, interaction/exception states, SVG/PDF/high-resolution PNG exports and design-owner review remain outstanding.
+
+
+## Security and secure SDLC UX requirements — 18-Dec-2026
+
+Add a role-scoped security assurance workspace for threat register, asset/data classification, trust boundaries, findings, severity, owner, due date, remediation evidence, exception expiry and release-gate status. Provide traceability from threat → control → test → finding → remediation → release evidence. Expose only safe metadata; never display secret values, raw credentials or sensitive request payloads.
+
+Desktop: threat/control register with filters and evidence detail. Tablet: grouped findings by severity and owner. Mobile: read-only urgent findings and approval status; risk acceptance actions only where explicitly authorized. Include open, mitigated, accepted exception, overdue, false positive, reopened, evidence missing, scan failed and release blocked states. Security risk acceptance must capture authority, rationale, scope, expiry and compensating controls.
+
+Editable design sources, role-based journeys, responsive variants, interaction/exception states, SVG/PDF/high-resolution PNG exports and design-owner review remain outstanding.
