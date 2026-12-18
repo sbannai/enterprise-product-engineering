@@ -435,3 +435,43 @@ WF-433,Supply chain,Dependency includes known critical vulnerability,Release gat
 WF-434,Alert privacy,Security alert contains cross-tenant payload data,Redaction and scoped alerting enforced,Alert payload privacy test,P0,PROPOSED
 WF-435,Restore security,Backup restore reintroduces revoked grants or credentials,Restore validation/revocation reconciliation required,Restore privilege reconciliation test,P0,PROPOSED
 WF-436,Incident recovery,Recovery replays ambiguous external operation,Reconciliation required before replay,Incident replay safety test,P0,PROPOSED
+WF-437,Performance baseline,Representative baseline workload executed,Stage latency throughput and resource profile recorded,Baseline workload report,P1,PROPOSED
+WF-438,Sustained peak,Approved peak workload sustained,Approved latency error and resource budgets met,Peak load report,P1,PROPOSED
+WF-439,Burst admission,Sudden burst exceeds normal arrival rate,Bounded queues and explicit admission behavior; no lost accepted work,Burst test report,P1,PROPOSED
+WF-440,Soak stability,Long-duration representative load,No unbounded memory connection timer or queue growth,Soak report,P1,PROPOSED
+WF-441,Scale-up,Demand increases in controlled steps,Throughput and resource scaling remain predictable,Scale-up report,P1,PROPOSED
+WF-442,Scale-down,Demand decreases and workers drain,No lost work or unsafe lease termination,Drain test report,P1,PROPOSED
+WF-443,Graph complexity,Maximum supported graph shape submitted,Complexity bounds enforced with bounded execution cost,Graph load test,P1,PROPOSED
+WF-444,Parallel fan-out,Parallel branches execute under load,Concurrency bounded; join and cancellation remain deterministic,Fan-out load test,P1,PROPOSED
+WF-445,Loop/subprocess,Bounded loops and nested subprocesses execute,Loop bounds and version pinning remain enforced,Graph stress test,P1,PROPOSED
+WF-446,Expression budgets,High-complexity AST evaluated,Depth node function and time budgets enforced,Expression benchmark,P1,PROPOSED
+WF-447,Large input,Upper-bound valid process input submitted,Payload limits and memory budgets enforced,Input boundary test,P1,PROPOSED
+WF-448,Task inbox,High concurrent task list reads,Pagination scope filters and query costs remain bounded,Task query load test,P1,PROPOSED
+WF-449,Approval contention,Concurrent decisions target shared workflow state,No lost update; conflict handling deterministic,Concurrency test,P1,PROPOSED
+WF-450,Timer burst,Many timers become due together,Lag visible; bounded catch-up; no early firing,Timer burst test,P1,PROPOSED
+WF-451,Timer recovery,Overdue timer backlog is released,Fair catch-up without starving new lifecycle work,Timer recovery test,P1,PROPOSED
+WF-452,Calendar calculations,Concurrent business-calendar and DST calculations,Time semantics remain correct under load,Calendar test,P1,PROPOSED
+WF-453,Outbox backlog,Publisher falls behind under load,Delivery recovers; committed events are not lost,Outbox load test,P1,PROPOSED
+WF-454,Duplicate event,Duplicate event deliveries occur at scale,Consumer idempotency prevents duplicate business effects,Event replay test,P1,PROPOSED
+WF-455,Callback ordering,Late and out-of-order callbacks arrive,Correlation and reconciliation prevent premature completion,Callback ordering test,P1,PROPOSED
+WF-456,Provider throttling,Provider returns rate-limit responses,Quota respected; bounded jittered retry without storm,Provider throttle test,P1,PROPOSED
+WF-457,Unknown provider outcome,Provider timeout leaves outcome uncertain,Reconciliation precedes any replay,Provider uncertainty test,P1,PROPOSED
+WF-458,Provider outage,External dependency becomes unavailable,Circuit breaker and bulkhead isolate failure,Dependency fault test,P1,PROPOSED
+WF-459,Database degradation,Database latency increases,Pool and queue bounds respected; delayed state visible,Database degradation test,P1,PROPOSED
+WF-460,Connection exhaustion,Database pool capacity is exhausted,Bounded wait and explicit failure/defer; no unbounded waiters,Pool exhaustion test,P1,PROPOSED
+WF-461,Queue partition skew,One queue partition becomes hot,Skew detected; backlog and fairness remain observable,Queue skew test,P1,PROPOSED
+WF-462,Worker lease loss,Worker crashes while holding lease,Fencing prevents stale completion; redelivery safe,Worker crash test,P1,PROPOSED
+WF-463,Worker rebalance,Workers restart or rebalance under load,Accepted commands remain durable and idempotently recoverable,Worker rebalance test,P1,PROPOSED
+WF-464,Tenant fairness,One tenant dominates arrivals,Per-tenant limits protect other tenants,Noisy-neighbor test,P1,PROPOSED
+WF-465,Application fairness,One application dominates within tenant,Application scope limits enforced independently,Application fairness test,P1,PROPOSED
+WF-466,Priority scheduling,Mixed priority classes compete,Approved priority policy avoids starvation,Priority load test,P2,PROPOSED
+WF-467,Bulk administration,Large admin batch submitted,Bounded batches resumable progress and audit maintained,Bulk operation test,P2,PROPOSED
+WF-468,Audit write load,High-volume state transitions generate evidence,Required audit durability retained; lag and failure visible,Audit load test,P1,PROPOSED
+WF-469,Reporting isolation,Large reports run with critical workflows,Reporting load isolated from lifecycle capacity,Reporting isolation test,P2,PROPOSED
+WF-470,Telemetry degradation,Telemetry backend slows or fails,Workflow safety preserved; telemetry loss detected,Telemetry fault test,P2,PROPOSED
+WF-471,Load generator validity,Generator approaches its own limits,Harness saturation detected; invalid runs not scored as system capacity,Harness validation report,P1,PROPOSED
+WF-472,Rolling drain,Maintenance drains workers during traffic,No work loss or duplicate side effects,Rolling drain test,P1,PROPOSED
+WF-473,Extended recovery,Extended interruption creates backlog,Catch-up bounded fair and observable,Recovery load test,P1,PROPOSED
+WF-474,Security under load,Peak traffic exercises security paths,Authorization isolation signature and replay protections remain effective,Security load test,P1,PROPOSED
+WF-475,Overload boundary,Demand exceeds supported capacity,Explicit reject/degrade before correctness or isolation failure,Overload boundary test,P1,PROPOSED
+WF-476,Reproducible evidence,Load test run is finalized,Commit config workload environment and harness manifest enables reproduction,Load test evidence manifest,P1,PROPOSED
