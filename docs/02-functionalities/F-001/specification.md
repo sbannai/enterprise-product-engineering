@@ -171,3 +171,9 @@ F-001 may be accepted only when:
 - [Editable operations observability workflow](diagrams/operations-observability-flow.mmd)
 - [Deployment, environment configuration and release management design](DEPLOYMENT-ENVIRONMENT-RELEASE-MANAGEMENT-DESIGN.md)
 - [Editable deployment/release gate workflow](diagrams/deployment-release-gate-flow.mmd)
+
+
+## Operational continuity and recovery
+
+- [Backup, restore, disaster recovery and business continuity design](BACKUP-RESTORE-DISASTER-RECOVERY-BUSINESS-CONTINUITY-DESIGN.md)
+- [Editable disaster recovery and restore workflow](diagrams/disaster-recovery-restore-flow.mmd)
