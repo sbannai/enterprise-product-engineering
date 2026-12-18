@@ -244,3 +244,12 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Reviewed accepted OIDC/session ADR, provider-neutral OIDC client, browser state/CSRF helpers, PostgreSQL identity/session store, subject binding, tenant/application and actor/application assignment stores, workflow role assignment/RLS migrations, platform-admin principal and credential service, and related test sources.
 - Confirmed source-level OIDC validation, hashed sessions, revocation, per-request dual assignment checks and scoped roles. Production IdP/key setup, complete protected-route coverage, effective DB privilege/RLS verification, JML/recertification and system-wide revocation propagation remain unverified.
 - Tests and browser E2E were not run in this increment. No identity-provider settings, credentials, assignments, roles, migrations, databases, deployments or infrastructure were changed. UAT remains unauthorized.
+
+
+## API governance and integration contract evidence update — 18-Dec-2026
+
+- Added `API-GOVERNANCE-INTEGRATION-CONTRACTS.md`, `API-INTEGRATION-CONTRACT-CONTROLS.csv` (30 controls) and editable `diagrams/api-contract-governance-flow.mmd`.
+- Reviewed shared response helper, API response standard and conformance matrix, provider connection API contract, requirements-registry OpenAPI 3.1, application-data idempotency helpers, workflow/ticket idempotency migrations, provider storage driver contract and contract test sources.
+- Confirmed opt-in v1 response envelope with legacy compatibility, stable errors, request correlation, safe/bounded details and selected idempotency/version concurrency. Requirements-registry OpenAPI is narrow and read-only, not a full platform contract.
+- Gaps: universal route/response-writer conformance, complete family OpenAPI, common rate limiter, provider webhook signature/durable intake, real provider adapter/secret lifecycle, full consumer compatibility and complete idempotency coverage.
+- Tests were not run. No API code, contract schemas, DB, migrations, integrations, CI, deployments or infrastructure were changed. UAT remains unauthorized.
