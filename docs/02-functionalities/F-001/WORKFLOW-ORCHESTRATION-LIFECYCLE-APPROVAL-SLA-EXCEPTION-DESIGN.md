@@ -1,0 +1,119 @@
+# F-001 — Workflow Orchestration, Business Process Lifecycle, Approvals, SLA Management and Exception Handling
+
+**Status:** Draft for product, architecture, security and design review.  
+**Evidence boundary:** Proposed functional/technical design only; no implementation, test execution, deployment or acceptance is asserted.
+
+## Purpose and scope
+
+F-001 governs definition, publication, execution and controlled evolution of business processes across EPER applications. It coordinates people, services, timers and external systems while preserving tenant/application isolation, authorization, auditability, recoverability and operational visibility.
+
+Included: workflow definition/versioning; process-instance lifecycle; human tasks; approvals and delegation; business calendars, SLA clocks and escalation; exception classification, retries, compensation and recovery; durable asynchronous execution; event/outbox consistency; process history and monitoring.
+
+Applications own domain semantics, required data, approval thresholds, calendars and customer policy. EPER supplies reusable orchestration controls. No universal approval amount, SLA duration, timezone, holiday calendar or escalation threshold is assumed.
+
+## Non-negotiable invariants
+
+1. Explicit state machines govern definitions, instances, tasks and approvals; arbitrary status mutation is prohibited.
+2. Published workflow versions are immutable. New publication never silently rewrites active instances.
+3. Tenant, application and actor authority comes from trusted server-side context, never request JSON.
+4. Authorization is rechecked at each protected action, including claim, approve, reject, delegate, cancel, replay and compensation.
+5. Accepted commands are durable before success is acknowledged.
+6. Retryable mutations use stable idempotency identity; conflicting key reuse is rejected.
+7. External event delivery is at-least-once. Consumers deduplicate; exactly-once external side effects are not promised.
+8. Approval decisions are attributable and immutable. Corrections append a superseding decision.
+9. Maker/checker and self-approval rules are explicit per workflow policy. Missing policy is not permission.
+10. SLA pause, resume, reassignment and calendar changes never silently reset elapsed time.
+11. Ambiguous external outcomes are reconciled before replay. A database lease cannot undo a provider side effect.
+12. Compensation is a separately authorized business action, not a database rollback.
+13. Required policy, persistence or audit dependency failure blocks protected success.
+14. Proposed scenarios and repository source presence are not executed test evidence or acceptance.
+
+## Actors and boundaries
+
+| Actor | Responsibility | Boundary |
+|---|---|---|
+| Platform workflow administrator | Govern shared engine controls | No implicit tenant business-data access |
+| Tenant administrator | Configure tenant-approved availability | Own tenant only |
+| Application workflow designer | Draft and validate definitions | Publish permission is separate |
+| Application administrator | Enable approved versions and operational policy | Assigned application only |
+| Requester | Start eligible process and view permitted outcomes | Cannot forge trusted identity |
+| Task assignee | Claim and complete assigned work | Current assignment and permission required |
+| Approver | Decide within configured authority | No authority inferred from UI visibility |
+| Delegate | Act within time-bounded delegated scope | Cannot expand own delegation |
+| Operator/support | Inspect and perform permitted recovery | Explicit operational grant |
+| Auditor | Read permitted process/decision history | Read-only unless separately granted |
+| Worker identity | Execute assigned automated step | Narrow service authority; no human impersonation |
+
+## Definition lifecycle and publication
+
+Definition states: DRAFT → VALIDATING → VALIDATED → PUBLISHED → DEPRECATED → RETIRED.
+
+Drafts are mutable and non-executable. Validation checks graph reachability, terminal paths, schema compatibility, actor/permission references, SLA calendar references, exception handlers and event contracts. Validation is not publication approval. Publication requires publish permission, tenant/application ownership, immutable version and digest, compatibility checks, configured maker/checker approval, and durable audit. Deprecation blocks new starts under policy but preserves historical references.
+
+Active-instance migration is a separately approved operation requiring source/target versions, state/task/data/timer mapping, dry run, compatibility proof, idempotency and an auditable migration ledger. Otherwise, instances remain pinned to their original version.
+
+## Process-instance lifecycle
+
+| State | Meaning |
+|---|---|
+| CREATED | Instance accepted durably; initialization pending |
+| RUNNABLE | Ready for automated step or task creation |
+| WAITING | Waiting for human input, timer, event or dependency |
+| SUSPENDED | Paused by authorized action or safety gate |
+| COMPENSATING | Approved compensating actions executing |
+| COMPLETED | All required work confirmed successful |
+| CANCELLED | Cancelled under policy |
+| TIMED_OUT | Configured deadline expired and timeout route executed |
+| FAILED | Execution failed with no automatic recovery remaining |
+| COMPENSATED | All required compensation confirmed |
+| NEEDS_ATTENTION | Automated handling stopped; operator decision required |
+
+Transitions validate current state/version, scope, authority and preconditions atomically. Terminal states cannot be reopened through direct status update.
+
+## Human tasks, approvals and delegation
+
+Task states: OPEN, CLAIMED, IN_PROGRESS, WAITING, COMPLETED, REJECTED, CANCELLED, EXPIRED and NEEDS_ATTENTION. Assignment may target a user, approved role/group or queue; eligible actor is resolved at action time. Claim uses optimistic versioning or durable lease so concurrent claims cannot both succeed. Completion validates required fields and evidence references. Task transition, process transition, audit and outbox are committed atomically where supported.
+
+Reassignment/delegation records prior and new owner, scope, reason, expiry and actor. Revoked or expired assignments cannot complete from stale browser tabs. Approval policy defines decision set, eligible approvers, quorum/sequence, thresholds if any, self-approval rule, delegation, rationale/evidence, timeout and material-change invalidation. Decisions are immutable and bound to request snapshot, workflow version, approver, scope, timestamp and audit reference. Incomplete quorum blocks downstream protected action.
+
+## SLA, calendars and escalation
+
+SLA policy is tenant/application and workflow/task scoped, versioned and auditable. It defines clock start, target duration, warning thresholds, timezone/calendar version, working windows, holidays, pause/resume conditions, reassignment semantics, escalation levels and breach route.
+
+Persist timestamps in UTC and retain the policy/calendar version used for calculation. Calendar changes apply prospectively unless an approved recalculation policy says otherwise. Pause/resume requires authorization and reason. Reassignment does not reset elapsed time unless explicit policy defines clock ownership. Timers are durable and idempotent under duplicate delivery and worker restart.
+
+Escalation is an auditable event, not an implicit grant of approval authority. Each level defines trigger, recipient resolution, permitted action, repeat limit and unavailable-recipient fallback. Escalation cannot bypass quorum or separation of duties.
+
+## Exception, retry and recovery
+
+Validation/business rejection or authorization denial: no automatic retry. Transient dependency failure: bounded retry with capped backoff and stable idempotency identity. Concurrency conflict: reload and reconcile, never blind overwrite. Ambiguous external outcome: reconcile authoritative status before replay. Permanent schema/integration failure: quarantine or NEEDS_ATTENTION. Worker interruption: lease expiry and fenced recovery; stale worker cannot acknowledge. Required audit/persistence unavailable: fail closed.
+
+Recovery preserves command/event identity; records safe error category and last confirmed stage; determines whether an external side effect may have occurred; reconciles authoritative status; revalidates scope, permissions, workflow version and business policy; requires authorized reason and idempotency key for replay; executes bounded recovery; appends attempt history; verifies final state and publishes durable outcome.
+
+Compensation consists of explicit ordered actions, each independently idempotent and authorized. Partial compensation remains visible and recoverable; it is not marked complete until every required action is confirmed.
+
+## Persistence, events and API obligations
+
+Logical records include definition/version, instance, transition history, task, assignment/delegation, approval policy/decision, SLA policy/clock event, timer, exception/attempt, compensation action, idempotency record, outbox event and audit reference.
+
+Protected state changes must be transactionally coupled with transition/audit/outbox records where a common database transaction supports it. Outbox existence is not proof of consumer delivery. Consumers deduplicate by stable event identity. Scope is enforced at API, service and database boundaries.
+
+The current F-001 data-model assessment records a mismatch between some tenant-only capability tables and tenant/application-scoped workflow/identity records. This design authorizes no schema change; architecture authority must resolve the boundary before claiming complete application isolation.
+
+Candidate commands: ValidateDefinition, PublishDefinition, StartInstance, ClaimTask, CompleteTask, RejectTask, Approve, DelegateTask, SuspendInstance, ResumeInstance, CancelInstance, ReconcileException, RetryAttempt, RequeueDeadLetter, StartCompensation and ReadSlaStatus. Exact route names and schemas require API registry approval. Mutations require stable error codes, schema version, optimistic concurrency and idempotency where retryable.
+
+## UX, operations and acceptance
+
+The target UX package is in WORKFLOW-ORCHESTRATION-UX-UI.md with editable desktop/tablet/mobile wireframes. Screens cover catalogue/editor, validation/publication, inbox/task, approval, process timeline, SLA monitor, exception workbench and policy administration. Required states include loading, empty, denied, stale-version, conflict, waiting, SLA warning/breach, retry, unknown outcome, dead letter and partial compensation.
+
+Candidate operational measures: active/waiting/needs-attention instances, oldest queue/task age, SLA warnings/breaches, approval turnaround, retry/dead-letter/ambiguous-outcome rates, lease loss, compensation state and outbox lag. Numeric SLOs and alert thresholds require accountable owner approval.
+
+Acceptance requires product, architecture, security and design review; approved calendars and approval policy; canonical requirement mapping; exact-head CI and local PostgreSQL evidence; concurrency, idempotency, worker restart, ambiguous outcome and compensation tests; reviewed responsive UX/accessibility; and separate business-owner acceptance. Proposed tests are not claimed as run.
+
+## Open decisions
+
+Canonical requirement IDs; definition ownership; branching/parallelism semantics; quorum and self-approval exceptions; calendar authority/version; timer precision; active-instance migration; compensation catalogue; event retention; route names; numeric SLOs; and resolution of tenant-only versus tenant/application persistence scope.
+
+## Non-actions
+
+Documentation/design only. No application code, schema, migration, runtime configuration, credentials, provider connection, worker, deployment or cloud resource is changed. No tests or migrations are claimed as run. Business UAT remains HOLD — NOT AUTHORIZED.
