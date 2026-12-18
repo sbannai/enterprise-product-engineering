@@ -1,0 +1,167 @@
+# FUN-024 — Workflow integration for business actions
+
+**Classification:** User-directed supplemental package; outside the controlled 46-item register pending formal portfolio-owner amendment.  
+**Status:** Draft; source-informed, with owner decisions and end-to-end evidence pending.  
+**Source baseline:** main at 4697bf7a4718b1d36c211076b4185c5b590fa273 (17-Dec-2026).  
+**Business UAT:** HOLD — NOT AUTHORIZED.
+
+## 1. Purpose
+Define the governed lifecycle connecting a business workflow to an actionable business operation: receive a trusted event, evaluate workflow conditions, prepare a versioned action proposal, obtain independently authorized approval where required, dispatch through an explicitly configured adapter, reconcile the outcome and preserve traceable evidence.
+
+The intent is not to turn every workflow node into arbitrary executable code. It is a safe bridge between workflow orchestration and business actions, preserving tenant/application boundaries, maker-checker separation, idempotency and explicit side-effect authorization.
+
+## 2. Scope
+**In scope:** workflow definition/publication/version pinning; workflow instance start and transitions; capability compatibility; business-action proposal envelope and canonical payload hash; requester attribution; approval/rejection/revocation/expiry; host-owned authorization; independent controls; durable execution claim/lease; outbox delivery/retry/dead-letter/replay; adapter contract and outcome reconciliation; end-to-end correlation; role-based operator/requester/approver/auditor visibility.
+
+**Out of scope unless separately approved:** enabling provider, CRM, payment, messaging or external adapters; real-world side effects; inventing approver roles, thresholds, delegation or policy validity; treating approval as blanket authorization; replacing existing runtime/database/identity/outbox services.
+
+## 3. Source review and evidence boundary
+Reviewed source on main:
+- eper/packages/workflows/workflow-capability-adapter.ts: platform-owned capability catalogue for task, form, approval, condition, external integration and read-only reporting. External integration is an external side effect and requires idempotency. The loss-aware adapter rejects unsupported/unrepresentable routing rather than silently changing legacy priority/transition semantics.
+- eper/packages/workflows/postgres-workflow-execution-service.ts: tenant/application/actor/correlation context; start and transition contracts; idempotency keys; expected-version concurrency; immutable workflow definition version/digest reference; transactional audit integration.
+- eper/packages/workflows/postgres-workflow-outbox-store.ts: tenant/application-scoped at-least-once event delivery, leases, bounded claim attempts, monotonic claim-generation fencing and dead-letter state.
+- eper/packages/approvals/action-approval-contracts.ts: canonical action proposal hashing over scope, action, target, requester, payload, idempotency and expiry; deterministic approval gate checks.
+- eper/packages/approvals/action-approval-authorization.ts: host-owned authorization for view/create/approve/reject/revoke/execute; missing or denied policy fails closed.
+- eper/packages/approvals/action-approval-execution-service.ts: rechecks authorization and independent controls; dispatch disabled unless explicitly enabled at a separately authorized host composition point; ambiguous outcomes are not proof of failure; no provider/CRM adapter is supplied.
+- eper/packages/approvals/postgres-action-approval-store.ts: tenant/application-scoped proposal, approval and execution records with audit context, proposal hash validation and execution claim/lease state.
+- Workflow migration sources include execution, outbox, action-approval execution ledger and replay-audit migrations. File presence does not prove application to a target database.
+
+**Evidence boundary:** source inspection only at the stated commit. This is not a fresh test run, migration-ledger inspection, CI result, runtime trace, provider sandbox test, deployment verification or business acceptance. No test is claimed as executed for this documentation increment.
+
+## 4. Core invariants
+1. An instance binds to an immutable published workflow version and digest.
+2. A business action is represented as a proposal with stable identity, target, tenant/application scope, requester, payload digest, idempotency key, correlation ID and expiry.
+3. Approval binds to the exact proposal version and hash. A material payload, target or scope change invalidates that approval.
+4. Approval is a decision record, not dispatch. Execution requires separate execution-time authorization, independent controls and an atomic claim.
+5. Maker-checker policy is host-supplied; canonical roles, thresholds and delegation are not invented here.
+6. Authorization, consent, independent controls, expiry and revocation are checked at the execution boundary.
+7. Missing policy, mandatory audit unavailability, invalid scope, hash mismatch, expired/revoked approval or failed independent control blocks execution.
+8. The same idempotency identity is preserved across retries and recovery. Unknown external outcomes are reconciled before replay.
+9. Outbox delivery is at-least-once; consumers deduplicate. Local enqueue does not prove external completion.
+10. State changes and decisions are correlated and auditable without exposing secrets or unnecessary personal data.
+11. Tenant/application scope is enforced at API, store, worker, event and adapter boundaries.
+12. Unsupported routing or action semantics fail closed; adapters do not silently reinterpret priority or transition meaning.
+
+## 5. Canonical lifecycle
+1. A trusted business event or authorized user starts a published workflow version.
+2. The workflow evaluates supported conditions and progresses through task/form/approval activities.
+3. An action-capable step emits an action intent, not an unguarded side effect.
+4. The intent handler validates action type, side-effect class, target, scope, payload schema and idempotency contract.
+5. A versioned proposal is persisted with canonical payload digest and expiry.
+6. Host policy resolves whether approval is required and records a policy version.
+7. An authorized reviewer records approve/reject/revoke with actor, timestamp, reason and expiry.
+8. At execution time, the worker re-fetches proposal and approval, rechecks host authorization and independent controls, then atomically claims execution.
+9. The dispatcher invokes the configured adapter with the same idempotency key.
+10. A definitive result is recorded; an ambiguous outcome requires reconciliation.
+11. Execution result, workflow transition, outbox event and audit evidence are correlated and reconciled.
+
+## 6. Conceptual state model
+| Object | Conceptual states | Guard |
+|---|---|---|
+| Workflow instance | running, waiting, completed, rejected, cancelled, failed | Published definition, scope, valid transition |
+| Action proposal | pending, approved, rejected, revoked, expired | Exact hash/version and host policy |
+| Execution | processing, succeeded, failed, outcome-unknown/reconciliation-required | Separate execution authorization and claim |
+| Outbox event | pending, processing, delivered, dead-letter | Lease/fencing, bounded attempts, consumer dedupe |
+| External operation | not-dispatched, accepted, completed, failed, unknown | Adapter contract and reconciliation evidence |
+
+These are target-domain labels, not a claim that every state is implemented in current source.
+
+## 7. Contract requirements
+**Action proposal:** proposal ID/version; tenant/application; action type and side-effect class; target type/ID; requester ID/type; canonical payload and payload hash; idempotency key; created/expiry timestamps; correlation ID. Digest binds exact action, target, scope, requester, version and payload. Reject unsupported/cyclic/non-JSON payload values. Secrets are references held by secure host integration, never proposal payload data.
+
+**Approval decision:** approval ID; proposal ID/version/hash; tenant/application; approver identity/type; approve/reject/revoke; decision timestamp/expiry; policy version; reason and audit correlation. Host supplies authorization and policy snapshot. No role/quorum/threshold is assumed.
+
+**Execution:** proposal/approval references; execution ID and worker identity; same idempotency key; claim/lease and attempt count; policy/control decision references; adapter result hash or stable error; external correlation; reconciliation status/timestamps.
+
+**Event envelope:** event ID/version; tenant/application; workflow instance and transition; action/proposal/execution references; occurred-at; correlation/causation. Consumers validate scope/schema and deduplicate before effects.
+
+## 8. Authorization and separation of duties
+- Host is authoritative for who may view, create, approve, reject, revoke and execute.
+- Approval and execution are separate operations with separate authorization checks.
+- Host policy decides maker-checker, role separation, delegation, quorum, thresholds and expiry.
+- Execution worker uses non-human service identity and job audit source; human identity must not masquerade as worker.
+- Independent controls may include consent, budget, risk, legal hold, customer status or action allowlist; each is host-owned and versioned.
+- Executor verifies approval policy version still matches current expectations.
+- Revoked/expired approval, changed hash, missing mandatory audit or unavailable policy blocks dispatch.
+- Any emergency override requires separate specification, bounded authority and audit.
+
+## 9. Idempotency, delivery and ambiguous outcomes
+- Outbox is at-least-once, not exactly-once.
+- Dispatcher passes a stable idempotency key; receiver must durably deduplicate side-effecting actions.
+- Timeout does not prove the first attempt failed.
+- Adapter must expose reconciliation or a documented manual verification path using provider correlation.
+- Unknown outcome remains reconciliation-required; do not generate a new key to force another side effect.
+- Claim-generation fencing prevents stale workers acknowledging a claim after takeover.
+- Dead-letter replay requires scoped authorization, original event identity, payload digest validation, bounded replay and audit reason.
+- Replay cannot bypass approval expiry/revocation, current authorization or independent controls.
+
+## 10. Failure handling
+| Failure | Required behavior |
+|---|---|
+| Invalid/unsupported workflow | Reject with stable diagnostic |
+| Proposal hash mismatch | Fail closed |
+| Host authorization unavailable/denied | Block action |
+| Approval expired/revoked | Block execution |
+| Independent control denied | No dispatch |
+| Mandatory audit unavailable | Fail closed |
+| Outbox/worker unavailable | Retain durable pending intent and expose delay |
+| Lease expires/worker crashes | Fence old worker; bounded reclaim |
+| Adapter timeout after request | Outcome unknown; reconcile before retry |
+| Duplicate event/callback | Deduplicate by stable identity and payload digest |
+| Conflicting provider outcome | Quarantine for operator review |
+| Tenant/application mismatch | Deny and audit without foreign-data disclosure |
+| Unsupported priority routing | Reject, do not reinterpret |
+| Dead-letter replay | Require scoped authorization and audit |
+
+## 11. UX/UI requirements
+Required workspaces:
+- Workflow designer: supported capability nodes, contract/version, compatibility diagnostics and published-version context.
+- Requester: action summary, target, business reason, data preview, consent and status.
+- Approver: scoped queue, exact proposal snapshot, requester/approver separation, impact, expiry and reasoned decision.
+- Execution operator: claims, adapter status, queue age, retries, dead letters and reconciliation.
+- Auditor: linked workflow/transition/proposal/approval/execution/event/audit timeline and scoped evidence export.
+- Tenant/application administrator: configuration and policy references without bypass authority.
+
+Distinct states: draft, validation error, awaiting approval, approved-not-dispatched, rejected, expired, revoked, queued, dispatching, completed, failed, outcome unknown, reconciliation required, dead-lettered and replay pending. Approved must never be shown as completed.
+
+## 12. Proposed acceptance criteria
+- Action intent is durably linked to correct instance, transition and definition version/digest.
+- Canonical payload digest is stable for equivalent payloads and changes for material mutations.
+- Approval binds to exact proposal hash/version and policy version.
+- Maker-checker and approval rules are enforced by host policy.
+- Execution rechecks authorization, expiry/revocation and independent controls immediately before claim/dispatch.
+- Dispatch remains disabled unless separately enabled by authorized host composition.
+- Same idempotency key is used through retry/reconciliation.
+- Ambiguous outcomes never cause blind duplicate effects.
+- Replay is scoped, bounded, fenced, authorized and audited.
+- Cross-tenant/application access is denied across APIs, stores, workers, events, UI and exports.
+- Every action is traceable from originating event through final or unresolved outcome.
+- UI distinguishes accepted, queued, approved, dispatched, completed and unknown.
+
+## 13. Dependencies and open decisions
+| Decision | Owner | Status |
+|---|---|---|
+| Canonical business action catalogue and side-effect classes | Product/domain | OPEN |
+| Business event/trigger catalogue and payload schemas | Product/domain | OPEN |
+| Approval roles, maker-checker, quorum and delegation | Business/security | OPEN |
+| Action-specific independent controls | Domain/security | OPEN |
+| Supported routing and priority compatibility | Workflow architecture | OPEN |
+| Provider/CRM adapters and idempotency/reconciliation | Integration owners | OPEN |
+| Secret custody and connector lifecycle | Security/platform | OPEN |
+| Outbox consumer inventory and end-to-end proof | Platform | OPEN |
+| Role matrix and screen-level UX | Product/design | OPEN |
+| Audit retention/evidence export | Compliance/data | OPEN |
+| FUN-024 inclusion in controlled portfolio | Portfolio owner | OPEN |
+
+## 14. Proposed validation catalogue
+Thirty-five proposed scenarios are recorded in FUN-024-CONTROLS.csv. They cover workflow/action binding, proposal integrity, authorization, approval separation, expiry/revocation, independent controls, idempotency, outbox retry, worker fencing, provider ambiguity, reconciliation, dead-letter replay, scope isolation, audit continuity, UX state semantics and unsupported routing. They are proposed, not executed.
+
+## 15. Non-actions and status
+- Documentation and source traceability only.
+- No application code, schema, migration, provider, CRM, queue, worker, credential, network, deployment or cloud resource changed.
+- No live action, notification, payment, publication or customer-record mutation occurred.
+- No tests or CI checks were run for this documentation increment.
+- Source/test file presence does not prove applied migrations, current CI, deployed behavior or business acceptance.
+- Dispatch remains disabled by default in the reviewed execution service; no host activation is inferred.
+- FUN-024 remains supplemental, outside the canonical 46-item register until portfolio-owner resolution.
+- Business UAT remains **HOLD — NOT AUTHORIZED**.
