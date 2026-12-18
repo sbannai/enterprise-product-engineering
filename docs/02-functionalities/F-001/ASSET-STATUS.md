@@ -361,3 +361,11 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Separates durable command acceptance from completion, event publication from consumer acknowledgement, and retry from reconciliation/compensation authority.
 - Exact routes, command/idempotency scope, aggregate ownership, event registry, outbox transaction boundary, consumer inventory and replay authority remain open decisions.
 - Documentation only. No API, handler, producer/consumer, worker, DB, migration, test, CI, deployment or cloud resource changed or run. Business UAT remains HOLD — NOT AUTHORIZED.
+
+
+## Authorization and approval policy update — 18-Dec-2026
+
+- Added `WORKFLOW-ORCHESTRATION-AUTHORIZATION-APPROVAL-AND-SEPARATION-OF-DUTIES.md` covering deny-by-default policy evaluation, server-derived context, proposed permission vocabulary, maker/checker and conflict rules, distinct-human quorum, immutable proposal-bound decisions, scoped delegation, action-time revocation, worker identity, break-glass and audit-export authority.
+- Added WF-117–WF-140 (24 proposed authorization/approval controls). Catalogue now contains 140 rows (WF-001–WF-140); all remain PROPOSED and unexecuted.
+- Business/security owners must ratify role-permission mapping, material-field definitions, quorum denominator and delegation counting, approval expiry/abstention, policy effective-date behavior and emergency authority.
+- Documentation only. No roles, permissions, assignments, delegations, policies, approvals, authorization services, APIs, DB, migrations, tests, workers, deployments or cloud resources were changed or executed. Business UAT remains HOLD — NOT AUTHORIZED.
