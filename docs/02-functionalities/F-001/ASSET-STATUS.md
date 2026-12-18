@@ -289,3 +289,12 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Confirmed source-level recovery patterns: PostgreSQL fail-closed behavior, local disposable backup/restore smoke, outbox leases/fencing/retry/dead-letter/audited replay, worker shutdown handling, asset scan exhausted-lease recovery and upload expiry controls.
 - Gaps: production backup/PITR/HA and key custody, measured RPO/RTO, failover fencing drill, production worker supervision and dispatcher, central metrics/alerts/on-call, capacity/failure-injection results, rollback rehearsal, complete business impact analysis and 46-functionality continuity workarounds.
 - Database RPO 0 / RTO 15 minutes remain proposed targets only. Failover checklist is explicitly NOT RUN. RC4 deployment remains HOLD. No incident, test, backup/restore, failover, worker enablement, deployment, rollback or cloud resource was executed. Business UAT remains unauthorized.
+
+
+## Governance, risk and compliance evidence update — 18-Dec-2026
+
+- Added `GOVERNANCE-RISK-COMPLIANCE-AND-APPROVAL-AUTHORITY.md`, `GOVERNANCE-RISK-COMPLIANCE-CONTROLS.csv` (36 controls) and editable `diagrams/governance-risk-compliance-approval-flow.mmd`.
+- Reviewed G1–G14 gate risk register and audit evidence index, functionality maturity governance, audit release-gate checklist, versioned product requirements change control, approval-controlled side-effects contract, action approval contracts/authorization/execution service, exception-handling source, owner decision log and RC4 deployment gate.
+- Confirmed evidence rules: artifacts do not close risks; engineering verification is not UAT/production/certification; decisions remain pending until authorized owner records them; action approvals require exact proposal hash/scope, human maker-checker, expiry/revocation, authorization and audit/independent controls.
+- Gaps: ratified authority/delegation matrix, risk appetite/scoring, complete compliance obligation register, policy exception authority, evidence freshness policy, full control owner/operator/independent tester mapping, and operating-effectiveness assurance.
+- No policy approval, risk acceptance, exception, compliance attestation, role assignment, requirement baseline change, test, database operation or release authorization occurred. Business UAT remains unauthorized.
