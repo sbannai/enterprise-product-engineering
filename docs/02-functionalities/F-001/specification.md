@@ -286,3 +286,10 @@ Universal API conformance is not established. Direct response writers and unveri
 The event delivery governance package is documented in `EVENT-DRIVEN-ARCHITECTURE-ASYNC-PROCESSING.md`, `EVENT-DELIVERY-RELIABILITY-CONTROLS.csv` (30 controls) and editable `diagrams/event-driven-delivery-reliability-flow.mmd`.
 
 Source review confirms a PostgreSQL workflow outbox with immutable event records, separate delivery projection, tenant/application RLS, bounded concurrent claims, lease and claim-generation fencing, at-least-once semantics, exponential retry, dead-lettering, cancellation-aware processing, and audited/idempotent replay. A separate worker host exists but remains disabled until an approved dispatcher, restricted database LOGIN and external process supervision are configured. No concrete production provider dispatcher or secret resolver is bundled. Strict event ordering, enterprise schema registry, provider webhook inbox and production receiver idempotency remain open.
+
+
+## 19. Security threat model and secure SDLC
+
+Added `SECURITY-THREAT-MODEL-SECURE-SDLC.md`, `SECURITY-THREAT-CONTROLS.csv` (30 controls) and editable `diagrams/security-threat-boundaries-and-sdlc-gates.mmd`. Static review covers browser sessions/CSRF, tenant isolation, authorization, RLS/privileges, secrets, API abuse, SSRF, webhooks, async delivery, audit integrity, dependency/supply-chain risk, CI workflow security, artifact provenance, environment separation, uploads, financial authority and hosted UAT exposure.
+
+Existing source controls and focused negative-test suites are acknowledged, but not treated as live certification. The reviewed workflow definitions show build/typecheck and targeted PostgreSQL/security tests; no explicit CodeQL, Dependabot configuration or dependency vulnerability scan step was identified in the reviewed repository/workflow scope. GitHub organization settings were not inspected. No scan, CI run, penetration test, secret rotation, deployment or UAT was performed. Security acceptance remains open.
