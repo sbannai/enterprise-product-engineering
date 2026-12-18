@@ -139,3 +139,29 @@ WF-137,Compensation,Compensation proposer attempts to be sole compensation appro
 WF-138,Compensation,Compensation approved while target operation outcome unresolved,Execution blocked pending reconciliation,Reconciliation precondition test,P0,PROPOSED
 WF-139,Emergency access,Emergency override attempted without explicit grant,Denied and audited,Break-glass negative test,P0,PROPOSED
 WF-140,Audit authorization,Audit export attempted without scoped export permission,Denied; no data disclosure,Audit export scope test,P0,PROPOSED
+WF-141,SLA clock,24-hour elapsed SLA crosses weekend,Elapsed clock continues,Elapsed clock boundary test,P0,PROPOSED
+WF-142,Business calendar,Business SLA crosses non-working hours,Only calendar working intervals consumed,Business-time arithmetic test,P0,PROPOSED
+WF-143,Business calendar,Business SLA crosses holiday closure,Closure excluded using pinned calendar,Holiday calendar test,P0,PROPOSED
+WF-144,Business calendar,Calendar uses split shifts,Remaining duration resumes at next interval,Split-shift calculation test,P1,PROPOSED
+WF-145,Timezone,Deadline crosses daylight-saving gap,Deterministic documented resolution,DST gap test,P0,PROPOSED
+WF-146,Timezone,Deadline crosses repeated daylight-saving hour,Deterministic instant and audit trace,DST overlap test,P0,PROPOSED
+WF-147,Calendar validation,Calendar timezone missing or invalid,Activation/publication rejected,Calendar validation test,P0,PROPOSED
+WF-148,Calendar versioning,Calendar changes after SLA starts,Existing instance remains pinned absent approved migration,Pinned calendar test,P0,PROPOSED
+WF-149,SLA idempotency,Duplicate start event delivered,One SLA instance/clock only,Duplicate start event test,P0,PROPOSED
+WF-150,SLA completion,Completion recorded after due instant,Completion retained as late/breached,Late completion test,P0,PROPOSED
+WF-151,SLA authorization,Unauthorized actor requests pause,Denied and audited,Pause authorization test,P0,PROPOSED
+WF-152,SLA pause,Task queued or unassigned,Clock continues unless policy explicitly says otherwise,Implicit pause negative test,P0,PROPOSED
+WF-153,SLA idempotency,Repeated pause command submitted,Idempotent; no duplicate pause interval,Pause idempotency test,P1,PROPOSED
+WF-154,SLA pause,Pause cap expires,Configured resume/exception occurs,Pause cap test,P1,PROPOSED
+WF-155,Escalation,Escalation notification delivered twice,One logical escalation occurrence,Escalation dedupe test,P0,PROPOSED
+WF-156,Escalation,Recipient acknowledges alert,Clock continues unless acknowledgement is completion,Acknowledgement semantics test,P1,PROPOSED
+WF-157,Escalation,Escalation delivery fails,SLA unchanged; delivery failure surfaced,Notification failure test,P0,PROPOSED
+WF-158,Escalation,Task reassigned during escalation,New assignee still requires action-time authorization,Reassignment authorization test,P0,PROPOSED
+WF-159,Breach,Breach waiver approved,Breach history retained; waiver separately audited,Breach waiver audit test,P0,PROPOSED
+WF-160,Durable timer,Worker crashes after claiming timer,Lease/fencing enables safe recovery,Timer lease recovery test,P0,PROPOSED
+WF-161,Durable timer,Stale worker completes after lease expiry,Fencing prevents stale commit,Timer fencing test,P0,PROPOSED
+WF-162,Durable timer,Scheduler unavailable past due instant,Clock remains authoritative; overdue timer recovered once logically,Scheduler outage recovery test,P0,PROPOSED
+WF-163,Durable timer,Queue redelivers timer event,Consumer deduplicates by occurrence identity,Timer consumer dedupe test,P0,PROPOSED
+WF-164,Clock integrity,Clock skew exceeds configured bound,Side effects held; operational alert raised,Clock skew fault test,P0,PROPOSED
+WF-165,Policy migration,Policy migration changes due date,Simulation, approval and versioned migration required,SLA migration test,P0,PROPOSED
+WF-166,Timer recovery,Poison timer repeatedly fails,Bounded dead-letter/reconciliation path; not silently dropped,Poison timer test,P1,PROPOSED
