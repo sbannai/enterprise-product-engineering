@@ -4,7 +4,7 @@
 **Repository:** `sbannai/enterprise-product-engineering`  
 **Branch:** `docs/eper-functionalities-46`  
 **Pull request:** [#534](https://github.com/sbannai/enterprise-product-engineering/pull/534) — open, draft, unmerged at audit start  
-**Audited tree SHA:** `867bee6defe54e495c047d72b68fd3ca28d3169a`  
+**Audited tree SHA:** `d754b106f3b35e9791fa32e759bd428197329359`  
 **Audit phase:** Phase 1 — structural inventory and package-file coverage  
 **Scope:** Canonical 46 IDs: F-001–F-023 and FUN-001–FUN-023. Preserve the separate namespaces and the known FUN-022/FUN-024 inventory discrepancy; no renumbering or inferred additions.
 
@@ -18,9 +18,9 @@ All 46 canonical IDs are present in the documentation branch. Every package cont
 | Specification | 46/46 | 100% |
 | Asset-status register | 46/46 | 100% |
 | Mermaid workflow | 46/46 | 100% |
-| UX/UI specification named `UX-UI.md` | 30/46 | 65% |
+| UX/UI specification named `UX-UI.md` | 35/46 | 76% |
 | Architecture SVG under `diagrams/` | 35/46 | 76% |
-| Desktop + tablet + mobile SVG variants | 23/46 | 50% |
+| Desktop + tablet + mobile SVG variants | 28/46 | 61% |
 | Test catalogue | 6/46 | 13% |
 | Dependencies/decisions register | 6/46 | 13% |
 
@@ -83,7 +83,7 @@ Legend: ✓ present; — absent as a canonical file/asset in the package tree; `
 
 ### QA-01 — UX/UI specification coverage
 
-A canonical `UX-UI.md` is absent for **F-001 through F-016**. F-014 is a qualified exception: it has `ui-ux/F-014-UIUX-DESIGN-SPECIFICATION.md` and separate responsive SVG assets, but not the standard `UX-UI.md` filename. Reconcile rather than duplicate content.
+A canonical `UX-UI.md` is now present for **F-001–F-005** and F-017–F-023 plus FUN-001–FUN-023. It remains absent for **F-006–F-016**. F-014 is a qualified exception: it has `ui-ux/F-014-UIUX-DESIGN-SPECIFICATION.md` and separate responsive SVG assets, but not the standard `UX-UI.md` filename. Reconcile rather than duplicate content.
 
 ### QA-02 — Architecture diagrams
 
@@ -91,7 +91,7 @@ An SVG under `diagrams/` is absent for **F-006 through F-016**. F-014 has other 
 
 ### QA-03 — Responsive screen assets
 
-Distinct desktop/tablet/mobile SVG variants are absent for **F-001–F-013, F-015–F-023 and FUN-001**. F-014 has a responsive trio under `ui-ux/`; FUN-002–FUN-023 have responsive trios under `wireframes/`. A single generic wireframe does not satisfy three-viewport coverage.
+Distinct desktop/tablet/mobile SVG variants are now present for **F-001–F-005**, F-014 and FUN-002–FUN-023. They remain absent for **F-006–F-013, F-015–F-023 and FUN-001**. F-014 has a responsive trio under `ui-ux/`; other completed trios use `wireframes/`. A single generic wireframe does not satisfy three-viewport coverage.
 
 ### QA-04 — Test catalogue coverage
 
@@ -105,7 +105,7 @@ A dedicated `DEPENDENCIES-DECISIONS.md` is present only for **FUN-018–FUN-023*
 
 This phase checks the package tree and filenames only. No native Figma/equivalent editable design project or PDF/high-resolution PNG export is recorded in this structural register. Confirm whether such assets exist elsewhere under controlled links; do not mark them present without a resolvable source and version.
 
-## 4. Content and visual review — not yet completed
+## 4. Content and visual review — in progress
 
 Structural presence is not a content-quality pass. The next audit pass must inspect each package's specification and UX/UI content for:
 - role-based journeys and role/tenant scope;
@@ -314,3 +314,10 @@ The Phase 2 finding that FUN-021's gate register used stale “definitions unava
 - **Visual review boundary:** only the five representative renderings above were visually inspected. For the remaining 109 SVGs, source-level canvas dimensions and text-anchor coordinates were screened; no text anchor was found beyond the declared canvas bounds. This lightweight heuristic does not measure rendered text width, wrapping, collisions, overlap, contrast or legibility. Those 109 SVGs have not been rendered and visually inspected. Accessibility and keyboard/screen-reader behavior remain untested.
 - **Exports:** the package tree contains 0 PNG and 0 PDF exports and 0 native Figma `.fig` sources. SVGs are editable vector sources, not native Figma project files.
 - **Disposition:** source screening is complete; five representative SVGs have been visually inspected and the remaining 109 passed a text-anchor canvas-bound heuristic only. Full rendering/visual inspection, Mermaid rendering and design-owner review remain open. Do not mark UI/UX complete based on source integrity or asset presence alone.
+
+
+## 10. Responsive UX/UI package additions — F-001 to F-005
+
+Added the canonical `UX-UI.md` design specification and three editable SVG viewport sources (desktop, tablet, mobile) to each of F-001 through F-005. These packages now document roles, primary journeys, screen inventory, interaction/exception states, responsive behavior and accessibility/review criteria. The designs are conceptual source assets; they are not proof of implemented screens, native Figma project files, PNG/PDF exports or design-owner approval. The additions increase canonical UX/UI file coverage to **35/46** and responsive triplets to **28/46**. The new SVGs still require render/visual inspection.
+
+The five new packages preserve their domain boundaries: F-001 execution routing; F-002 tenant/application administration; F-003 workflow configuration versus execution; F-004 role-based access and actor assignment; F-005 verified payment and receipt lifecycle. No app code, DB, migration, provider activation, deployment or cloud resource was changed.
