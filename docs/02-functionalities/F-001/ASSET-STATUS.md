@@ -298,3 +298,12 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Confirmed evidence rules: artifacts do not close risks; engineering verification is not UAT/production/certification; decisions remain pending until authorized owner records them; action approvals require exact proposal hash/scope, human maker-checker, expiry/revocation, authorization and audit/independent controls.
 - Gaps: ratified authority/delegation matrix, risk appetite/scoring, complete compliance obligation register, policy exception authority, evidence freshness policy, full control owner/operator/independent tester mapping, and operating-effectiveness assurance.
 - No policy approval, risk acceptance, exception, compliance attestation, role assignment, requirement baseline change, test, database operation or release authorization occurred. Business UAT remains unauthorized.
+
+
+## Master data and tenant governance evidence update — 18-Dec-2026
+
+- Added `MASTER-DATA-CONFIGURATION-GOVERNANCE-TENANT-LIFECYCLE-AND-DATA-OWNERSHIP.md`, `MASTER-DATA-CONFIGURATION-CONTROLS.csv` (36 controls) and editable `diagrams/master-data-tenant-configuration-governance-flow.mmd`.
+- Reviewed CP-001 tenant lifecycle business draft/data model; customer settings architecture; customer lifecycle and tenant-application assignment stores; admin and customer/application settings stores; commercial tariff admin store; provider catalogue/tenant defaults; peripheral schema catalogue; and migrations for settings, module/entitlements, tenant assignments, commercial tariffs, provider connections and peripheral schema versions.
+- Confirmed source patterns for tenant/application scope, version conflict rejection, transactional audit, secret-free settings, versioned tariffs/acceptance, provider secret references, immutable peripheral schemas and append-only catalogue events.
+- Gaps: CP-001 lifecycle vocabulary differs from durable account-status enum; no complete enterprise master-data owner/steward matrix, data dictionary, lineage or quality rules; common configuration schema policy incomplete; tenant-wide decommission/erasure not evidenced; full live RLS/grant and runtime route coverage not inspected.
+- Tests were inspected, not executed. No live database catalog, migration, tenant, setting, tariff, credential, catalogue or production operation was performed.
