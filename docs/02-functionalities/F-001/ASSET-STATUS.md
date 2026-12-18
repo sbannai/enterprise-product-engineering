@@ -352,3 +352,12 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Extended the control catalogue with WF-077–WF-092 (16 proposed schema, AST, decimal, privacy, transformation, canonicalization and conformance controls). Catalogue now contains 92 proposed rows (WF-001–WF-092); none are claimed executed.
 - Fixtures are not ratified wire contracts. Schema registry ownership, canonicalization/hash profile, full AST schema, decimal representation and classification/declassification rules remain open.
 - Documentation only. No production schema, API, parser/evaluator, transformation runner, DB, migration, test, deployment or cloud resource was created or run. Business UAT remains HOLD — NOT AUTHORIZED.
+
+
+## Runtime command and event contract update — 18-Dec-2026
+
+- Added `WORKFLOW-ORCHESTRATION-RUNTIME-COMMANDS-AND-EVENT-CONTRACTS.md` with common command envelope; StartInstance/EvaluateNode/ScheduleTimer/CompleteTask/Suspend/Resume/Cancel/Retry/Reconcile/Compensate catalogue; command receipt/error semantics; event envelope/catalogue; idempotency/version/fencing/outbox rules; security/privacy requirements; and 24 proposed acceptance scenarios.
+- Added WF-093–WF-116 (24 proposed controls). Controls catalogue now contains 116 rows (WF-001–WF-116); all remain PROPOSED and unexecuted.
+- Separates durable command acceptance from completion, event publication from consumer acknowledgement, and retry from reconciliation/compensation authority.
+- Exact routes, command/idempotency scope, aggregate ownership, event registry, outbox transaction boundary, consumer inventory and replay authority remain open decisions.
+- Documentation only. No API, handler, producer/consumer, worker, DB, migration, test, CI, deployment or cloud resource changed or run. Business UAT remains HOLD — NOT AUTHORIZED.
