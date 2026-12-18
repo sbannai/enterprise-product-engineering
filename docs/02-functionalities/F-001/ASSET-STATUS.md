@@ -253,3 +253,12 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Confirmed opt-in v1 response envelope with legacy compatibility, stable errors, request correlation, safe/bounded details and selected idempotency/version concurrency. Requirements-registry OpenAPI is narrow and read-only, not a full platform contract.
 - Gaps: universal route/response-writer conformance, complete family OpenAPI, common rate limiter, provider webhook signature/durable intake, real provider adapter/secret lifecycle, full consumer compatibility and complete idempotency coverage.
 - Tests were not run. No API code, contract schemas, DB, migrations, integrations, CI, deployments or infrastructure were changed. UAT remains unauthorized.
+
+
+## Event delivery reliability evidence update — 18-Dec-2026
+
+- Added `EVENT-DRIVEN-ARCHITECTURE-ASYNC-PROCESSING.md`, `EVENT-DELIVERY-RELIABILITY-CONTROLS.csv` (30 controls) and editable `diagrams/event-driven-delivery-reliability-flow.mmd`.
+- Reviewed outbox store/worker/runtime, immutable event and delivery migrations, replay ledger/RLS, claim-generation fencing, restricted worker role and startup contract, operations runbooks and retry/replay/two-worker integration test sources.
+- Confirmed at-least-once delivery, bounded retries, lease recovery, stale-worker fencing, double authorization checks and audited replay at source level. Worker remains disabled pending approved dispatcher, dedicated restricted LOGIN, secret resolver and external supervision. No exactly-once guarantee is claimed.
+- Enterprise event catalogue/schema registry, strict aggregate ordering, provider webhook intake, production consumer idempotency and connected observability remain open.
+- No worker start, dispatcher, DB role, credential, migration, test, replay, event delivery, CI, deployment or cloud resource was performed. Business UAT remains unauthorized.
