@@ -74,3 +74,23 @@ FA-072,Revocation during decision,Approval revoked while execution is being prep
 FA-073,Independent control unavailable,Required consent/risk/budget control cannot be evaluated,Fail closed,Control dependency outage test,P1,PROPOSED
 FA-074,Emergency access boundary,Incident commander requests business action,Coordination authority does not grant approval or execution,Emergency access negative test,P1,PROPOSED
 FA-075,Audit reason completeness,Authorization allows or denies operation,Actor, scope, operation, policy version and reason are recorded,Authorization audit evidence,P1,PROPOSED
+FA-076,Workflow capability versus action distinction,A workflow task/form/approval node is configured,No external business mutation is inferred from a no-side-effect node,Capability boundary test,P1,PROPOSED
+FA-077,External integration idempotency,External integration capability is selected,Dispatch contract requires idempotency key,Capability contract validation,P1,PROPOSED
+FA-078,Action class tampering,Client supplies side-effect class inconsistent with catalogue,Platform/domain classification prevails; mismatch denied,Classification spoof test,P1,PROPOSED
+FA-079,Unknown action type,Proposal uses unregistered action type,Reject before approval or dispatch,Unknown action negative test,P1,PROPOSED
+FA-080,Action schema version,Proposal uses unsupported schema version,Reject or route through explicit compatibility policy,Schema version test,P1,PROPOSED
+FA-081,Unknown payload fields,Payload includes unapproved fields,Reject unknown fields unless versioned contract permits them,Payload allow-list test,P1,PROPOSED
+FA-082,Sensitive payload minimization,Payload includes credentials or unnecessary personal data,Sensitive fields excluded or rejected and not copied to audit,Data minimization test,P1,PROPOSED
+FA-083,CRM expected version,Target record changed after proposal creation,Stale version blocks mutation or requires new proposal,Optimistic concurrency test,P1,PROPOSED
+FA-084,CRM target ownership,Requested target is outside actor/application scope,Action denied,Target scope negative test,P1,PROPOSED
+FA-085,Communication recipient substitution,Recipient differs from approved proposal snapshot,Dispatch blocked; new proposal/approval required,Recipient binding test,P1,PROPOSED
+FA-086,Communication consent,Required consent/purpose is missing or revoked,Fail closed at execution,Consent control test,P1,PROPOSED
+FA-087,Duplicate communication,Same intent is delivered more than once,Stable idempotency prevents duplicate side effect,Provider dedupe test,P1,PROPOSED
+FA-088,Publish content mutation,Content changes after approval,Hash/version mismatch blocks publication,Content version binding test,P1,PROPOSED
+FA-089,Audience export volume,Export exceeds owner-defined bound,Block or require owner-approved escalation,Export limit test,P1,PROPOSED
+FA-090,Audience export retention,Export destination/retention is unapproved,Export denied,Destination and retention policy test,P1,PROPOSED
+FA-091,Financial amount/currency tampering,Amount, currency or beneficiary changes after approval,Execution denied; new proposal required,Financial payload binding test,P1,PROPOSED
+FA-092,Financial partial compensation,Provider reports partial refund/settlement,Represent partial outcome; do not mark fully compensated,Financial reconciliation test,P1,PROPOSED
+FA-093,Read-only report export,Report output is copied outside authorized reporting boundary,Reclassify as audience_export and evaluate controls,Report export boundary test,P1,PROPOSED
+FA-094,Ambiguous external outcome,Provider times out after request may have taken effect,Keep outcome ambiguous and reconcile with same idempotency identity,Ambiguous outcome recovery test,P1,PROPOSED
+FA-095,Compensation evidence,Compensating action completes,Link compensation to original; preserve both audit records,Compensation traceability test,P1,PROPOSED
