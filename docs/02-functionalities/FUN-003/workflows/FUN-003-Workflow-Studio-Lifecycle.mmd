@@ -1,0 +1,35 @@
+flowchart TD
+  A([Customer Admin opens Workflow Studio]) --> B[Resolve trusted identity, tenant and actor]
+  B --> C{Customer Admin role and active assignments?}
+  C -- No --> D[Fail closed; audit denial]
+  C -- Yes --> E[Select authorized application]
+  E --> F[Load application-scoped drafts and roles]
+  F --> G[Create or edit workflow draft]
+  G --> H[Configure activities, fields and transitions]
+  H --> I[Configure supported routing rules]
+  I --> J[Validate graph, roles, fields, rule safety and capability composition]
+  J --> K{Valid?}
+  K -- No --> L[Show field and graph errors; preserve draft]
+  L --> H
+  K -- Yes --> M[Save with expected draft version]
+  M --> N{Version current?}
+  N -- No --> O[Return conflict; preserve edits; compare and refresh]
+  O --> G
+  N -- Yes --> P[Persist versioned draft + atomic audit]
+  P --> Q{Publish requested?}
+  Q -- No --> R([Draft saved])
+  Q -- Yes --> S[Recheck tenant/application, actor/application and role grants]
+  S --> T{Authorization and policy pass?}
+  T -- No --> U[Rollback; deny; audit]
+  T -- Yes --> V[Acquire workflow lock; verify expected draft version]
+  V --> W{Draft version still current?}
+  W -- No --> O
+  W -- Yes --> X[Create immutable published version and manifest]
+  X --> Y[Commit publication event and audit]
+  Y --> Z[New instances pin published version]
+  Z --> AA[Runtime enforces actor role, permissions and safe rule routing]
+  AA --> AB([Existing instances remain on original version])
+
+  style D fill:#fff0f0,stroke:#b42318,color:#7f1d1d
+  style U fill:#fff0f0,stroke:#b42318,color:#7f1d1d
+  style O fill:#fff7e6,stroke:#b7791f,color:#6b4600
