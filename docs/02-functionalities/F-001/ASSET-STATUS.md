@@ -143,3 +143,12 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Documented partial route conformance, shared-token vs tenant-aware identity boundaries, correlation propagation gap, event schema/publisher gaps and synthetic-only provider lifecycle.
 - Recorded provider operation idempotency, encrypted payload reference, lease/fencing, retry/reconciliation and secret-isolation requirements.
 - No API routes, event schemas, providers, webhooks or credentials changed; no external integration was activated.
+
+
+## NFR and quality attribute update — 18-Dec-2026
+
+- Added `NON-FUNCTIONAL-REQUIREMENTS-QUALITY-ATTRIBUTES-DESIGN.md` and editable `diagrams/nfr-quality-gates-flow.mmd`.
+- Reconciled PostgreSQL pool/timeouts, loopback-only capacity probe, load/soak plan, tenant skew, audit contention, worker retry/lease bounds and database failover design.
+- Recorded candidate p95/p99 and RPO/RTO as unapproved targets, not measured service guarantees.
+- Added explicit accessibility, security, scalability, availability, maintainability, observability and compatibility acceptance requirements.
+- No benchmark, load/soak, failover, restore, accessibility assessment or deployment was performed.
