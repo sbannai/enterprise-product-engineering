@@ -10,6 +10,8 @@
 **Scenarios:** Representative scenarios included; detailed scenario catalogue and UI-to-API-to-database traceability require review.  
 **Evidence:** Exact-head CI, integration tests, browser tests, security review and acceptance evidence pending.  
 **Open decisions:** Retained in specification; no implied approval.  
+**Scope boundary:** General file-security scanning remains in scope. Scanner-specific POS/till integration is deferred until POS/till deployment; it is not an immediate deployment blocker.
+
 **Business UAT:** **HOLD — NOT AUTHORIZED.**
 
 ## Closure work
@@ -23,3 +25,8 @@
 8. Update master functionality and evidence trackers only from verified evidence.
 
 No code, schema, migration, deployment, provider activation, cloud provisioning or merge authorization is implied.
+
+
+## UX/UI and architecture source update — 18-Dec-2026
+
+Added canonical `UX-UI.md`, architecture SVG under `diagrams/`, and desktop/tablet/mobile SVG wireframes under `wireframes/`. These are conceptual editable vector sources. Rendered visual review, accessibility verification, native design project, PNG/PDF exports, and product/security/design-owner sign-off remain open. No implementation or test completion is implied.
