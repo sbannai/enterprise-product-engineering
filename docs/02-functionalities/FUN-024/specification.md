@@ -229,3 +229,10 @@ See `FUN-024-END-TO-END-ACCEPTANCE-AND-CERTIFICATION.md`, `FUN-024-ACCEPTANCE-TR
 The suite labels are planning groupings, not claims that matching automated test suites or fixtures already exist. All 180 control assignments are initially `NOT_EXECUTED`; the original control catalogue remains `PROPOSED`. No PASS result, test execution, security review, provider certification, accessibility review or owner approval is inferred. The proposed gates distinguish governance, contract/implementation, security, runtime/recovery, provider, UX/accessibility and final release/business acceptance. Provider certification is conditional on a separately approved provider; final business acceptance requires explicit owner authorization.
 
 No runtime or test implementation was added. No tests, scans, penetration tests, privacy impact assessments, provider sandbox checks or visual/accessibility reviews were run. No application, DB, schema, migration, worker, queue, credential, network, provider, deployment or cloud resource changed. FUN-024 remains supplemental pending portfolio-owner decision and Business UAT remains **HOLD — NOT AUTHORIZED**.
+
+
+## 24. Consolidated architecture and owner decision register
+
+See `FUN-024-ARCHITECTURE-AND-OWNER-DECISION-REGISTER.md` and `FUN-024-DECISION-REGISTER.csv`. The register consolidates 36 decisions (D-001–D-036) across portfolio governance, action catalogue, ingress trust, schema/digest governance, maker-checker, identity, risk, provider selection/security/outcomes, persistence and transaction boundaries, operations/recovery, privacy/retention, audit integrity, UX and final business acceptance.
+
+The register is a decision index, not an approval. All records remain OPEN, NOT_ESTABLISHED or NOT_AUTHORIZED as appropriate. It deliberately leaves business policy, thresholds, provider selection, credentials, retention periods, risk tiers, operational limits and release authority to named accountable owners. No implementation, activation or UAT authority is created by this increment.
