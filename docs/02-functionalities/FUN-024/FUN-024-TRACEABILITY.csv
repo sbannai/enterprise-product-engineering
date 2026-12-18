@@ -13,3 +13,4 @@ stage,canonical_object,required_identity_fields,source_component_or_contract,own
 12,Audit/evidence,evidenceId correlationId causationId object references,Audit store and evidence manifest,Audit/compliance owners,Completeness integrity and scoped export verification,PARTIAL_SOURCE
 13,User experience,role scope state freshness action availability,Requester approver operator auditor UI,Product/design/accessibility owners,Desktop tablet mobile visual and accessibility review,OPEN
 14,Portfolio governance,portfolioItemId owner approval baseline reference,Controlled 46-item register,Portfolio owner,Recorded decision and register update,OPEN
+15,Authorization policy,actorId operation tenantId applicationId proposalHash approvalId policyVersion,action-approval-authorization.ts and action-approval-contracts.ts,Identity security business owners,Persona/operation matrix and positive-negative authorization evidence,PARTIAL_SOURCE
