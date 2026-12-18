@@ -335,3 +335,12 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Added 20 proposed GRAPH acceptance scenarios covering branch duplication/concurrency, joins, late results, loops, variable conflicts, subprocess version pinning, timer/cancellation races and migration safety.
 - Open design decisions remain: expression/null semantics, whether parallelism is in initial release, permitted join types, loop budget, merge strategy, subprocess recursion/depth, in-flight side-effect cancellation, timer behavior during suspension and migration approval roles.
 - No source code, schema, migration, runtime setting, worker, provider, deployment or cloud resource changed. Scenarios not executed. Design review and canonical requirement mapping remain pending; Business UAT remains HOLD — NOT AUTHORIZED.
+
+
+## Expression language and process-data contract update — 18-Dec-2026
+
+- Added `WORKFLOW-ORCHESTRATION-EXPRESSION-LANGUAGE-AND-DATA-CONTRACT.md`.
+- Defined a proposed typed declarative AST; deterministic and pure evaluator; explicit VALUE/NULL/MISSING semantics; versioned function registry; process-data namespaces; field classification and scope controls; pure schema-validated transformations; evaluation budgets; stable errors; replay/version pinning; and designer UX requirements.
+- Added 20 proposed expression/data acceptance scenarios to the controls catalogue. Reconciled the previously missing GRAPH-020 catalogue entry; the catalogue now covers all 20 graph scenarios and adds 20 expression/data scenarios.
+- All 96 control rows remain PROPOSED, not executed. Expression syntax, null truth tables, type/decimal semantics, function governance, classification taxonomy, declassification authority and evaluation budgets remain owner decisions.
+- Documentation only. No parser/evaluator, schema registry, data store, API, migration, worker, provider, tests, deployment or cloud resource was changed or run. Business UAT remains HOLD — NOT AUTHORIZED.
