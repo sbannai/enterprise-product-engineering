@@ -141,3 +141,8 @@ The proposed command catalogue, common command envelope, durable acceptance/reje
 ## Authorization, approval policy and separation-of-duties contract
 
 The proposed authorization and approval control model is specified in `WORKFLOW-ORCHESTRATION-AUTHORIZATION-APPROVAL-AND-SEPARATION-OF-DUTIES.md`. It covers server-derived subject/scope, deny-by-default policy decisions, action-time enforcement, maker/checker, conflicted-party exclusions, distinct-human quorum, immutable proposal-digest-bound approvals, bounded delegation, revocation, worker authority, break-glass and audit-export permissions. The permission vocabulary and policy examples are proposals; role mapping, quorum denominator, material-field definitions and exception authority require owner ratification. This supplement authorizes no role, policy or implementation changes.
+
+
+## SLA, business-calendar and durable timer policy
+
+The proposed SLA/calendar/timer contract is specified in `WORKFLOW-ORCHESTRATION-SLA-BUSINESS-CALENDAR-AND-TIMER-POLICY.md`. It distinguishes elapsed, business-time, fixed-instant and milestone-relative clocks; pins immutable policy/calendar versions; defines IANA timezone and daylight-saving handling, holiday and split-shift arithmetic, explicit pause/resume, escalation and breach evidence, durable timer leases/fencing, at-least-once delivery and recovery, clock-skew handling, and controlled migration of active SLAs. Targets, pause eligibility, calendar ownership, escalation authority and operational SLOs require business/platform owner ratification. No scheduler implementation is authorized by this design.
