@@ -369,3 +369,11 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Added WF-117–WF-140 (24 proposed authorization/approval controls). Catalogue now contains 140 rows (WF-001–WF-140); all remain PROPOSED and unexecuted.
 - Business/security owners must ratify role-permission mapping, material-field definitions, quorum denominator and delegation counting, approval expiry/abstention, policy effective-date behavior and emergency authority.
 - Documentation only. No roles, permissions, assignments, delegations, policies, approvals, authorization services, APIs, DB, migrations, tests, workers, deployments or cloud resources were changed or executed. Business UAT remains HOLD — NOT AUTHORIZED.
+
+
+## SLA/calendar/timer policy update — 18-Dec-2026
+
+- Added `WORKFLOW-ORCHESTRATION-SLA-BUSINESS-CALENDAR-AND-TIMER-POLICY.md` covering elapsed/business/fixed/milestone clocks, versioned calendars, IANA timezone/DST/holiday arithmetic, explicit pauses, escalation/breach, durable timers, lease/fencing, outage recovery, clock skew and active-policy migration.
+- Added WF-141–WF-166 (26 proposed SLA/calendar/timer controls). Catalogue now contains 166 rows (WF-001–WF-166); all remain PROPOSED and unexecuted.
+- Business/platform owner decisions remain open for target values, calendar ownership and holiday sources, timezone/DST rules, pause eligibility/caps, warning/grace thresholds, escalation recipients/channels, breach waiver authority, active-instance migration and timer operational SLOs.
+- Documentation only. No calendars, SLA policies, timers, scheduler services, workers, notifications, APIs, DB, migrations, tests, CI, deployments or cloud resources were changed or executed. Business UAT remains HOLD — NOT AUTHORIZED.
