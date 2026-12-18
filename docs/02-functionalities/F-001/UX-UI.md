@@ -257,3 +257,14 @@ Responsive design: desktop uses a role list and permission detail panel; tablet 
 - Payment screens must respect immutable receipt identity/document behavior and display payment status from authoritative transaction state.
 - Audit and identity event views must preserve append-only semantics and avoid exposing sensitive payloads or provider secrets.
 - These are design constraints derived from schema source; they do not certify route authorization or live database enforcement. Map each requirement to reviewed screens and exact schema/permission evidence before approval.
+
+
+## Database authorization and visibility UX constraints — 18-Dec-2026
+
+- Each role-specific screen/action must map to an application permission and the runtime database service boundary; a visible UI control is not authorization.
+- Tenant and application context must come from authenticated server-side identity and authorized assignment, not user-editable request fields.
+- Distinguish customer-visible ticket replies from internal-only notes.
+- Separate privileged platform administration, provider catalogue, worker operations, customer/application workflows and support operations.
+- Hide or disable actions when permissions are absent, but also enforce authorization server-side and database-side; record denied outcomes where required.
+- Do not expose database role names, secrets, raw provider payloads, session hashes or privileged connection details in end-user screens.
+- These are design constraints, not proof of route authorization or live database enforcement.
