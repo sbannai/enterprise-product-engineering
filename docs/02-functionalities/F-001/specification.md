@@ -189,3 +189,9 @@ F-001 may be accepted only when:
 
 - [API contract, integration and interoperability design](API-CONTRACT-INTEGRATION-INTEROPERABILITY-DESIGN.md)
 - [Editable API integration and interoperability workflow](diagrams/api-integration-interoperability-flow.mmd)
+
+
+## Non-functional requirements and quality attributes
+
+- [Non-functional requirements and quality attribute engineering design](NON-FUNCTIONAL-REQUIREMENTS-QUALITY-ATTRIBUTES-DESIGN.md)
+- [Editable NFR quality-gate workflow](diagrams/nfr-quality-gates-flow.mmd)
