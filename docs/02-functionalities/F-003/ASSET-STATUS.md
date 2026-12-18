@@ -25,3 +25,8 @@
 - Source acceptance checkboxes are assertions to verify, not completion proof.\n- AI must never autonomously create, save, modify, activate or publish workflows. Suggestions remain side-effect-free until explicit user acceptance and initiation.
 - Do not enable live external dispatch or authorize Business UAT based on this documentation package.
 - No code, database, migration, deployment or cloud resource changes are authorized by this package.
+
+
+## UX/UI source package update — 18-Dec-2026
+
+Added `UX-UI.md` and editable desktop/tablet/mobile SVG wireframe sources under `wireframes/`. The package records role-based journeys, screen inventory, responsive behavior, key interaction/exception states and accessibility review requirements. These are conceptual design assets, not implementation evidence or design-owner approval. Native Figma/equivalent source, PNG/PDF exports, rendered visual review and sign-off remain outstanding.
