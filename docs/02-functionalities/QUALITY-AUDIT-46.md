@@ -269,7 +269,7 @@ Content review completed for **all 46 canonical IDs (46/46)**. This is a review 
 
 ## 15. Consolidated content-level follow-up actions
 
-1. **FUN-021 source reconciliation:** update its E1–E13 register to the exact authoritative checklist in main and link the official B01 48-case catalogue; keep all gate outcomes unverified until evidence is inspected.
+1. **FUN-021 source reconciliation — DOCUMENTATION CLOSED:** gate register now transcribes exact E1–E13 titles/criteria and links the authoritative B01 48-case artifacts. The 48 case oracles remain draft/unapproved; all 13 gates remain PENDING and execution is not authorized.
 2. **FUN-018 exact source identity:** record the exact main SHA used for source review before any targeted tests.
 3. **F-015 inventory authority:** confirm canonical priority/title and KPI catalogue owner against the controlled functionality inventory.
 4. **F-023 change control:** obtain formal additive-requirement disposition against the approved 228/38 baseline; do not silently add requirement IDs.
