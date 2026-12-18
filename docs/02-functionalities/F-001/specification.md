@@ -155,3 +155,5 @@ F-001 may be accepted only when:
 - [Primary execution workflow](workflows/execution-workflow.mmd)
 - [Architecture diagram source](diagrams/f001-architecture.svg)
 - [Asset and evidence status](ASSET-STATUS.md)
+- [API contract and error-response catalogue](API-CONTRACT-ERROR-CATALOGUE.md)
+- [RBAC and permission matrix](RBAC-PERMISSION-MATRIX.md)
