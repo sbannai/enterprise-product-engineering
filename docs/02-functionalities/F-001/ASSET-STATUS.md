@@ -271,3 +271,12 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Source-level controls include secure host cookies, session-bound CSRF, exact origin checks, tenant-scoped authorization/RLS patterns, worker role verification, selected negative tests, ephemeral PostgreSQL CI and release-candidate checksum/build identity.
 - Gaps: complete route authorization map, live RLS/privilege certification, platform-wide rate limiting, secret scanning/rotation evidence, explicit SAST/dependency/IaC/container scan evidence, SBOM/signed provenance, webhook signature/inbox, SSRF controls, penetration test and incident exercise. Repository review did not identify checked-in CodeQL/Dependabot config; org-level settings were not inspected.
 - Documentation-only. No code/settings/credentials changed; no tests, scans, CI, DB, cloud, deployment or UAT executed. Business UAT remains unauthorized.
+
+
+## Data privacy, retention and erasure evidence update — 18-Dec-2026
+
+- Added `DATA-PRIVACY-CLASSIFICATION-RETENTION-AND-ERASURE.md`, `DATA-PRIVACY-RETENTION-ERASURE-CONTROLS.csv` (30 controls) and editable `diagrams/privacy-data-subject-rights-and-erasure-flow.mmd`.
+- Reviewed OIDC/session schema and store, customer lifecycle store, application-data schema, audit event store, customer asset schema/repository, provider payload retention/key lifecycle contract and migrations, remote-desktop consent schema, payment/receipt immutability, ticket reply schema and backup runbook.
+- Confirmed scoped controls only: account status changes do not erase data; archived application records are not erased; session revocation/expiry does not prove physical row purge; asset metadata deletion does not prove external object/replica deletion; audit is append-only; financial receipts are immutable; provider payload tombstone is audited but policy resolver and bounded purge remain open.
+- No enterprise DSR intake/search/export workflow, approved retention schedule, full classification inventory, processor register, backup deletion/replay policy or general-purpose erasure evidence was established in reviewed scope.
+- Documentation-only. No personal data was accessed/exported/changed/deleted; no consent/session/hold was changed; no purge, migration, test, CI, deployment or cloud resource was executed. Business UAT remains unauthorized.
