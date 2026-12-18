@@ -54,3 +54,23 @@ FA-052,Reconciliation idempotency,Same external evidence is reconciled repeatedl
 FA-053,Evidence completeness,Acceptance packet assembled,Include exact SHA, tests, CI, provider sandbox and owner approvals,Evidence manifest,P1,PROPOSED
 FA-054,Scope derivation,Payload scope differs from authenticated context,Authenticated scope prevails; mismatch denied and audited,Scope spoofing negative test,P1,PROPOSED
 FA-055,Cross-store atomicity,Workflow and proposal/audit stores are separate,Document durable handoff and demonstrate gap recovery,Failure/reconciliation evidence,P1,PROPOSED
+FA-056,Authorization operation coverage,Each lifecycle API requests an operation,Only the exact host-authorized operation is allowed,Operation-to-endpoint authorization evidence,P1,PROPOSED
+FA-057,Queue versus proposal visibility,Actor may view queue but not a specific proposal,Queue listing does not leak proposal details,Queue/detail permission test,P1,PROPOSED
+FA-058,Requester self-approval,Maker submits and attempts to approve same proposal,Denied where approved maker-checker policy applies,Self-approval negative test,P1,PROPOSED
+FA-059,Unconditional maker-checker policy,Gate rejects approver matching requester,Owner decision recorded on unconditional versus policy-configurable behavior,Architecture decision record,P1,PROPOSED
+FA-060,Approver eligibility,Approver lacks current action/scope eligibility,Approval denied,Approver eligibility test,P1,PROPOSED
+FA-061,Multiple approver quorum,Policy requires more than one checker,Execution blocked until required independent decisions exist,Quorum test,P1,PROPOSED
+FA-062,Duplicate approver identity,Same person attempts to satisfy multiple quorum slots,Policy rejects duplicate identity where independence required,Quorum independence test,P1,PROPOSED
+FA-063,Delegation expiry,Delegated approver acts after delegation expiry,Decision denied,Delegation expiry test,P1,PROPOSED
+FA-064,Delegation scope,Delegation applies to another tenant/application or action class,Decision denied,Delegation scope test,P1,PROPOSED
+FA-065,Approver revocation,Approver loses authority after approval but before execution,Host policy re-evaluation blocks or requires reapproval,Stale approver authority test,P1,PROPOSED
+FA-066,Policy version mismatch,Approval policy version differs from current required version,Execution blocked pending defined re-evaluation,Policy version test,P1,PROPOSED
+FA-067,Conflict of interest,Approver has declared or detected conflict,Approval denied or escalated per owner policy,Conflict-of-interest evidence,P1,PROPOSED
+FA-068,Service actor approval,Service/system identity attempts human approval,Denied; non-human actor cannot satisfy human-checker requirement,Actor-type negative test,P1,PROPOSED
+FA-069,Worker impersonation,Worker claims human requester/approver identity,Execution denied and security event recorded,Worker identity spoof test,P1,PROPOSED
+FA-070,Role label spoofing,Client supplies privileged role name in request,Host ignores untrusted role claim and evaluates authoritative identity,Role spoof negative test,P1,PROPOSED
+FA-071,Scope inheritance,User has tenant membership but not application permission,Application-scoped action denied,Tenant/application isolation test,P1,PROPOSED
+FA-072,Revocation during decision,Approval revoked while execution is being prepared,Atomic claim boundary rejects revoked approval,Revocation race test,P1,PROPOSED
+FA-073,Independent control unavailable,Required consent/risk/budget control cannot be evaluated,Fail closed,Control dependency outage test,P1,PROPOSED
+FA-074,Emergency access boundary,Incident commander requests business action,Coordination authority does not grant approval or execution,Emergency access negative test,P1,PROPOSED
+FA-075,Audit reason completeness,Authorization allows or denies operation,Actor, scope, operation, policy version and reason are recorded,Authorization audit evidence,P1,PROPOSED
