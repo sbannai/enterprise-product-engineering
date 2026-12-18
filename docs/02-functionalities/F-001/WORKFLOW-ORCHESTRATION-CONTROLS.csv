@@ -325,3 +325,38 @@ WF-323,Runbook safety,Runbook retries ambiguous provider operation,Reconciliatio
 WF-324,Capacity reporting,Capacity forecast uses incomplete sample,Limitations and confidence disclosed; no guarantee implied,Capacity forecast quality test,P1,PROPOSED
 WF-325,Accessibility,Dashboard viewed on tablet/mobile or by keyboard,Responsive accessible status and drill-down retained,Dashboard accessibility test,P1,PROPOSED
 WF-326,Reporting isolation,Cross-tenant/application report is requested,Explicit reporting authority and safe aggregation enforced,Cross-scope report authorization test,P0,PROPOSED
+WF-327,Admin isolation,Tenant administrator opens another tenant application,Denied without existence disclosure,Tenant admin isolation test,P0,PROPOSED
+WF-328,Admin isolation,Application administrator requests sibling application control,Denied,Application admin scope test,P0,PROPOSED
+WF-329,Admin privacy,Platform administrator views tenant business payload without grant,Denied; operational metadata only,Platform payload access test,P0,PROPOSED
+WF-330,Trusted context,Caller forges tenant/application scope in admin command,Server-derived scope prevails,Admin trusted scope test,P0,PROPOSED
+WF-331,Authorization,Role assignment revoked after admin page loads,Action denied at submission,Admin action-time authorization test,P0,PROPOSED
+WF-332,Role governance,Role grant lacks required scope owner or expiry,Rejected,Role grant validation test,P0,PROPOSED
+WF-333,Separation of duties,Conflicted proposer attempts sole configuration approval,Denied by maker-checker,Configuration maker-checker test,P0,PROPOSED
+WF-334,Configuration integrity,Configuration changes after approval,Approval invalidated by digest mismatch,Configuration digest binding test,P0,PROPOSED
+WF-335,Configuration concurrency,Activation uses stale expected revision,Conflict; prior active configuration remains,Configuration optimistic concurrency test,P0,PROPOSED
+WF-336,Configuration dependency,Configuration references unavailable dependency,Activation blocked,Configuration dependency validation test,P0,PROPOSED
+WF-337,Secrets,Configuration embeds secret value rather than approved reference,Rejected and value redacted,Secret reference validation test,P0,PROPOSED
+WF-338,Security governance,Critical authorization/scope policy change lacks security approval,Activation denied,Critical configuration approval test,P0,PROPOSED
+WF-339,Time governance,Configuration scheduled for ambiguous timezone instant,Reject or deterministic ratified resolution,Effective-time validation test,P1,PROPOSED
+WF-340,Bulk administration,Bulk preview population changes before execution,Preview and approval invalidated,Bulk preview freshness test,P0,PROPOSED
+WF-341,Bulk administration,Bulk action partially fails,Committed/pending/failed outcomes reported separately,Partial bulk operation test,P0,PROPOSED
+WF-342,Bulk idempotency,Same bulk operation is replayed,Idempotent result; no duplicate mutation,Bulk idempotency test,P0,PROPOSED
+WF-343,Bulk isolation,Bulk action targets unauthorized applications,Out-of-scope items denied without disclosure,Bulk application isolation test,P0,PROPOSED
+WF-344,Operational controls,Admin disables new starts for an application,New starts blocked; existing instances follow explicit policy,Application start control test,P0,PROPOSED
+WF-345,Operational controls,Dispatch paused while provider outcome is unknown,No blind replay; reconcile before recovery,Dispatch containment test,P0,PROPOSED
+WF-346,Operational controls,Admin uses pause control to cancel instances,Rejected; cancellation authority is distinct,Control semantic validation test,P0,PROPOSED
+WF-347,Lifecycle containment,Tenant suspension begins with legal hold,Evidence/hold preserved; disposal blocked,Tenant suspension hold test,P0,PROPOSED
+WF-348,Lifecycle containment,Application resumes with pending side effects,Preflight and explicit dispatch policy required,Application resume preflight test,P0,PROPOSED
+WF-349,Delegation,Delegate acts after expiry or revocation,Denied at action time,Delegation action-time test,P0,PROPOSED
+WF-350,Delegation,Delegate attempts to expand delegated scope,Denied,Delegation scope expansion test,P0,PROPOSED
+WF-351,Delegation,Delegate attempts sub-delegation under default policy,Denied,Delegation chain negative test,P1,PROPOSED
+WF-352,Delegation,Delegator loses permission while delegate command is queued,Worker rechecks authority and denies,Delegated worker authorization test,P0,PROPOSED
+WF-353,Quorum,Delegator and delegate attempt separate quorum credit,No duplicate-human quorum credit,Delegated quorum test,P0,PROPOSED
+WF-354,Support access,JIT support access requested without case or purpose,Denied,JIT case binding test,P0,PROPOSED
+WF-355,Support isolation,Support operator attempts cross-application payload access,Denied absent explicit scoped grant,Support application scope test,P0,PROPOSED
+WF-356,Emergency access,Break-glass requested without ratified authority,Denied; no implicit emergency privilege,Break-glass authority negative test,P0,PROPOSED
+WF-357,Emergency access,Break-glass grant expires while session remains open,Privileged action denied and session authority terminated,Emergency expiry test,P0,PROPOSED
+WF-358,Emergency audit,Emergency action occurs,Immutable event notification and post-use review created,Emergency audit workflow test,P0,PROPOSED
+WF-359,Audit integrity,Audit service unavailable during privileged activation,Protected mutation fails closed,Admin audit dependency failure test,P0,PROPOSED
+WF-360,Reporting isolation,Admin search/count aggregates inaccessible applications,Scope applied before aggregation; no leakage,Admin aggregate isolation test,P0,PROPOSED
+WF-361,Reporting quality,Administrative report has stale or incomplete source data,Stale/partial state and exclusions disclosed,Admin report quality test,P1,PROPOSED
