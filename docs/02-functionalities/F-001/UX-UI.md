@@ -278,3 +278,14 @@ Responsive design: desktop uses a role list and permission detail panel; tablet 
 - Separate reversible, forward-only/compensating and irreversible changes; require named approvals and recovery evidence for destructive operations.
 - Never expose database connection strings, credentials or raw secret values in the interface.
 - These are UX requirements, not evidence that a migration dashboard or live drift detector currently exists.
+
+
+## Backup, restore and disaster-recovery UX constraints — 18-Dec-2026
+
+- Show backup freshness, backup type, source commit, destination failure domain, encryption/key status and retention expiry separately.
+- Show WAL/PITR availability and replication lag only when supported by observed provider evidence.
+- Separate configured, observed, restore-tested, failover-tested and certified states.
+- Display approved RPO/RTO beside measured recovery results; never infer recovery readiness from a configured schedule or green CI job.
+- Restore and failover actions must require target identity confirmation, explicit authorization, named operator and independent reviewer where required.
+- Preserve drill evidence links, timestamps, validation results, exceptions and remediation owners; never expose secrets or connection strings.
+- These are UX requirements; no live recovery dashboard or operational control panel is claimed to exist.
