@@ -215,3 +215,10 @@ F-001 may be accepted only when:
 - [Physical data model and database traceability](PHYSICAL-DATA-MODEL-DATABASE-TRACEABILITY.md)
 - [Physical schema inventory (CSV)](PHYSICAL-DATA-MODEL-TRACEABILITY.csv)
 - [Editable physical data traceability workflow](diagrams/physical-data-model-traceability-flow.mmd)
+
+
+## Database security, RLS and privilege verification
+
+- [Database security, RLS and privilege verification](DATABASE-SECURITY-RLS-PRIVILEGE-VERIFICATION.md)
+- [Database role privilege matrix (CSV)](DATABASE-ROLE-PRIVILEGE-MATRIX.csv)
+- [Editable database security verification workflow](diagrams/database-security-privilege-verification-flow.mmd)
