@@ -117,3 +117,10 @@ Canonical requirement IDs; definition ownership; branching/parallelism semantics
 ## Non-actions
 
 Documentation/design only. No application code, schema, migration, runtime configuration, credentials, provider connection, worker, deployment or cloud resource is changed. No tests or migrations are claimed as run. Business UAT remains HOLD — NOT AUTHORIZED.
+
+
+## Graph execution, branching, parallelism and migration
+
+Detailed execution semantics are specified in `WORKFLOW-ORCHESTRATION-GRAPH-EXECUTION-AND-VERSION-MIGRATION.md`. The supplement defines graph node/edge contracts, deterministic conditional routing, parallel split/join policies, bounded loops, subprocess version pinning, concurrent variable merge behavior, cancellation/suspension/timeout propagation and a ten-step active-instance migration protocol.
+
+Until the required product/architecture decisions are ratified, unsupported graph constructs must be rejected by validation rather than silently degraded. The default remains immutable version pinning for active instances; migration is a separately authorized, dry-run-first, idempotent operation. This is design guidance only and does not authorize runtime implementation or data migration.
