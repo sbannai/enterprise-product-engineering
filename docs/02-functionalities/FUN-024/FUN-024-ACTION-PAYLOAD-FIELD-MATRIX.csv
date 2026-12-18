@@ -1,0 +1,65 @@
+action_id,action_schema_version,field_name,field_type,required,validation_rule,authoritative_source,sensitive_data_rule,material_change_requires_new_approval
+BA-001,1.0,operation,enum(create|update),yes,exact allow-listed operation,platform catalogue,no,yes
+BA-001,1.0,customerReference,typed_reference,conditional,required for update and scoped lookup,domain store,opaque reference only,yes
+BA-001,1.0,fieldPatch,object,yes,allow-listed mutable fields only,domain schema,exclude secrets and unnecessary PII,yes
+BA-001,1.0,expectedTargetVersion,opaque_version,conditional,required for update where concurrency supported,domain store,no,yes
+BA-001,1.0,businessPurpose,string,yes,owner-defined length and vocabulary,requester plus policy,do not include unnecessary personal data,yes
+BA-002,1.0,customerReference,typed_reference,yes,tenant/application scoped,domain store,opaque reference only,yes
+BA-002,1.0,fromState,string,yes,must match authoritative current state,domain state machine,no,yes
+BA-002,1.0,toState,string,yes,valid transition only,domain state machine,no,yes
+BA-002,1.0,reasonCode,string,yes,registered reason code,domain catalogue,no,yes
+BA-002,1.0,effectiveAt,RFC3339,yes,valid timezone-aware timestamp,server/domain policy,no,yes
+BA-003,1.0,targetReference,typed_reference,yes,scoped target,domain store,opaque reference only,yes
+BA-003,1.0,newOwnerReference,typed_reference,conditional,valid scoped member,identity service,opaque reference only,yes
+BA-003,1.0,queueReference,typed_reference,conditional,valid scoped queue,domain store,opaque reference only,yes
+BA-003,1.0,reasonCode,string,yes,registered reason code,domain catalogue,no,yes
+BA-004,1.0,recordKind,enum,yes,registered case/ticket/task kind,domain catalogue,no,yes
+BA-004,1.0,subject,string,yes,owner-defined length and safe text,requester,no,yes
+BA-004,1.0,description,string,yes,owner-defined length and safe text,requester,minimize PII; sanitize rendering,yes
+BA-004,1.0,priority,enum,yes,registered priority value,domain catalogue,no,yes
+BA-004,1.0,sourceReference,typed_reference,yes,scoped source event/object,source system,opaque reference only,yes
+BA-004,1.0,dedupeKey,opaque_key,yes,stable for logical record creation,host-generated or trusted source,no,yes
+BA-005,1.0,recipientReference,typed_reference,yes,verified scoped recipient,identity/customer directory,opaque reference only,yes
+BA-005,1.0,channel,enum,yes,approved channel,policy catalogue,no,yes
+BA-005,1.0,templateId,typed_reference,conditional,registered approved template,content system,no,yes
+BA-005,1.0,templateVersion,string,conditional,immutable approved version,content system,no,yes
+BA-005,1.0,contentDigest,sha256,conditional,required for approved content snapshot,server computed,no,yes
+BA-005,1.0,purpose,string,yes,registered permitted purpose,policy owner,no,yes
+BA-005,1.0,consentReference,typed_reference,yes,valid for recipient/channel/purpose at dispatch,consent system,opaque reference only,yes
+BA-006,1.0,recipientScope,typed_reference,yes,explicit bounded audience,identity service,no,yes
+BA-006,1.0,notificationType,string,yes,registered notification type,catalogue,no,yes
+BA-006,1.0,templateVersion,string,yes,immutable approved template,content system,no,yes
+BA-006,1.0,sourceEventId,opaque_id,yes,stable source event identity,event source,no,yes
+BA-007,1.0,contentReference,typed_reference,yes,authorized content object,content system,no,yes
+BA-007,1.0,contentVersion,string,conditional,immutable version required if no digest,content system,no,yes
+BA-007,1.0,contentDigest,sha256,conditional,server computed digest,server,no,yes
+BA-007,1.0,destinationReference,typed_reference,yes,approved scoped destination,platform catalogue,no,yes
+BA-007,1.0,audienceReference,typed_reference,yes,approved bounded audience,identity/audience service,minimize PII,yes
+BA-007,1.0,publishMode,enum,yes,registered immediate/scheduled mode,policy catalogue,no,yes
+BA-008,1.0,purpose,string,yes,approved purpose,policy owner,no,yes
+BA-008,1.0,dataCategories,array,yes,allow-listed categories,privacy/data catalogue,exclude unapproved sensitive categories,yes
+BA-008,1.0,filterDefinition,versioned_object,yes,scoped and bounded query,query service,avoid raw PII filters where possible,yes
+BA-008,1.0,destinationReference,typed_reference,yes,approved destination,policy owner,secure destination reference only,yes
+BA-008,1.0,retentionPolicyReference,typed_reference,yes,approved retention policy,records owner,no,yes
+BA-008,1.0,authorizationReference,typed_reference,yes,valid export authorization,host policy,no,yes
+BA-009,1.0,operation,enum(create|amend),yes,registered financial operation,finance policy,no,yes
+BA-009,1.0,beneficiaryReference,typed_reference,yes,verified beneficiary,finance master,opaque reference only,yes
+BA-009,1.0,amount,decimal_string,yes,positive decimal and currency precision,finance domain,no,yes
+BA-009,1.0,currency,ISO4217,yes,approved currency code,finance domain,no,yes
+BA-009,1.0,termsReference,typed_reference,yes,immutable terms version,finance domain,no,yes
+BA-009,1.0,reasonCode,string,yes,registered reason code,finance catalogue,no,yes
+BA-010,1.0,originalTransactionReference,typed_reference,yes,authoritative settled/eligible transaction,finance ledger,opaque reference only,yes
+BA-010,1.0,operation,enum(cancel|refund|credit),yes,registered operation,finance policy,no,yes
+BA-010,1.0,amount,decimal_string,yes,within eligible remaining amount,finance ledger,no,yes
+BA-010,1.0,currency,ISO4217,yes,matches original transaction,finance ledger,no,yes
+BA-010,1.0,reasonCode,string,yes,registered reason code,finance catalogue,no,yes
+BA-011,1.0,actionType,registered_string,yes,domain-registered action,platform catalogue,no,yes
+BA-011,1.0,actionSchemaVersion,semver,yes,approved immutable schema,domain owner,no,yes
+BA-011,1.0,targetReference,typed_reference,yes,typed scoped target,domain system,opaque reference only,yes
+BA-011,1.0,businessPurpose,string,yes,approved purpose,domain owner,no,yes
+BA-011,1.0,expectedOutcome,string,yes,authoritative outcome definition,domain owner,no,yes
+BA-011,1.0,idempotencyKey,opaque_key,yes,receiver-supported durable key,host/provider contract,no,yes
+BA-012,1.0,reportId,typed_reference,yes,registered authorized report,report catalogue,no,yes
+BA-012,1.0,filters,versioned_object,yes,validated scoped filters,report service,minimize personal data,yes
+BA-012,1.0,scopeReference,typed_reference,yes,authenticated report scope,host context,no,yes
+BA-012,1.0,asOf,RFC3339,yes,valid point-in-time value,server,no,yes
