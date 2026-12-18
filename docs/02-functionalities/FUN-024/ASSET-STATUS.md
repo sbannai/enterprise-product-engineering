@@ -34,3 +34,7 @@ No tests, migrations, runtime changes, provider activation, live dispatch, deplo
 | Lifecycle/source/evidence matrix | FUN-024-TRACEABILITY.csv | 14 stages mapped; multiple owner/evidence gaps open |
 | Contract sequence diagram | workflows/FUN-024-contract-sequence.mmd | Editable Mermaid created |
 | Proposed validation catalogue | FUN-024-CONTROLS.csv | Expanded from 35 to 55 proposed scenarios; none executed |
+
+| Role authorization and maker-checker model | FUN-024-ROLE-AUTHORIZATION-AND-MAKER-CHECKER-MATRIX.md | Proposed; no role grants or policy activation |
+| Persona permission matrix | FUN-024-ROLE-PERMISSION-MATRIX.csv | 9 conceptual personas × 7 source-defined operations; all policy proposals |
+| Proposed validation catalogue | FUN-024-CONTROLS.csv | Expanded from 55 to 75 proposed scenarios; none executed |
