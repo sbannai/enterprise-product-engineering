@@ -66,3 +66,16 @@ No tests, migrations, runtime changes, provider activation, live dispatch, deplo
 - No runtime, DB, worker, queue, provider, credential, network, deployment or cloud changes.
 - Exact-head CI status must be checked separately; no test pass or business acceptance is implied.
 - Business UAT remains **HOLD — NOT AUTHORIZED**.
+| Security threat model and trust-boundary diagram | FUN-024-SECURITY-THREAT-MODEL.md; workflows/FUN-024-security-trust-boundaries.mmd | 20 proposed threats; security review not performed |
+| Data classification and privacy/retention policy | FUN-024-DATA-CLASSIFICATION-PRIVACY-RETENTION.md; FUN-024-DATA-CLASSIFICATION.csv | 14 data classes/records; taxonomy and retention owner approval pending |
+| Audit integrity and evidence assurance | FUN-024-AUDIT-INTEGRITY-AND-EVIDENCE-ASSURANCE.md | Proposed evidence and integrity controls; no tamper test/certification |
+| Security assurance controls | FUN-024-SECURITY-CONTROLS.csv | 20 controls; all PENDING |
+| Proposed validation catalogue | FUN-024-CONTROLS.csv | Expanded from 155 to 180 proposed scenarios; none executed |
+
+## Current security/privacy evidence status
+
+- Threat model, privacy matrix and audit assurance are design artifacts only.
+- No formal security, privacy, compliance or legal approval is recorded.
+- No SAST/DAST/SCA, penetration test, DPIA/PIA, audit tamper test or provider certification is claimed.
+- No retention period, lawful basis, cross-border route or provider is selected.
+- No runtime, DB, credential, network, provider, deployment or cloud change.
