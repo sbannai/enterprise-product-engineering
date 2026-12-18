@@ -1,0 +1,21 @@
+flowchart TD
+  U[External browser / API client] --> A[Authentication boundary]
+  A -->|OIDC state, session, bearer| I[Trusted identity resolver]
+  I -->|tenant + actor| T[Active tenant assignment]
+  I -->|application membership| P[Active actor/application assignment]
+  T --> Z[Authorization and entitlement]
+  P --> Z
+  Z -->|allow| S[Capability / workflow service]
+  Z -->|deny or policy unavailable| D[Fail closed]
+  S --> DB[(PostgreSQL)]
+  DB --> R[RLS + explicit tenant predicates]
+  S --> AU[Audit evidence]
+  S --> OB[Transactional outbox]
+  OB --> W[Restricted worker]
+  W --> C[Authenticated consumer]
+  C --> V[Scope, schema and eventId validation]
+  V -->|valid| E[Idempotent processing]
+  V -->|invalid| Q[Quarantine / dead letter]
+  AU --> L[Audit review and integrity verification]
+  style D stroke-dasharray: 5 5
+  style Q stroke-dasharray: 5 5
