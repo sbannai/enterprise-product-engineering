@@ -61,3 +61,12 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Explicitly distinguished capability `audit_evidence` from cross-cutting `eper_audit_events`, and capability `transactional_outbox` from workflow outbox events/delivery.
 - Identified application-scope gap in capability tables: several use tenant_id only while workflow/role/approval models use tenant_id + application_id. No schema change is authorized or implied.
 - Source inspection only; no database queried, migration applied or test run.
+
+
+## Event contracts and integration update — 18-Dec-2026
+
+- Added `EVENT-CONTRACTS-INTEGRATION-DESIGN.md`: registry eventContract mapping, observed capability outbox event types/payloads, workflow event catalogue, at-least-once delivery, leases/fencing, retries/dead-letter, consumer obligations, proposed envelope, acceptance scenarios and open decisions.
+- Added editable sequence diagram `diagrams/event-integration-sequence.mmd`.
+- Clearly distinguished implemented event producers from registry identifiers and candidate events. XX03 validation outcome publication and standalone XX04 audit evidence publication are not evidenced as implemented producers in inspected source.
+- Workflow outbox delivery controls are documented separately from the generic capability outbox; no guarantee is transferred between them.
+- Source inspection only; no worker, broker, consumer, database, migration or test was run.
