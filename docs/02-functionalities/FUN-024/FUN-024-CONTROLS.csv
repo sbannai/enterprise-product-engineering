@@ -94,3 +94,23 @@ FA-092,Financial partial compensation,Provider reports partial refund/settlement
 FA-093,Read-only report export,Report output is copied outside authorized reporting boundary,Reclassify as audience_export and evaluate controls,Report export boundary test,P1,PROPOSED
 FA-094,Ambiguous external outcome,Provider times out after request may have taken effect,Keep outcome ambiguous and reconcile with same idempotency identity,Ambiguous outcome recovery test,P1,PROPOSED
 FA-095,Compensation evidence,Compensating action completes,Link compensation to original; preserve both audit records,Compensation traceability test,P1,PROPOSED
+FA-096,Action schema version binding,Proposal uses an action-specific schema version,Persisted proposal and approval remain bound to exact schema version and digest,Schema version binding test,P1,PROPOSED
+FA-097,Unknown action fields,Payload includes unrecognized field,Reject unless an explicit compatibility contract permits it,Unknown field negative test,P1,PROPOSED
+FA-098,Trusted scope derivation,Client payload tenant/application differs from authenticated context,Authenticated host scope prevails; mismatch denied,Scope derivation test,P1,PROPOSED
+FA-099,Field allow-list enforcement,CRM patch contains immutable or unapproved field,Reject field and do not silently drop it,Field allow-list test,P1,PROPOSED
+FA-100,Stale customer target version,Customer record changes after proposal,Block execution and require refresh/new proposal,Optimistic concurrency test,P1,PROPOSED
+FA-101,Invalid lifecycle transition,Requested from/to state is not valid in domain state machine,Reject before approval/dispatch,State transition test,P1,PROPOSED
+FA-102,Owner/queue scope,Assignment points to unauthorized owner or queue,Reject assignment,Assignment scope test,P1,PROPOSED
+FA-103,Case dedupe,Duplicate case creation uses same dedupe identity,Return original record reference without duplicate creation,Case dedupe test,P1,PROPOSED
+FA-104,Recipient binding,Approved recipient changes before send,Reject; require new proposal and approval,Recipient substitution test,P1,PROPOSED
+FA-105,Consent revalidation,Consent is revoked after approval and before send,Fail closed at execution boundary,Consent race test,P1,PROPOSED
+FA-106,Internal/external notification classification,Notification destination crosses external boundary,Reclassify to external communication and enforce its controls,Boundary classification test,P1,PROPOSED
+FA-107,Publish content digest,Content changes after proposal approval,Reject digest/version mismatch,Content immutability test,P1,PROPOSED
+FA-108,Export destination and retention,Export destination or retention policy is missing/changed,Deny export until approved values match,Export policy test,P1,PROPOSED
+FA-109,Financial decimal precision,Amount uses floating point or unsupported currency precision,Reject; require exact decimal representation,Money precision test,P1,PROPOSED
+FA-110,Refund eligible balance,Refund amount exceeds remaining eligible amount,Reject and preserve ledger state,Refund limit test,P1,PROPOSED
+FA-111,Unknown external action registration,BA-011 lacks domain-owned schema or recovery owner,Reject action registration/activation,Action registration gate test,P1,PROPOSED
+FA-112,Report export reclassification,Report output is sent to external destination,Apply audience-export policy and evidence,Report export policy test,P1,PROPOSED
+FA-113,Idempotency key payload conflict,Same key is reused with a different canonical digest,Return stable conflict and quarantine,Idempotency conflict test,P1,PROPOSED
+FA-114,Provider ambiguous timeout,Timeout occurs after request may have reached provider,Retain execution identity; reconcile before retry,Crash/timeout injection evidence,P1,PROPOSED
+FA-115,Compensation is a new action,Original operation requires reversal or correction,Create separately approved compensation with linked audit trail,Compensation workflow test,P1,PROPOSED
