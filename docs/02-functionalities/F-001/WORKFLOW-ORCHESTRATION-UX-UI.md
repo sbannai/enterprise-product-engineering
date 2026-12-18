@@ -141,3 +141,17 @@ Application context must be explicit and visible wherever users switch among aut
 - **Bulk operations:** show immutable selection snapshot, eligible/excluded/blocked counts, item reasons, expected versions, batch progress and partial results. Require a fresh preview after selection or policy changes.
 - **Emergency access:** show case, authority, dual-control state, scope, expiry, notifications and post-use review. Do not expose an emergency bypass when no policy is ratified.
 - **Responsive/accessibility:** scope breadcrumbs, audit trails, approval chains and bulk tables remain usable on desktop/tablet/mobile and by keyboard/screen reader, with non-color status cues and safe redaction.
+
+
+
+
+## External integration and event orchestration UX additions
+
+- **Connector catalogue:** show provider owner, immutable operation version, environment, approved scope, authentication profile, data classification, rate/timeout limits, idempotency support and reconciliation capability.
+- **Workflow designer:** allow selection of approved connector operations only; display input/output schemas and field-level data-flow classification. No arbitrary URL or embedded secret fields.
+- **Webhook registry:** show producer identity, endpoint, signature-key version, replay policy, event allowlist, schema version and safe delivery diagnostics. Never display signing secrets.
+- **Operation detail:** distinguish created, dispatched, accepted, provider-completed, callback-confirmed, unknown and reconciled. Show request/response digests, provider reference, attempt history and safe evidence links.
+- **Failure/recovery:** unknown outcomes visibly require reconciliation. Retry is disabled unless outcome classification and idempotency policy permit it. Quarantine, manual resolution and compensation require separate authority.
+- **Isolation and fairness:** show scoped throttling, provider circuit-breaker state, queue age and per-tenant/application impact without exposing other scopes.
+- **Reporting:** distinguish ingress accepted from workflow processed and outbound dispatched from provider completed. Include failed, duplicate, delayed and quarantined counts with freshness and coverage.
+- **Responsive/accessibility:** connector catalogue, schema mapping, operation timeline and webhook status remain usable on desktop/tablet/mobile, keyboard and screen readers with safe redaction.
