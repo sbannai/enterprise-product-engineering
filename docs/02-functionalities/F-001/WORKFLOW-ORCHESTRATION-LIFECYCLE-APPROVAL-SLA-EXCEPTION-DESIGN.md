@@ -156,3 +156,8 @@ The proposed exception and recovery model is specified in `WORKFLOW-ORCHESTRATIO
 ## Audit trail, evidence integrity, traceability and compliance reporting
 
 The proposed audit/evidence contract is specified in `WORKFLOW-ORCHESTRATION-AUDIT-EVIDENCE-INTEGRITY-TRACEABILITY-AND-COMPLIANCE-REPORTING.md`. It defines canonical attributable audit records, trusted actor/scope metadata, UTC occurrence and ingestion times, causation/correlation links, append-only corrections, cryptographic integrity commitments and independent checkpoints, evidence manifests, outbox durability/reconciliation, privacy and access controls, retention/legal hold, scoped exports and report completeness/verification states. Tamper resistance, legal admissibility and regulatory certification are not claimed; cryptographic/storage choices and governance controls require security, privacy, legal and architecture ratification.
+
+
+## Multi-tenancy, application isolation and data ownership
+
+The proposed scope and isolation model is specified in `WORKFLOW-ORCHESTRATION-MULTITENANCY-APPLICATION-ISOLATION-AND-CROSS-APPLICATION-BOUNDARIES.md`. It distinguishes PLATFORM, TENANT, APPLICATION, RESOURCE_SHARED and FEDERATED_REFERENCE ownership; requires trusted scope resolution, explicit membership, scope-aware persistence/foreign keys/RLS, isolated queues/caches/storage/search, immutable workflow ownership and explicit cross-application/tenant federation contracts. The known tenant-only capability versus tenant/application-scoped workflow/identity mismatch remains an explicit architecture blocker; no blanket application-isolation claim is justified until entity inventory, schema/RLS review and runtime-role evidence close it. No schema migration is authorized by this design.
