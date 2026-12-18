@@ -146,3 +146,8 @@ The proposed authorization and approval control model is specified in `WORKFLOW-
 ## SLA, business-calendar and durable timer policy
 
 The proposed SLA/calendar/timer contract is specified in `WORKFLOW-ORCHESTRATION-SLA-BUSINESS-CALENDAR-AND-TIMER-POLICY.md`. It distinguishes elapsed, business-time, fixed-instant and milestone-relative clocks; pins immutable policy/calendar versions; defines IANA timezone and daylight-saving handling, holiday and split-shift arithmetic, explicit pause/resume, escalation and breach evidence, durable timer leases/fencing, at-least-once delivery and recovery, clock-skew handling, and controlled migration of active SLAs. Targets, pause eligibility, calendar ownership, escalation authority and operational SLOs require business/platform owner ratification. No scheduler implementation is authorized by this design.
+
+
+## Exception, recovery, reconciliation and compensation contract
+
+The proposed exception and recovery model is specified in `WORKFLOW-ORCHESTRATION-EXCEPTION-RECOVERY-RECONCILIATION-AND-COMPENSATION.md`. It defines a versioned exception taxonomy and lifecycle; bounded, policy-eligible retries; idempotency and payload-digest binding; mandatory reconciliation before replay when external outcomes are unknown; dead-letter/quarantine and authorized replay; separately approved compensation; controlled operator intervention; fenced recovery workers; and correlated audit/evidence. Provider-specific idempotency and lookup guarantees, retry budgets, replay authority, compensation thresholds and recovery SLOs require owner ratification. Exactly-once execution is not assumed.
