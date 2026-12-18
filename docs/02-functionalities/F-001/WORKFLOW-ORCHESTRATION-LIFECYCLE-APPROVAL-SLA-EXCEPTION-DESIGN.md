@@ -176,3 +176,8 @@ See `WORKFLOW-ORCHESTRATION-OBSERVABILITY-DASHBOARDS-ALERTING-AND-SERVICE-LEVEL-
 ## Workflow administration and delegated controls
 
 See `WORKFLOW-ORCHESTRATION-ADMINISTRATION-CONFIGURATION-TENANT-CONTROLS-AND-DELEGATED-ADMINISTRATION.md` for the proposed scope hierarchy, administrative role boundaries, versioned configuration lifecycle, tenant/application operational controls, delegation/JIT support, bulk administration, break-glass safeguards and 35 acceptance scenarios. Role and permission assignments and emergency authority remain unratified; no operational controls are enabled by this design.
+
+
+## External integration and event-driven orchestration
+
+See `WORKFLOW-ORCHESTRATION-EXTERNAL-INTEGRATION-EVENT-DRIVEN-ORCHESTRATION-AND-PROVIDER-ACTION-CONTRACTS.md` for inbound event/webhook verification, outbound typed provider actions, scoped credentials, durable inbox/outbox, idempotency, unknown-outcome reconciliation, callback ordering, resilience and 35 proposed acceptance scenarios. No external provider or integration is configured by this design.
