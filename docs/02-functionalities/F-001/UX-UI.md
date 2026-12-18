@@ -78,3 +78,13 @@ The approved target UX must keep authentication, tenant/application assignment, 
 - Do not display a global Platform Admin role or cross-tenant controls until the platform identity and governance boundary are approved.
 
 Responsive design: desktop uses a role list and permission detail panel; tablet stacks role and permission sections; mobile uses single-column role cards with collapsible permission groups. Keep scope, status and save/conflict feedback accessible at every breakpoint.
+
+
+## API contract and error-state UX — 18-Dec-2026
+
+- Registry search must expose the actual supported filters, bounded limit/offset pagination, total count and deterministic chapter/sequence ordering.
+- Registry detail displays canonical requirement/BRD/SRS/pattern/capability/service and data/API/event contract identifiers.
+- Execution screens must distinguish disabled route, authentication failure, unknown requirement, invalid payload, entitlement denial, configuration/service unavailable and capability execution failure.
+- Display a safe request ID for support correlation; never expose bearer tokens, internal exception messages or sensitive payloads.
+- Do not show execution history, health, cancellation, retries or idempotency controls as available until their APIs/contracts are implemented and evidenced.
+- The current execution result is opaque at the HTTP route; detailed result rendering remains dependent on approved per-capability response schemas.
