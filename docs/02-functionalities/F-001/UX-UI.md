@@ -135,3 +135,15 @@ Responsive design: desktop uses a role list and permission detail panel; tablet 
 - Clearly distinguish cancellation/interruption and ambiguous provider outcome from confirmed failure or confirmed success.
 - Never offer a generic retry control for non-idempotent actions unless the operation's retry/reconciliation contract explicitly permits it.
 - Display circuit-breaker status only after a real dependency-specific breaker is implemented; do not simulate an operational state in the UI.
+
+
+## Testing evidence UX requirements — 18-Dec-2026
+
+- Each requirement must expose its test case IDs, level, preconditions, expected result, negative assertions and evidence reference.
+- Show separate statuses for authored, executed, passed/failed/skipped, reviewed and accepted.
+- Show commit SHA, environment identity, test command, run timestamp and artifact links with every result.
+- A skipped or blocked test must never be rendered as passed.
+- Display live DB role/database identity and migration-ledger evidence without exposing credentials.
+- Defect views must preserve severity, owner, reproducibility, affected requirement, candidate SHA and retest evidence.
+- Acceptance controls must be permission-gated and record reviewer, date and decision; Business UAT authorization remains a separate gate.
+- Evidence dashboards must distinguish source/test inventory completeness from execution coverage and UI/UX review completion.
