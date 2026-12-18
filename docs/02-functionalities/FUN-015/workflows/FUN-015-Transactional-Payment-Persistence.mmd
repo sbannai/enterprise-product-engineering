@@ -1,0 +1,24 @@
+flowchart TD
+ A([Payment request]) --> B[Resolve trusted invoice and transaction snapshot]
+ B --> C[Validate tenant, amount, currency and provenance]
+ C --> D[Begin PostgreSQL transaction]
+ D --> E[Acquire tenant/invoice locks and commercial eligibility lock when enabled]
+ E --> F[Bind idempotency key to source version and immutable snapshots]
+ F --> G{Existing binding or active order?}
+ G -- Conflict / paid --> X[Rollback and return conflict]
+ G -- Same in progress --> Y[Rollback and return in-progress or reconciliation-required]
+ G -- New valid request --> H[Insert creating reservation with lease]
+ H --> I[Commit reservation]
+ I --> J[Call provider outside DB transaction]
+ J --> K{Definitive provider result?}
+ K -- Created --> L[Attach provider order ID; transition to created]
+ K -- Definitive rejection --> M[Mark failed and release controlled retry]
+ K -- Ambiguous --> N[Require provider-side reconciliation; no blind retry]
+ L --> O[Verify capture / validate signed webhook]
+ O --> P[Begin capture transaction; deduplicate event; lock order]
+ P --> Q{Tenant, amount, currency and snapshot match?}
+ Q -- No --> R[Rollback; record conflict outcome]
+ Q -- Yes --> S[Capture order + insert one receipt + mark event processed]
+ S --> T[Commit]
+ T --> U[Persist immutable PDF bytes and digest]
+ U --> V([Reconcile order, capture and receipt])
