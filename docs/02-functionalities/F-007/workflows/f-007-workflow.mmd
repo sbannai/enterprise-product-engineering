@@ -1,0 +1,20 @@
+```mermaid
+flowchart TD
+ A[Checkout request] --> B[Resolve trusted tenant, application, customer and market]
+ B --> C[Load active published price books and approved overrides]
+ C --> D[Resolve deterministic price precedence]
+ D --> E{Valid price found?}
+ E -- No --> X[Fail closed; pricing exception]
+ E -- Yes --> F[Resolve jurisdiction and place of supply]
+ F --> G[Load effective-dated tax rules and classifications]
+ G --> H{Tax treatment verified?}
+ H -- No --> Y[Block or route for authorized review]
+ H -- Yes --> I[Apply discounts, taxes, fees and exact rounding]
+ I --> J[Create versioned quote and breakdown]
+ J --> K[Customer accepts before expiry?]
+ K -- No --> L[Expire quote; request fresh quote]
+ K -- Yes --> M[Persist immutable accepted commercial snapshot]
+ M --> N[Pass exact amount and currency to F-005]
+ N --> O[Reconcile confirmed transaction]
+ O --> P[Pass accepted snapshot to F-006 and audit to F-009]
+```
