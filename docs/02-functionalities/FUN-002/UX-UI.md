@@ -109,3 +109,8 @@ Read-only, explicitly scoped application metadata, lifecycle history and audit r
 - [ ] Browser evidence captured on exact candidate commit.
 
 **Current evidence note:** The repository contains a same-origin admin assignment console with in-memory bearer-token handling, actor membership and tenant assignment actions. It is not the registry CRUD UI described in UI-01–UI-05. These wireframes are proposed designs only.
+
+
+## 7. Asset completeness boundary
+
+The committed desktop/tablet/mobile SVGs are low-fidelity registry overview concepts. They do not yet constitute individual screen designs for all UI-01–UI-09, nor do they exhaustively illustrate every loading, validation, duplicate, permission, tariff, conflict, revocation and lifecycle exception state. Those editable screen/state assets, reviewed exports and browser evidence remain pending and must be tracked separately; do not mark UI/UX complete from the current three wireframes alone.
