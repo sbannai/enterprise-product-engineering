@@ -1,0 +1,27 @@
+# F-003 asset and evidence status
+
+| Deliverable | Status | Notes |
+|---|---|---|
+| Specification | Drafted | 16 essentials, 8 scenarios, 26 proposed tests, 10 closure work items |
+| Editable Mermaid workflow | Drafted | Separate configuration and execution lifecycles |
+| Editable SVG infographic | Drafted | Two-lifecycle architecture overview |
+| Supplied infographic | Received | User-provided F-003 visual |
+| Full UI/UX screen designs | Pending | Studio, Designer, Rule Builder, Simulation, Publication Review, Task Inbox, Instance Detail, Delivery Operations |
+| Role-based user journeys | Specified | Customer Admin, Process Owner, Workflow User, Approver, Platform Admin |
+| Desktop/tablet/mobile variants | Pending | Must be produced and reviewed |
+| Interaction and exception states | Specified | Loading, empty, validation, unauthorized, conflict, unavailable, success |
+| Test catalogue | Drafted | F003-T01 through F003-T26; execution evidence not newly produced |
+| Historical CI/test evidence | Referenced | Specific existing slices only; not a fresh run |
+| Full Rule Engine | Partial/open | Authoring, versioning, explainability and designer integration |
+| Split-store/MongoDB runtime | Open | Cross-store state and authorization consistency |
+| Production outbox operations | Open | Host, restricted worker pool, approved dispatcher, supervision, alerts |
+| Mainline source/evidence reconciliation | Pending | Verify referenced commits, workflows and test artifacts |
+| Business acceptance | Not authorized | HOLD |
+
+## Baseline and controls
+
+- Historical implementation estimate: 35%, unchanged and not independently remeasured.
+- The previously recorded 74/74 targeted tests and workflow CI checks are historical evidence for specific slices only, not a new test run in this documentation session.
+- Source acceptance checkboxes are assertions to verify, not completion proof.
+- Do not enable live external dispatch or authorize Business UAT based on this documentation package.
+- No code, database, migration, deployment or cloud resource changes are authorized by this package.
