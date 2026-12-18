@@ -10,7 +10,7 @@ SEC-008,Idempotency,Preserve same key and digest across retry/reconciliation,Pro
 SEC-009,Ambiguous outcomes,Require reconciliation before retry after possible dispatch,Timeout/crash recovery evidence,Integration/domain,PENDING,P0
 SEC-010,Provider credentials,Use least-privilege secret custody and rotation,Credential scope and rotation evidence,Security/integration,PENDING,P0
 SEC-011,Network egress,Restrict endpoints TLS redirects DNS and egress,SSRF redirect DNS and TLS negative tests,Security/platform,PENDING,P0
-SEC-012,Callbacks,Verify signature freshness replay and operation correlation,Callback authenticity/replay/order tests,Security/integration,P0
+SEC-012,Callbacks,Verify signature freshness replay and operation correlation,Callback authenticity/replay/order tests,Security/integration,PENDING,P0
 SEC-013,Data minimization,Classify fields and exclude secrets/unnecessary personal data,Field inventory redaction and secret-scan results,Privacy/security,PENDING,P1
 SEC-014,Retention,Approve record-specific retention legal hold and deletion rules,Approved retention schedule and lifecycle tests,Compliance/privacy,PENDING,P1
 SEC-015,Audit integrity,Detect tampering gaps and unauthorized evidence mutation,Integrity/gap injection and verification report,Audit/platform,PENDING,P0
