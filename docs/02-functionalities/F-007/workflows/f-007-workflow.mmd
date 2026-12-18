@@ -1,4 +1,3 @@
-```mermaid
 flowchart TD
  A[Checkout request] --> B[Resolve trusted tenant, application, customer and market]
  B --> C[Load active published price books and approved overrides]
@@ -17,4 +16,3 @@ flowchart TD
  M --> N[Pass exact amount and currency to F-005]
  N --> O[Reconcile confirmed transaction]
  O --> P[Pass accepted snapshot to F-006 and audit to F-009]
-```
