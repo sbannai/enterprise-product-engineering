@@ -468,3 +468,13 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - UX/UI: performance-aware queued/delayed/throttled/reconciling/overload states specified.
 - Outstanding: approved workload profiles and SLOs; named service/test/environment owners; native editable design source; complete responsive screen assets; visual/accessibility review; executable test harness and isolated environment; actual test reports and owner sign-off.
 - Status boundary: design-only. No measured capacity, load test, runtime change, database/schema change, deployment or cloud provisioning is claimed.
+
+
+## Disaster recovery / HA / backup package — 18-Dec-2026
+
+- Strategy: `WORKFLOW-ORCHESTRATION-DISASTER-RECOVERY-HA-FAULT-TOLERANCE-BACKUP-AND-RESTORE.md`.
+- Editable workflow: `workflows/workflow-disaster-recovery-and-restore.mmd`.
+- Controls: WF-477–WF-516 (40 proposed scenarios; none executed).
+- UX/UI additions specify degraded/recovery states, durable acceptance clarity, restore preview, reconciliation and external-dispatch gates.
+- Outstanding: authoritative component/failure-domain inventory; owner-approved RTO/RPO and service tiers; backup source/cadence/retention/immutability/key custody; consistency-group and PITR/broker ordering; incident/restore authority; provider reconciliation agreements; isolated restore environment; executable restore evidence; native editable design source, complete responsive screens, exports, visual/accessibility review and sign-off.
+- Status boundary: design-only. No actual backup, restore, failover, HA validation, DR exercise, runtime/database change, deployment or cloud provisioning is claimed.
