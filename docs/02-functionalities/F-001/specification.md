@@ -208,3 +208,10 @@ F-001 may be accepted only when:
 - [Requirements end-to-end traceability and verification design](REQUIREMENTS-TRACEABILITY-END-TO-END-VERIFICATION.md)
 - [228-row requirements traceability matrix (CSV)](REQUIREMENTS-END-TO-END-TRACEABILITY-MATRIX.csv)
 - [Editable requirements evidence-chain workflow](diagrams/requirements-traceability-evidence-chain.mmd)
+
+
+## Physical data model and database traceability
+
+- [Physical data model and database traceability](PHYSICAL-DATA-MODEL-DATABASE-TRACEABILITY.md)
+- [Physical schema inventory (CSV)](PHYSICAL-DATA-MODEL-TRACEABILITY.csv)
+- [Editable physical data traceability workflow](diagrams/physical-data-model-traceability-flow.mmd)
