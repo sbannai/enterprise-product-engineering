@@ -337,3 +337,12 @@ Add a governed configuration workspace to the F-001 design package:
 Desktop: catalogue with detail/change history and approval panel. Tablet: stacked configuration cards with version and drift status. Mobile: compact resource/flag cards, clear environment label and permitted next action. Include draft, validation error, stale-version conflict, approval pending/rejected, drift detected, expired flag, secret rotation due, promotion blocked, rollback in progress, audit failure and access denied states. Server-side tenant/environment scope is mandatory; privileged actions are confirmed and audited.
 
 The package remains conceptual until editable source designs, role journeys, desktop/tablet/mobile screens, interaction/exception states, SVG/PDF/high-resolution PNG exports and design-owner review are committed.
+
+
+## Identity administration UX — 18-Dec-2026
+
+Add an identity administration workspace with provider status (no secret values), masked subject bindings, actor/tenant mapping history, browser session inventory and revocation, separate tenant/application ownership and actor/application membership panels, scoped role/permission assignments, privileged platform credentials, access decision/audit timeline, recertification queue and pending revocations.
+
+Desktop: identity/assignment tables with detail and audit side panel. Tablet: stacked records with scoped actions. Mobile: compact identity/session cards with explicit tenant/application context and confirm-before-revoke. Include invalid issuer, callback failure, unbound identity, expired session, CSRF denial, assignment conflict, cross-tenant denial, store unavailable, role revoked, privileged grant rejected, revoke pending/complete and audit failure states. Never expose tokens, cookies, client secrets or unnecessary personal claims; server-side enforcement is mandatory.
+
+Editable source designs, role journeys, desktop/tablet/mobile screens, interaction/exception states, SVG/PDF/high-resolution PNG exports and design-owner review are still required before UI/UX completion.
