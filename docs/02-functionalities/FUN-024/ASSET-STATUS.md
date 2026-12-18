@@ -79,3 +79,15 @@ No tests, migrations, runtime changes, provider activation, live dispatch, deplo
 - No SAST/DAST/SCA, penetration test, DPIA/PIA, audit tamper test or provider certification is claimed.
 - No retention period, lawful basis, cross-border route or provider is selected.
 - No runtime, DB, credential, network, provider, deployment or cloud change.
+
+## End-to-end acceptance and certification increment
+
+| Acceptance and certification framework | FUN-024-END-TO-END-ACCEPTANCE-AND-CERTIFICATION.md | Proposed gates, evidence manifest, test-data strategy and owner sign-offs; not approved/executed |
+| Requirement-to-test traceability | FUN-024-ACCEPTANCE-TRACEABILITY.csv | All 180 controls mapped to proposed suites and evidence; all NOT_EXECUTED |
+| Acceptance/certification gate workflow | workflows/FUN-024-acceptance-certification-gates.mmd | Editable Mermaid; proposed sequence and hold path |
+
+- 180 control scenarios remain PROPOSED in the control catalogue; no control is marked passed.
+- Test suite names are planning groupings only; no matching test code or fixtures are claimed.
+- No tests, scans, penetration tests, DPIA/PIA, provider sandbox certification or visual/accessibility review were run.
+- G0–G6 certification gates remain open/not started; final release and business acceptance remains **HOLD — NOT AUTHORIZED**.
+- No runtime, application, DB, schema, migration, worker, queue, provider, credential, network, deployment or cloud changes.
