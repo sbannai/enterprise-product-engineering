@@ -201,3 +201,10 @@ F-001 may be accepted only when:
 
 - [Architecture decisions, technical decisions and engineering governance register](ARCHITECTURE-DECISIONS-TECHNICAL-GOVERNANCE-REGISTER.md)
 - [Editable ADR governance workflow](diagrams/architecture-decision-governance-flow.mmd)
+
+
+## Requirements traceability and verification
+
+- [Requirements end-to-end traceability and verification design](REQUIREMENTS-TRACEABILITY-END-TO-END-VERIFICATION.md)
+- [228-row requirements traceability matrix (CSV)](REQUIREMENTS-END-TO-END-TRACEABILITY-MATRIX.csv)
+- [Editable requirements evidence-chain workflow](diagrams/requirements-traceability-evidence-chain.mmd)
