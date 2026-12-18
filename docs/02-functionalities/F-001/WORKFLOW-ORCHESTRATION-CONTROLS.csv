@@ -223,3 +223,35 @@ WF-221,Audit correction,Correction to historical event is required,New linked co
 WF-222,Compliance reporting,Compliance report is generated,Scope, filters, logic, source versions and coverage included,Report provenance test,P1,PROPOSED
 WF-223,Audit availability,Audit store unavailable during privileged operation,Declared fail-closed policy enforced,Audit availability policy test,P0,PROPOSED
 WF-224,Time traceability,Report spans daylight-saving boundary,Explicit timezone and UTC interval semantics preserved,Report time boundary test,P1,PROPOSED
+WF-225,Tenant isolation,Tenant A requests Tenant B resource by guessed ID,Denied without existence disclosure,Cross-tenant IDOR test,P0,PROPOSED
+WF-226,Application isolation,Same tenant user lacks target application membership,Denied,Application membership test,P0,PROPOSED
+WF-227,Application isolation,Application A user requests Application B workflow,Denied absent explicit grant,Cross-application isolation test,P0,PROPOSED
+WF-228,Scope resolution,Caller changes tenant/application in request payload,Trusted context wins; mismatch denied,Forged scope test,P0,PROPOSED
+WF-229,Query isolation,Resource lookup performed by ID without scope predicate,Query/test gate detects unscoped access,Scoped repository query test,P0,PROPOSED
+WF-230,Ownership integrity,Application-scoped row omits tenant/application ownership,Constraint/validation rejects,Ownership constraint test,P0,PROPOSED
+WF-231,Referential integrity,Foreign key links resources across incompatible scopes,Constraint rejects,Composite ownership FK test,P0,PROPOSED
+WF-232,Database isolation,Runtime DB role attempts cross-scope read under RLS,Denied,Runtime-role RLS negative test,P0,PROPOSED
+WF-233,Connection pooling,Pooled DB connection reused after another tenant request,Scope context cleared/re-established; no leakage,Pooled scope context test,P0,PROPOSED
+WF-234,Credential isolation,Superuser/bypass-RLS credential used by runtime service,Deployment/configuration gate rejects,Runtime DB role audit,P0,PROPOSED
+WF-235,Capability isolation,Tenant-only capability grant presented as application isolation proof,Evidence gap remains open; no false pass,Capability scope inventory test,P0,PROPOSED
+WF-236,Capability policy,Capability explicitly tenant-wide,Access only follows ratified tenant-wide policy,Tenant-wide capability authorization test,P1,PROPOSED
+WF-237,Capability policy,Capability is application-scoped,Exact tenant/application grant required,Application capability scope test,P0,PROPOSED
+WF-238,Shared templates,Application starts shared published template,New instance belongs to consumer; source immutable,Shared template instantiation test,P1,PROPOSED
+WF-239,Shared templates,Application attempts to edit shared template source,Denied,Shared template immutability test,P0,PROPOSED
+WF-240,Ownership,Workflow instance attempts to change owner application,Denied; controlled federation required,Instance ownership immutability test,P0,PROPOSED
+WF-241,Approval isolation,Approver belongs to same tenant but different application,Ineligible absent explicit cross-app grant,Approval scope isolation test,P0,PROPOSED
+WF-242,Worker isolation,Timer/retry worker receives forged or stale scope metadata,Reject before side effect,Worker scope validation test,P0,PROPOSED
+WF-243,Idempotency isolation,Idempotency key reused across two applications,No collision or cross-app result disclosure,Scoped idempotency key test,P0,PROPOSED
+WF-244,Cache isolation,Cache key omits tenant/application scope,Isolation test detects collision,Scoped cache key test,P0,PROPOSED
+WF-245,Object storage isolation,Object reference from another application is requested,Denied,Object ownership authorization test,P0,PROPOSED
+WF-246,Search isolation,Search/count query spans inaccessible applications,Results/counts scoped before aggregation,Search aggregate isolation test,P0,PROPOSED
+WF-247,Federation,Cross-application handoff lacks destination inbound grant,Destination rejects,Federation grant negative test,P0,PROPOSED
+WF-248,Federation idempotency,Cross-application event is redelivered,Idempotent processing within destination scope,Federated event dedupe test,P0,PROPOSED
+WF-249,Federation revocation,Source federation grant revoked before next command,Subsequent command denied,Federation revocation test,P0,PROPOSED
+WF-250,Cross-tenant federation,Cross-tenant federation attempted without explicit trust,Denied,Cross-tenant trust negative test,P0,PROPOSED
+WF-251,Shared references,Shared template/reference version changes,Existing consumer version remains pinned unless adopted,Shared version pinning test,P1,PROPOSED
+WF-252,Lifecycle containment,Application suspended while timers/retries pending,Policy-controlled containment; no unauthorized side effect,Suspension queue containment test,P0,PROPOSED
+WF-253,Deprovisioning,Application deprovisioning begins with legal hold,Disposal blocked; hold evidence retained,Application hold lifecycle test,P0,PROPOSED
+WF-254,Ownership transfer,Ownership transfer attempted without approval and validation,Denied; no partial reassignment,Ownership transfer authorization test,P0,PROPOSED
+WF-255,Support access,Support operator requests business data without JIT grant,Denied and audited,JIT support access test,P0,PROPOSED
+WF-256,Backup and restore,Restore rehydrates tenant/application data,Isolation and ownership validation required before access,Restore isolation test,P0,PROPOSED
