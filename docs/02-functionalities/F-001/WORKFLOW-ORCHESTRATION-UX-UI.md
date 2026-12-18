@@ -97,3 +97,8 @@ The operator experience must separate confirmed failure, confirmed applied, conf
 ## Audit, evidence and compliance UX additions
 
 Authorized investigators need a correlated timeline across instance, command, event, actor/delegate, policy decision, SLA, exception, provider operation and compensation. Display occurrence versus recorded time, evidence provenance and verification state, redaction/coverage gaps, and immutable correction links. Evidence preview, search and export remain separately permissioned and scoped. Reports expose filters, timezone, source coverage, exclusions and integrity status; INVALID, INCOMPLETE or UNVERIFIABLE evidence must never be presented as verified. Sensitive fields and cross-tenant existence remain concealed.
+
+
+## Multi-tenancy and application isolation UX additions
+
+Application context must be explicit and visible wherever users switch among authorized applications; tenant/application labels are not proof of authority. Lists, search, dashboards, counts, task queues, audit views and evidence exports are scoped before filtering or aggregation. Cross-application handoff screens identify source and destination applications, the minimal shared data, purpose, grant status and independent destination outcome. Shared templates are clearly distinguished from application-owned copies. Unauthorized or suspended contexts show safe denial without disclosing inaccessible resource existence.
