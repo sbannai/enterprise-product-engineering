@@ -1,0 +1,19 @@
+```mermaid
+flowchart TD
+ A[Platform approves provider and adapter version] --> B[Customer Admin selects entitled provider]
+ B --> C[Set tenant/application and sandbox scope]
+ C --> D[Configure non-secret settings and secret reference]
+ D --> E[Validate configuration and secret readiness]
+ E --> F{Validation passes?}
+ F -- No --> G[Keep disabled; record safe errors]
+ F -- Yes --> H[Run sandbox connection and contract tests]
+ H --> I{Tests pass?}
+ I -- No --> G
+ I -- Yes --> J[Review and approve sandbox configuration]
+ J --> K[Enable sandbox adapter]
+ K --> L[Route provider-neutral payment operation]
+ L --> M[Verify callback, normalize response and reconcile with F-005]
+ M --> N[Audit provider events and configuration in F-009]
+ J --> O[Separate production approval gate]
+ O --> P[Production remains locked until formal evidence and approval]
+```
