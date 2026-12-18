@@ -238,3 +238,15 @@ Content review completed for **F-001 through F-023 plus FUN-001 through FUN-005 
 ### Phase 2 status
 
 Content review completed for **FUN-001 through FUN-015** in addition to all F-series IDs. FUN-016 through FUN-023 remain to be reviewed.
+
+
+## 13. Phase 2 content-review sample — FUN-016 and FUN-017
+
+| ID | Content findings | Audit disposition |
+|---|---|---|
+| FUN-016 | Specification defines trusted tenant context, deny-by-default, object-level scope, parent/child relationship integrity and background propagation; it explicitly reuses existing identity/RBAC/audit/persistence services rather than creating parallel stores. Asset register acknowledges no canonical originating requirement citation, incomplete full API/repository/worker/storage/cache/search path inventory, no exact-head test IDs/results, no applied-schema/RLS evidence, and no browser/accessibility review. | **Strong target invariants, incomplete traceability and runtime evidence.** Preserve 40% historical automated-component-test baseline; do not equate historical component tests with full tenant isolation. |
+| FUN-017 | Specification defines attributable, tamper-evident permission-change events and requires coverage across direct grants/revocations, role changes, delegation, membership, policy/configuration, bulk and system paths. Mainline audit foundations are source observations only; complete end-to-end path coverage remains open. Asset register says mutation-path inventory, canonical requirement locators, exact-head tests, DB chain verification and review are pending. | **Good event contract; comprehensive mutation-path coverage is the closure criterion.** Preserve 40% historical automated-test baseline; no fresh runtime chain verification claimed. |
+
+### Phase 2 status
+
+Content review completed for **FUN-001 through FUN-017**. FUN-018 through FUN-023 remain for the final content pass.
