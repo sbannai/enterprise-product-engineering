@@ -303,3 +303,20 @@ Add a dedicated audit governance workspace to the F-001 design package. Required
 - **Recovery review:** source backup/archive identity, restore boundary, expected/actual event counts, chain continuity, checkpoint match and reviewer disposition.
 
 Responsive requirements: desktop uses filter rail plus event table/detail; tablet stacks filters and results; mobile uses filter drawer and vertical event/verification timeline. Provide keyboard navigation, screen-reader status announcements, non-color integrity labels and visible scope at every breakpoint. All designs remain conceptual until complete editable screen sources, desktop/tablet/mobile variants, exception states, SVG/PDF/high-resolution PNG exports and design-owner review are committed. No live dashboard, export or retention control is claimed.
+
+
+## Observability and incident-response UX — 18-Dec-2026
+
+Add a role-based operations and incident workspace to the F-001 design package:
+
+- **Service health:** separate API build/liveness from dependency-specific readiness, show environment/build SHA, probe time and safe blocker codes.
+- **Worker operations:** heartbeat, last successful pass, contexts visited, claimed/delivered/retried/dead-lettered, lease loss, interruption and last safe error.
+- **Outbox health:** pending depth/age, processing lease age, retry trend, dead-letter age/depth and audited replay history. Requeue must never be presented as delivery confirmation.
+- **Database health:** pool pressure, active/idle sessions, lock waits, deadlocks, latency percentiles and capacity trend; no query text or sensitive labels in general metrics.
+- **Audit integrity:** last verifier time/range, events checked, chain head/checkpoint match, failure category and incident reference. Never show green verification without a real report.
+- **Incident workspace:** severity, owner, acknowledgement, timeline, affected service/environment/build, safe correlation reference, evidence manifest, containment/recovery actions and post-incident corrective tasks.
+- **Release context:** immutable commit/artifact identity, migration baseline, environment and promotion/rollback evidence.
+
+Desktop: service navigation with health summary and incident timeline. Tablet: collapsible service filters and stacked signal panels. Mobile: vertical service/incident cards with severity, owner and next permitted action visible. Include loading, stale telemetry, no data, probe timeout, dependency unavailable, alert firing/resolved, worker stalled, backlog growth, audit verification failed and access denied states. Scope and permissions are server-enforced; privileged actions require confirmation and are audited.
+
+All screen designs remain conceptual until editable desktop/tablet/mobile sources, role journeys, interaction/exception states, SVG/PDF/high-resolution PNG exports and design-owner review are committed. No live dashboard or alert state is claimed.
