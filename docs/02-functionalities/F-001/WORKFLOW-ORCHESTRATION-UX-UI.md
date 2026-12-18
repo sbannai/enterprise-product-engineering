@@ -72,3 +72,8 @@ Add a typed expression builder (not arbitrary code editor), scoped variable brow
 ## Schema and expression fixture UX additions
 
 The designer and publication-review experience should show schema ID/version/digest, strict unknown-field validation, typed AST structure, decimal type annotations, transformation mapping coverage, duplicate-target errors, required/null/missing policy, canonicalization version and vector-based synthetic preview. Preview output must be labelled illustrative and never imply runtime execution. Provide downloadable/reviewable fixture references without exposing restricted values.
+
+
+## Runtime command and event UX additions
+
+Process/task screens must distinguish command submission, durable acceptance, queued/pending execution, completed transition, rejected command, conflict, unknown external outcome and consumer delivery/acknowledgement. Show correlation/operation references and safe reason codes. Never label an accepted command as completed or an outbox publish as consumer completion. Retry, reconcile, replay and compensate controls appear only after server-side authority and precondition checks; stale versions preserve safe user input.
