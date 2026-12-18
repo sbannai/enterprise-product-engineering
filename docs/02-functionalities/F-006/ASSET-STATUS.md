@@ -8,3 +8,8 @@
 - Historical planning baseline: 30% (17-Dec-2026); unchanged and not remeasured.
 - Implementation/migration reconciliation: pending against canonical main and intended PostgreSQL test database.
 - Acceptance: pending; Business UAT remains HOLD — NOT AUTHORIZED.
+
+
+## UX/UI and diagram source package update — 18-Dec-2026
+
+Added `UX-UI.md`, editable desktop/tablet/mobile SVG wireframes under `wireframes/`, and an architecture SVG under `diagrams/`. The UX package records role-based journeys, screen inventory, responsive behavior, interaction/exception states and accessibility review requirements. The diagrams and wireframes are conceptual editable vector sources; they do not establish implementation, executed tests, native Figma/equivalent design source, PNG/PDF exports or owner approval. Rendered visual inspection and design/security/domain review remain outstanding.
