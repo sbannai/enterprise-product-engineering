@@ -67,3 +67,8 @@ The graph editor and publication review must display node/edge identity, conditi
 ## Expression and process-data UX additions
 
 Add a typed expression builder (not arbitrary code editor), scoped variable browser, versioned function catalogue, null/missing/type diagnostics, sensitivity labels, synthetic-only deterministic preview, evaluation-budget feedback and validation findings. Clearly distinguish TRUE, FALSE, UNKNOWN, MISSING, NULL and evaluation error. Restricted/secret values must not appear in autocomplete, preview, errors, logs or screenshots. Publication review shows AST/schema/function/transformation digests, classification-flow findings and compatibility impact. Complex expression authoring is desktop/tablet-first; mobile supports review and monitoring.
+
+
+## Schema and expression fixture UX additions
+
+The designer and publication-review experience should show schema ID/version/digest, strict unknown-field validation, typed AST structure, decimal type annotations, transformation mapping coverage, duplicate-target errors, required/null/missing policy, canonicalization version and vector-based synthetic preview. Preview output must be labelled illustrative and never imply runtime execution. Provide downloadable/reviewable fixture references without exposing restricted values.
