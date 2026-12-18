@@ -1,0 +1,58 @@
+# F-001 — Workflow Orchestration UX/UI Design Package
+
+**Status:** Conceptual interaction specification; design-owner review pending. These are target designs, not deployed-screen evidence.
+
+## Personas and journeys
+
+| Persona | Journey | Scope |
+|---|---|---|
+| Workflow designer | Draft → configure → validate → submit for publication → inspect immutable version | Assigned application |
+| Application admin | Enable approved version → configure permitted calendar/escalation references → monitor | Assigned tenant/application |
+| Requester | Start process → provide data/evidence → track progress → respond to requests | Own or explicitly shared records |
+| Task assignee | Inbox → claim → review → complete/request changes/reject | Current task assignment |
+| Approver | Review immutable request snapshot → inspect prior decisions → decide with rationale | Explicit authority and scope |
+| Operator | Monitor queue/SLA → inspect exception → reconcile → request authorized recovery | Operational grant |
+| Auditor | Search permitted history → inspect transitions/decisions/evidence → export if granted | Read-only, redacted |
+
+## Screen inventory
+
+| ID | Screen | Primary information and actions |
+|---|---|---|
+| WF-UI-01 | Workflow catalogue | Owner, scope, status, version; search/filter/open |
+| WF-UI-02 | Definition editor | Trigger, steps, branches, tasks, timers, exception routes; save/validate |
+| WF-UI-03 | Validation/publication review | Findings, policy refs, diff, digest, approvers; resolve/submit/publish if authorized |
+| WF-UI-04 | Process inbox | Assigned tasks, due time, priority, SLA warning; filter/claim/open |
+| WF-UI-05 | Task detail | Business context, required evidence and history; complete/request changes/reject |
+| WF-UI-06 | Approval decision | Immutable request snapshot, quorum, prior decisions; approve/reject with reason |
+| WF-UI-07 | Process timeline | Current state, pinned version, completed/waiting steps; inspect evidence |
+| WF-UI-08 | SLA operations | Due/remaining business time, calendar version, warnings; acknowledge permitted escalation |
+| WF-UI-09 | Exception workbench | Failure category, last confirmed stage, attempts, lease; reconcile/request recovery |
+| WF-UI-10 | Policy administration | Approval rules, calendars, pause rules and escalation routes; versioned change/review |
+
+## Interaction and exception states
+
+Loading, empty, validation failure, validated-but-unpublished, published/deprecated/retired, waiting for human/approval/timer/event, claimed by another actor, expired assignment, stale-version conflict, denied, not found, entitlement missing, policy unavailable, SLA warning/breach/paused, retry scheduled/exhausted, dead-letter, outcome unknown, reconciliation pending, compensation partial/completed/failed, read-only and redacted.
+
+Never show retry/replay/approval as available unless server policy confirms permission and preconditions. Unknown external outcome must not be shown as success or failure. Preserve user input on safe concurrency conflict. Hiding a button is not authorization.
+
+## Responsive behavior
+
+**Desktop 1440 px:** three-zone workspace with navigation/filter rail, central queue/timeline and detail/decision panel; persistent tenant/application context.
+
+**Tablet 900 px:** collapsible navigation, list/detail two-pane where practical, timeline and decision history below selected record.
+
+**Mobile 390 px:** single-column cards, vertical process timeline, stacked approval snapshot and rationale, safe-action footer only when authorized; no horizontal scrolling. Scope, status, due state and next safe action stay visible.
+
+## Accessibility and review
+
+Semantic headings, labelled controls, non-color status text, visible focus, keyboard-operable lists/timelines, screen-reader announcements, accessible validation summary, adequate contrast, zoom/reflow and practical touch targets. Manual keyboard/screen-reader review and automated accessibility checks are required before sign-off.
+
+## Editable assets
+
+- wireframes/workflow-orchestration-desktop.svg
+- wireframes/workflow-orchestration-tablet.svg
+- wireframes/workflow-orchestration-mobile.svg
+- diagrams/workflow-orchestration-infographic.svg
+- workflows/business-process-lifecycle.mmd
+
+SVG is editable vector source. Native Figma/equivalent source, PNG/PDF exports, rendered visual review and design-owner approval remain pending.
