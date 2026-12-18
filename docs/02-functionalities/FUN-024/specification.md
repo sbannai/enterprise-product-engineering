@@ -165,3 +165,10 @@ Thirty-five proposed scenarios are recorded in FUN-024-CONTROLS.csv. They cover 
 - Dispatch remains disabled by default in the reviewed execution service; no host activation is inferred.
 - FUN-024 remains supplemental, outside the canonical 46-item register until portfolio-owner resolution.
 - Business UAT remains **HOLD — NOT AUTHORIZED**.
+
+## 16. End-to-end contract and traceability increment
+The companion `FUN-024-END-TO-END-CONTRACTS-AND-TRACEABILITY.md` defines proposed versioned envelopes for action intent, proposal, approval, execution claim and external outcome; identity propagation; transaction/delivery boundaries; idempotency by lifecycle boundary; error ownership; privacy/security constraints; and the acceptance evidence packet. These are proposed contracts, not a claim that all fields or boundaries are implemented in the current runtime.
+
+The companion `FUN-024-TRACEABILITY.csv` maps 14 lifecycle stages to canonical identities, observed source components/contracts, accountable owner groups and required verification evidence. Source presence is marked PARTIAL_SOURCE where relevant; external dispatch and authoritative outcome are NOT_ESTABLISHED. The editable `workflows/FUN-024-contract-sequence.mmd` depicts normal, denied and ambiguous-outcome paths.
+
+The proposed validation catalogue now contains FA-001–FA-055 (55 rows). FA-036–FA-055 extend coverage for ingress trust, identity propagation, intent/proposal/decision idempotency, transaction boundaries, execution time-of-check/time-of-use, dispatch crash windows, provider dedupe retention, callback authenticity, schema compatibility, privacy minimization, reconciliation idempotency and evidence completeness. None of these scenarios is claimed as executed.
