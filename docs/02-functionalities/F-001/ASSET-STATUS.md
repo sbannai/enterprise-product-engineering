@@ -52,3 +52,12 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Reviewed source files: `eper/apps/api/server.ts`, `eper/apps/api/api-response.ts`, `eper/packages/requirements/registry.ts`, `eper/packages/capability-router.ts`.
 - Identified request/correlation ID mismatch: response helper resolves `X-Request-Id`, while the execution route creates a separate UUID for capability context. Remediation and exact-head verification remain open.
 - No endpoint invocation or tests were performed; no runtime availability or UAT status is claimed.
+
+
+## Data contract and entity model update — 18-Dec-2026
+
+- Added `DATA-CONTRACT-ENTITY-MODEL.md`: source-mapped XX01–XX06 persistence mapping, capability tables, workflow/role/approval/outbox entities, cross-cutting audit ledger, logical envelope, tenant/application isolation, transaction ownership, proposed acceptance scenarios and open data decisions.
+- Added editable Mermaid source `diagrams/data-entity-relationships.mmd`.
+- Explicitly distinguished capability `audit_evidence` from cross-cutting `eper_audit_events`, and capability `transactional_outbox` from workflow outbox events/delivery.
+- Identified application-scope gap in capability tables: several use tenant_id only while workflow/role/approval models use tenant_id + application_id. No schema change is authorized or implied.
+- Source inspection only; no database queried, migration applied or test run.
