@@ -247,3 +247,13 @@ Responsive design: desktop uses a role list and permission detail panel; tablet 
 - Link desktop, tablet and mobile variants, interaction states, validation/exception states and accessibility evidence.
 - Do not infer a requirement-level UI mapping from generic F-001 wireframes or from shared capability patterns.
 - Maintain UI/UX package completion separately from technical test and business acceptance status.
+
+
+## Data-backed UX traceability — 18-Dec-2026
+
+- UI data views and actions must identify their source entity, tenant/application visibility boundary and authorized actor context.
+- Customer-shared assets require explicit application links; application-restricted assets must remain scoped to their owner application.
+- Workflow screens must distinguish immutable transition/event history from mutable delivery status.
+- Payment screens must respect immutable receipt identity/document behavior and display payment status from authoritative transaction state.
+- Audit and identity event views must preserve append-only semantics and avoid exposing sensitive payloads or provider secrets.
+- These are design constraints derived from schema source; they do not certify route authorization or live database enforcement. Map each requirement to reviewed screens and exact schema/permission evidence before approval.
