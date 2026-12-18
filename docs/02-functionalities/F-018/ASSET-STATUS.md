@@ -40,3 +40,10 @@ Presence of files/tests does not establish they were applied, executed, passed, 
 
 ## Governance
 This package is documentation/design only. No code, DB schema, migration, provider secret, campaign activation, worker activation, external send, CRM write, publication, audience export, spend, deployment or chargeable cloud resource was changed. No tests are claimed as run. Business UAT remains **HOLD — NOT AUTHORIZED**.
+
+
+## Responsive design source update — 18-Dec-2026
+
+Added editable SVG wireframes for desktop, tablet and mobile under `wireframes/`. These supplement the existing conceptual UX/UI specification and original wireframe source. They are not production components or high-fidelity approved screens. Rendered visual inspection, native design project, PNG/PDF exports, browser/accessibility validation and design-owner approval remain outstanding.
+
+Human approval remains separate from dispatch and agent side effects. No campaign activation, CRM write, publication, audience export or spend is authorized.
