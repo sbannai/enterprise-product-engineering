@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+<rect width="1400" height="900" fill="#f6f8fb"/>
+<text x="70" y="72" font-family="Arial" font-size="34" font-weight="700" fill="#172b4d">FUN-016 | Tenant Isolation</text>
+<text x="70" y="112" font-family="Arial" font-size="18" fill="#52627a">Conceptual control architecture — not a verified deployment topology</text>
+<rect x="70" y="160" width="1260" height="105" rx="16" fill="#e7eef9" stroke="#456b9a" stroke-width="2"/>
+<text x="100" y="202" font-family="Arial" font-size="23" font-weight="700" fill="#17365d">1. Trusted identity and context</text>
+<text x="100" y="238" font-family="Arial" font-size="17" fill="#17365d">Authenticated actor/service • active membership • application assignment • revocation state</text>
+<path d="M700 265 V310" stroke="#456b9a" stroke-width="3"/><path d="M690 300 L700 312 L710 300" fill="none" stroke="#456b9a" stroke-width="3"/>
+<rect x="70" y="315" width="1260" height="105" rx="16" fill="#e9f5ef" stroke="#39835c" stroke-width="2"/>
+<text x="100" y="357" font-family="Arial" font-size="23" font-weight="700" fill="#185b3a">2. Authorization and immutable scope</text>
+<text x="100" y="393" font-family="Arial" font-size="17" fill="#185b3a">Action permission • trusted tenant/application context • fail-closed decision</text>
+<path d="M700 420 V465" stroke="#39835c" stroke-width="3"/><path d="M690 455 L700 467 L710 455" fill="none" stroke="#39835c" stroke-width="3"/>
+<rect x="70" y="470" width="1260" height="145" rx="16" fill="#fff4df" stroke="#b7832f" stroke-width="2"/>
+<text x="100" y="512" font-family="Arial" font-size="23" font-weight="700" fill="#775116">3. Tenant-bound enforcement points</text>
+<g font-family="Arial" font-size="17" fill="#775116">
+<rect x="100" y="535" width="270" height="55" rx="10" fill="#fff" stroke="#b7832f"/><text x="125" y="569">API / service layer</text>
+<rect x="395" y="535" width="270" height="55" rx="10" fill="#fff" stroke="#b7832f"/><text x="420" y="569">Repository / database</text>
+<rect x="690" y="535" width="270" height="55" rx="10" fill="#fff" stroke="#b7832f"/><text x="715" y="569">Worker / queue</text>
+<rect x="985" y="535" width="315" height="55" rx="10" fill="#fff" stroke="#b7832f"/><text x="1010" y="569">Storage / cache / export</text>
+</g>
+<path d="M700 615 V660" stroke="#596b85" stroke-width="3"/><path d="M690 650 L700 662 L710 650" fill="none" stroke="#596b85" stroke-width="3"/>
+<rect x="70" y="665" width="1260" height="150" rx="16" fill="#f0eafa" stroke="#8062a8" stroke-width="2"/>
+<text x="100" y="707" font-family="Arial" font-size="23" font-weight="700" fill="#4c3470">4. Evidence, monitoring and controlled exception</text>
+<text x="100" y="747" font-family="Arial" font-size="17" fill="#4c3470">Allow/deny audit • cross-tenant negative tests • posture dashboard • time-bounded support elevation</text>
+<text x="100" y="782" font-family="Arial" font-size="16" fill="#4c3470">Defense in depth: database RLS only where approved and verified under the actual runtime role.</text>
+</svg>
