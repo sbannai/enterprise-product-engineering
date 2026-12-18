@@ -385,3 +385,11 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Added WF-167–WF-194 (28 proposed exception/recovery controls). Catalogue now contains 194 rows (WF-001–WF-194); all remain PROPOSED and unexecuted.
 - Owner decisions remain open for retry budgets, provider idempotency/lookup guarantees, unknown-outcome escalation, dead-letter retention/replay authority, quarantine roles, compensation thresholds/order, operator dual-control, evidence retention and recovery SLOs.
 - Documentation only. No exception services, retry policies, queues, dead-letter stores, reconciliation workers, compensation handlers, operator commands, APIs, DB, migrations, tests, CI, deployments or cloud resources were changed or executed. Business UAT remains HOLD — NOT AUTHORIZED.
+
+
+## Audit/evidence policy update — 18-Dec-2026
+
+- Added `WORKFLOW-ORCHESTRATION-AUDIT-EVIDENCE-INTEGRITY-TRACEABILITY-AND-COMPLIANCE-REPORTING.md` covering audit taxonomy/records, trusted attribution, correlation/causation, integrity proofs and checkpoints, evidence bundles, outbox durability, privacy, retention/legal hold, scoped search/export, independent verification and compliance report lineage.
+- Added WF-195–WF-224 (30 proposed audit/evidence controls). Catalogue now contains 224 rows (WF-001–WF-224); all remain PROPOSED and unexecuted.
+- Security/privacy/legal/compliance decisions remain open for event coverage, canonicalization and cryptographic algorithms, key custody, checkpoint boundary, redaction/classification, retention/hold authority, export dual control, report definitions and verification tooling.
+- Documentation only. No audit store, evidence vault, keys, signing service, retention policy, report/exporter, outbox, APIs, DB, migrations, tests, CI, deployments or cloud resources were changed or executed. No certification is claimed. Business UAT remains HOLD — NOT AUTHORIZED.
