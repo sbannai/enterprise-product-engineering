@@ -236,3 +236,14 @@ F-001 may be accepted only when:
 - [Database backup, restore, PITR and disaster recovery assessment](DATABASE-BACKUP-RESTORE-PITR-DISASTER-RECOVERY.md)
 - [Backup/restore/DR evidence matrix](BACKUP-RESTORE-DR-EVIDENCE-MATRIX.csv)
 - [Editable backup/restore/DR workflow](diagrams/backup-restore-disaster-recovery-flow.mmd)
+
+
+## 13. Audit logging, integrity and evidence governance
+
+F-001 audit acceptance is governed by `AUDIT-LOGGING-CHAIN-INTEGRITY-RETENTION-VERIFICATION.md`, the control-level `AUDIT-EVIDENCE-CONTROLS-MATRIX.csv`, and editable `diagrams/audit-evidence-integrity-retention-flow.mmd`.
+
+The source review distinguishes the cross-cutting PostgreSQL event ledger (`eper_audit_events` with a global SHA-256 predecessor chain) from capability requirement evidence (`audit_evidence` with per-entry integrity hashes). These stores, schemas and controls are not interchangeable. The cross-cutting writer has transactional append and a verifier; the initial event migration has append-only UPDATE/DELETE triggers but no RLS policy. The separate capability RLS migration applies to `audit_evidence`, not the cross-cutting event ledger.
+
+Audit acceptance requires complete route/job/state-transition coverage; trusted actor and tenant attribution; atomic mutation/audit behavior; allowlisted redaction; live runtime-role and ACL verification; independent integrity checkpoints; permissioned and audited search/export; approved retention and legal-hold lifecycle; off-host archive and restore verification; and monitored incident response. A valid chain check alone does not prove complete capture or independent durability.
+
+The source review found the PostgreSQL writer documented as disabled by default and runtime-wide coverage, search/export, retention and integrity operations remain open. No test, migration, database inspection, export, archive, retention operation or restore was performed for this documentation increment. F-001 is not accepted and Business UAT remains HOLD — NOT AUTHORIZED.
