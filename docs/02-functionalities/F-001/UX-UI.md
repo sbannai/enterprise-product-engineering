@@ -99,3 +99,14 @@ Responsive design: desktop uses a role list and permission detail panel; tablet 
 - Report screens must show source requirement lineage and publication identity; do not invent report definitions or refresh status until corresponding contracts exist.
 - Use field-level redaction and scoped query results for all entity lists, detail screens, exports and relationship visualizations.
 - The ER diagram is an architecture aid; only solid FK relationships are enforced database references. Dashed links are logical references.
+
+
+## Event integration UX — 18-Dec-2026
+
+- Event monitoring views must distinguish durable queued, claimed/processing, delivered, retry-pending and dead-letter states; never label a committed outbox insert as consumer delivery.
+- Show event ID, event type/version, tenant/application scope, aggregate reference, occurred time, correlation ID, attempt count and safe error code/message where authorized.
+- Dead-letter inspection and replay controls must be tenant/application scoped, permission-gated and audited. Replay must preserve original event identity or use a separately governed replay identity; this policy remains an approval decision.
+- Show lease ownership/fencing status to operators; prevent stale workers from acknowledging a newer claim.
+- Consumer diagnostics must show deduplication outcome and processing receipt without exposing sensitive payload fields.
+- Distinguish audit evidence from integration events and immutable event facts from mutable delivery projections.
+- No live event monitor, broker, consumer activation or replay control is claimed by these conceptual UX requirements.
