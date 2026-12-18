@@ -230,3 +230,11 @@ Responsive design: desktop uses a role list and permission detail panel; tablet 
 - Include timeout/session-expiry warnings and accessible recovery paths for interrupted work.
 - Track accessibility defects separately from visual design completeness; automated scans alone cannot establish conformance.
 - No accessibility audit or responsive usability test was performed in this documentation increment.
+
+
+## UX implications of decision governance — 18-Dec-2026
+
+- ADRs affecting user journeys must identify role, tenant/application context, responsive screen impact, accessibility impact, error/exception states and evidence owner.
+- UX decisions that affect permissions, approval flows, data visibility, session behavior, retention or external integrations require corresponding API/data/security decision references.
+- Proposed WCAG 2.2 AA remains a target pending explicit approval; do not describe the product as conformant before assessment.
+- UI/UX design packages remain independently tracked; a signed ADR does not replace editable design sources, responsive variants, interaction/exception states, exports or design review.
