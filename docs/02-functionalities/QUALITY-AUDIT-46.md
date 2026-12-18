@@ -306,8 +306,10 @@ The Phase 2 finding that FUN-021's gate register used stale “definitions unava
 
 ### Phase 3 source-screening record — 18-Dec-2026
 
-- **SVG source sample:** 30 of 114 checked across the F-series and FUN-series. The sampled files passed lightweight root/closure, viewBox, tag-nesting, duplicate-ID and local-reference checks. Remaining 84 SVGs have not been checked in this pass.
-- **Mermaid source:** 47 of 47 inspected. All have a recognizable Mermaid diagram declaration and basic structural balance after removing four Markdown fence wrappers from F-006, F-007, F-008 and F-009. These are source-level checks only; no Mermaid parser or renderer was executed.
-- **Visual review:** not performed. No claims are made about rendered appearance, clipping, overlap, contrast, responsive fidelity or accessibility.
-- **Exports:** the package tree still contains 0 PNG and 0 PDF exports and 0 native Figma `.fig` sources in the audited inventory. SVG files remain editable vector source, not native Figma project files.
-- **Disposition:** continue Phase 3 with complete SVG validation and rendering, Mermaid parser/render validation, visual inspection across viewport sizes, and review evidence. Do not mark UI/UX complete based on this source screening.
+- **SVG source checks:** 114/114 checked. All passed the lightweight checks used here for SVG root/closure, viewBox presence, tag nesting, duplicate IDs and unresolved local references. No structural warnings were found. This is not a full standards-conformance parser or rendered visual inspection.
+- **Mermaid source:** 47/47 inspected for recognizable diagram declarations and basic subgraph/end balance. Four files (F-006 through F-009) initially contained Markdown fences; those wrappers were removed from the raw Mermaid sources in this branch. Rechecked each corrected file: each now begins with `flowchart TD` and ends with the final diagram node. No Mermaid CLI/parser render was run.
+- **Responsive wireframe coverage:** complete desktop/tablet/mobile triplets exist for 23/46 packages: F-014 and FUN-002 through FUN-023. Triplets are absent for F-001 through F-013, F-015 through F-023, and FUN-001. F-017 through F-023 each have one wireframe SVG but not a responsive trio. F-001 through F-005 have architecture SVGs only; F-006 through F-013 and F-015 through F-016 have no SVGs in their package subtree. FUN-001 has an architecture SVG and one wireframe SVG, but no trio.
+- **Architecture SVG coverage:** 35/46 packages. Missing from F-006 through F-016 (11 packages).
+- **Visual review:** not performed. No claims are made about rendered appearance, text clipping, overlap, contrast, legibility, responsive fidelity or accessibility.
+- **Exports:** the package tree contains 0 PNG and 0 PDF exports and 0 native Figma `.fig` sources. SVGs are editable vector sources, not native Figma project files.
+- **Disposition:** source screening is complete, but visual/render validation and design-owner review remain open. Do not mark UI/UX complete based on source integrity or asset presence alone.
