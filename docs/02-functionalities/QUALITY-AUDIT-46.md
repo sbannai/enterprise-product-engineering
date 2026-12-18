@@ -4,7 +4,7 @@
 **Repository:** `sbannai/enterprise-product-engineering`  
 **Branch:** `docs/eper-functionalities-46`  
 **Pull request:** [#534](https://github.com/sbannai/enterprise-product-engineering/pull/534) — open, draft, unmerged at audit start  
-**Audited tree SHA:** `678103d67a620aa227639230a762f3e67978ea25`  
+**Audited tree SHA:** `09f89140d40786666baec06ec202f9ef7097f7a1`  
 **Audit phase:** Phase 1 — structural inventory and package-file coverage  
 **Scope:** Canonical 46 IDs: F-001–F-023 and FUN-001–FUN-023. Preserve the separate namespaces and the known FUN-022/FUN-024 inventory discrepancy; no renumbering or inferred additions.
 
@@ -18,9 +18,9 @@ All 46 canonical IDs are present in the documentation branch. Every package cont
 | Specification | 46/46 | 100% |
 | Asset-status register | 46/46 | 100% |
 | Mermaid workflow | 46/46 | 100% |
-| UX/UI specification named `UX-UI.md` | 35/46 | 76% |
-| Architecture SVG under `diagrams/` | 35/46 | 76% |
-| Desktop + tablet + mobile SVG variants | 28/46 | 61% |
+| UX/UI specification named `UX-UI.md` | 39/46 | 85% |
+| Architecture SVG under `diagrams/` | 39/46 | 85% |
+| Desktop + tablet + mobile SVG variants | 32/46 | 70% |
 | Test catalogue | 6/46 | 13% |
 | Dependencies/decisions register | 6/46 | 13% |
 
@@ -83,15 +83,15 @@ Legend: ✓ present; — absent as a canonical file/asset in the package tree; `
 
 ### QA-01 — UX/UI specification coverage
 
-A canonical `UX-UI.md` is now present for **F-001–F-005** and F-017–F-023 plus FUN-001–FUN-023. It remains absent for **F-006–F-016**. F-014 is a qualified exception: it has `ui-ux/F-014-UIUX-DESIGN-SPECIFICATION.md` and separate responsive SVG assets, but not the standard `UX-UI.md` filename. Reconcile rather than duplicate content.
+A canonical `UX-UI.md` is now present for **F-001–F-009** and F-017–F-023 plus FUN-001–FUN-023. It remains absent for **F-010–F-016**. F-014 is a qualified exception: it has `ui-ux/F-014-UIUX-DESIGN-SPECIFICATION.md` and separate responsive SVG assets, but not the standard `UX-UI.md` filename. Reconcile rather than duplicate content.
 
 ### QA-02 — Architecture diagrams
 
-An SVG under `diagrams/` is absent for **F-006 through F-016**. F-014 has other infographic/process assets under `assets/`; those are preserved and are not automatically reclassified as a reviewed architecture diagram.
+An SVG under `diagrams/` is absent for **F-010 through F-016**. F-014 has other infographic/process assets under `assets/`; those are preserved and are not automatically reclassified as a reviewed architecture diagram.
 
 ### QA-03 — Responsive screen assets
 
-Distinct desktop/tablet/mobile SVG variants are now present for **F-001–F-005**, F-014 and FUN-002–FUN-023. They remain absent for **F-006–F-013, F-015–F-023 and FUN-001**. F-014 has a responsive trio under `ui-ux/`; other completed trios use `wireframes/`. A single generic wireframe does not satisfy three-viewport coverage.
+Distinct desktop/tablet/mobile SVG variants are now present for **F-001–F-009**, F-014 and FUN-002–FUN-023. They remain absent for **F-010–F-013, F-015–F-023 and FUN-001**. F-014 has a responsive trio under `ui-ux/`; other completed trios use `wireframes/`. A single generic wireframe does not satisfy three-viewport coverage.
 
 ### QA-04 — Test catalogue coverage
 
@@ -324,3 +324,10 @@ The five new packages preserve their domain boundaries: F-001 execution routing;
 
 
 **Follow-up source check:** The 15 new F-001–F-005 responsive SVGs were fetched back from the branch and passed root/closing-tag, `viewBox`, and text-node presence checks (15/15). This is a lightweight structural check only; it is not rendered visual QA. The package-tree SVG source count is now 129; only the earlier five representative SVGs have been visually inspected to date.
+
+
+## 11. UX/UI and architecture source additions — F-006 to F-009
+
+Added a canonical `UX-UI.md`, desktop/tablet/mobile SVG wireframes and an architecture SVG for each of F-006 through F-009. The design packages preserve distinct responsibilities: F-006 receipt uniqueness/idempotency/immutable snapshots; F-007 price-book and market price resolution (without treating proposed precedence/tax rules as approved); F-008 provider-neutral configuration, sandbox-first controls and production lock (planned adapters are not live integrations); F-009 scoped audit evidence search, integrity and controlled export.
+
+All 16 new SVGs were fetched back from the documentation branch and passed lightweight root/closing-tag, `viewBox` and text-node presence checks (16/16). Package-tree SVG count is now **145**. This does not constitute rendered visual QA, accessibility testing or design-owner approval. No application code, database, migration, provider activation, deployment or cloud resource changed.
