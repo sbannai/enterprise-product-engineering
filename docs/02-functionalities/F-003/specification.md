@@ -78,6 +78,7 @@ Rules choose the route on the server. The client cannot select or override a pro
 | F003-E14 | Safe modification | Published definitions edited only as new drafts; instances remain pinned |
 | F003-E15 | Recovery operations | Inspect failed deliveries and support audited recovery/replay |
 | F003-E16 | Cross-application consistency | Consistent authorization and rule semantics across UI, APIs and workers |
+| F003-E17 | User-initiated assisted workflow creation | On explicit user request, use eligible existing account workflows as references to prepare a new editable draft; never auto-create or publish |
 
 The Customer Admin Rule Engine and Designer are two views of the same versioned workflow draft. A rule changed in either workspace must be reflected in the other. Arbitrary scripts, dynamic code and user-supplied SQL are prohibited.
 
@@ -98,6 +99,34 @@ Safeguards:
 5. Ensure deterministic results for the same pinned version and input snapshot.
 6. Fail closed when required inputs, permissions or policy dependencies are missing.
 7. Never execute arbitrary code or SQL from workflow configuration.
+
+## 6A. User-initiated AI-assisted creation and intelligent suggestions
+
+Workflow Studio must support creating a workflow with assistance from workflows already available in the user's account, subject to tenant, application, membership and permission boundaries.
+
+**Two distinct interaction modes are mandatory:**
+
+1. **User-initiated assisted creation:** The user explicitly chooses an action such as “Create with assistance” and provides a request or selects a starting workflow. EPER may retrieve eligible reference workflows from the same authorized account/application scope, identify reusable activities, transitions, rules and approval patterns, and propose a new workflow draft. The user reviews, edits and explicitly saves the draft.
+2. **Proactive suggestions:** EPER may identify potential workflow reuse, standardization or improvement opportunities and display them as suggestions. A suggestion is advisory only. It must not create a draft, alter an existing workflow, trigger execution or publish anything until the user explicitly accepts and initiates the action.
+
+**Hard product rules:**
+- No autonomous workflow creation, modification, saving, activation or publication by AI or background processes.
+- A suggestion is not a workflow, draft, approval or authorization.
+- User action must be explicit, informed and attributable; passive viewing, opening a screen or dismissing a suggestion is not consent.
+- Assisted output is an editable draft, never a published definition.
+- Reuse starts from a copy/new draft; existing definitions, versions, running instances and audit history remain unchanged.
+- Only workflows the requesting user is authorized to view/use as references may be retrieved. Never use another tenant's workflows or cross application boundaries without an explicitly approved sharing contract.
+- Revalidate permissions and entitlement before retrieval, draft creation and save.
+- Treat referenced workflow content as untrusted input: validate schemas and rule references; reject arbitrary code, SQL, secrets and unsafe expressions.
+- Show source workflow names/versions and explain which elements were reused or proposed, without exposing restricted data.
+- Require normal graph/rule validation, simulation, review and approval. Publication always requires a separate explicit action by an authorized user.
+- If assistance is unavailable, allow ordinary manual workflow creation; do not silently broaden reference scope.
+
+**Suggested UI journeys:**
+- Workflow Studio offers “Start from blank”, “Use an existing workflow” and “Create with assistance”.
+- A separate “Suggestions” area shows a short rationale, source references and a clear “Use this suggestion” action.
+- The assistant journey asks for the user's goal, lists eligible reference workflows, previews proposed structure, displays provenance and differences, and lets the user edit or discard the draft.
+- Confirmation clearly states that the action creates a draft only; publishing is a separate governed step.
 
 ## 7. API and data requirements
 
@@ -148,9 +177,9 @@ Required screens:
 5. Publication Review — version changes, author, reason, approvals and confirmation.
 6. Task Inbox — work assigned to current actor with role-appropriate actions.
 7. Instance Detail — current state, pinned version, activity history, participants and due dates.
-8. Delivery Operations — outbox health, retries, dead letters and audited requeue.
+8. Delivery Operations — outbox health, retries, dead letters and audited requeue.\n9. Assisted Creation — user request, eligible reference selection, provenance/diff preview, editable draft and explicit save.\n10. Suggestions — advisory cards with rationale, source references, accept/dismiss controls; no side effects before acceptance.
 
-Every screen must distinguish loading, empty, validation error, unauthorized, stale version/conflict, unavailable service and success. Preview/simulation must never be styled or labelled as live execution.
+Every screen must distinguish loading, empty, validation error, unauthorized, stale version/conflict, unavailable service and success. Preview/simulation must never be styled or labelled as live execution. Suggestions must be visually distinct from saved drafts and published workflows; assisted-generation screens must show that no changes occur until the user confirms.
 
 Design package requirements: editable source files; role-based journeys; desktop/tablet/mobile responsive screens; interaction, loading, empty, validation, unauthorized, conflict and exception states; reviewed SVG/vector source; PDF and high-resolution PNG exports. Track UI/UX completion separately from specification and engineering.
 
@@ -201,13 +230,17 @@ These are proposed acceptance tests, not evidence of execution.
 | F003-T24 | Arbitrary script/SQL in rule | Rejected; no dynamic execution |
 | F003-T25 | Notification/integration failure | State consistent; delivery independently recoverable |
 | F003-T26 | Inspect workflow history | Actor, timestamp, action, version and correlation available |
+| F003-T27 | User explicitly requests assisted creation | Eligible account workflows may be used to prepare a new editable draft |
+| F003-T28 | User only views or receives a suggestion | No workflow/draft is created or modified; no execution or publication occurs |
+| F003-T29 | Attempt to use another tenant's or unauthorized application's workflow as a reference | Retrieval and generation denied; no information disclosed |
+| F003-T30 | Accept assisted draft and attempt publication | Draft remains editable; publication requires separate validation, approval and explicit authorized publish action |
 
 Previously documented integration coverage includes duplicate starts/submissions, competing approvals, cross-tenant/application denial, service recreation and response replay. Load testing remains separate; historical results must not be represented as a new test run.
 
 ## 12. Acceptance criteria — evidence required
 
 Do not mark F-003 complete until evidence demonstrates:
-- Customer Admin designs/modifies only within assigned tenant/application scope.
+- Customer Admin designs/modifies only within assigned tenant/application scope.\n- Assisted creation is initiated by an explicit user action; AI cannot autonomously create, save, modify, activate or publish workflows.\n- Suggestions remain advisory and side-effect-free until the user explicitly accepts and initiates a creation action.\n- Assisted drafts preserve source provenance and do not mutate source workflows or running instances.
 - Definitions, rules and versions persist durably; published versions are immutable and digest-verifiable.
 - Instances remain pinned to original versions.
 - Rule evaluation is typed, deterministic, versioned and server-side.
@@ -288,6 +321,8 @@ Open decisions — not approved:
 | F003-W08 Application scenarios | P1 | Draft | Reviewed scenarios and application-specific acceptance |
 | F003-W09 UI/UX | P1 | Draft | Screen flows, states, permissions and usability review |
 | F003-W10 Documentation integration | P1 | Draft | Controlled-document integration and technical review |
+| F003-W11 User-initiated assisted creation | P1 | Draft | UX journey, scoped retrieval, provenance, editable draft and explicit confirmation tests |
+| F003-W12 Intelligent suggestions | P1 | Draft | Advisory-only UX, acceptance boundary and no-side-effect negative tests |
 
 Product Owner/design authority remains with the user for product decisions and approvals. Engineering ownership and individual ETAs are not assigned in this draft.
 
