@@ -238,3 +238,12 @@ Responsive design: desktop uses a role list and permission detail panel; tablet 
 - UX decisions that affect permissions, approval flows, data visibility, session behavior, retention or external integrations require corresponding API/data/security decision references.
 - Proposed WCAG 2.2 AA remains a target pending explicit approval; do not describe the product as conformant before assessment.
 - UI/UX design packages remain independently tracked; a signed ADR does not replace editable design sources, responsive variants, interaction/exception states, exports or design review.
+
+
+## Requirement-to-UX traceability controls — 18-Dec-2026
+
+- The 228-row matrix includes separate role-journey, screen-locator and responsive-design evidence fields.
+- Bind each requirement to approved role-based journeys and stable screen IDs only after product/UX review.
+- Link desktop, tablet and mobile variants, interaction states, validation/exception states and accessibility evidence.
+- Do not infer a requirement-level UI mapping from generic F-001 wireframes or from shared capability patterns.
+- Maintain UI/UX package completion separately from technical test and business acceptance status.
