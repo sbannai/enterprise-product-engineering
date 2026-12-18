@@ -247,3 +247,12 @@ The source review distinguishes the cross-cutting PostgreSQL event ledger (`eper
 Audit acceptance requires complete route/job/state-transition coverage; trusted actor and tenant attribution; atomic mutation/audit behavior; allowlisted redaction; live runtime-role and ACL verification; independent integrity checkpoints; permissioned and audited search/export; approved retention and legal-hold lifecycle; off-host archive and restore verification; and monitored incident response. A valid chain check alone does not prove complete capture or independent durability.
 
 The source review found the PostgreSQL writer documented as disabled by default and runtime-wide coverage, search/export, retention and integrity operations remain open. No test, migration, database inspection, export, archive, retention operation or restore was performed for this documentation increment. F-001 is not accepted and Business UAT remains HOLD — NOT AUTHORIZED.
+
+
+## 14. Observability, monitoring and incident response
+
+Operational design and evidence requirements are maintained in `OBSERVABILITY-MONITORING-ALERTING-INCIDENT-RESPONSE.md`, the 26-control `OBSERVABILITY-ALERTING-CONTROLS-MATRIX.csv` and editable `diagrams/observability-incident-response-flow.mmd`.
+
+Source review distinguishes API build-identity health (`GET /health`) from payment-specific dependency readiness (`GET /readyz/payments`). Neither is a universal platform readiness check. Workflow outbox callbacks expose per-pass counters, but metrics/log export, process supervision and alert routing remain host responsibilities. Local PostgreSQL capacity probes are loopback/disposable-database tools, not production monitoring or capacity certification. The audit-chain verifier exists in source, but scheduled verification and alerting were not evidenced.
+
+Acceptance requires service-specific readiness semantics, safe low-cardinality telemetry, worker heartbeat and backlog monitoring, audit-integrity alerting, tested alert routing, approved severity/ownership, incident evidence preservation, recovery drills and measured SLOs. No operational thresholds or SLOs are approved by this documentation. No monitoring or incident exercise was executed; F-001 and Business UAT remain on hold.
