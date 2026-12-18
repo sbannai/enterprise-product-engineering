@@ -115,3 +115,27 @@ WF-113,Events,Unauthorized operator requests event replay,Replay denied and audi
 WF-114,Command,Command uses unsupported contract version,Stable version error; no mutation,Contract version test,P1,PROPOSED
 WF-115,Concurrency,Mutable aggregate command omits expected version,Request rejected,Command schema/handler test,P0,PROPOSED
 WF-116,Command,Command payload exceeds configured size,Bounded validation rejection,Payload limit test,P1,PROPOSED
+WF-117,Authorization,Unauthenticated user invokes protected workflow command,Denied; no side effect,Authentication negative test,P0,PROPOSED
+WF-118,Authorization,Caller forges tenant/application/role/permission fields,Trusted server context prevails,Trusted-context test,P0,PROPOSED
+WF-119,Authorization,User has permission but wrong application/resource scope,Denied without cross-scope disclosure,Scope authorization test,P0,PROPOSED
+WF-120,Policy,Policy service returns unavailable or INDETERMINATE,Fail closed; safe exception,Policy failure test,P0,PROPOSED
+WF-121,Separation of duties,Maker attempts to approve own material proposal,Denied,Maker-checker test,P0,PROPOSED
+WF-122,Separation of duties,Designer/publisher attempts business approval solely due to design role,Denied,Role separation test,P0,PROPOSED
+WF-123,Separation of duties,Requester/beneficiary attempts approval,Denied unless separately ratified exception,Conflict-of-interest test,P0,PROPOSED
+WF-124,Quorum,Same human submits duplicate approval through multiple sessions,Counts once,Distinct-principal quorum test,P0,PROPOSED
+WF-125,Quorum,Quorum includes revoked/inactive/conflicted approver,Ineligible decision excluded; quorum not falsely met,Eligibility snapshot test,P0,PROPOSED
+WF-126,Approval binding,Proposal changes after prior approvals,Old approvals no longer satisfy changed proposal,Proposal digest invalidation test,P0,PROPOSED
+WF-127,Approval binding,Approval references stale proposal digest,Rejected,Digest binding test,P0,PROPOSED
+WF-128,Quorum,N-of-M quorum has fewer than N distinct eligible approvals,Stage remains pending,Quorum boundary test,P0,PROPOSED
+WF-129,Approval stages,Later sequential stage receives decision before prior stage completes,Stage ordering enforced,Sequential stage test,P1,PROPOSED
+WF-130,Delegation,Delegate acts after expiry or revocation,Denied at action time,Delegation expiry/revocation test,P0,PROPOSED
+WF-131,Delegation,Delegate attempts sub-delegation,Denied under proposed default,Delegation policy test,P1,PROPOSED
+WF-132,Delegation,Delegate acts outside delegated resource/action scope,Denied,Delegation scope test,P0,PROPOSED
+WF-133,Delegation,Delegator lacks permission required by delegated action,Delegate cannot exceed delegator authority,Delegated authority test,P0,PROPOSED
+WF-134,Delegation,Delegator and delegate both attempt to count in same quorum,Explicit policy applied; default prevents double counting,Quorum delegation test,P1,PROPOSED
+WF-135,Authorization,Permission revoked after task page is loaded,Submission denied,Action-time authorization test,P0,PROPOSED
+WF-136,Worker security,Queued worker executes after initiating user's authority is revoked,Worker rechecks service/action policy; no inherited user privilege,Worker authorization test,P0,PROPOSED
+WF-137,Compensation,Compensation proposer attempts to be sole compensation approver,Denied,Compensation maker-checker test,P0,PROPOSED
+WF-138,Compensation,Compensation approved while target operation outcome unresolved,Execution blocked pending reconciliation,Reconciliation precondition test,P0,PROPOSED
+WF-139,Emergency access,Emergency override attempted without explicit grant,Denied and audited,Break-glass negative test,P0,PROPOSED
+WF-140,Audit authorization,Audit export attempted without scoped export permission,Denied; no data disclosure,Audit export scope test,P0,PROPOSED
