@@ -316,3 +316,13 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Source evidence: platform provider catalogue lifecycle/versioning; tenant-owned connections and application bindings; synthetic-only validation; secret-reference handling; encrypted payload store/keyring/tombstone; lease/fencing/retry/dead-letter/replay; vendor dependency policy/inventory and append-only notice evidence.
 - Gaps: real provider adapters and secret manager, webhook signature/durable inbox processing, provider-side idempotency evidence, worker host configuration/supervision/metrics, payload retention resolver/purge, vendor residency/exit plans and production operational evidence.
 - Source and test definitions were inspected, not executed. No provider call, credential operation, worker launch, replay, DB query/migration, deployment or cloud resource was performed.
+
+
+## Workflow orchestration and business-process lifecycle package — 18-Dec-2026
+
+- Added `WORKFLOW-ORCHESTRATION-LIFECYCLE-APPROVAL-SLA-EXCEPTION-DESIGN.md`: definition/publication lifecycle, immutable versioning, process and task state models, approval/quorum and delegation controls, SLA/calendar/escalation semantics, exception classification, idempotent retry, reconciliation, compensation and acceptance gates.
+- Added editable Mermaid workflow `workflows/business-process-lifecycle.mmd` and 36 proposed controls/scenarios in `WORKFLOW-ORCHESTRATION-CONTROLS.csv`. Proposed scenarios are not represented as executed tests.
+- Added `WORKFLOW-ORCHESTRATION-UX-UI.md` plus editable desktop/tablet/mobile SVG wireframes and an architecture infographic SVG.
+- Canonical F-001 title updated in `specification.md`; prior capability-family/execution-routing content is retained as a related architecture dimension, not conflated with the business-process lifecycle scope.
+- Native Figma/equivalent source, PNG/PDF exports, rendered cross-device visual review, accessibility review and design-owner sign-off remain pending.
+- Product/architecture/security decisions, canonical requirement mapping, exact-head CI and local PostgreSQL integration evidence remain outstanding. No application code, database, migration, worker, deployment or cloud resource changed. Business UAT remains **HOLD — NOT AUTHORIZED**.
