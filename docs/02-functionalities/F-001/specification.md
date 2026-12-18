@@ -270,3 +270,12 @@ Source review confirms tenant-scoped durable admin configuration with expected-v
 The identity assurance package is maintained in `IDENTITY-AUTHENTICATION-AUTHORIZATION-TENANT-ISOLATION.md`, `IDENTITY-AUTHORIZATION-TENANT-ISOLATION-CONTROLS.csv` (32 controls) and editable `diagrams/identity-authentication-authorization-flow.mmd`.
 
 Source review confirms provider-neutral OIDC Authorization Code + PKCE, browser-bound state/nonce, signature and claims validation, durable hashed opaque sessions, CSRF controls, explicit subject binding, independent tenant-application and actor-application checks, scoped workflow roles, RLS/FORCE RLS and separate platform-admin credentials. Production IdP setup, route-wide enforcement, effective DB grants/RLS, lifecycle operations, recertification and exact-head end-to-end evidence remain open. No production identity certification is claimed.
+
+
+## 17. API governance and integration contracts
+
+The API governance increment is documented in `API-GOVERNANCE-INTEGRATION-CONTRACTS.md`, `API-INTEGRATION-CONTRACT-CONTROLS.csv` (30 controls) and editable `diagrams/api-contract-governance-flow.mmd`.
+
+Source review confirms an opt-in v1 JSON response envelope with legacy compatibility, stable safe error codes, request correlation, bounded error details and bodyless 204/205 semantics. A narrow read-only requirements-registry OpenAPI 3.1 contract exists. Selected idempotency and optimistic concurrency mechanisms exist in workflow, ticketing, asset metadata, application-data and provider lifecycle slices.
+
+Universal API conformance is not established. Direct response writers and unverified route families remain; a platform-wide OpenAPI registry, complete idempotency inventory, shared rate limiter, provider webhook signature/durable intake and real provider credential lifecycle were not evidenced. Chapter 463 DATA/API/EVENT packs remain draft/candidate. Exact-head tests were not run in this increment.
