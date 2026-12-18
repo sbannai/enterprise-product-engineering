@@ -420,3 +420,15 @@ Operations screens: provider operation queue, oldest age, bounded states, retry/
 Desktop: catalogue/connection governance, policy diff and operations dashboards. Tablet: application connection review and delivery operations. Mobile: read-only status/incident acknowledgement with high-risk mutations gated to full-context authorization. Include draft, active, suspended, deprecated, pending validation, degraded, revoked, retrying, ambiguous, dead-letter, replay requested, credential resolver unavailable, provider unavailable, schema mismatch and policy-denied states.
 
 Editable design sources, role-based journeys, responsive variants, exception/interaction states, SVG/PDF/high-resolution PNG exports and design review remain outstanding.
+
+
+## Workflow orchestration UX package — 18-Dec-2026
+
+The dedicated workflow orchestration design package is maintained in `WORKFLOW-ORCHESTRATION-UX-UI.md`. It adds the workflow catalogue/editor, validation and publication review, process inbox, task detail, approval decision, process timeline, SLA operations, exception workbench and policy administration journeys.
+
+Editable responsive vector wireframes:
+- `wireframes/workflow-orchestration-desktop.svg`
+- `wireframes/workflow-orchestration-tablet.svg`
+- `wireframes/workflow-orchestration-mobile.svg`
+
+The companion infographic is `diagrams/workflow-orchestration-infographic.svg`; the actual editable technical flow is `workflows/business-process-lifecycle.mmd`. These are separate asset types. Design-owner review, rendered visual validation, accessibility review, native design source and PNG/PDF exports remain pending. No deployed UI is claimed.
