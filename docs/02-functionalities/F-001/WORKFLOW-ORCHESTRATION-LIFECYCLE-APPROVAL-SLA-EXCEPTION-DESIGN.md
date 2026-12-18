@@ -181,3 +181,8 @@ See `WORKFLOW-ORCHESTRATION-ADMINISTRATION-CONFIGURATION-TENANT-CONTROLS-AND-DEL
 ## External integration and event-driven orchestration
 
 See `WORKFLOW-ORCHESTRATION-EXTERNAL-INTEGRATION-EVENT-DRIVEN-ORCHESTRATION-AND-PROVIDER-ACTION-CONTRACTS.md` for inbound event/webhook verification, outbound typed provider actions, scoped credentials, durable inbox/outbox, idempotency, unknown-outcome reconciliation, callback ordering, resilience and 35 proposed acceptance scenarios. No external provider or integration is configured by this design.
+
+
+## Security threat model and assurance
+
+See `WORKFLOW-ORCHESTRATION-SECURITY-THREAT-MODEL-ABUSE-CASES-AND-ASSURANCE.md` for protected assets, trust boundaries, threat actors, abuse cases, required mitigations, security assurance lifecycle, incident recovery and 40 proposed acceptance scenarios. This is a design baseline only; no security control implementation, test or risk acceptance is claimed.
