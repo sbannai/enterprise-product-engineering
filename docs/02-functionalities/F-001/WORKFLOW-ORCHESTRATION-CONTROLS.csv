@@ -395,3 +395,43 @@ WF-393,Connector versioning,Connector operation version is upgraded,Existing wor
 WF-394,Sandbox isolation,Production credential is referenced in local test fixture,Policy/secret scanning rejects exposure,Connector fixture secret scan test,P0,PROPOSED
 WF-395,Connector lifecycle,Connector retired with unresolved operations,New adoption blocked; safe reconciliation/continuation retained,Connector retirement drain test,P1,PROPOSED
 WF-396,Integration reporting,Integration report omits failed or quarantined deliveries,Report incomplete; no full-success claim,Integration evidence completeness test,P0,PROPOSED
+WF-397,Token validation,Token has invalid issuer signature or algorithm,Reject before business operation,Identity token validation negative test,P0,PROPOSED
+WF-398,Token audience,Token audience is not the workflow API,Reject,Token audience negative test,P0,PROPOSED
+WF-399,Token lifecycle,Expired or not-yet-valid token is presented,Reject,Token temporal validation test,P0,PROPOSED
+WF-400,Membership revocation,Revoked membership uses cached authorization,Deny within approved revocation bound,Authorization cache revocation test,P0,PROPOSED
+WF-401,Scope integrity,Client changes tenant/application ID in request,Trusted scope retained; mismatch denied,Request scope tampering test,P0,PROPOSED
+WF-402,Object isolation,Cross-tenant object ID is guessed,No data disclosure or mutation,Cross-tenant IDOR test,P0,PROPOSED
+WF-403,Fail-closed scope,Application scope is omitted from a query,Fail closed,Missing application scope test,P0,PROPOSED
+WF-404,Aggregate isolation,Aggregate endpoint includes inaccessible application rows,No count/facet leakage,Aggregate scope isolation test,P0,PROPOSED
+WF-405,Cache isolation,Cache key omits tenant/application scope,Detect isolation failure and block release,Cache key isolation test,P0,PROPOSED
+WF-406,Queue isolation,Queue message is routed to another tenant worker,Reject and audit,Queue tenant routing test,P0,PROPOSED
+WF-407,Confused deputy,Service identity attempts action beyond delegated scope,Deny beyond delegated scope,Service delegation boundary test,P0,PROPOSED
+WF-408,Separation of duties,User self-approves restricted request,Policy denies,Self approval negative test,P0,PROPOSED
+WF-409,Approval integrity,Approval is replayed for changed payload digest,Reject,Approval digest binding test,P0,PROPOSED
+WF-410,Delegation,Delegated grant is expired or revoked,Deny,Delegation expiry and revocation test,P0,PROPOSED
+WF-411,Expression sandbox,Workflow expression attempts dynamic code execution,Validation rejects,Expression sandbox negative test,P0,PROPOSED
+WF-412,Resource bounds,Workflow graph exceeds loop depth or cost budget,Reject or terminate safely within budget,Workflow resource budget test,P0,PROPOSED
+WF-413,Definition integrity,Published workflow content changes without new version,Integrity check fails,Published definition digest test,P0,PROPOSED
+WF-414,Worker fencing,Worker resumes with stale lease epoch,Stale write rejected,Worker fencing race test,P0,PROPOSED
+WF-415,Command idempotency,Duplicate completion command is submitted,Idempotent result; no duplicate side effect,Completion replay test,P0,PROPOSED
+WF-416,State race,Cancel races with provider completion callback,Deterministic resolution and audit,Cancel callback race test,P0,PROPOSED
+WF-417,Webhook integrity,Webhook has invalid signature or replay nonce,Reject; no workflow mutation,Webhook signature and replay test,P0,PROPOSED
+WF-418,Webhook scope,Webhook claims another tenant/application,Scope mismatch rejected,Webhook scope tampering test,P0,PROPOSED
+WF-419,SSRF prevention,Connector destination targets metadata/private address,Egress blocked,Connector SSRF negative test,P0,PROPOSED
+WF-420,Redirect security,Provider redirects to unapproved host,Redirect blocked,Provider redirect allowlist test,P0,PROPOSED
+WF-421,Provider output,Provider response contains script/injection payload,Sanitized; never executed as trusted content,Provider output encoding test,P0,PROPOSED
+WF-422,Unknown outcome,Provider timeout follows possible side effect,Unknown outcome; reconcile before retry,External side-effect ambiguity test,P0,PROPOSED
+WF-423,Secret hygiene,Secret is present in logs traces or export,Redaction/scanning blocks exposure,Secret leakage assurance test,P0,PROPOSED
+WF-424,File safety,Malicious archive expands beyond safe limits,Quarantine/reject under file policy,Archive expansion limit test,P0,PROPOSED
+WF-425,Attachment isolation,User downloads another application's attachment,Deny,Attachment application scope test,P0,PROPOSED
+WF-426,Audit availability,Audit writer unavailable during privileged mutation,Fail closed or approved durable pending state; no silent gap,Audit dependency failure test,P0,PROPOSED
+WF-427,Evidence integrity,Audit event modified after commitment,Integrity verification detects alteration,Audit tamper detection test,P0,PROPOSED
+WF-428,Report completeness,Report omits quarantined or failed operations,Completeness gate fails,Security report coverage test,P0,PROPOSED
+WF-429,Bulk authorization,Bulk admin request includes unauthorized items,Per-item denial; no privilege expansion,Bulk authorization negative test,P0,PROPOSED
+WF-430,Break-glass,Break-glass request lacks case scope or expiry,Deny,Break-glass mandatory fields test,P0,PROPOSED
+WF-431,Support accountability,Support operator impersonates user without trace,Deny; dual attribution required,Support dual attribution test,P0,PROPOSED
+WF-432,Credential revocation,Credential revoked while queued operation is pending,Dispatch rechecks policy and fails safely,Queued credential revocation test,P0,PROPOSED
+WF-433,Supply chain,Dependency includes known critical vulnerability,Release gate blocks or requires documented exception,Dependency vulnerability gate test,P0,PROPOSED
+WF-434,Alert privacy,Security alert contains cross-tenant payload data,Redaction and scoped alerting enforced,Alert payload privacy test,P0,PROPOSED
+WF-435,Restore security,Backup restore reintroduces revoked grants or credentials,Restore validation/revocation reconciliation required,Restore privilege reconciliation test,P0,PROPOSED
+WF-436,Incident recovery,Recovery replays ambiguous external operation,Reconciliation required before replay,Incident replay safety test,P0,PROPOSED
