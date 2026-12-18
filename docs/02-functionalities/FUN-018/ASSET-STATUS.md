@@ -8,7 +8,7 @@
 |---|---|---|
 | Functional specification | Draft included | Scheduler lifecycle, worker safety, agent governance, controls and proposed acceptance |
 | UX/UI specification | Draft included | Role journeys, screen inventory, responsive behavior and exception states |
-| Editable Mermaid workflow | Draft included | Campaign schedule, dispatch fence and agent review boundaries |
+| Acceptance/test catalogue | Draft included | Proposed scenarios, explicit NOT RUN state and evidence capture requirements |\n| Dependencies and decision register | Draft included | Cross-system dependencies, safe defaults and owner decisions |\n| Editable Mermaid workflow | Draft included | Campaign schedule, dispatch fence and agent review boundaries |
 | Architecture infographic SVG | Draft included | Scheduler, worker, provider boundary and agent governance |
 | Desktop wireframe SVG | Draft included | Schedule/execution monitor and agent review concept |
 | Tablet wireframe SVG | Draft included | Responsive operational console concept |
