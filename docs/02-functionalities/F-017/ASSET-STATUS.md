@@ -33,3 +33,10 @@
 
 ## Scope / governance
 Documentation and design artifacts only. No application code, DB schema, migration, secrets, Firebase project, provider activation, test send, external notification, deployment or cloud resource was changed. No tests are represented as passed. No production readiness or Business UAT claim.
+
+
+## Responsive design source update — 18-Dec-2026
+
+Added editable SVG wireframes for desktop, tablet and mobile under `wireframes/`. These supplement the existing conceptual UX/UI specification and original wireframe source. They are not production components or high-fidelity approved screens. Rendered visual inspection, native design project, PNG/PDF exports, browser/accessibility validation and design-owner approval remain outstanding.
+
+FCM remains disabled by default; this update does not enable Firebase, create credentials, send test notifications or activate a provider.
