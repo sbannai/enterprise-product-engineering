@@ -4,7 +4,7 @@
 **Repository:** `sbannai/enterprise-product-engineering`  
 **Branch:** `docs/eper-functionalities-46`  
 **Pull request:** [#534](https://github.com/sbannai/enterprise-product-engineering/pull/534) — open, draft, unmerged at audit start  
-**Audited tree SHA:** `105ec852a45819a2cdca343cf2520f8c3296aeab`  
+**Audited tree SHA:** `68d23bcf84f7f9b9722784ab36fbe350bf1a9be4`  
 **Audit phase:** Phase 1 — structural inventory and package-file coverage  
 **Scope:** Canonical 46 IDs: F-001–F-023 and FUN-001–FUN-023. Preserve the separate namespaces and the known FUN-022/FUN-024 inventory discrepancy; no renumbering or inferred additions.
 
