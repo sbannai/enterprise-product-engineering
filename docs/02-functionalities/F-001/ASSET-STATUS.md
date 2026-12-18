@@ -191,3 +191,12 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Added RLS coverage comparison, transaction context, SECURITY DEFINER review, live catalog evidence requirements and DBSEC-001 through DBSEC-008 open findings.
 - Test sources were inspected, not executed. Live role memberships, ownership, effective grants, RLS catalog and secret custody remain unverified.
 - No database or role changes were performed.
+
+
+## Migration governance assets — 18-Dec-2026
+
+- Added a 116-row inventory covering eight migration families and compared the source filename set to the approved baseline.
+- Recorded family runners, ledgers, checksum/lock controls and explicit NOT VERIFIED execution status.
+- Identified custom runner exceptions for capabilities and standalone application-data migration.
+- Recorded duplicate numeric prefixes in audit (003) and ticketing (002), and eight open migration governance findings.
+- No live database, migration ledger or catalog was inspected; no migration or test was executed.
