@@ -400,3 +400,12 @@ Add role-scoped governance workspaces for decision register, risk register, poli
 Desktop: portfolio dashboard with risk heatmap (only after approved scoring), decision queue, exception expiry, compliance obligations and control-effectiveness status. Tablet: prioritized owner queues and decision detail. Mobile: read/acknowledge/escalate and approve only when explicit delegated authority, authentication and full context are available; no broad one-tap waiver. Include create, assess, review, approve, reject, defer, revoke, expire, renew, remediate, verify and close states with immutable decision history and maker-checker constraints.
 
 Editable design sources, role-based journeys, responsive variants, interaction/exception states, SVG/PDF/high-resolution PNG exports and design-owner review remain outstanding.
+
+
+## Master data, configuration and tenant lifecycle UX requirements — 18-Dec-2026
+
+Provide role-scoped tenant and application administration with a lifecycle timeline, application assignment matrix, master-data registry, configuration catalogue, schema/version history, validation results, ownership/steward metadata, effective dates, audit history and quality exceptions. Show customer-wide settings separately from application-specific settings. Never display secret material; show only masked reference/status metadata.
+
+Desktop: tenant portfolio and lifecycle dashboard, application assignment table, configuration comparison/version diff, catalogue schema and data-quality views. Tablet: tenant/application detail with assignment and configuration review. Mobile: safe status, audit history and issue acknowledgement; high-impact lifecycle and configuration changes require full-context review and delegated authorization. Include request, review, provision, activate, suspend, reactivate, archive, decommission, draft, validate, approve, publish, deprecate, revoke and conflict/rollback states. Show expected/current versions and reject stale updates visibly.
+
+Editable design sources, role-based journeys, responsive variants, interaction/exception states, SVG/PDF/high-resolution PNG exports and design-owner review remain outstanding.
