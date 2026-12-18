@@ -256,3 +256,10 @@ Operational design and evidence requirements are maintained in `OBSERVABILITY-MO
 Source review distinguishes API build-identity health (`GET /health`) from payment-specific dependency readiness (`GET /readyz/payments`). Neither is a universal platform readiness check. Workflow outbox callbacks expose per-pass counters, but metrics/log export, process supervision and alert routing remain host responsibilities. Local PostgreSQL capacity probes are loopback/disposable-database tools, not production monitoring or capacity certification. The audit-chain verifier exists in source, but scheduled verification and alerting were not evidenced.
 
 Acceptance requires service-specific readiness semantics, safe low-cardinality telemetry, worker heartbeat and backlog monitoring, audit-integrity alerting, tested alert routing, approved severity/ownership, incident evidence preservation, recovery drills and measured SLOs. No operational thresholds or SLOs are approved by this documentation. No monitoring or incident exercise was executed; F-001 and Business UAT remain on hold.
+
+
+## 15. Configuration, feature flags and change governance
+
+The configuration governance package is maintained in `CONFIGURATION-FEATURE-FLAG-CHANGE-GOVERNANCE.md`, `CONFIGURATION-FEATURE-FLAG-CHANGE-CONTROLS.csv` (28 controls) and editable `diagrams/configuration-change-governance-flow.mmd`.
+
+Source review confirms tenant-scoped durable admin configuration with expected-version checks and transactional audit events; component-level default-off flags and strict parsing; worker activation gates; production rejection of synthetic provider adapters; and documented protected UAT/release boundaries. These do not yet establish a universal configuration catalogue, central flag lifecycle, secret-manager integration/rotation, environment promotion standard, drift detector or tested rollback process. Platform selection remains unresolved and deployment/Business UAT are not authorized.
