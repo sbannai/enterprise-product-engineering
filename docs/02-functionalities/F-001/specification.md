@@ -163,3 +163,5 @@ F-001 may be accepted only when:
 - [Editable event integration sequence](diagrams/event-integration-sequence.mmd)
 - [Security, privacy and data protection design](SECURITY-PRIVACY-DATA-PROTECTION.md)
 - [Editable security trust-boundary diagram](diagrams/security-trust-boundaries.mmd)
+- [Error handling, resilience and recovery design](ERROR-RESILIENCE-RECOVERY-DESIGN.md)
+- [Editable error recovery workflow](diagrams/error-recovery-flow.mmd)
