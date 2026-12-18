@@ -128,3 +128,16 @@ Application context must be explicit and visible wherever users switch among aut
 - **Alert experience:** group duplicates, show severity/owner/runbook/condition window, acknowledge and escalation history, suppression rationale and verified recovery state. Never hide distinct security/integrity alerts.
 - **Data trust:** CURRENT, STALE, PARTIAL, INCOMPLETE and UNVERIFIABLE states are visible; missing data is not zero or green. Reports expose lineage, restatements and exclusions.
 - **Privacy/accessibility:** scope before aggregation, redact sensitive fields, avoid raw high-cardinality labels, support keyboard navigation, screen readers, non-color status cues and responsive desktop/tablet/mobile layouts.
+
+
+
+## Administration, configuration governance and delegated control UX additions
+
+- **Scope context:** show platform/tenant/application/resource scope and ownership at every administrative entry point; no scope inferred from labels or caller-supplied fields.
+- **Role/delegation console:** show grants, purpose, source authority, allowed actions, excluded actions, scope, expiry, conflicts and revocation status. Clearly distinguish standing role from time-bounded delegation/JIT support.
+- **Configuration registry:** show domain, owner, revision, digest, risk classification, effective version/time, dependency closure, validation and approval state. Secrets appear only as masked references.
+- **Change workflow:** separate propose, validate, review, approve, schedule, activate and withdraw. Display semantic diff and impact preview; material edits visibly invalidate approvals.
+- **Operational controls:** distinguish stop-new-starts, pause-dispatch, suspend-instance, cancel-instance and deprovision. Explain in-flight task, timer, queue and provider effects before confirmation.
+- **Bulk operations:** show immutable selection snapshot, eligible/excluded/blocked counts, item reasons, expected versions, batch progress and partial results. Require a fresh preview after selection or policy changes.
+- **Emergency access:** show case, authority, dual-control state, scope, expiry, notifications and post-use review. Do not expose an emergency bypass when no policy is ratified.
+- **Responsive/accessibility:** scope breadcrumbs, audit trails, approval chains and bulk tables remain usable on desktop/tablet/mobile and by keyboard/screen reader, with non-color status cues and safe redaction.
