@@ -35,3 +35,22 @@ WF-033,Events,Outbox row exists without consumer acknowledgement,UI does not cla
 WF-034,UX,Stale task page submits an action,Conflict preserves input and prevents overwrite,Browser E2E test,P1,PROPOSED
 WF-035,Audit,Approval or recovery decision corrected,Original immutable record retained,Audit history test,P1,PROPOSED
 WF-036,Operations,Escalation recipient unavailable,Approved fallback without authority bypass,Escalation fault test,P1,PROPOSED
+WF-037,Graph,Exclusive gateway has zero or multiple matching conditions,Explicit fallback or safe ambiguity failure; no arbitrary route,Gateway validator/runtime tests,P0,PROPOSED
+WF-038,Graph,Parallel split event is duplicated,One branch execution token per declared edge,Idempotent split integration test,P0,PROPOSED
+WF-039,Graph,Branch completion is concurrently duplicated,One durable branch completion and one join advance,Concurrency test,P0,PROPOSED
+WF-040,Graph,ALL join receives a failed branch,Configured failure policy; never premature success,Join policy integration test,P0,PROPOSED
+WF-041,Graph,ANY join succeeds while sibling remains active,Explicit cancel/drain policy is applied,Parallel cancellation test,P1,PROPOSED
+WF-042,Graph,N-of-M threshold is reached,Join advances once and remaining branches follow policy,Join threshold test,P1,PROPOSED
+WF-043,Graph,Late branch result arrives after cancellation,Result reconciled without reopening process,Stale-result test,P0,PROPOSED
+WF-044,Graph,Loop exceeds maximum iteration,Exhaustion route is taken and audited,Loop budget test,P0,PROPOSED
+WF-045,Graph,Loop has no exit condition,Definition validation rejects graph,Static graph validation test,P0,PROPOSED
+WF-046,Graph,Concurrent branches update same variable,Declared merge/conflict policy applies; no last-write-wins,Concurrent variable merge test,P0,PROPOSED
+WF-047,Subprocess,Child definition publishes a new version after parent start,Parent remains pinned to original child version,Subprocess version test,P1,PROPOSED
+WF-048,Subprocess,Parent cancels while child side effect is ambiguous,Reconcile before compensation or retry,Fault-injection integration test,P0,PROPOSED
+WF-049,Timer,Timer expires during suspension,Explicit configured clock policy is applied,Suspend/timer integration test,P1,PROPOSED
+WF-050,Cancellation,Cancellation races worker completion,Version/fencing yields one authoritative outcome,Race-condition test,P0,PROPOSED
+WF-051,Migration,Migration maps removed active node,Dry run blocks/excludes instance with reason,Migration dry-run test,P0,PROPOSED
+WF-052,Migration,Migration command is replayed,Idempotent outcome without duplicate mutation,Migration idempotency test,P0,PROPOSED
+WF-053,Migration,Migration batch hits invariant violation,Batch halts and migrated/pending sets remain explicit,Partial-batch recovery test,P0,PROPOSED
+WF-054,Migration,External side effect occurred after migration,Forward recovery or compensation; no blind rollback,Migration recovery test,P0,PROPOSED
+WF-055,Migration,Migration materially changes approved payload,Reapproval required by policy,Approval migration test,P0,PROPOSED
