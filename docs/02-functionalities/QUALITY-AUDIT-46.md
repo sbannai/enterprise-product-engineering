@@ -276,3 +276,24 @@ Content review completed for **all 46 canonical IDs (46/46)**. This is a review 
 5. **F-001 family naming:** reconcile working family labels to the controlled capability registry.
 6. **FUN-023 route scope:** owner decision on Feedback & Ticketing ninth route.
 7. **All packages:** reconcile role matrices to approved RBAC; trace requirements without invented IDs; inspect screen/state completeness, editable source/export availability and actual rendered appearance.
+
+
+## 16. Asset-format inventory and visual-validation boundary
+
+A repository tree inventory of the 46 package subtree at commit `445ec069643058794bae3ae75472def4e2f8528a` found:
+
+| Source/export type | Count |
+|---|---:|
+| SVG vector sources | 114 |
+| Mermaid workflow sources | 47 |
+| PNG exports | 0 |
+| PDF exports | 0 |
+| Native Figma `.fig` files | 0 |
+
+The 114 SVG files are editable vector sources, but their presence does not establish that they render correctly, are visually complete, or have been approved. This pass checked filenames and non-zero repository blob sizes; it did **not** render all 114 SVGs, validate all XML, inspect typography/overlap/contrast, or compare wireframes against role/state requirements. The 47 Mermaid sources were counted but not rendered/parsed in this pass.
+
+**Phase 3 — visual and source validation: NOT YET COMPLETED.** Required next checks: XML well-formedness and rendering for each SVG; Mermaid parse/render for each workflow; viewBox/dimensions/text clipping and overlap review; desktop/tablet/mobile layout consistency; source-to-export matching; accessibility/contrast; and design-owner sign-off. PDF/PNG exports must be generated from reviewed editable sources and committed only after review.
+
+## 17. PR and branch verification
+
+At this audit update, branch `docs/eper-functionalities-46` points to `445ec069643058794bae3ae75472def4e2f8528a`. PR #534 includes `QUALITY-AUDIT-46.md` and the updated functionality README; it remains **OPEN / DRAFT / UNMERGED**. This audit did not merge the PR or authorize implementation, deployment or UAT.
