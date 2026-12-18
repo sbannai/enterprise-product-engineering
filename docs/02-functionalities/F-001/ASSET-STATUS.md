@@ -90,3 +90,12 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Documented idempotent audited replay with workflow:admin and preservation of original event identity/attempt history.
 - Explicitly identified missing universal circuit breaker, API-wide timeout, SLO/alert thresholds and complete route error consistency as evidence gaps.
 - Source inspection only; no tests, workers, provider dispatch, replay, database or deployment executed.
+
+
+## Testing and acceptance evidence update — 18-Dec-2026
+
+- Added `TESTING-STRATEGY-ACCEPTANCE-EVIDENCE-MATRIX.md` and editable `diagrams/test-evidence-governance.mmd`.
+- Mainline test source inventory includes 38 requirement acceptance-wave files plus capability, API, persistence, security and outbox test suites.
+- Test source presence is recorded separately from execution, pass/fail/skip, independent review and acceptance.
+- Live PostgreSQL and two-worker integration suites are environment-gated; skipped tests are not passes.
+- No tests were executed in this documentation update. Runtime evidence, responsive UI/UX review, operational monitoring validation and business acceptance remain open.
