@@ -151,3 +151,8 @@ The proposed SLA/calendar/timer contract is specified in `WORKFLOW-ORCHESTRATION
 ## Exception, recovery, reconciliation and compensation contract
 
 The proposed exception and recovery model is specified in `WORKFLOW-ORCHESTRATION-EXCEPTION-RECOVERY-RECONCILIATION-AND-COMPENSATION.md`. It defines a versioned exception taxonomy and lifecycle; bounded, policy-eligible retries; idempotency and payload-digest binding; mandatory reconciliation before replay when external outcomes are unknown; dead-letter/quarantine and authorized replay; separately approved compensation; controlled operator intervention; fenced recovery workers; and correlated audit/evidence. Provider-specific idempotency and lookup guarantees, retry budgets, replay authority, compensation thresholds and recovery SLOs require owner ratification. Exactly-once execution is not assumed.
+
+
+## Audit trail, evidence integrity, traceability and compliance reporting
+
+The proposed audit/evidence contract is specified in `WORKFLOW-ORCHESTRATION-AUDIT-EVIDENCE-INTEGRITY-TRACEABILITY-AND-COMPLIANCE-REPORTING.md`. It defines canonical attributable audit records, trusted actor/scope metadata, UTC occurrence and ingestion times, causation/correlation links, append-only corrections, cryptographic integrity commitments and independent checkpoints, evidence manifests, outbox durability/reconciliation, privacy and access controls, retention/legal hold, scoped exports and report completeness/verification states. Tamper resistance, legal admissibility and regulatory certification are not claimed; cryptographic/storage choices and governance controls require security, privacy, legal and architecture ratification.
