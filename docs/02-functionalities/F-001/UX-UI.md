@@ -355,3 +355,12 @@ Add an API catalogue showing family, version, owner, consumer, lifecycle state a
 Desktop: searchable catalogue with endpoint detail and compatibility side panel. Tablet: grouped endpoint cards and compact schema preview. Mobile: read-only endpoint/status cards and safe copyable examples. Include draft/approved/deprecated, auth denied, validation error, version conflict, rate limited, provider unavailable, webhook signature failure, duplicate delivery, retry pending, dead letter, replay requested, schema mismatch and compatibility warning states. Never expose credentials, tokens or secret values.
 
 Editable design source, role journeys, responsive desktop/tablet/mobile screens, interaction/exception states, exported SVG/PDF/high-resolution PNG and design-owner review remain outstanding.
+
+
+## Delivery Operations UX requirements — 18-Dec-2026
+
+Add a tenant/application-scoped event delivery workspace showing event ID/type/version, producer, resource reference, age, attempts and delivery state; worker lease/claim diagnostics for authorized operators; safe last-error classification; dead-letter root-cause ownership; controlled replay request with reason, idempotency and confirmation; replay history linked to audit evidence; and provider/consumer health metrics only when telemetry is connected.
+
+Desktop: delivery queue table with event detail, timeline and replay panel. Tablet: grouped event cards with compact history. Mobile: read-only status cards; replay controls only if security review approves. Include pending, processing, lease expired, retry scheduled, delivered, dead-lettered, replay pending, replay conflict, approval revoked, provider unavailable, duplicate delivery, ambiguous outcome and audit failure states. Do not expose raw sensitive payloads, tokens or secrets.
+
+Editable design sources, role-based journeys, responsive variants, interaction/exception states, SVG/PDF/high-resolution PNG exports and design-owner review remain outstanding.
