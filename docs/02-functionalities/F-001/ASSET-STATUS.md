@@ -434,3 +434,15 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Owner decisions remain open for the authoritative role/permission matrix, configuration-domain approvers, risk thresholds, operational control semantics, effective-time policy, delegation limits, JIT support and break-glass authority, bulk limits and retention/reporting authority.
 - UX/UI specification updated for scope-aware admin console, role/delegation, configuration registry, operational controls, bulk preview and emergency-access review. Native editable design source, rendered responsive admin screens, visual/accessibility review and owner sign-off remain pending.
 - Documentation only. No role, permission, policy, tenant setting, operational switch, secret, database record, runtime code, test, CI, deployment or cloud resource was changed or executed. Business UAT remains HOLD — NOT AUTHORIZED.
+
+
+
+
+## External integration and event orchestration update — 18-Dec-2026
+
+- Added `WORKFLOW-ORCHESTRATION-EXTERNAL-INTEGRATION-EVENT-DRIVEN-ORCHESTRATION-AND-PROVIDER-ACTION-CONTRACTS.md` and editable `workflows/workflow-external-integration-and-provider-actions.mmd`.
+- Defined connector inventory/ownership, inbound webhook verification and durable inbox, outbound typed actions, scoped authentication/secret lifecycle, idempotency/delivery ledger, unknown-outcome handling, reconciliation/callback ordering, rate limits/bulkheads/circuit breakers, data minimization, connector versioning, audit/evidence and operator UX.
+- Added 35 proposed INT scenarios and WF-362–WF-396 (35 proposed controls). Catalogue now contains 396 data rows (WF-001–WF-396); all remain PROPOSED and unexecuted.
+- Owner decisions remain open for supported protocols/authentication, connector owners/reviewers, egress policy, provider idempotency/reconciliation guarantees, callback signature/replay policy, retry/rate/timeout budgets, circuit-breaker thresholds, data-flow approvals, sandbox isolation and manual resolution authority.
+- UX/UI specification updated for connector catalogue, approved workflow actions, webhook registry, operation timeline, unknown-outcome reconciliation and scoped integration reporting. Native editable design source, rendered responsive integration screens, visual/accessibility review and owner sign-off remain pending.
+- Documentation only. No provider integration, endpoint, credential, webhook, network rule, queue, worker, schema, API, runtime code, test, CI, deployment or cloud resource was configured, changed or executed. Business UAT remains HOLD — NOT AUTHORIZED.
