@@ -1,4 +1,4 @@
-# F-001 — Six Capability Families and Execution Routing
+# F-001 — Workflow Orchestration, Business Process Lifecycle, Approvals, SLA Management and Exception Handling
 
 **Package status:** Documentation baseline — draft for architecture review  
 **Implementation status:** Not re-verified by this documentation check-in  
@@ -328,3 +328,18 @@ Source review found durable customer lifecycle and tenant-application assignment
 Added `ENTERPRISE-INTEGRATION-GOVERNANCE-PROVIDER-LIFECYCLE-AND-INTEROPERABILITY.md`, `ENTERPRISE-INTEGRATION-GOVERNANCE-CONTROLS.csv` (40 controls) and editable `diagrams/enterprise-integration-provider-lifecycle-and-dispatch.mmd`. Covers Product Admin vs Customer Admin authority, provider catalogue, tenant/application bindings, synthetic-only connection validation, secret references, encrypted payload handoff, idempotency, leases/fencing, outbox retries/dead letters/replay, webhook gaps, payload retention/key lifecycle and vendor dependency inventory.
 
 The provider connection API slice remains synthetic-only and disabled in production; no real provider network call or production secret-manager write is implemented there. Workflow outbox is at-least-once and requires provider-side idempotency; worker remains disabled until approved dispatcher, restricted DB login and process supervision are configured. Webhook signature verification/durable processing and payload retention resolver/bounded purge remain open. No tests were executed in this documentation increment.
+
+
+## Workflow orchestration, process lifecycle, approvals and SLA
+
+The canonical F-001 business capability scope is **Workflow Orchestration, Business Process Lifecycle, Approvals, SLA Management and Exception Handling**. The execution-routing and capability-family material above remains a related platform architecture dimension; it must not be treated as a substitute for the business-process lifecycle requirements.
+
+The detailed governed design is maintained in:
+- [Workflow orchestration, lifecycle, approvals, SLA and exception design](WORKFLOW-ORCHESTRATION-LIFECYCLE-APPROVAL-SLA-EXCEPTION-DESIGN.md)
+- [Editable business-process lifecycle workflow](workflows/business-process-lifecycle.mmd)
+- [Workflow orchestration control and validation catalogue](WORKFLOW-ORCHESTRATION-CONTROLS.csv)
+- [Workflow orchestration UX/UI design package](WORKFLOW-ORCHESTRATION-UX-UI.md)
+- [Workflow orchestration architecture infographic](diagrams/workflow-orchestration-infographic.svg)
+- Responsive editable wireframes: desktop, tablet and mobile under wireframes/workflow-orchestration-*.svg
+
+The orchestration design introduces no new approval thresholds, SLA targets, calendar authority, route names or schema changes without the relevant owner and architecture decisions. The package is design-only; no implementation, test execution, deployment or Business UAT acceptance is asserted.
