@@ -391,3 +391,12 @@ Add a role-scoped operations command workspace with incident timeline, severity,
 Desktop: incident command board with service health, dependency graph, UTC event timeline and recovery checklist. Tablet: grouped service-impact and owner cards with approval progress. Mobile: concise incident status, escalation contacts, next update and safe acknowledgement; destructive recovery controls remain unavailable unless explicitly authorized. Include detected, investigating, declared, contained, recovering, monitoring, resolved, reopened, false alarm and postmortem states. Recovery steps require preconditions, abort criteria, dual review where policy requires it, exact build/database identity and immutable evidence links.
 
 Editable design sources, role-based journeys, responsive variants, interaction/exception states, SVG/PDF/high-resolution PNG exports and design-owner review remain outstanding.
+
+
+## Governance, risk and compliance workspace UX requirements — 18-Dec-2026
+
+Add role-scoped governance workspaces for decision register, risk register, policy catalogue, exception requests, compliance obligations, control testing and evidence review. Every record shows stable ID, scope, owner, reviewer, status, rationale, version, dates, linked requirements/controls, evidence and next action. Display pending/expired/blocked distinctly; never render a draft, accepted risk or approved exception as a control PASS.
+
+Desktop: portfolio dashboard with risk heatmap (only after approved scoring), decision queue, exception expiry, compliance obligations and control-effectiveness status. Tablet: prioritized owner queues and decision detail. Mobile: read/acknowledge/escalate and approve only when explicit delegated authority, authentication and full context are available; no broad one-tap waiver. Include create, assess, review, approve, reject, defer, revoke, expire, renew, remediate, verify and close states with immutable decision history and maker-checker constraints.
+
+Editable design sources, role-based journeys, responsive variants, interaction/exception states, SVG/PDF/high-resolution PNG exports and design-owner review remain outstanding.
