@@ -423,3 +423,14 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Owner decisions remain open for service ownership/on-call, metric source catalogue, SLI/SLO targets, wait/no-progress thresholds, alert routing/escalation, cross-scope reporting authority, retention/sampling, privacy/cardinality, report restatement and capacity baselines.
 - UX/UI specification updated for business/process/platform/support dashboards, alert lifecycle, data trust/freshness states and scoped accessible drill-down. Native editable design source, rendered responsive dashboard designs, visual/accessibility review and owner sign-off remain pending.
 - Documentation only. No monitoring agent/platform, exporter, dashboard, alert route, SLO target, retention setting, runtime code, database, tests, CI, deployment or cloud resource was configured, changed or executed. Business UAT remains HOLD — NOT AUTHORIZED.
+
+
+
+## Workflow administration and delegated control update — 18-Dec-2026
+
+- Added `WORKFLOW-ORCHESTRATION-ADMINISTRATION-CONFIGURATION-TENANT-CONTROLS-AND-DELEGATED-ADMINISTRATION.md` and editable `workflows/workflow-administration-configuration-and-delegation.mmd`.
+- Defined platform/tenant/application/resource/delegated/JIT scopes; illustrative admin role families and separation of duties; versioned risk-classified configuration lifecycle; validation and activation; tenant/application operational controls; delegated administration; bounded bulk operations; break-glass safeguards; admin UX; audit/evidence and failure handling.
+- Added 35 proposed ADM scenarios and WF-327–WF-361 (35 proposed controls). Catalogue now contains 361 data rows (WF-001–WF-361); all remain PROPOSED and unexecuted.
+- Owner decisions remain open for the authoritative role/permission matrix, configuration-domain approvers, risk thresholds, operational control semantics, effective-time policy, delegation limits, JIT support and break-glass authority, bulk limits and retention/reporting authority.
+- UX/UI specification updated for scope-aware admin console, role/delegation, configuration registry, operational controls, bulk preview and emergency-access review. Native editable design source, rendered responsive admin screens, visual/accessibility review and owner sign-off remain pending.
+- Documentation only. No role, permission, policy, tenant setting, operational switch, secret, database record, runtime code, test, CI, deployment or cloud resource was changed or executed. Business UAT remains HOLD — NOT AUTHORIZED.
