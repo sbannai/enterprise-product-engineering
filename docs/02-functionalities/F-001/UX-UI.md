@@ -346,3 +346,12 @@ Add an identity administration workspace with provider status (no secret values)
 Desktop: identity/assignment tables with detail and audit side panel. Tablet: stacked records with scoped actions. Mobile: compact identity/session cards with explicit tenant/application context and confirm-before-revoke. Include invalid issuer, callback failure, unbound identity, expired session, CSRF denial, assignment conflict, cross-tenant denial, store unavailable, role revoked, privileged grant rejected, revoke pending/complete and audit failure states. Never expose tokens, cookies, client secrets or unnecessary personal claims; server-side enforcement is mandatory.
 
 Editable source designs, role journeys, desktop/tablet/mobile screens, interaction/exception states, SVG/PDF/high-resolution PNG exports and design-owner review are still required before UI/UX completion.
+
+
+## API governance UX requirements — 18-Dec-2026
+
+Add an API catalogue showing family, version, owner, consumer, lifecycle state and requirement traceability; endpoint detail with method/path, request/response/error schemas, authentication, permission and tenant scope; idempotency/concurrency behavior; compatibility/deprecation status; contract test evidence; provider connection state and safe diagnostics; and rate-limit/usage metrics only when implemented. Webhook delivery/replay UI is conditional on secure webhook intake being implemented and approved.
+
+Desktop: searchable catalogue with endpoint detail and compatibility side panel. Tablet: grouped endpoint cards and compact schema preview. Mobile: read-only endpoint/status cards and safe copyable examples. Include draft/approved/deprecated, auth denied, validation error, version conflict, rate limited, provider unavailable, webhook signature failure, duplicate delivery, retry pending, dead letter, replay requested, schema mismatch and compatibility warning states. Never expose credentials, tokens or secret values.
+
+Editable design source, role journeys, responsive desktop/tablet/mobile screens, interaction/exception states, exported SVG/PDF/high-resolution PNG and design-owner review remain outstanding.
