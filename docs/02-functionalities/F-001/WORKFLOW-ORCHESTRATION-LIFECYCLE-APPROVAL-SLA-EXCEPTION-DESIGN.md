@@ -124,3 +124,10 @@ Documentation/design only. No application code, schema, migration, runtime confi
 Detailed execution semantics are specified in `WORKFLOW-ORCHESTRATION-GRAPH-EXECUTION-AND-VERSION-MIGRATION.md`. The supplement defines graph node/edge contracts, deterministic conditional routing, parallel split/join policies, bounded loops, subprocess version pinning, concurrent variable merge behavior, cancellation/suspension/timeout propagation and a ten-step active-instance migration protocol.
 
 Until the required product/architecture decisions are ratified, unsupported graph constructs must be rejected by validation rather than silently degraded. The default remains immutable version pinning for active instances; migration is a separately authorized, dry-run-first, idempotent operation. This is design guidance only and does not authorize runtime implementation or data migration.
+
+
+## Expression language and process-data contracts
+
+The proposed expression, data-schema and deterministic-transformation contract is specified in `WORKFLOW-ORCHESTRATION-EXPRESSION-LANGUAGE-AND-DATA-CONTRACT.md`. It defines a typed declarative AST rather than arbitrary executable source; explicit VALUE/NULL/MISSING semantics; deterministic, side-effect-free function versions; process-data namespaces and field classification; pure schema-validated transformations; evaluation budgets; redaction; and version-pinned replay.
+
+Published instances must retain their expression, evaluator, function, schema and transformation semantic versions. Unsupported functions, unauthorized fields, unknown AST nodes and budget exhaustion fail closed. The exact syntax, type system, null semantics, classification taxonomy and budgets remain decisions for the accountable owners. This supplement is design-only and authorizes no evaluator or schema implementation.
