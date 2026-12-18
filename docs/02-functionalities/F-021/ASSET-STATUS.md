@@ -47,3 +47,10 @@
 8. Fetch exact commit/CI/browser evidence into the tracker before status changes.
 
 No application code, schema, migration, provider, deployment, production receipt or cloud resource was changed. Business UAT remains HOLD — NOT AUTHORIZED.
+
+
+## Responsive design source update — 18-Dec-2026
+
+Added editable SVG wireframes for desktop, tablet and mobile under `wireframes/`, supplementing the original conceptual wireframe. They are not production components or high-fidelity approved screens. Rendered visual inspection, native design project, PNG/PDF exports, browser/accessibility validation and design-owner approval remain outstanding.
+
+The responsive variants preserve the boundary between appearance settings and server-authoritative permissions; branding cannot alter payment facts or previously issued receipt bytes. Theme/receipt persistence and exact API integration remain unverified; historical status remains Not ready / Not started, with no numeric baseline invented.
