@@ -1,0 +1,37 @@
+control_id,domain,scenario,expected_result,evidence_required,priority,status
+WF-001,Definition,Unauthorized designer edits a definition,Denied and audited,Negative API test and audit reference,P1,PROPOSED
+WF-002,Definition,Definition has unreachable or unhandled terminal path,Validation rejects with actionable findings,Validator test,P1,PROPOSED
+WF-003,Publication,Publish attempted without publish permission or required approval,Publication blocked,Role and publication test,P0,PROPOSED
+WF-004,Versioning,Published definition is mutated,Mutation rejected and digest unchanged,Immutability test,P0,PROPOSED
+WF-005,Versioning,New version published while old instances run,Active instances remain pinned,Two-version integration test,P0,PROPOSED
+WF-006,Scope,Cross-tenant instance access attempted,Denied without existence disclosure,RLS and API negative tests,P0,PROPOSED
+WF-007,Scope,Cross-application access attempted,Denied under approved application boundary,API and DB scope tests,P0,PROPOSED
+WF-008,Identity,Caller forges actor or tenant fields,Trusted context prevails,Authentication context test,P0,PROPOSED
+WF-009,Instance,Same start command is replayed,One instance and one protected effect,Concurrent idempotency test,P0,PROPOSED
+WF-010,Instance,Same key reused with different payload,Conflict and no second side effect,Conflict test,P0,PROPOSED
+WF-011,Transition,Illegal state transition requested,Rejected and state unchanged,State-machine tests,P0,PROPOSED
+WF-012,Transition,Stale expected version submitted,Conflict and no overwrite,Optimistic concurrency test,P0,PROPOSED
+WF-013,Task,Two actors claim one task concurrently,Exactly one claim succeeds,Two-session PostgreSQL test,P0,PROPOSED
+WF-014,Task,Revoked assignee or expired delegate acts,Action denied,Negative authorization test,P0,PROPOSED
+WF-015,Approval,Maker self-approves where prohibited,Decision denied and audited,Approval policy test,P0,PROPOSED
+WF-016,Approval,Approval command delivered twice,One immutable decision,Idempotency and uniqueness test,P0,PROPOSED
+WF-017,Approval,Material request data changes after approval,Policy invalidates or reopens approval,Approval invalidation test,P1,PROPOSED
+WF-018,Approval,Approval quorum incomplete,Downstream action is not dispatched,Quorum integration test,P0,PROPOSED
+WF-019,Delegation,Delegation used outside scope or after expiry,Action denied,Scope and expiry test,P0,PROPOSED
+WF-020,SLA,Task is reassigned,Clock follows policy with no silent reset,Clock calculation test,P1,PROPOSED
+WF-021,SLA,Pause/resume lacks reason or permission,Command rejected,Policy and audit test,P1,PROPOSED
+WF-022,SLA,Calendar version changes during active instance,Calculation remains reproducible,Calendar-version test,P1,PROPOSED
+WF-023,SLA,Timer event delivered more than once,One logical timeout/escalation,Duplicate delivery test,P0,PROPOSED
+WF-024,Exception,Transient dependency failure,Bounded retry and stable idempotency identity,Worker retry test,P0,PROPOSED
+WF-025,Exception,External outcome is ambiguous,Reconcile before replay,Fault-injection test,P0,PROPOSED
+WF-026,Exception,Retry budget exhausted,Configured exception or NEEDS_ATTENTION,Dead-letter test,P0,PROPOSED
+WF-027,Recovery,Expired worker lease is reclaimed,New fence blocks stale acknowledgement,Multi-worker PostgreSQL test,P0,PROPOSED
+WF-028,Recovery,Operator requeues an exception,Reason permission and idempotency required,Replay tests,P0,PROPOSED
+WF-029,Compensation,Compensation partially succeeds,Partial state visible and not marked complete,Multi-step compensation test,P0,PROPOSED
+WF-030,Compensation,Compensation command duplicated,Each action remains idempotent,Duplicate compensation test,P0,PROPOSED
+WF-031,Persistence,Database or required audit dependency fails,Protected transition fails closed,Fault-injection transaction test,P0,PROPOSED
+WF-032,Events,Outbox event delivered at least once,Consumer deduplicates stable event identity,Consumer replay test,P0,PROPOSED
+WF-033,Events,Outbox row exists without consumer acknowledgement,UI does not claim downstream completion,Status projection test,P1,PROPOSED
+WF-034,UX,Stale task page submits an action,Conflict preserves input and prevents overwrite,Browser E2E test,P1,PROPOSED
+WF-035,Audit,Approval or recovery decision corrected,Original immutable record retained,Audit history test,P1,PROPOSED
+WF-036,Operations,Escalation recipient unavailable,Approved fallback without authority bypass,Escalation fault test,P1,PROPOSED
