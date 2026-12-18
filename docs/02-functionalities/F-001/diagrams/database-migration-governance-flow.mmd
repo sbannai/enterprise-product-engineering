@@ -1,0 +1,16 @@
+flowchart TD
+  SRC[Versioned SQL migration files] --> BASE[Approved checksum baseline]
+  BASE --> SET[Exact file-set and canonical SHA validation]
+  SET --> ORDER[Declared family and cross-family dependencies]
+  ORDER --> LOCK[Per-family advisory lock]
+  LOCK --> LEDGER[Applied migration ledger]
+  LEDGER --> TX[Transactional migration plus ledger insert]
+  TX --> VERIFY[Repeatability and checksum compatibility]
+  VERIFY --> CATALOG[Live schema catalog snapshot]
+  CATALOG --> DRIFT[Schema drift comparison]
+  DRIFT --> ROLLBACK[Rollback / forward-fix classification]
+  ROLLBACK --> APPROVAL[DBA, security and change approval]
+  APPROVAL --> PROMOTE{Environment gate satisfied?}
+  PROMOTE -- No --> HOLD[Hold migration]
+  PROMOTE -- Yes --> APPLY[Authorized environment migration]
+  APPLY --> POST[Post-migration catalog, smoke and evidence]
