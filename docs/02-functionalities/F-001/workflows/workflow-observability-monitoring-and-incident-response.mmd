@@ -1,0 +1,20 @@
+flowchart TD
+  A[Workflow commands, transitions, timers, tasks, events and workers] --> B[Versioned telemetry and business event contracts]
+  B --> C{Signal class}
+  C --> D[Metrics]
+  C --> E[Traces and structured logs]
+  C --> F[Authoritative audit and business evidence]
+  D --> G[SLI/SLO calculations and quality checks]
+  E --> H[Correlated diagnostics]
+  F --> I[Evidence and lineage verification]
+  G --> J[Role-scoped dashboards and reports]
+  H --> J
+  I --> J
+  J --> K{Operational condition}
+  K -->|Healthy| L[Continue monitoring]
+  K -->|At risk or degraded| M[Deduplicated alert and owned runbook]
+  K -->|Stale or incomplete data| N[Show UNKNOWN/PARTIAL; never green by default]
+  M --> O[Authorized triage and containment]
+  O --> P[Reconcile, recover and verify]
+  P --> Q[Incident record and corrective actions]
+  Q --> L
