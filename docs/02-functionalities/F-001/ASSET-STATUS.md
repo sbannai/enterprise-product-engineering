@@ -134,3 +134,12 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Captured append-only audit/identity events, tenant/application scope, immutable payment snapshots and idempotent workflow replay requirements.
 - Enterprise-wide data inventory, approved classification/retention schedules, legal-hold service, archive service, subject-rights workflow and universal deletion orchestration remain open.
 - No retention or legal-hold policy was changed; no data was exported, archived, anonymized, tombstoned or purged.
+
+
+## API and integration contract update — 18-Dec-2026
+
+- Added `API-CONTRACT-INTEGRATION-INTEROPERABILITY-DESIGN.md` and editable `diagrams/api-integration-interoperability-flow.mmd`.
+- Reconciled OpenAPI 3.1 Requirement Registry API, negotiated JSON response contract, customer OIDC/provider connection APIs, typed IntegrationPort, event envelope and storage-driver contracts.
+- Documented partial route conformance, shared-token vs tenant-aware identity boundaries, correlation propagation gap, event schema/publisher gaps and synthetic-only provider lifecycle.
+- Recorded provider operation idempotency, encrypted payload reference, lease/fencing, retry/reconciliation and secret-isolation requirements.
+- No API routes, event schemas, providers, webhooks or credentials changed; no external integration was activated.
