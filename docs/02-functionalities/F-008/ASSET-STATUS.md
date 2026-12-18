@@ -2,8 +2,8 @@
 
 - Specification: added from supplied clipboard source; draft, review pending.
 - Workflow: editable Mermaid source included.
-- Infographic/SVG: pending.
-- UI/UX: screen inventory captured; editable role journeys, responsive desktop/tablet/mobile designs, interaction/exception states and exports pending.
+- Architecture SVG: added under `diagrams/`; responsive desktop/tablet/mobile SVGs added under `wireframes/` (editable vector sources; visual review pending).
+- UI/UX: canonical `UX-UI.md` and desktop/tablet/mobile wireframes added; rendered visual review, native design project, PNG/PDF exports and design-owner approval pending.neys, responsive desktop/tablet/mobile designs, interaction/exception states and exports pending.
 - Validation: F008-T01–T40 are proposed; execution evidence not supplied in this check-in.
 - Historical planning baseline: 25%; unchanged and not remeasured.
 - Provider status: EPER Sandbox is identified as test provider; Razorpay, Stripe and Adyen remain planned adapters, not verified live integrations.
