@@ -115,3 +115,12 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Mapped CI, release-candidate packaging, container runtime, feature/configuration flags, worker configuration validation, migration checksum baseline, UAT target preflight and existing deployment/rollback decision records.
 - Confirmed the release-candidate workflow packages and smoke-tests a candidate but does not deploy it; platform selection remains undecided in the repository decision record.
 - Deployment, rollback rehearsal, target preflight, Business UAT and production release remain unauthorized/not evidenced.
+
+
+## Backup, restore and disaster recovery update — 18-Dec-2026
+
+- Added `BACKUP-RESTORE-DISASTER-RECOVERY-BUSINESS-CONTINUITY-DESIGN.md` and editable `diagrams/disaster-recovery-restore-flow.mmd`.
+- Reconciled the existing local-only PostgreSQL backup/restore smoke script and fresh-clone CI invocation.
+- Recorded the existing backup runbook's explicit production gaps: approved RPO/RTO, off-host destination, encryption/key custody, retention, monitoring, restore certification and incident ownership.
+- Added cross-component recovery requirements for audit-chain continuity, immutable payment/receipt data, workflow outbox idempotency, application-data reconciliation, encrypted provider payloads and customer asset bytes.
+- Production backup, PITR, failover, restore certification and business continuity remain NOT ESTABLISHED / NOT CERTIFIED. No backup or restore was run.
