@@ -199,3 +199,8 @@ Until ratified, implementation scope must remain conservative: reject unsupporte
 ## 14. Non-actions
 
 Documentation/design only. No evaluator, parser, schema registry, data store, API, migration, worker, provider integration, test, deployment or cloud resource was changed or run. Proposed scenarios are not executed evidence. Business UAT remains HOLD — NOT AUTHORIZED.
+
+
+## Reference JSON schemas, canonical AST fixtures and test vectors
+
+The concrete illustrative JSON Schema Draft 2020-12 envelopes, process-input contract, AST examples, transformation mapping and 20 language-neutral deterministic vectors are specified in `WORKFLOW-ORCHESTRATION-REFERENCE-SCHEMAS-AST-AND-TEST-VECTORS.md`. They are review fixtures, not ratified API/database schemas or executed tests. Canonicalization/hash profile, schema registry ownership, full recursive AST schema and decimal wire encoding remain open decisions.
