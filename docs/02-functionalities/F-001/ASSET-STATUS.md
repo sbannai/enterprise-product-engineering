@@ -280,3 +280,12 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Confirmed scoped controls only: account status changes do not erase data; archived application records are not erased; session revocation/expiry does not prove physical row purge; asset metadata deletion does not prove external object/replica deletion; audit is append-only; financial receipts are immutable; provider payload tombstone is audited but policy resolver and bounded purge remain open.
 - No enterprise DSR intake/search/export workflow, approved retention schedule, full classification inventory, processor register, backup deletion/replay policy or general-purpose erasure evidence was established in reviewed scope.
 - Documentation-only. No personal data was accessed/exported/changed/deleted; no consent/session/hold was changed; no purge, migration, test, CI, deployment or cloud resource was executed. Business UAT remains unauthorized.
+
+
+## Business continuity and operational resilience evidence update — 18-Dec-2026
+
+- Added `BUSINESS-CONTINUITY-OPERATIONAL-RESILIENCE-AND-INCIDENT-RECOVERY.md`, `BUSINESS-CONTINUITY-RESILIENCE-CONTROLS.csv` (32 controls) and editable `diagrams/business-continuity-incident-recovery-flow.mmd`.
+- Reviewed engineering continuity charter, PostgreSQL backup/restore runbook, database resilience/failover policy and NOT RUN drill checklist, workflow outbox operations/worker/admin runbooks, customer asset expiry and scan-recovery worker sources, capacity plan, local container UAT and RC4 deployment gate.
+- Confirmed source-level recovery patterns: PostgreSQL fail-closed behavior, local disposable backup/restore smoke, outbox leases/fencing/retry/dead-letter/audited replay, worker shutdown handling, asset scan exhausted-lease recovery and upload expiry controls.
+- Gaps: production backup/PITR/HA and key custody, measured RPO/RTO, failover fencing drill, production worker supervision and dispatcher, central metrics/alerts/on-call, capacity/failure-injection results, rollback rehearsal, complete business impact analysis and 46-functionality continuity workarounds.
+- Database RPO 0 / RTO 15 minutes remain proposed targets only. Failover checklist is explicitly NOT RUN. RC4 deployment remains HOLD. No incident, test, backup/restore, failover, worker enablement, deployment, rollback or cloud resource was executed. Business UAT remains unauthorized.
