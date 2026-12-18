@@ -23,3 +23,8 @@
 8. Update master functionality and evidence trackers only from verified evidence.
 
 No code, schema, migration, deployment, provider activation, cloud provisioning or merge authorization is implied.
+
+
+## UX/UI and architecture source update — 18-Dec-2026
+
+Added canonical `UX-UI.md`, architecture SVG under `diagrams/`, and desktop/tablet/mobile SVG wireframes under `wireframes/`. These are conceptual editable vector sources. Rendered visual review, accessibility verification, native design project, PNG/PDF exports, and product/security/design-owner sign-off remain open. No implementation or test completion is implied.
