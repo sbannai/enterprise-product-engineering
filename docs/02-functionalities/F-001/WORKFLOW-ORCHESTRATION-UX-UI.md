@@ -92,3 +92,8 @@ Display due instant with timezone, clock type (elapsed/business), remaining dura
 ## Exception and recovery UX additions
 
 The operator experience must separate confirmed failure, confirmed applied, confirmed not applied and still-unknown outcomes. Display classification, attempt history/budget, idempotency and external references, last reconciliation time/evidence, dead-letter/quarantine disposition and residual compensation exposure. Retry/replay controls appear only when policy eligibility, current state and action-time authorization pass. Compensation is a distinct proposal/approval/execution flow. Operator assertions require evidence and justification; UI must never present a suggested or queued recovery as completed.
+
+
+## Audit, evidence and compliance UX additions
+
+Authorized investigators need a correlated timeline across instance, command, event, actor/delegate, policy decision, SLA, exception, provider operation and compensation. Display occurrence versus recorded time, evidence provenance and verification state, redaction/coverage gaps, and immutable correction links. Evidence preview, search and export remain separately permissioned and scoped. Reports expose filters, timezone, source coverage, exclusions and integrity status; INVALID, INCOMPLETE or UNVERIFIABLE evidence must never be presented as verified. Sensitive fields and cross-tenant existence remain concealed.
