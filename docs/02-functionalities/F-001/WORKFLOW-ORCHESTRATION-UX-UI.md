@@ -102,3 +102,16 @@ Authorized investigators need a correlated timeline across instance, command, ev
 ## Multi-tenancy and application isolation UX additions
 
 Application context must be explicit and visible wherever users switch among authorized applications; tenant/application labels are not proof of authority. Lists, search, dashboards, counts, task queues, audit views and evidence exports are scoped before filtering or aggregation. Cross-application handoff screens identify source and destination applications, the minimal shared data, purpose, grant status and independent destination outcome. Shared templates are clearly distinguished from application-owned copies. Unauthorized or suspended contexts show safe denial without disclosing inaccessible resource existence.
+
+
+
+## Version governance and active-instance migration UX additions
+
+- **Definition registry:** show immutable version sequence, digest, canonicalization profile, lifecycle state, owner scope, dependency closure and active-instance counts. Clearly distinguish mutable draft revisions from published versions.
+- **Semantic change review:** provide a structured diff across graph nodes/edges, expressions, schemas, subprocesses, approval/authorization policies, calendars, connector contracts and event schemas. Show classification rationale, affected requirements and downstream consumers.
+- **Approval/publish:** bind reviewer decisions and publication action to the exact candidate digest, tenant/application scope and policy version. A changed candidate visibly invalidates approvals. Publisher cannot edit the approved payload at publish time.
+- **Adoption:** display the immutable version selected for new instances. Existing instances show their pinned version and dependency set; no silent upgrade affordance is provided.
+- **Migration planner:** show source/target digests, mapping package, scope, preview freshness, eligible/blocked/excluded/manual-review counts, unresolved external outcomes and owner approvals. Dry-run and execution are distinct states and controls.
+- **Migration operations:** show per-instance progress, expected-version conflicts, batch checkpoints, worker lease/fence state, committed versus pending counts and stable failure reasons. Pause/abort stop future work but preserve committed records.
+- **Recovery and reporting:** make reconciliation, forward-fix and separately approved compensation explicit. Reports disclose exclusions and incomplete evidence; never equate queued, previewed or partially committed work with completion.
+- **Responsive/accessibility:** all registry, diff and migration status information must remain usable on desktop/tablet/mobile, with keyboard navigation, non-color status cues, accessible tables and safe redaction. Final rendered review and native editable design source remain required.
