@@ -4,7 +4,7 @@
 **Repository:** `sbannai/enterprise-product-engineering`  
 **Branch:** `docs/eper-functionalities-46`  
 **Pull request:** [#534](https://github.com/sbannai/enterprise-product-engineering/pull/534) — open, draft, unmerged at audit start  
-**Audited tree SHA:** `590a95771881a4bf6c418651d2619f0a0f86da41`  
+**Audited tree SHA:** `105ec852a45819a2cdca343cf2520f8c3296aeab`  
 **Audit phase:** Phase 1 — structural inventory and package-file coverage  
 **Scope:** Canonical 46 IDs: F-001–F-023 and FUN-001–FUN-023. Preserve the separate namespaces and the known FUN-022/FUN-024 inventory discrepancy; no renumbering or inferred additions.
 
@@ -20,7 +20,7 @@ All 46 canonical IDs are present in the documentation branch. Every package cont
 | Mermaid workflow | 46/46 | 100% |
 | UX/UI specification named `UX-UI.md` | 46/46 | 100% |
 | Architecture SVG under `diagrams/` | 46/46 | 100% |
-| Desktop + tablet + mobile SVG variants | 42/46 | 91% |
+| Desktop + tablet + mobile SVG variants | 45/46 | 98% |
 | Test catalogue | 6/46 | 13% |
 | Dependencies/decisions register | 6/46 | 13% |
 
@@ -52,9 +52,9 @@ Legend: ✓ present; — absent as a canonical file/asset in the package tree; `
 | F-018 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — |
 | F-019 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — |
 | F-020 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — |
-| F-021 | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
-| F-022 | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
-| F-023 | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
+| F-021 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — |
+| F-022 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — |
+| F-023 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — |
 | FUN-001 | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
 | FUN-002 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — |
 | FUN-003 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — |
@@ -91,7 +91,7 @@ An SVG under `diagrams/` is now present for **all 46 packages**. F-014 has other
 
 ### QA-03 — Responsive screen assets
 
-Distinct desktop/tablet/mobile SVG variants are now present for **F-001–F-020** and FUN-002–FUN-023. They remain absent for **F-021–F-023 and FUN-001**. F-014 has a responsive trio under `ui-ux/`; other completed trios use `wireframes/`. A single generic wireframe does not satisfy three-viewport coverage.
+Distinct desktop/tablet/mobile SVG variants are now present for **F-001–F-023** and FUN-002–FUN-023. Only **FUN-001** remains without a complete responsive trio. F-014 has a responsive trio under `ui-ux/`; other completed trios use `wireframes/`. A single generic wireframe does not satisfy three-viewport coverage.
 
 ### QA-04 — Test catalogue coverage
 
@@ -308,7 +308,7 @@ The Phase 2 finding that FUN-021's gate register used stale “definitions unava
 
 - **SVG source checks:** 129/129 checked. All passed the lightweight checks used here for SVG root/closure, viewBox presence, tag nesting, duplicate IDs and unresolved local references. No structural warnings were found. This is not a full standards-conformance parser or rendered visual inspection.
 - **Mermaid source:** 47/47 inspected for recognizable diagram declarations and basic subgraph/end balance. Four files (F-006 through F-009) initially contained Markdown fences; those wrappers were removed from the raw Mermaid sources in this branch. Rechecked each corrected file: each now begins with `flowchart TD` and ends with the final diagram node. No Mermaid CLI/parser render was run.
-- **Responsive wireframe coverage:** complete desktop/tablet/mobile triplets exist for 23/46 packages: F-014 and FUN-002 through FUN-023. Triplets are absent for F-001 through F-013, F-015 through F-023, and FUN-001. F-017 through F-023 each have one wireframe SVG but not a responsive trio. F-001 through F-005 have architecture SVGs only; F-006 through F-013 and F-015 through F-016 have no SVGs in their package subtree. FUN-001 has an architecture SVG and one wireframe SVG, but no trio.
+- **Responsive wireframe coverage:** Historical snapshot: complete desktop/tablet/mobile triplets existed for 23/46 packages. See the dated follow-up sections below for subsequent additions; the current total is 45/46. F-017 through F-023 each have one wireframe SVG but not a responsive trio. F-001 through F-005 have architecture SVGs only; F-006 through F-013 and F-015 through F-016 have no SVGs in their package subtree. FUN-001 has an architecture SVG and one wireframe SVG, but no trio.
 - **Architecture SVG coverage:** 35/46 packages. Missing from F-010 through F-016 (11 packages).
 - **Representative visual rendering:** five checked-in SVG sources were rendered locally with Inkscape and inspected as images: F-014 desktop/tablet/mobile and FUN-023 desktop/mobile. The sampled layouts are legible and their principal cards/labels remain inside the canvas. Two review observations remain: (1) F-014 mobile places the create-meeting control at y=1170 on a 1300px canvas, leaving a large gap below the final content card; confirm whether this is intended bottom anchoring or excess whitespace. (2) FUN-023 mobile compresses navigation to numeric labels, with destinations 07 and 08 sharing one visible “07/08” item; confirm discoverability, touch targets and an accessible labelled alternative. No keyboard, screen-reader, interaction or formal contrast testing was performed.
 - **Visual review boundary:** only the five representative renderings above were visually inspected. For the remaining 109 SVGs, source-level canvas dimensions and text-anchor coordinates were screened; no text anchor was found beyond the declared canvas bounds. This lightweight heuristic does not measure rendered text width, wrapping, collisions, overlap, contrast or legibility. Those 109 SVGs have not been rendered and visually inspected. Accessibility and keyboard/screen-reader behavior remain untested.
@@ -359,3 +359,12 @@ F-017 through F-020 already had canonical UX/UI specifications, architecture SVG
 Design boundaries retained: F-017 Firebase/FCM remains disabled unless explicitly authorized; no test sends or credentials were created. F-018 approval remains separate from dispatch and agent side effects; no CRM writes, publication, audience export or spend. F-019 upload receipt remains separate from scan clearance and every preview/download requires current authorization. F-020 synthetic runtime remains metadata-only/network-free; no real scanner/provider deployment, and POS/till-specific scanner behavior remains deferred.
 
 All 12 new SVGs were fetched back from the branch and passed lightweight root/closing-tag, `viewBox` and text-node presence checks (12/12). Package-tree SVG total is now **182**. This is structural source verification only; rendered visual inspection, accessibility testing, native design project, PDF/PNG exports and design-owner approvals remain open. No application code, database, migration, deployment, provider activation or cloud resource changed.
+
+
+## 15. Responsive wireframe additions — F-021 to F-023
+
+F-021, F-022 and F-023 already had UX/UI specifications, architecture SVGs and Mermaid workflows. Added the missing desktop, tablet and mobile SVG wireframe triplets (9 files total), and updated their asset-status registers.
+
+F-021 preserves server-authoritative permissions and immutable issued receipt facts; theme/receipt settings persistence and exact API integration remain unverified. F-022 keeps technical readiness, E1–E13 verification, explicit UAT authorization, business acceptance and release decision separate. The current disposition remains Business UAT HOLD — NOT AUTHORIZED and release NO-GO. F-023 remains an application-child capability with explicit activation and trusted gateway/assignment boundaries; real hardware/vendor integrations and gateway lifecycle gaps remain open, and its additive requirements remain outside the approved 228/38 baseline pending change control.
+
+All 9 new SVGs were fetched back from the branch and passed lightweight root/closing-tag, `viewBox` and text-node presence checks (9/9). Package-tree SVG count is now **191**. This is source-level structural verification only, not rendered visual QA, accessibility testing, native design-project completion, PDF/PNG export or design-owner approval. No application code, database, migration, deployment, provider activation or cloud resource changed.
