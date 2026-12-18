@@ -4,7 +4,7 @@
 **Repository:** `sbannai/enterprise-product-engineering`  
 **Branch:** `docs/eper-functionalities-46`  
 **Pull request:** [#534](https://github.com/sbannai/enterprise-product-engineering/pull/534) — open, draft, unmerged at audit start  
-**Audited tree SHA:** `d754b106f3b35e9791fa32e759bd428197329359`  
+**Audited tree SHA:** `678103d67a620aa227639230a762f3e67978ea25`  
 **Audit phase:** Phase 1 — structural inventory and package-file coverage  
 **Scope:** Canonical 46 IDs: F-001–F-023 and FUN-001–FUN-023. Preserve the separate namespaces and the known FUN-022/FUN-024 inventory discrepancy; no renumbering or inferred additions.
 
@@ -306,7 +306,7 @@ The Phase 2 finding that FUN-021's gate register used stale “definitions unava
 
 ### Phase 3 source-screening record — 18-Dec-2026
 
-- **SVG source checks:** 114/114 checked. All passed the lightweight checks used here for SVG root/closure, viewBox presence, tag nesting, duplicate IDs and unresolved local references. No structural warnings were found. This is not a full standards-conformance parser or rendered visual inspection.
+- **SVG source checks:** 129/129 checked. All passed the lightweight checks used here for SVG root/closure, viewBox presence, tag nesting, duplicate IDs and unresolved local references. No structural warnings were found. This is not a full standards-conformance parser or rendered visual inspection.
 - **Mermaid source:** 47/47 inspected for recognizable diagram declarations and basic subgraph/end balance. Four files (F-006 through F-009) initially contained Markdown fences; those wrappers were removed from the raw Mermaid sources in this branch. Rechecked each corrected file: each now begins with `flowchart TD` and ends with the final diagram node. No Mermaid CLI/parser render was run.
 - **Responsive wireframe coverage:** complete desktop/tablet/mobile triplets exist for 23/46 packages: F-014 and FUN-002 through FUN-023. Triplets are absent for F-001 through F-013, F-015 through F-023, and FUN-001. F-017 through F-023 each have one wireframe SVG but not a responsive trio. F-001 through F-005 have architecture SVGs only; F-006 through F-013 and F-015 through F-016 have no SVGs in their package subtree. FUN-001 has an architecture SVG and one wireframe SVG, but no trio.
 - **Architecture SVG coverage:** 35/46 packages. Missing from F-006 through F-016 (11 packages).
@@ -321,3 +321,6 @@ The Phase 2 finding that FUN-021's gate register used stale “definitions unava
 Added the canonical `UX-UI.md` design specification and three editable SVG viewport sources (desktop, tablet, mobile) to each of F-001 through F-005. These packages now document roles, primary journeys, screen inventory, interaction/exception states, responsive behavior and accessibility/review criteria. The designs are conceptual source assets; they are not proof of implemented screens, native Figma project files, PNG/PDF exports or design-owner approval. The additions increase canonical UX/UI file coverage to **35/46** and responsive triplets to **28/46**. The new SVGs still require render/visual inspection.
 
 The five new packages preserve their domain boundaries: F-001 execution routing; F-002 tenant/application administration; F-003 workflow configuration versus execution; F-004 role-based access and actor assignment; F-005 verified payment and receipt lifecycle. No app code, DB, migration, provider activation, deployment or cloud resource was changed.
+
+
+**Follow-up source check:** The 15 new F-001–F-005 responsive SVGs were fetched back from the branch and passed root/closing-tag, `viewBox`, and text-node presence checks (15/15). This is a lightweight structural check only; it is not rendered visual QA. The package-tree SVG source count is now 129; only the earlier five representative SVGs have been visually inspected to date.
