@@ -110,3 +110,15 @@ Responsive design: desktop uses a role list and permission detail panel; tablet 
 - Consumer diagnostics must show deduplication outcome and processing receipt without exposing sensitive payload fields.
 - Distinguish audit evidence from integration events and immutable event facts from mutable delivery projections.
 - No live event monitor, broker, consumer activation or replay control is claimed by these conceptual UX requirements.
+
+
+## Security and privacy UX requirements — 18-Dec-2026
+
+- Hide or mask secrets, session identifiers, authorization headers, sensitive personal data and restricted business fields in screens, exports, logs and diagnostic panels.
+- Show the active tenant and application scope in administrative context; scope changes require explicit authorization and must be auditable.
+- Denied access must not reveal whether another tenant's resource exists. Present safe error messages and a correlation/request reference.
+- Session screens should expose safe metadata (issuer label, created/last-seen/expiry, active/revoked) but never raw session tokens or PKCE material.
+- Approval and privileged-action screens must show policy outcome, approver identity/reference, scope and expiry only when host policy supplies them; do not invent thresholds or dual-control rules.
+- Event and audit inspectors must enforce field-level redaction and separate immutable evidence from mutable delivery status.
+- Exports must repeat server-side authorization and redaction; hiding a field in the browser is not a security boundary.
+- Provide clear session-expired, re-authentication-required, assignment-revoked, entitlement-denied and policy-unavailable states without leaking sensitive internals.
