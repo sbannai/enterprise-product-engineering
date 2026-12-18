@@ -297,3 +297,8 @@ The 114 SVG files are editable vector sources, but their presence does not estab
 ## 17. PR and branch verification
 
 At this audit update, branch `docs/eper-functionalities-46` points to `445ec069643058794bae3ae75472def4e2f8528a`. PR #534 includes `QUALITY-AUDIT-46.md` and the updated functionality README; it remains **OPEN / DRAFT / UNMERGED**. This audit did not merge the PR or authorize implementation, deployment or UAT.
+
+
+### FUN-021 reconciliation completed — 18-Dec-2026
+
+The Phase 2 finding that FUN-021's gate register used stale “definitions unavailable” placeholders has been corrected in this branch. The register now cites and transcribes all 13 exact E1–E13 titles/evidence criteria from the authoritative mainline checklist, and links the source-defined B01 48-case artifacts. This is a documentation correction only: 0/13 gates are verified PASS; all 13 remain PENDING; case oracles remain draft/unapproved; execution authorization remains NO; Business UAT remains HOLD — NOT AUTHORIZED.
