@@ -290,3 +290,38 @@ WF-288,Reporting,Migration report omits excluded or unresolved instances,Report 
 WF-289,Evidence,Evidence manifest digest mismatches migration records,Verification fails,Migration evidence integrity test,P0,PROPOSED
 WF-290,Emergency governance,Unauthorized actor requests emergency withdrawal,Denied and audited,Emergency withdrawal authorization test,P0,PROPOSED
 WF-291,Retention,Authorized audit requests retired definition,Immutable version and provenance remain retrievable,Retired definition retrieval test,P1,PROPOSED
+WF-292,Command observability,Command is durably accepted but processing has not completed,Dashboard shows accepted/pending and not business completion,Command state projection test,P0,PROPOSED
+WF-293,Metric integrity,Duplicate command or transition is observed,Metric counts logical operation under defined dedupe rule,Metric deduplication test,P1,PROPOSED
+WF-294,Data freshness,Late event arrives after report watermark,Report shows freshness impact and lineage,Late event reporting test,P1,PROPOSED
+WF-295,Telemetry schema,Signal lacks required schema version,Quarantined/rejected with quality metric; no silent parse,Telemetry schema validation test,P0,PROPOSED
+WF-296,Scope integrity,Tenant/application scope is absent or forged in telemetry,Trusted scope is not inferred from caller fields,Telemetry trusted scope test,P0,PROPOSED
+WF-297,Isolation,Dashboard aggregates inaccessible application data,Query denied or scoped before aggregation,Dashboard application isolation test,P0,PROPOSED
+WF-298,Privacy,Metric label contains email token or raw payload,Redaction/validation blocks emission,Telemetry sensitive label test,P0,PROPOSED
+WF-299,Metric cardinality,High-cardinality identifier is proposed as metric label,Catalogue rejects or transforms to approved bounded dimension,Metric cardinality policy test,P1,PROPOSED
+WF-300,Telemetry resilience,Metrics pipeline is unavailable,Workflow follows bounded telemetry-failure policy; loss visible,Telemetry outage fault test,P0,PROPOSED
+WF-301,Audit integrity,Authoritative audit event cannot be durably recorded,Protected transition follows audit fail-closed contract; diagnostic log not substituted,Audit dependency failure test,P0,PROPOSED
+WF-302,Tracing,Trace spans cross asynchronous worker/provider boundary,Correlation and causation linked without granting authority,Distributed trace propagation test,P1,PROPOSED
+WF-303,Metric correctness,Percentile dashboard combines incompatible populations,Invalid aggregation rejected,Histogram aggregation test,P1,PROPOSED
+WF-304,SLI quality,Low-volume SLI has insufficient sample,Report marks insufficient data; no false SLO pass,Low-volume SLI test,P1,PROPOSED
+WF-305,SLI coverage,SLO denominator excludes failed or missing telemetry,Coverage defect surfaced; no misleading success rate,SLI completeness test,P0,PROPOSED
+WF-306,Alerting,Sustained fast-burn error-budget condition occurs,One deduplicated actionable alert with playbook,Alert burn-rate test,P0,PROPOSED
+WF-307,Alerting,Transient failure resolves within persistence window,No unnecessary page; event remains observable,Alert hysteresis test,P1,PROPOSED
+WF-308,Alert routing,Alert recipient is unavailable,Approved escalation path used without authority bypass,Alert escalation fault test,P1,PROPOSED
+WF-309,Alert lifecycle,Alert condition recovers,Resolution recorded with recovery window and owner,Alert resolution test,P1,PROPOSED
+WF-310,Progress monitoring,Workflow waits on approved external business response,Not classified as stuck without policy basis,Legitimate wait classifier test,P0,PROPOSED
+WF-311,Progress monitoring,Workflow exceeds state-specific no-progress threshold,Explainable NO_PROGRESS alert; no automatic business mutation,No-progress detector test,P0,PROPOSED
+WF-312,Progress monitoring,Workflow is suspended by authorized policy,Dashboard distinguishes suspended from stalled,Suspended state projection test,P1,PROPOSED
+WF-313,Timer observability,Timer fires late or is delivered twice,Lag and deduplication visible; one logical transition,Timer observability test,P0,PROPOSED
+WF-314,Event observability,Outbox publishes but consumer has not acknowledged,Dashboard distinguishes published from consumed,Outbox consumer lag test,P0,PROPOSED
+WF-315,Provider observability,Provider outcome is unknown,Dedicated unresolved-outcome metric and reconciliation age,Unknown outcome metric test,P0,PROPOSED
+WF-316,Exception observability,Retry budget is exhausted,Quarantine exposure visible; no infinite retry,Retry exhaustion dashboard test,P0,PROPOSED
+WF-317,Recovery observability,Reconciliation queue exceeds approved threshold,Owned alert includes oldest age and affected-scope summary,Reconciliation backlog alert test,P0,PROPOSED
+WF-318,Compensation observability,Compensation is proposed or queued but incomplete,Dashboard does not report compensation complete,Compensation state projection test,P0,PROPOSED
+WF-319,Telemetry freshness,Telemetry source stops while dashboard cache remains healthy,Freshness/coverage warning prevents green status,Stale source detection test,P0,PROPOSED
+WF-320,Reporting integrity,Report has partial source coverage,PARTIAL/INCOMPLETE state and exclusions disclosed,Report completeness test,P0,PROPOSED
+WF-321,Reporting lineage,Late events restate historical business metric,Versioned report lineage and correction indicator retained,Report restatement test,P1,PROPOSED
+WF-322,Operational security,Operator opens recovery action from alert,Action-time authorization reason and audit required,Alert action authorization test,P0,PROPOSED
+WF-323,Runbook safety,Runbook retries ambiguous provider operation,Reconciliation required before replay,Runbook safety review test,P0,PROPOSED
+WF-324,Capacity reporting,Capacity forecast uses incomplete sample,Limitations and confidence disclosed; no guarantee implied,Capacity forecast quality test,P1,PROPOSED
+WF-325,Accessibility,Dashboard viewed on tablet/mobile or by keyboard,Responsive accessible status and drill-down retained,Dashboard accessibility test,P1,PROPOSED
+WF-326,Reporting isolation,Cross-tenant/application report is requested,Explicit reporting authority and safe aggregation enforced,Cross-scope report authorization test,P0,PROPOSED
