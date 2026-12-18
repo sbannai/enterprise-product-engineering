@@ -91,3 +91,13 @@ No tests, migrations, runtime changes, provider activation, live dispatch, deplo
 - No tests, scans, penetration tests, DPIA/PIA, provider sandbox certification or visual/accessibility review were run.
 - G0–G6 certification gates remain open/not started; final release and business acceptance remains **HOLD — NOT AUTHORIZED**.
 - No runtime, application, DB, schema, migration, worker, queue, provider, credential, network, deployment or cloud changes.
+
+
+## Architecture and owner decision register increment
+
+| Consolidated architecture and owner decision register | FUN-024-ARCHITECTURE-AND-OWNER-DECISION-REGISTER.md | 36 decision records across governance, product, architecture, security, provider, operations, privacy, audit, UX and release; no owner decisions approved |
+| Row-level decision tracker | FUN-024-DECISION-REGISTER.csv | 36 rows D-001–D-036 with accountable owner groups, dependencies, evidence, priority, status and guardrails |
+
+- No business, security, privacy, finance, provider, architecture or portfolio policy was decided by this increment.
+- No implementation, schema, DB, migration, provider, credential, network, deployment or cloud changes.
+- No tests or assurance reviews were run. Business UAT remains **HOLD — NOT AUTHORIZED**.
