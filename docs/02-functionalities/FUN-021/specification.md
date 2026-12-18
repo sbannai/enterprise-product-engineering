@@ -107,3 +107,13 @@ This package records the current state as **NOT AUTHORIZED**. No approval is inf
 ## 10. Current open items
 
 Authoritative B01 case list; exact E1–E13 names/criteria; approved release policy; owner/reviewer assignments; evidence repository paths; candidate/environment identity; production readiness criteria; exception/N/A policy; authorization authority and approval record. Until these are obtained, all gates remain blocking and Business UAT remains **HOLD — NOT AUTHORIZED**.
+
+
+## Source reconciliation update — 18-Dec-2026
+
+The authoritative B01 and E1–E13 source files have now been located on main. The previous statement that individual gate definitions and the 48-case source catalogue were unavailable is superseded.
+
+- Exact E1–E13 gate titles and evidence criteria are transcribed in `GATE-REGISTER.md` from `eper/uat/B01_E1_E13_GATE_VERIFICATION_CHECKLIST.csv`.
+- B01 scope is exactly 48 requirements in Chapters 463–470; source artifacts include the 48-row acceptance-criteria resolution matrix, case approval checklist, requirement-source reconciliation and requirement-case gap register.
+- The BRD/SRS baseline approval is recorded, but requirement-specific acceptance-source binding, measurable acceptance oracles and HLD/LLD bindings remain pending in the source registers. Draft cases are not approved and execution_authorized remains NO.
+- Gate titles/criteria are now known; this does not pass any gate. All 13 remain PENDING, named owners/evidence references are not populated, and Business UAT remains HOLD — NOT AUTHORIZED.
