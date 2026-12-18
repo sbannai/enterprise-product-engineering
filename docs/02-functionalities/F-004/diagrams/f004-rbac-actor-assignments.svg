@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1120" viewBox="0 0 1800 1120" role="img" aria-labelledby="title desc">
+<title id="title">EPER F-004 RBAC and Actor Assignments</title>
+<desc id="desc">Trusted identity is checked against tenant membership, application assignment, role, permission and resource policy before allow or deny. A separate actor assignment lifecycle verifies grant authority and audits changes. Security guardrails include least privilege, revocation, delegation expiry and separation of duties.</desc>
+<defs>
+ <linearGradient id="navy" x2="1" y2="0"><stop stop-color="#082c49"/><stop offset="1" stop-color="#15547e"/></linearGradient>
+ <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#eaf5fc"/><stop offset="1" stop-color="#dceef8"/></linearGradient>
+ <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#174766"/></marker>
+ <style>
+ .head{font:700 40px Arial;fill:white}.sub{font:600 22px Arial;fill:#123a59}
+ .panel{font:700 26px Arial;fill:white}.node{fill:#fff;stroke:#1c557c;stroke-width:2;rx:16}
+ .nt{font:700 19px Arial;fill:#103650;text-anchor:middle}.small{font:16px Arial;fill:#173e58;text-anchor:middle}
+ .arr{stroke:#174766;stroke-width:3;fill:none;marker-end:url(#arrow)}
+ .foot{font:700 21px Arial;fill:#103650;text-anchor:middle}
+ </style>
+</defs>
+<rect width="1800" height="1120" fill="#f7fbfe"/>
+<rect width="1800" height="82" fill="url(#navy)"/>
+<text x="42" y="56" class="head">EPER  |  F-004 — Role-Based Access Control &amp; Actor Assignments</text>
+<rect x="70" y="102" width="1660" height="54" rx="15" fill="#e4f2fa"/>
+<text x="900" y="137" class="sub" text-anchor="middle">Verifiable, tenant-aware, application-scoped authorization with policy checks and full auditability</text>
+<rect x="35" y="190" width="1730" height="285" rx="22" fill="url(#blue)" stroke="#b6d3e5"/>
+<rect x="35" y="190" width="1730" height="62" rx="20" fill="url(#navy)"/>
+<text x="900" y="231" class="panel" text-anchor="middle">RBAC ACCESS DECISION FLOW — DENY BY DEFAULT</text>
+<g>
+ <rect class="node" x="65" y="300" width="210" height="105"/><text class="nt" x="170" y="340"><tspan x="170">Trusted</tspan><tspan x="170" dy="26">Identity</tspan></text>
+ <rect class="node" x="315" y="300" width="210" height="105"/><text class="nt" x="420" y="340"><tspan x="420">Tenant</tspan><tspan x="420" dy="26">Membership</tspan></text>
+ <rect class="node" x="565" y="300" width="210" height="105"/><text class="nt" x="670" y="340"><tspan x="670">Application</tspan><tspan x="670" dy="26">Assignment</tspan></text>
+ <rect class="node" x="815" y="300" width="210" height="105"/><text class="nt" x="920" y="340"><tspan x="920">Scoped Role</tspan><tspan x="920" dy="26">Assignment</tspan></text>
+ <rect class="node" x="1065" y="300" width="210" height="105"/><text class="nt" x="1170" y="340"><tspan x="1170">Permission</tspan><tspan x="1170" dy="26">Evaluation</tspan></text>
+ <rect class="node" x="1315" y="300" width="210" height="105"/><text class="nt" x="1420" y="340"><tspan x="1420">Resource /</tspan><tspan x="1420" dy="26">Policy Check</tspan></text>
+ <path class="arr" d="M275 352H310 M525 352H560 M775 352H810 M1025 352H1060 M1275 352H1310"/>
+ <rect x="1555" y="292" width="175" height="48" rx="13" fill="#e4f6e9" stroke="#15934e" stroke-width="2"/><text class="nt" x="1642" y="322">ALLOW</text>
+ <rect x="1555" y="365" width="175" height="48" rx="13" fill="#fdeaea" stroke="#c52d2d" stroke-width="2"/><text class="nt" x="1642" y="395">DENY</text>
+ <path class="arr" d="M1525 352H1545V316H1550 M1545 352V389H1550"/>
+ <text x="900" y="447" class="small">Every condition is rechecked server-side at the moment of each protected operation.</text>
+</g>
+<rect x="35" y="510" width="840" height="385" rx="22" fill="#f1f8fc" stroke="#bdd5e4"/>
+<rect x="35" y="510" width="840" height="58" rx="20" fill="#12537b"/>
+<text x="455" y="548" class="panel" text-anchor="middle">ACTOR ASSIGNMENT LIFECYCLE</text>
+<g>
+ <rect class="node" x="65" y="620" width="175" height="90"/><text class="nt" x="152" y="655"><tspan x="152">Identify /</tspan><tspan x="152" dy="25">Invite actor</tspan></text>
+ <rect class="node" x="270" y="620" width="175" height="90"/><text class="nt" x="357" y="655"><tspan x="357">Verify active</tspan><tspan x="357" dy="25">membership</tspan></text>
+ <rect class="node" x="475" y="620" width="175" height="90"/><text class="nt" x="562" y="655"><tspan x="562">Select app</tspan><tspan x="562" dy="25">and scope</tspan></text>
+ <rect class="node" x="680" y="620" width="165" height="90"/><text class="nt" x="762" y="655"><tspan x="762">Grant role</tspan><tspan x="762" dy="25">+ constraints</tspan></text>
+ <path class="arr" d="M240 665H265 M445 665H470 M650 665H675"/>
+ <rect x="170" y="770" width="560" height="75" rx="15" fill="#e4f6e9" stroke="#16834e" stroke-width="2"/>
+ <text class="nt" x="450" y="800"><tspan x="450">Persist assignment + audit</tspan><tspan x="450" dy="25">Recheck every operation • suspend / revoke / expire</tspan></text>
+ <path class="arr" d="M762 710V750H730 M152 710V750H170"/>
+</g>
+<rect x="925" y="510" width="840" height="385" rx="22" fill="#eff9f4" stroke="#b9dec9"/>
+<rect x="925" y="510" width="840" height="58" rx="20" fill="#08745f"/>
+<text x="1345" y="548" class="panel" text-anchor="middle">SECURITY GUARDRAILS</text>
+<g class="nt">
+ <text x="970" y="630" text-anchor="start">✓ Least privilege and scoped grants</text>
+ <text x="970" y="685" text-anchor="start">✓ Immediate effective revocation policy</text>
+ <text x="970" y="740" text-anchor="start">✓ Delegation with expiry and audit</text>
+ <text x="970" y="795" text-anchor="start">✓ Separation of duties / no self-approval</text>
+ <text x="1390" y="630" text-anchor="start">✓ Trusted server-side identity</text>
+ <text x="1390" y="685" text-anchor="start">✓ Tenant and application isolation</text>
+ <text x="1390" y="740" text-anchor="start">✓ Resource-level policy checks</text>
+ <text x="1390" y="795" text-anchor="start">✓ Fail closed on control failure</text>
+</g>
+<rect x="70" y="950" width="1660" height="90" rx="18" fill="#e7f1f7" stroke="#b9d1df"/>
+<text x="900" y="987" class="foot">IDENTITY ≠ MEMBERSHIP ≠ APPLICATION ASSIGNMENT ≠ ROLE ≠ PERMISSION</text>
+<text x="900" y="1018" class="small">Planning baseline 40% — partial implementation. Migration 030 not executed in supplied evidence; Business UAT remains on hold.</text>
+<rect x="0" y="1070" width="1800" height="50" fill="url(#navy)"/>
+<text x="900" y="1103" class="panel" text-anchor="middle">F-004 | Draft specification | Business UAT HOLD — NOT AUTHORIZED</text>
+</svg>
