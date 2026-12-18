@@ -190,3 +190,17 @@ Responsive design: desktop uses a role list and permission detail panel; tablet 
 - Provide incident timeline, severity, owners, escalation, communications and evidence references.
 - Show blocked states for missing backup, invalid checksum, unavailable encryption key, unverified RPO/RTO, failed tenant isolation or incomplete business acceptance.
 - Responsive desktop/tablet/mobile variants must include loading, no-backup, stale-backup, restore-in-progress, restore-failed, validation-failed, recovery-approved and cutover-blocked states.
+
+
+## Data governance lifecycle UX requirements — 18-Dec-2026
+
+- Add data inventory with owner, service, tenant/application scope, classification, purpose, storage locations, consumers and policy version.
+- Add policy administration with effective dates, triggers, approval references, review dates and explicit warning when policy is missing or ambiguous.
+- Show legal holds as blocking overlays with scope, issuing authority, review date and release authorization.
+- Provide subject-request case management: identity verification, discovery scope, legal review, decision, execution, downstream propagation and closure evidence.
+- Provide archive workflow with checksum, retrieval test, authorization and restore/rehydration status.
+- Provide secure-deletion workflow with scoped preview, dependency checks, policy/hold recheck, actor authorization, idempotency key, audit reference and post-operation verification.
+- Display separate lifecycle states for asset metadata, stored bytes, upload reservations, provider payloads, payment records, audit evidence and backups; do not imply one generic delete action.
+- Show key IDs and envelope versions only; never render key material, raw secrets, payload plaintext or sensitive exports in operational dashboards.
+- Include exception states: unowned dataset, unclassified data, policy conflict, legal hold, retention unresolved, key unavailable, archive verification failed, deletion blocked, partial downstream completion and audit failure.
+- Provide responsive desktop/tablet/mobile variants with loading, empty, review, approval, blocked, in-progress, failed and completed states.
