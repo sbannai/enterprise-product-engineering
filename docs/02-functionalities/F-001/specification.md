@@ -222,3 +222,10 @@ F-001 may be accepted only when:
 - [Database security, RLS and privilege verification](DATABASE-SECURITY-RLS-PRIVILEGE-VERIFICATION.md)
 - [Database role privilege matrix (CSV)](DATABASE-ROLE-PRIVILEGE-MATRIX.csv)
 - [Editable database security verification workflow](diagrams/database-security-privilege-verification-flow.mmd)
+
+
+## Database migration governance and drift control
+
+- [Database migration governance and drift control](DATABASE-MIGRATION-GOVERNANCE-DRIFT-CONTROL.md)
+- [116-file migration register and checksum ledger](MIGRATION-REGISTER-CHECKSUM-LEDGER.csv)
+- [Editable migration governance workflow](diagrams/database-migration-governance-flow.mmd)
