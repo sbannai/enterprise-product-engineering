@@ -255,3 +255,38 @@ WF-253,Deprovisioning,Application deprovisioning begins with legal hold,Disposal
 WF-254,Ownership transfer,Ownership transfer attempted without approval and validation,Denied; no partial reassignment,Ownership transfer authorization test,P0,PROPOSED
 WF-255,Support access,Support operator requests business data without JIT grant,Denied and audited,JIT support access test,P0,PROPOSED
 WF-256,Backup and restore,Restore rehydrates tenant/application data,Isolation and ownership validation required before access,Restore isolation test,P0,PROPOSED
+WF-257,Version integrity,Published definition is edited in place,Mutation rejected; new immutable version required,Published definition immutability test,P0,PROPOSED
+WF-258,Version integrity,Same version identifier is submitted with changed digest,Integrity conflict; publication blocked,Version digest uniqueness test,P0,PROPOSED
+WF-259,Canonicalization,Definition digest uses unapproved canonicalization profile,Comparison rejected as incomparable,Canonicalization profile test,P0,PROPOSED
+WF-260,Concurrency,Two editors update same draft revision,Stale expected revision conflicts; no overwrite,Draft optimistic concurrency test,P1,PROPOSED
+WF-261,Approval binding,Candidate changes after approval,Approval invalidated by digest mismatch,Approval digest binding test,P0,PROPOSED
+WF-262,Separation of duties,Author attempts sole approval of own material change,Denied by maker-checker,Definition maker-checker test,P0,PROPOSED
+WF-263,Publication,Publisher submits digest other than approved digest,Publication denied,Publish digest binding test,P0,PROPOSED
+WF-264,Change governance,Semantic change is unclassified or ambiguous,Publication/adoption blocked pending review,Change classification negative test,P0,PROPOSED
+WF-265,Security governance,Security-critical change lacks security-owner approval,Publication/adoption blocked,Security change approval test,P0,PROPOSED
+WF-266,Instance pinning,New version is published while old instances run,Existing instances remain pinned,Active instance version pinning test,P0,PROPOSED
+WF-267,Version resolution,New instance resolves mutable latest alias,Alias resolves once to immutable version and digest,Alias resolution test,P0,PROPOSED
+WF-268,Dependency closure,Pinned evaluator or subprocess version is unavailable,Execution/replay blocked or approved compatibility bridge required,Dependency availability test,P0,PROPOSED
+WF-269,Dependency governance,Dependency changes without graph change,Dependency impact included in review,Dependency diff completeness test,P1,PROPOSED
+WF-270,Migration contract,Migration request omits source/target digest or scope,Request rejected,Migration manifest validation test,P0,PROPOSED
+WF-271,Migration preflight,Dry run detects an unmapped active node,Instance blocked/excluded with stable reason,Dry-run mapping coverage test,P0,PROPOSED
+WF-272,Migration preflight,Source state changes after dry run,Preview invalidated; rerun required,Preview freshness test,P0,PROPOSED
+WF-273,Migration authorization,Dry run passes but migration approval is absent,No mutation,Migration approval gate test,P0,PROPOSED
+WF-274,Migration authorization,Approval references another mapping digest,Execution denied,Mapping digest approval test,P0,PROPOSED
+WF-275,Concurrency,Task completes concurrently with migration,Expected-version conflict and safe re-evaluation,Migration task race test,P0,PROPOSED
+WF-276,Timer,Timer expires during migration,One authoritative outcome; no lost or duplicate timer,Migration timer race test,P0,PROPOSED
+WF-277,Worker security,Migration lease expires and stale worker resumes,Fence rejects stale commit,Migration worker fencing test,P0,PROPOSED
+WF-278,Idempotency,Per-instance migration command is replayed,Original outcome returned; no duplicate transition,Migration idempotency test,P0,PROPOSED
+WF-279,Partial progress,One instance fails inside bounded batch,Committed results explicit; failed instance unchanged,Partial batch recovery test,P0,PROPOSED
+WF-280,Operations,Migration batch is paused or aborted,Future work stops; committed progress preserved,Migration pause abort test,P1,PROPOSED
+WF-281,Approval binding,Approval payload materially changes in target version,Reapproval required under policy,Approval migration invalidation test,P0,PROPOSED
+WF-282,External effects,External provider outcome is unknown,Reconciliation required before migration-dependent retry or replay,Unknown outcome migration test,P0,PROPOSED
+WF-283,Recovery,Migration crosses irreversible external side effect,Pointer rollback does not claim reversal; forward fix or approved compensation,Irreversible migration recovery test,P0,PROPOSED
+WF-284,Isolation,Cross-application migration lacks destination authority,Denied without existence disclosure,Migration application isolation test,P0,PROPOSED
+WF-285,Isolation,Tenant-wide publisher attempts unauthorized application adoption,Denied by application scope policy,Application adoption authorization test,P0,PROPOSED
+WF-286,Deprecation,Deprecated version is selected for a new instance,Policy warning or denial; pinned active instances continue,Deprecated version adoption test,P1,PROPOSED
+WF-287,Retirement,Retirement requested while active instances or legal hold remain,Blocked or explicit exception required,Definition retirement guard test,P0,PROPOSED
+WF-288,Reporting,Migration report omits excluded or unresolved instances,Report marked incomplete; no full-completion claim,Migration report completeness test,P0,PROPOSED
+WF-289,Evidence,Evidence manifest digest mismatches migration records,Verification fails,Migration evidence integrity test,P0,PROPOSED
+WF-290,Emergency governance,Unauthorized actor requests emergency withdrawal,Denied and audited,Emergency withdrawal authorization test,P0,PROPOSED
+WF-291,Retention,Authorized audit requests retired definition,Immutable version and provenance remain retrievable,Retired definition retrieval test,P1,PROPOSED
