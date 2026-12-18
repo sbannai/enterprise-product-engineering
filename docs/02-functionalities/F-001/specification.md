@@ -183,3 +183,9 @@ F-001 may be accepted only when:
 
 - [Data governance, retention, archival, privacy and secure deletion design](DATA-GOVERNANCE-RETENTION-ARCHIVAL-PRIVACY-SECURE-DELETION-DESIGN.md)
 - [Editable data governance lifecycle workflow](diagrams/data-governance-lifecycle-flow.mmd)
+
+
+## API contract and integration architecture
+
+- [API contract, integration and interoperability design](API-CONTRACT-INTEGRATION-INTEROPERABILITY-DESIGN.md)
+- [Editable API integration and interoperability workflow](diagrams/api-integration-interoperability-flow.mmd)
