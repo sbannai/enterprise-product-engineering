@@ -1,0 +1,23 @@
+flowchart TD
+ A[Select exact release candidate and target environment] --> B[Load approved B01 case catalogue]
+ B --> C[Load controlled E1–E13 gate definitions]
+ C --> D{All definitions and applicability known?}
+ D -- No --> X[BLOCKED: undefined gate or case]
+ D -- Yes --> E[Assign authorized owners and independent reviewers]
+ E --> F[Collect versioned evidence for each criterion]
+ F --> G[Verify evidence, candidate, environment and freshness]
+ G --> H{All mandatory criteria PASS?}
+ H -- No --> I[Record FAIL / NOT RUN / BLOCKED / STALE]
+ I --> J[Open blocker and remediation action]
+ J --> F
+ H -- Yes --> K[Complete B01 business acceptance review]
+ K --> L[Independent release readiness review]
+ L --> M{No unresolved mandatory blockers?}
+ M -- No --> J
+ M -- Yes --> N[Present exact scope and evidence snapshot]
+ N --> O{Designated authority explicitly approves UAT?}
+ O -- No --> P[Remain NOT AUTHORIZED]
+ O -- Yes --> Q[Record bounded Business UAT authorization]
+ Q --> R[UAT may begin within approved scope]
+ R --> S[Business acceptance is a separate decision]
+ S --> T[Production approval and deployment remain separate]
