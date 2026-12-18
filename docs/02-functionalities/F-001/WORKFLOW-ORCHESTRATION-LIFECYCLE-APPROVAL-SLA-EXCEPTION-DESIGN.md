@@ -161,3 +161,8 @@ The proposed audit/evidence contract is specified in `WORKFLOW-ORCHESTRATION-AUD
 ## Multi-tenancy, application isolation and data ownership
 
 The proposed scope and isolation model is specified in `WORKFLOW-ORCHESTRATION-MULTITENANCY-APPLICATION-ISOLATION-AND-CROSS-APPLICATION-BOUNDARIES.md`. It distinguishes PLATFORM, TENANT, APPLICATION, RESOURCE_SHARED and FEDERATED_REFERENCE ownership; requires trusted scope resolution, explicit membership, scope-aware persistence/foreign keys/RLS, isolated queues/caches/storage/search, immutable workflow ownership and explicit cross-application/tenant federation contracts. The known tenant-only capability versus tenant/application-scoped workflow/identity mismatch remains an explicit architecture blocker; no blanket application-isolation claim is justified until entity inventory, schema/RLS review and runtime-role evidence close it. No schema migration is authorized by this design.
+
+
+## Version governance and active-instance migration
+
+See `WORKFLOW-ORCHESTRATION-VERSION-GOVERNANCE-CHANGE-MANAGEMENT-AND-ACTIVE-INSTANCE-MIGRATION.md` for immutable definition versions, digest-bound approval/publication, dependency closure, active-instance pinning, migration preflight and authorization, bounded execution, recovery and 35 proposed acceptance scenarios. These controls are design-only; publication and migration authorities require owner ratification.
