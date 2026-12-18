@@ -1,0 +1,37 @@
+flowchart TD
+    A([Authenticated user opens EPER]) --> B{Trusted session valid?}
+    B -- No --> X[Show sign-in / access denied]
+    B -- Yes --> C[Resolve tenant, actor, role and application grants]
+    C --> D{Authorized workspace?}
+    D -- No --> Y[Non-disclosing permission response]
+    D -- Yes --> E[Load responsive shell and scoped configuration]
+    E --> F{User task}
+    F -- Theme --> G[Load approved theme presets and persisted version]
+    G --> H[Edit allowlisted tokens and appearance]
+    H --> I[Preview at supported viewport sizes]
+    I --> J{Input and contrast valid?}
+    J -- No --> K[Show field errors and accessibility warnings]
+    K --> H
+    J -- Yes --> L[Submit with expected version]
+    L --> M{Server authorization and validation pass?}
+    M -- No --> N[Show safe denial / validation error]
+    M -- Yes --> O{Version current?}
+    O -- No --> P[Conflict; preserve draft and compare latest]
+    O -- Yes --> Q[Persist new version and durable audit]
+    Q --> R[Return authoritative saved state]
+    F -- Receipt presentation --> S[Load approved receipt fields and template]
+    S --> T[Edit branding-only allowlist]
+    T --> U[Render synthetic watermarked preview]
+    U --> V{Branding valid and authorized?}
+    V -- No --> W[Show safe validation/permission error]
+    V -- Yes --> L
+    F -- Download issued receipt --> AA[Load tenant-scoped immutable receipt]
+    AA --> AB{Authorized and digest valid?}
+    AB -- No --> AC[Block download and show support reference]
+    AB -- Yes --> AD[Return original immutable PDF]
+    R --> AE([End])
+    P --> AE
+    N --> AE
+    W --> AE
+    AC --> AE
+    AD --> AE
