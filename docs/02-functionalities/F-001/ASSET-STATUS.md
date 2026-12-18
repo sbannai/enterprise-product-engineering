@@ -80,3 +80,13 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Identified unverified production controls: secret manager/rotation, PKCE ciphertext key lifecycle, TLS/backup encryption configuration, route-wide auth coverage, event payload allowlists, WAF/rate limiting and retention.
 - Explicitly preserved tenant-only capability persistence versus tenant/application-scoped workflow and identity boundary as a design-authority decision.
 - Source inspection only; no security tests, scans, login, credential inspection, DB operation or deployment performed.
+
+
+## Error handling, resilience and recovery update — 18-Dec-2026
+
+- Added `ERROR-RESILIENCE-RECOVERY-DESIGN.md`: API error envelope, exception lifecycle, transaction boundaries, workflow outbox retry/backoff, lease/fencing, dead-letter/replay, failure classification, timeout/circuit-breaker gaps, observability and proposed acceptance tests.
+- Added editable recovery workflow `diagrams/error-recovery-flow.mmd`.
+- Source-mapped actual worker defaults: 8 attempts, 5-second base delay, 1-hour max delay, 60-second lease, batch size 20; bounded exponential retry and immediate dead-letter for missing approval.
+- Documented idempotent audited replay with workflow:admin and preservation of original event identity/attempt history.
+- Explicitly identified missing universal circuit breaker, API-wide timeout, SLO/alert thresholds and complete route error consistency as evidence gaps.
+- Source inspection only; no tests, workers, provider dispatch, replay, database or deployment executed.
