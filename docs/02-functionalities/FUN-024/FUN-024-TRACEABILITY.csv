@@ -1,0 +1,15 @@
+stage,canonical_object,required_identity_fields,source_component_or_contract,owner_to_confirm,verification_evidence,status
+1,Trusted business event,businessEventId tenantId applicationId correlationId causationId,Ingress producer and authentication boundary,Domain and platform owners,Authenticated ingress trace and duplicate delivery test,OPEN
+2,Workflow start,workflowInstanceId workflowDefinitionVersion workflowDefinitionDigest,businessEventId plus workflow execution service,Workflow platform owner,Start idempotency and version pinning evidence,OPEN
+3,Workflow transition,transitionId instance version expectedVersion actor,Postgres workflow execution service,Workflow platform owner,Concurrent transition and audit evidence,OPEN
+4,Action intent,actionIntentId transitionId nodeId actionType idempotencyKey,Capability adapter and action-intent contract,Workflow and domain owners,Intent-to-transition linkage and duplicate intent evidence,PROPOSED
+5,Action proposal,proposalId proposalVersion proposalHash target scope expiry,Action proposal contract and approval store,Domain and approval owners,Canonical hash and changed-payload negative evidence,PARTIAL_SOURCE
+6,Approval decision,approvalId proposalHash policyVersion approverId expiry,Host authorization and approval decision store,Business and security owners,Maker-checker expiry revocation and policy-version evidence,PARTIAL_SOURCE
+7,Execution claim,executionId workerId claimGeneration approvalId proposalHash,Action execution service and execution ledger,Platform and security owners,Atomic claim race and fresh authorization evidence,PARTIAL_SOURCE
+8,Outbox delivery,outboxEventId tenantId applicationId attempts claimGeneration,Workflow outbox store and consumer,Platform integration owners,Duplicate delivery fencing retry and dead-letter evidence,PARTIAL_SOURCE
+9,External dispatch,providerOperationId idempotencyKey executionId,Host-provided adapter contract,Integration/provider owners,Provider sandbox idempotency evidence,NOT_ESTABLISHED
+10,External outcome,outcome observedAt resultDigest providerOperationId,Provider adapter outcome contract,Integration/domain owners,Authoritative provider outcome evidence,NOT_ESTABLISHED
+11,Reconciliation,reconciliationId executionId evidenceReference disposition,Reconciliation service/operator workflow,Integration and operations owners,Unknown outcome crash-recovery and conflict resolution evidence,OPEN
+12,Audit/evidence,evidenceId correlationId causationId object references,Audit store and evidence manifest,Audit/compliance owners,Completeness integrity and scoped export verification,PARTIAL_SOURCE
+13,User experience,role scope state freshness action availability,Requester approver operator auditor UI,Product/design/accessibility owners,Desktop tablet mobile visual and accessibility review,OPEN
+14,Portfolio governance,portfolioItemId owner approval baseline reference,Controlled 46-item register,Portfolio owner,Recorded decision and register update,OPEN
