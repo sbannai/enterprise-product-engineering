@@ -114,3 +114,23 @@ FA-112,Report export reclassification,Report output is sent to external destinat
 FA-113,Idempotency key payload conflict,Same key is reused with a different canonical digest,Return stable conflict and quarantine,Idempotency conflict test,P1,PROPOSED
 FA-114,Provider ambiguous timeout,Timeout occurs after request may have reached provider,Retain execution identity; reconcile before retry,Crash/timeout injection evidence,P1,PROPOSED
 FA-115,Compensation is a new action,Original operation requires reversal or correction,Create separately approved compensation with linked audit trail,Compensation workflow test,P1,PROPOSED
+FA-116,Provider registration,Unknown provider ID or environment is configured,Reject registration and prevent dispatch,Provider registry negative test,P1,PROPOSED
+FA-117,Capability drift,Provider removes or changes supported operation/schema,Block affected action until reviewed and recertified,Capability drift evidence,P1,PROPOSED
+FA-118,Provider account isolation,Provider account mapping belongs to another tenant/application,Reject request before network call,Provider account isolation test,P1,PROPOSED
+FA-119,Credential scope,Credential lacks required audience/scope or is expired,Fail closed before dispatch,Credential scope negative test,P1,PROPOSED
+FA-120,Secret leakage,Provider credential appears in payload/log/audit/export,Prevent persistence and redact; raise security incident,Secret scanning/redaction test,P1,PROPOSED
+FA-121,TLS and host validation,Provider redirects request to unapproved host or invalid certificate,Reject connection and do not forward credentials,TLS/redirect negative test,P1,PROPOSED
+FA-122,Request mapping integrity,Adapter mapping changes target, amount, recipient or content digest,Reject and record mapping mismatch,Mapping integrity test,P1,PROPOSED
+FA-123,Provider idempotency retention,Retry occurs after provider dedupe horizon,Block automatic replay pending reconciliation,Dedupe retention boundary test,P1,PROPOSED
+FA-124,Same-key different-body provider request,Same idempotency key is sent with changed request digest,Quarantine conflict; never accept as duplicate success,Provider idempotency conflict test,P1,PROPOSED
+FA-125,Crash after provider acceptance,Worker crashes before persisting provider result,Reconcile same execution/provider identity without new side effect,Crash-window fault injection,P1,PROPOSED
+FA-126,Transport accepted versus completed,Provider returns accepted/queued response,Keep pending; do not mark business completion,Outcome semantics test,P1,PROPOSED
+FA-127,Callback signature,Callback has invalid or missing signature,Reject and audit without state mutation,Callback signature negative test,P1,PROPOSED
+FA-128,Callback replay,Previously processed provider event is replayed,Deduplicate; no repeated workflow transition,Callback replay test,P1,PROPOSED
+FA-129,Callback correlation,Callback provider operation ID does not match execution,Quarantine callback and preserve current state,Callback correlation test,P1,PROPOSED
+FA-130,Callback ordering,Provider callbacks arrive out of order,Use authoritative sequence/status; no state regression,Out-of-order callback test,P1,PROPOSED
+FA-131,Provider query unavailable,Outcome status query times out during reconciliation,Keep ambiguous; do not claim failure or success,Reconciliation outage test,P1,PROPOSED
+FA-132,Rate limit isolation,One tenant exhausts shared provider quota,Apply fair per-tenant controls; protect other tenants,Noisy-neighbor load test,P1,PROPOSED
+FA-133,Dead-letter replay authorization,Operator attempts replay without scoped permission,Deny and audit; no dispatch,Dead-letter access control test,P1,PROPOSED
+FA-134,Provider certification gate,Mandatory security/privacy/sandbox/CI evidence missing,Provider remains not certified and dispatch disabled,Certification completeness review,P1,PROPOSED
+FA-135,Adapter version traceability,Provider action executes using changed adapter mapping version,Persist exact adapter/mapping version and require compatibility review,Adapter version trace test,P1,PROPOSED
