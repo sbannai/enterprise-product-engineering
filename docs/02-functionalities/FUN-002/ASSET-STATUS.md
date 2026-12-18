@@ -15,6 +15,7 @@
 | Mobile wireframe SVG | Included | Responsive mobile concept |
 | PDF exports | Pending | Not generated/committed in this check-in |
 | PNG exports | Pending | Not generated/committed in this check-in |
+| Complete screen-level UI package | Pending | Current SVGs show a responsive registry overview concept; dedicated screen designs for UI-02–UI-09 and detailed state variants remain to be authored |
 | High-fidelity interactive prototype | Pending | SVGs are low-fidelity design wireframes, not interactive prototypes |
 | Role-based design review | Pending | Product, platform admin, tenant admin and accessibility review required |
 | Canonical requirements mapping | Pending | Preserve approved 228 requirements / 38 chapters; confirm exact mapping |
