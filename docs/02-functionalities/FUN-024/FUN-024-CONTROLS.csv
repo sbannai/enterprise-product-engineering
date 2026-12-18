@@ -134,3 +134,23 @@ FA-132,Rate limit isolation,One tenant exhausts shared provider quota,Apply fair
 FA-133,Dead-letter replay authorization,Operator attempts replay without scoped permission,Deny and audit; no dispatch,Dead-letter access control test,P1,PROPOSED
 FA-134,Provider certification gate,Mandatory security/privacy/sandbox/CI evidence missing,Provider remains not certified and dispatch disabled,Certification completeness review,P1,PROPOSED
 FA-135,Adapter version traceability,Provider action executes using changed adapter mapping version,Persist exact adapter/mapping version and require compatibility review,Adapter version trace test,P1,PROPOSED
+FA-136,Lease expiry versus send boundary,Worker lease expires while provider request may be in flight,Do not infer non-dispatch from lease expiry; enter reconciliation when send is uncertain,Lease-expiry crash-window evidence,P1,PROPOSED
+FA-137,Claim generation fencing,Old worker writes after a newer claim is acquired,Reject stale generation for heartbeat state write and acknowledgement,Stale worker concurrency test,P1,PROPOSED
+FA-138,Worker pause and resume,Worker pauses beyond lease and later resumes,Old worker cannot commit result after takeover,Process pause/fencing fault injection,P1,PROPOSED
+FA-139,Retry classification,Failure occurs in each defined error class,Apply class-specific retry or hold disposition,Retry classification test matrix,P1,PROPOSED
+FA-140,Retry budget exhaustion,Transient failures exceed owner-approved attempt or elapsed budget,Stop automatic retries and dead-letter with preserved identity,Retry ceiling and elapsed budget test,P1,PROPOSED
+FA-141,Backoff and jitter,Multiple tenants receive transient failures,Apply approved backoff and fair scheduling without synchronized retry storm,Load and scheduling evidence,P1,PROPOSED
+FA-142,Provider retry-after,Provider supplies rate-limit retry guidance,Respect validated provider guidance within owner-approved bounds,Rate-limit contract test,P1,PROPOSED
+FA-143,Dedupe horizon boundary,Retry is attempted at or beyond provider idempotency retention,Block automatic replay and require reconciliation,Provider dedupe boundary evidence,P1,PROPOSED
+FA-144,Same key same digest,Identical request is retried under same idempotency identity,Resolve to one logical receiver operation,Provider idempotency test,P1,PROPOSED
+FA-145,Same key changed digest,Request body changes under existing idempotency identity,Reject conflict and quarantine without side effect,Idempotency conflict test,P1,PROPOSED
+FA-146,Accepted versus completed,Provider returns accepted or queued status,Keep execution pending until authoritative business completion,Provider status semantics test,P1,PROPOSED
+FA-147,Reconciliation evidence provenance,Operator submits outcome evidence,Record source identity observed time integrity and actor,Reconciliation provenance audit,P1,PROPOSED
+FA-148,Repeated reconciliation,Same authoritative evidence is submitted more than once,Idempotent disposition and one workflow transition,Reconciliation replay test,P1,PROPOSED
+FA-149,Conflicting reconciliation evidence,Provider sources disagree on operation outcome,Quarantine without overwriting earlier evidence,Conflict handling test,P1,PROPOSED
+FA-150,Dead-letter detail authorization,Actor can view aggregate queue but lacks record detail permission,Do not disclose protected payload or identifiers,Queue/detail authorization test,P1,PROPOSED
+FA-151,Dead-letter replay dual control,Replay requires a second authorized reviewer,Initiator cannot approve own privileged replay where policy requires dual control,Replay maker-checker test,P1,PROPOSED
+FA-152,Replay preserves identity,Authorized replay is requested,Preserve event execution payload digest and idempotency identity,Replay immutability test,P1,PROPOSED
+FA-153,Pause versus in-flight request,Operator pauses dispatch while request is in flight,Pause blocks new claims but does not misrepresent or cancel in-flight send,Pause semantics fault test,P1,PROPOSED
+FA-154,Cancel cutoff,Operator requests cancellation after possible dispatch,Require reconciliation; cancellation allowed only when pre-dispatch is established,Cancel boundary test,P1,PROPOSED
+FA-155,Compensation linkage,Compensating action is proposed or completed,Keep original outcome immutable and link distinct approval/execution/audit chain,Compensation trace test,P1,PROPOSED
