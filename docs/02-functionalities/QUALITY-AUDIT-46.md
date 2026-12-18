@@ -4,7 +4,7 @@
 **Repository:** `sbannai/enterprise-product-engineering`  
 **Branch:** `docs/eper-functionalities-46`  
 **Pull request:** [#534](https://github.com/sbannai/enterprise-product-engineering/pull/534) — open, draft, unmerged at audit start  
-**Audited tree SHA:** `b7951a99ce2f08f44fb4c3b0c60fedc898e6738a`  
+**Audited tree SHA:** `bddd09e7e197a97faa78818d0901b0b3457b0172`  
 **Audit phase:** Phase 1 — structural inventory and package-file coverage  
 **Scope:** Canonical 46 IDs: F-001–F-023 and FUN-001–FUN-023. Preserve the separate namespaces and the known FUN-022/FUN-024 inventory discrepancy; no renumbering or inferred additions.
 
@@ -20,7 +20,7 @@ All 46 canonical IDs are present in the documentation branch. Every package cont
 | Mermaid workflow | 46/46 | 100% |
 | UX/UI specification named `UX-UI.md` | 46/46 | 100% |
 | Architecture SVG under `diagrams/` | 46/46 | 100% |
-| Desktop + tablet + mobile SVG variants | 38/46 | 83% |
+| Desktop + tablet + mobile SVG variants | 42/46 | 91% |
 | Test catalogue | 6/46 | 13% |
 | Dependencies/decisions register | 6/46 | 13% |
 
@@ -48,10 +48,10 @@ Legend: ✓ present; — absent as a canonical file/asset in the package tree; `
 | F-014 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
 | F-015 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
 | F-016 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
-| F-017 | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
-| F-018 | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
-| F-019 | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
-| F-020 | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
+| F-017 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — |
+| F-018 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — |
+| F-019 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — |
+| F-020 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — |
 | F-021 | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
 | F-022 | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
 | F-023 | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
@@ -91,7 +91,7 @@ An SVG under `diagrams/` is now present for **all 46 packages**. F-014 has other
 
 ### QA-03 — Responsive screen assets
 
-Distinct desktop/tablet/mobile SVG variants are now present for **F-001–F-016** and FUN-002–FUN-023. They remain absent for **F-017–F-023 and FUN-001**. F-014 has a responsive trio under `ui-ux/`; other completed trios use `wireframes/`. A single generic wireframe does not satisfy three-viewport coverage.
+Distinct desktop/tablet/mobile SVG variants are now present for **F-001–F-020** and FUN-002–FUN-023. They remain absent for **F-021–F-023 and FUN-001**. F-014 has a responsive trio under `ui-ux/`; other completed trios use `wireframes/`. A single generic wireframe does not satisfy three-viewport coverage.
 
 ### QA-04 — Test catalogue coverage
 
@@ -350,3 +350,12 @@ F-014 now has a canonical `UX-UI.md` reconciliation companion and architecture S
 The design packages preserve F-014 application-scoped provider connections and explicit connection-sharing grants; F-015's proposed (not approved) KPI catalogue and source/formula ownership; and F-016's 100 distinct evidence-backed confirmed-P1 checkpoint as a triage/prioritization gate, not automatic authorization for new development. F-016 repository presence and test sources are not treated as execution or deployment evidence.
 
 All 9 newly added SVGs (F-014 architecture plus F-015/F-016 architecture and responsive triplets) were fetched back from the branch and passed lightweight root/closing-tag, `viewBox` and text-node presence checks (9/9). Total package-tree SVG count is now **170**. This is source-level structural verification only, not rendered visual QA, accessibility testing or design-owner approval. This is source-level structural verification only, not rendered visual QA, accessibility testing or design-owner approval. No application code, database, migration, deployment, provider activation or cloud resource changed.
+
+
+## 14. Responsive wireframe additions — F-017 to F-020
+
+F-017 through F-020 already had canonical UX/UI specifications, architecture SVGs and Mermaid workflow sources. Added the missing desktop, tablet and mobile SVG wireframe triplets (12 files total), retaining each package's existing single wireframe as historical/overview source. Updated asset-status registers with responsive design evidence and remaining review/export limitations.
+
+Design boundaries retained: F-017 Firebase/FCM remains disabled unless explicitly authorized; no test sends or credentials were created. F-018 approval remains separate from dispatch and agent side effects; no CRM writes, publication, audience export or spend. F-019 upload receipt remains separate from scan clearance and every preview/download requires current authorization. F-020 synthetic runtime remains metadata-only/network-free; no real scanner/provider deployment, and POS/till-specific scanner behavior remains deferred.
+
+All 12 new SVGs were fetched back from the branch and passed lightweight root/closing-tag, `viewBox` and text-node presence checks (12/12). Package-tree SVG total is now **182**. This is structural source verification only; rendered visual inspection, accessibility testing, native design project, PDF/PNG exports and design-owner approvals remain open. No application code, database, migration, deployment, provider activation or cloud resource changed.
