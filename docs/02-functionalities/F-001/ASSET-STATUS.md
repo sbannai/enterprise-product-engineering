@@ -209,3 +209,13 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Distinguished the local smoke from off-host backup, encryption/key custody, retention, WAL/PITR, HA failover and production certification.
 - Existing failover checklist remains NOT RUN; RPO 0 / RTO 15 minutes remain proposed, not approved or measured.
 - No backup/restore, CI run, failover, PITR, infrastructure action or test was executed in this increment.
+
+
+## Audit logging, chain integrity and evidence retention update — 18-Dec-2026
+
+- Added `AUDIT-LOGGING-CHAIN-INTEGRITY-RETENTION-VERIFICATION.md`, `AUDIT-EVIDENCE-CONTROLS-MATRIX.csv` (23 controls) and editable `diagrams/audit-evidence-integrity-retention-flow.mmd`.
+- Reviewed the cross-cutting PostgreSQL event ledger, transactional append writer, SHA-256 predecessor chain/verifier, append-only triggers, capability `audit_evidence` adapters and RLS migration, audit trail specification and relevant test sources.
+- Kept cross-cutting `eper_audit_events` separate from capability `audit_evidence`; the capability RLS migration does not apply RLS to the cross-cutting ledger. The initial cross-cutting migration has UPDATE/DELETE rejection triggers but no RLS policy.
+- Recorded material gaps: runtime-wide event coverage and writer activation, trusted attribution proof, independent signed checkpoints, live role/ACL verification, complete governed search/export, approved retention/legal hold, off-host archive, restore-chain certification and scheduled integrity monitoring.
+- The payload sanitizer is key-name based and does not prove classification-aware redaction of sensitive values under innocuous keys.
+- Source inspection only. No tests, migrations, SQL, live DB/catalog inspection, event export, archive, purge, restore, deployment or cloud provisioning performed. No compliance or acceptance claim; Business UAT remains HOLD — NOT AUTHORIZED.
