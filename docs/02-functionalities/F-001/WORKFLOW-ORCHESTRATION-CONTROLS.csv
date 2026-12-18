@@ -75,3 +75,19 @@ WF-073,Versioning,Process-data schema changes after instance start,Instance rema
 WF-074,Replay,Pinned evaluator version is unavailable during replay,Replay blocked or approved compatibility path; no silent substitution,Replay compatibility test,P1,PROPOSED
 WF-075,Privacy,Evaluation error contains restricted field value,Response, log and audit metadata redact the value,Redaction negative test,P0,PROPOSED
 WF-076,Expression,Same canonical input is evaluated with pinned evaluator,Same typed result and digest,Deterministic replay test,P1,PROPOSED
+WF-077,Schema,Process input includes caller-supplied tenant/application/actor identity,Schema rejects trusted-context fields; server context remains authoritative,Schema and API negative tests,P0,PROPOSED
+WF-078,Schema,Unknown process-input property is submitted,Rejected or quarantined by explicit ingestion policy; never trusted implicitly,Schema strictness test,P0,PROPOSED
+WF-079,AST,AST contains an unknown node kind or operator,Publication validation fails closed,AST validator negative test,P0,PROPOSED
+WF-080,AST,AST nesting exceeds configured maximum,Bounded validation failure,AST depth-budget test,P0,PROPOSED
+WF-081,AST,AST references undeclared namespace/path,Validation fails with safe field identifier,Reference resolution test,P0,PROPOSED
+WF-082,Expression,String value is compared with DECIMAL without explicit conversion,Typed error; no implicit coercion,Type matrix test,P0,PROPOSED
+WF-083,Expression,Decimal values are compared at threshold boundary,Exact decimal semantics; no binary floating-point drift,Decimal boundary vectors,P0,PROPOSED
+WF-084,Expression,Division by zero occurs,Stable DIVIDE_BY_ZERO error; no partial state mutation,Arithmetic error test,P1,PROPOSED
+WF-085,Privacy,AST references secrets namespace,Denied without revealing secret reference/value,Namespace authorization test,P0,PROPOSED
+WF-086,Transformation,Two mappings target the same output field,Transformation rejected,Duplicate-target validation test,P0,PROPOSED
+WF-087,Transformation,Required output field is omitted or MISSING,Transformation rejected; no partial commit,Required-output vector,P0,PROPOSED
+WF-088,Transformation,Optional output field is explicitly NULL,NULL preserved only where schema/policy permits,Null-policy test,P1,PROPOSED
+WF-089,Canonicalization,Equivalent object key order is canonicalized under approved profile,Stable digest only under the same pinned canonicalization version,Canonicalization conformance vectors,P1,PROPOSED
+WF-090,Versioning,Schema identifier resolves to changed content under same version,Publication blocked; immutable version/digest enforced,Schema registry immutability test,P0,PROPOSED
+WF-091,Evaluation,Same AST and frozen snapshot are evaluated across supported runtimes,Same typed result under pinned semantic profile,Cross-runtime conformance vectors,P1,PROPOSED
+WF-092,Transformation,Transformation fails after computing intermediate fields,No partial output committed; stable error returned,Atomic transformation test,P0,PROPOSED
