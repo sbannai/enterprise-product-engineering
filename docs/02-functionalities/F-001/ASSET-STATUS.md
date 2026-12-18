@@ -2,22 +2,30 @@
 
 | Asset / evidence | Status at this check-in | Notes |
 |---|---|---|
-| Functional specification | Included | Draft architecture baseline; canonical taxonomy confirmation remains open |
+| Functional specification | Included — draft | Architecture baseline; canonical taxonomy confirmation remains open |
 | Editable workflow source | Included | Mermaid source |
-| Editable architecture diagram | Included | SVG source |
-| Generated infographic PNG | Pending | Generated in the conversation workspace; binary has not been committed |
-| Screen-level UI/UX source | Pending | Role-based journeys and responsive designs not yet authored |
-| UI/UX exports (SVG/PDF/PNG) | Pending | Do not mark UI/UX complete |
+| Editable architecture diagram | Included | SVG source; its six working business-domain labels must be reconciled with mainline XX01–XX06 execution patterns |
+| Generated infographic PNG | Pending | Binary export not committed |
+| Screen-level UI/UX source | Included — conceptual | Role-based journey, screen inventory and responsive desktop/tablet/mobile SVG wireframes are present; design-owner review pending |
+| UI/UX exports (SVG/PDF/PNG) | Partial | SVG wireframes present; rendered PNG/PDF exports pending |
 | Validation catalogue | Included | 12 scenario definitions in specification; execution evidence pending |
 | Acceptance evidence | Pending | No F-001 acceptance claimed |
-| Implementation traceability | Pending | Map to actual repository modules/contracts |
-| Canonical requirement links | Pending | Reconcile against controlled 228-requirement registry |
+| Implementation traceability | Added — source mapped | See `IMPLEMENTATION-TRACEABILITY.md`; repository source inspection only, no tests or live runtime validation |
+| Canonical requirement links | Pending | Reconcile against controlled 228-requirement registry and obtain owner-approved taxonomy decision |
+| API / persistence evidence | Partial — source mapped | Registry, router, local/UAT routes and XX01–XX06 service implementations mapped; applied migrations, runtime configuration and customer-facing execution-history API remain unverified |
+
+## Key reconciliation finding
+
+The F-001 draft's six working business-domain groupings are not the same identifiers or labels as the six execution patterns in mainline's requirement registry (XX01–XX06: authoritative records, authorization, business validation, audit evidence, exception handling and governed reporting). Treat these as separate classification dimensions until the design authority approves their relationship. Do not silently equate or rename them.
 
 ## Completion rule
 
 A file being present is not proof that its content has been reviewed or accepted. Keep documentation, UI/UX, implementation, test execution, and acceptance statuses separate. Do not claim F-001 complete until all required evidence is linked and reviewed.
 
-
 ## UX/UI source package update — 18-Dec-2026
 
 Added `UX-UI.md` and editable desktop/tablet/mobile SVG wireframe sources under `wireframes/`. The package records role-based journeys, screen inventory, responsive behavior, key interaction/exception states and accessibility review requirements. These are conceptual design assets, not implementation evidence or design-owner approval. Native Figma/equivalent source, PNG/PDF exports, rendered visual review and sign-off remain outstanding.
+
+## Implementation traceability update — 18-Dec-2026
+
+Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the requirement registry, router, API routes, service composition, PostgreSQL stores and the six-pattern runtime test source. The note explicitly distinguishes source inspection from test execution, applied migrations, live database state, deployment and UAT evidence. No tests or migrations were run for this update.
