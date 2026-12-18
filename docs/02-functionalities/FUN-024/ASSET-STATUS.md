@@ -12,7 +12,7 @@
 | Desktop wireframe | wireframes/FUN-024-desktop.svg | Conceptual SVG created |
 | Tablet wireframe | wireframes/FUN-024-tablet.svg | Conceptual SVG created |
 | Mobile wireframe | wireframes/FUN-024-mobile.svg | Conceptual SVG created |
-| Proposed control catalogue | FUN-024-CONTROLS.csv | 35 proposed scenarios |
+| Proposed control catalogue | FUN-024-CONTROLS.csv | 55 proposed scenarios; none executed |
 | Native editable design source | Pending | Not supplied |
 | High-fidelity role/screen designs and exception variants | Pending | Not complete |
 | PDF/high-resolution PNG exports | Pending | Not rendered |
@@ -29,3 +29,8 @@ Workflow capability catalogue/adapter and PostgreSQL execution service exist on 
 
 ## Governance boundary
 No tests, migrations, runtime changes, provider activation, live dispatch, deployment or cloud resource changes are claimed. Business UAT remains **HOLD — NOT AUTHORIZED**.
+
+| End-to-end contract specification | FUN-024-END-TO-END-CONTRACTS-AND-TRACEABILITY.md | Proposed contract set created |
+| Lifecycle/source/evidence matrix | FUN-024-TRACEABILITY.csv | 14 stages mapped; multiple owner/evidence gaps open |
+| Contract sequence diagram | workflows/FUN-024-contract-sequence.mmd | Editable Mermaid created |
+| Proposed validation catalogue | FUN-024-CONTROLS.csv | Expanded from 35 to 55 proposed scenarios; none executed |
