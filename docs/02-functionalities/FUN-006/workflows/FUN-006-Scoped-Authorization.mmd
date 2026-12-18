@@ -1,0 +1,22 @@
+flowchart TD
+ A([Protected operation]) --> B[Authenticate trusted human or service identity]
+ B --> C[Resolve tenant and actor from trusted server context]
+ C --> D[Validate application identifier]
+ D --> E{Tenant owns application?}
+ E -- No --> X[Deny and audit]
+ E -- Yes --> F{Actor assigned to application?}
+ F -- No --> X
+ F -- Yes --> G[Resolve active application-scoped role grants]
+ G --> H{Required permission present and active?}
+ H -- No --> X
+ H -- Yes --> I[Check resource ownership and policy constraints]
+ I --> J{Trusted environment policy permits operation?}
+ J -- No --> X
+ J -- Yes --> K[Execute operation]
+ K --> L[Append allow audit with environment and correlation]
+ X --> M[Append deny audit without secrets]
+ N([Administrator changes grant]) --> O[Check trusted admin authority and expected version]
+ O --> P{Delegation non-escalating and target role delegable?}
+ P -- No --> X
+ P -- Yes --> Q[Commit grant/revoke transaction and audit]
+ Q --> R[Subsequent requests re-evaluate current assignments and roles]
