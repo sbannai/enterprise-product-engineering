@@ -360,3 +360,38 @@ WF-358,Emergency audit,Emergency action occurs,Immutable event notification and 
 WF-359,Audit integrity,Audit service unavailable during privileged activation,Protected mutation fails closed,Admin audit dependency failure test,P0,PROPOSED
 WF-360,Reporting isolation,Admin search/count aggregates inaccessible applications,Scope applied before aggregation; no leakage,Admin aggregate isolation test,P0,PROPOSED
 WF-361,Reporting quality,Administrative report has stale or incomplete source data,Stale/partial state and exclusions disclosed,Admin report quality test,P1,PROPOSED
+WF-362,Webhook security,Webhook signature is invalid,Reject; no workflow mutation,Webhook signature negative test,P0,PROPOSED
+WF-363,Replay protection,Webhook timestamp/nonce is outside replay policy,Reject or quarantine; no mutation,Webhook replay window test,P0,PROPOSED
+WF-364,Inbound idempotency,Same event ID and digest is delivered twice,Idempotent duplicate acknowledgement,Inbox duplicate test,P0,PROPOSED
+WF-365,Inbound integrity,Same event ID arrives with different digest,Integrity conflict and quarantine,Inbox digest conflict test,P0,PROPOSED
+WF-366,Inbound isolation,Payload claims another tenant/application,Trusted registered scope prevails; mismatch rejected,Webhook scope binding test,P0,PROPOSED
+WF-367,Producer authorization,Producer sends unregistered event type,Reject and audit,Producer event allowlist test,P0,PROPOSED
+WF-368,Schema validation,Inbound event schema version is unsupported,Reject/quarantine; no state transition,Inbound schema compatibility test,P0,PROPOSED
+WF-369,Durable ingress,Ingress acknowledges before durable inbox receipt,Prohibited; acknowledge only after durable acceptance,Inbox durability test,P0,PROPOSED
+WF-370,Event lifecycle,Event accepted but downstream workflow is pending,Distinguish accepted from processed,Ingress processing state test,P1,PROPOSED
+WF-371,Callback correlation,Callback arrives before outbound operation correlation commits,Defer/reconcile safely; no orphan transition,Early callback race test,P0,PROPOSED
+WF-372,Callback idempotency,Callback is duplicated,Idempotent processing,Callback deduplication test,P0,PROPOSED
+WF-373,Callback ordering,Older callback arrives after terminal provider result,Ignore/quarantine stale event; preserve terminal state,Callback ordering test,P0,PROPOSED
+WF-374,Callback isolation,Callback refers to another application operation,Reject without cross-scope disclosure,Callback application scope test,P0,PROPOSED
+WF-375,Egress security,Connector destination is arbitrary/unapproved URL,Block before network dispatch,Connector destination allowlist test,P0,PROPOSED
+WF-376,Egress security,Redirect resolves to private or unapproved host,Block egress,Redirect SSRF prevention test,P0,PROPOSED
+WF-377,Transport security,Provider TLS certificate validation fails,Fail closed; no credential disclosure,Provider TLS negative test,P0,PROPOSED
+WF-378,Data minimization,Connector input mapping includes disallowed field,Validation rejects mapping,Connector field allowlist test,P0,PROPOSED
+WF-379,Response validation,Provider returns oversized or schema-invalid response,Bound and reject/quarantine with audit,Provider response validation test,P0,PROPOSED
+WF-380,Secret handling,Secret value appears in workflow definition or log,Reject/redact; no exposure,Connector secret leakage test,P0,PROPOSED
+WF-381,Outbound idempotency,Same idempotency key is reused with changed payload,Integrity conflict,Provider request digest binding test,P0,PROPOSED
+WF-382,Unknown outcome,Provider times out after request may have been applied,UNKNOWN_OUTCOME; reconcile before retry,Provider timeout ambiguity test,P0,PROPOSED
+WF-383,Retry safety,Transport proves request never left trusted boundary,Bounded retry under policy,Definite no-effect retry test,P1,PROPOSED
+WF-384,Provider rejection,Provider definitively rejects request with no side effect,Record definite rejection; no blind retry,Definite rejection mapping test,P1,PROPOSED
+WF-385,Idempotency retention,Provider idempotency retention window expired,Reconcile/manual review before side-effecting retry,Provider idempotency expiry test,P0,PROPOSED
+WF-386,Retry governance,Provider Retry-After exceeds approved limit,Apply bounded policy; no unbounded delay,Retry-After bound test,P1,PROPOSED
+WF-387,Fairness,Provider rate limit reached for one tenant,Fair throttling; unrelated tenants isolated,Per-tenant provider throttle test,P0,PROPOSED
+WF-388,Circuit breaker,Provider repeatedly fails,Circuit breaker isolates provider with controlled probes,Provider circuit breaker test,P0,PROPOSED
+WF-389,Credential rotation,Callback signing key rotates during overlap,Approved key versions accepted; revoked keys rejected,Webhook key rotation test,P0,PROPOSED
+WF-390,Reconciliation,Provider reconciliation returns pending,Keep unresolved and schedule bounded next check,Provider pending reconciliation test,P0,PROPOSED
+WF-391,Reconciliation,Provider lookup returns ambiguous not-found,Remain UNKNOWN; no assumption of no side effect,Ambiguous provider lookup test,P0,PROPOSED
+WF-392,Provider integrity,Two conflicting terminal provider outcomes arrive,Quarantine and require investigation,Conflicting provider outcome test,P0,PROPOSED
+WF-393,Connector versioning,Connector operation version is upgraded,Existing workflow pins remain unchanged,Connector version pinning test,P0,PROPOSED
+WF-394,Sandbox isolation,Production credential is referenced in local test fixture,Policy/secret scanning rejects exposure,Connector fixture secret scan test,P0,PROPOSED
+WF-395,Connector lifecycle,Connector retired with unresolved operations,New adoption blocked; safe reconciliation/continuation retained,Connector retirement drain test,P1,PROPOSED
+WF-396,Integration reporting,Integration report omits failed or quarantined deliveries,Report incomplete; no full-success claim,Integration evidence completeness test,P0,PROPOSED
