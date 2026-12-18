@@ -1,0 +1,19 @@
+# EPER Functionality Documentation
+
+This directory is the repository source of truth for the 46 EPER functionality packages.
+
+## Structure
+- `F-001/` through `F-023/`: F-series functionality packages.
+- `FUN-001/` through `FUN-023/`: FUN-series functionality packages.
+
+Each package should preserve its specification, workflow sources, architecture diagrams, editable UI/UX sources and exports, scenarios, validation, acceptance criteria, dependencies, and evidence references.
+
+## Governance
+- Preserve original identifiers and titles from the controlled functionality inventory.
+- Do not infer or silently rename functionality IDs.
+- Separate planned, implemented, tested, reviewed, and accepted states.
+- Never claim completion without traceable evidence.
+- Keep all source and export assets in this repository.
+- Do not include secrets, personal data, production credentials, or unapproved production evidence.
+
+F-001 is the initial reference package. Remaining packages are added after reconciling against the controlled inventory.
