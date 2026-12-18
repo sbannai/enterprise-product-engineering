@@ -279,3 +279,10 @@ The API governance increment is documented in `API-GOVERNANCE-INTEGRATION-CONTRA
 Source review confirms an opt-in v1 JSON response envelope with legacy compatibility, stable safe error codes, request correlation, bounded error details and bodyless 204/205 semantics. A narrow read-only requirements-registry OpenAPI 3.1 contract exists. Selected idempotency and optimistic concurrency mechanisms exist in workflow, ticketing, asset metadata, application-data and provider lifecycle slices.
 
 Universal API conformance is not established. Direct response writers and unverified route families remain; a platform-wide OpenAPI registry, complete idempotency inventory, shared rate limiter, provider webhook signature/durable intake and real provider credential lifecycle were not evidenced. Chapter 463 DATA/API/EVENT packs remain draft/candidate. Exact-head tests were not run in this increment.
+
+
+## 18. Event-driven architecture and asynchronous processing
+
+The event delivery governance package is documented in `EVENT-DRIVEN-ARCHITECTURE-ASYNC-PROCESSING.md`, `EVENT-DELIVERY-RELIABILITY-CONTROLS.csv` (30 controls) and editable `diagrams/event-driven-delivery-reliability-flow.mmd`.
+
+Source review confirms a PostgreSQL workflow outbox with immutable event records, separate delivery projection, tenant/application RLS, bounded concurrent claims, lease and claim-generation fencing, at-least-once semantics, exponential retry, dead-lettering, cancellation-aware processing, and audited/idempotent replay. A separate worker host exists but remains disabled until an approved dispatcher, restricted database LOGIN and external process supervision are configured. No concrete production provider dispatcher or secret resolver is bundled. Strict event ordering, enterprise schema registry, provider webhook inbox and production receiver idempotency remain open.
