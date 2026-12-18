@@ -249,7 +249,7 @@ Content review completed for **FUN-001 through FUN-015** in addition to all F-se
 
 ### Phase 2 status
 
-Content review completed for **FUN-001 through FUN-017**. FUN-018 through FUN-023 remain for the final content pass.
+Content review completed for **all 46 canonical IDs (46/46)**. This is a documentation-content review and does not constitute fresh runtime, database, test, rendered-asset or acceptance evidence.
 
 
 ## 14. Phase 2 content-review sample — FUN-018 to FUN-023
@@ -292,7 +292,7 @@ A repository tree inventory of the 46 package subtree at commit `445ec0696430587
 
 The 114 SVG files are editable vector sources, but their presence does not establish that they render correctly, are visually complete, or have been approved. This pass checked filenames and non-zero repository blob sizes; it did **not** render all 114 SVGs, validate all XML, inspect typography/overlap/contrast, or compare wireframes against role/state requirements. The 47 Mermaid sources were counted but not rendered/parsed in this pass.
 
-**Phase 3 — visual and source validation: NOT YET COMPLETED.** Required next checks: XML well-formedness and rendering for each SVG; Mermaid parse/render for each workflow; viewBox/dimensions/text clipping and overlap review; desktop/tablet/mobile layout consistency; source-to-export matching; accessibility/contrast; and design-owner sign-off. PDF/PNG exports must be generated from reviewed editable sources and committed only after review.
+**Phase 3 — source screening (18-Dec-2026): PARTIAL.** A representative sample of 30/114 SVG sources across F-series and FUN-series packages was inspected for SVG root/closure, viewBox, tag nesting, duplicate IDs and unresolved local references; no structural warnings were found in that sample. This is not an all-file XML parser run and does not establish visual correctness. All 47 Mermaid files were inspected for diagram declarations and basic subgraph/end balance. Four files (F-006 through F-009) were found to wrap Mermaid source in Markdown fences; those fences have now been removed in this branch so the `.mmd` files contain raw Mermaid source. No Mermaid CLI/parser render was run. No SVG or Mermaid was rendered for visual review in this pass. Text clipping, overlaps, contrast, legibility, responsive layout equivalence, source-to-export matching, accessibility and design-owner sign-off therefore remain unverified. PDF/PNG exports must be generated from reviewed editable sources and committed only after review.
 
 ## 17. PR and branch verification
 
@@ -302,3 +302,12 @@ At this audit update, branch `docs/eper-functionalities-46` points to `445ec0696
 ### FUN-021 reconciliation completed — 18-Dec-2026
 
 The Phase 2 finding that FUN-021's gate register used stale “definitions unavailable” placeholders has been corrected in this branch. The register now cites and transcribes all 13 exact E1–E13 titles/evidence criteria from the authoritative mainline checklist, and links the source-defined B01 48-case artifacts. This is a documentation correction only: 0/13 gates are verified PASS; all 13 remain PENDING; case oracles remain draft/unapproved; execution authorization remains NO; Business UAT remains HOLD — NOT AUTHORIZED.
+
+
+### Phase 3 source-screening record — 18-Dec-2026
+
+- **SVG source sample:** 30 of 114 checked across the F-series and FUN-series. The sampled files passed lightweight root/closure, viewBox, tag-nesting, duplicate-ID and local-reference checks. Remaining 84 SVGs have not been checked in this pass.
+- **Mermaid source:** 47 of 47 inspected. All have a recognizable Mermaid diagram declaration and basic structural balance after removing four Markdown fence wrappers from F-006, F-007, F-008 and F-009. These are source-level checks only; no Mermaid parser or renderer was executed.
+- **Visual review:** not performed. No claims are made about rendered appearance, clipping, overlap, contrast, responsive fidelity or accessibility.
+- **Exports:** the package tree still contains 0 PNG and 0 PDF exports and 0 native Figma `.fig` sources in the audited inventory. SVG files remain editable vector source, not native Figma project files.
+- **Disposition:** continue Phase 3 with complete SVG validation and rendering, Mermaid parser/render validation, visual inspection across viewport sizes, and review evidence. Do not mark UI/UX complete based on this source screening.
