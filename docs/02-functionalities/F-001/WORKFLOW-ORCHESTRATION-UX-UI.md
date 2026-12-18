@@ -62,3 +62,8 @@ SVG is editable vector source. Native Figma/equivalent source, PNG/PDF exports, 
 ## Graph execution and migration UX additions
 
 The graph editor and publication review must display node/edge identity, condition priority and ambiguity findings, parallel branch/join policy, loop bounds, subprocess version pins, variable merge strategy and unsupported-node errors. Migration review must show source/target version digests, eligible/excluded instance counts, per-instance mapping outcomes, dry-run report digest, approval status, batch progress and explicit forward-recovery/compensation state. Never present a migration as reversible when post-migration side effects have occurred.
+
+
+## Expression and process-data UX additions
+
+Add a typed expression builder (not arbitrary code editor), scoped variable browser, versioned function catalogue, null/missing/type diagnostics, sensitivity labels, synthetic-only deterministic preview, evaluation-budget feedback and validation findings. Clearly distinguish TRUE, FALSE, UNKNOWN, MISSING, NULL and evaluation error. Restricted/secret values must not appear in autocomplete, preview, errors, logs or screenshots. Publication review shows AST/schema/function/transformation digests, classification-flow findings and compatibility impact. Complex expression authoring is desktop/tablet-first; mobile supports review and monitoring.
