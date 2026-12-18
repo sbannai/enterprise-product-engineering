@@ -27,3 +27,8 @@
 10. Obtain explicit owner decision at the 100-issue threshold or a formally revised threshold before any new feature-development scope.
 
 No application code, schema, migration, deployment, external notification, cloud provisioning, merge authorization or Business UAT authorization is implied.
+
+
+## UX/UI and architecture source update — 18-Dec-2026
+
+Added canonical `UX-UI.md`, architecture SVG and desktop/tablet/mobile wireframe SVGs. These are conceptual editable vector sources. The 100 distinct evidence-backed confirmed-P1 checkpoint remains a triage/prioritization checkpoint, not automatic authorization for new development. Existing repository foundations and test sources are not execution/deployment evidence. Visual review, native design project, PDF/PNG exports, exact-head tests and owner sign-off remain open.
