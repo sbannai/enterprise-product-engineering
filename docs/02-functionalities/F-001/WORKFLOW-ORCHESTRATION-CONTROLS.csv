@@ -91,3 +91,27 @@ WF-089,Canonicalization,Equivalent object key order is canonicalized under appro
 WF-090,Versioning,Schema identifier resolves to changed content under same version,Publication blocked; immutable version/digest enforced,Schema registry immutability test,P0,PROPOSED
 WF-091,Evaluation,Same AST and frozen snapshot are evaluated across supported runtimes,Same typed result under pinned semantic profile,Cross-runtime conformance vectors,P1,PROPOSED
 WF-092,Transformation,Transformation fails after computing intermediate fields,No partial output committed; stable error returned,Atomic transformation test,P0,PROPOSED
+WF-093,Command,StartInstance repeats with same idempotency key and digest,Original receipt returned; one process instance,Concurrent command idempotency test,P0,PROPOSED
+WF-094,Command,Same idempotency key is reused with a different payload,Conflict; no second mutation,Idempotency digest conflict test,P0,PROPOSED
+WF-095,Security,Caller supplies forged tenant/application/actor identity in command,Trusted server context prevails,Command authorization negative test,P0,PROPOSED
+WF-096,Versioning,Command references unpublished or changed definition digest,Rejected; no silent version substitution,Definition pinning test,P0,PROPOSED
+WF-097,Concurrency,CompleteTask uses stale expected version,Conflict; no overwrite,Optimistic concurrency test,P0,PROPOSED
+WF-098,Authorization,Task assignment is revoked after task page is opened,Action denied at submission,Action-time authorization test,P0,PROPOSED
+WF-099,Command,Command is accepted while worker is unavailable,Durable pending receipt; not shown as completed,Durable acceptance/recovery test,P0,PROPOSED
+WF-100,Concurrency,Cancel races with task completion,One authoritative aggregate outcome,Race-condition integration test,P0,PROPOSED
+WF-101,Timer,Timer delivery is duplicated,One logical timer transition,Duplicate timer delivery test,P0,PROPOSED
+WF-102,Retry,Retry requested for permanent validation failure,Retry denied,Retry-policy negative test,P0,PROPOSED
+WF-103,Retry,Retry requested while provider outcome is unknown,Reconciliation required first,Ambiguous outcome test,P0,PROPOSED
+WF-104,Recovery,Reconciliation evidence is missing or conflicting,Remains unresolved or NEEDS_ATTENTION,Reconciliation evidence test,P0,PROPOSED
+WF-105,Compensation,Compensation lacks separate approval,Denied; no side effect,Compensation authorization test,P0,PROPOSED
+WF-106,Compensation,Compensation is partially completed,Partial state visible; not marked compensated,Partial compensation test,P0,PROPOSED
+WF-107,Events,Event is delivered more than once,Consumer deduplicates by eventId,Consumer idempotency test,P0,PROPOSED
+WF-108,Events,Consumer receives unsupported event schema version,Safely quarantined; no guessed interpretation,Consumer schema compatibility test,P1,PROPOSED
+WF-109,Events,Outbox event is published but consumer has not acknowledged,UI does not claim consumer completion,Delivery status projection test,P1,PROPOSED
+WF-110,Recovery,Stale worker commits after lease fencing changes,Commit rejected,Worker fencing integration test,P0,PROPOSED
+WF-111,Authorization,Authorization is revoked before delayed command executes,Worker action-time check denies action,Delayed execution authorization test,P0,PROPOSED
+WF-112,Privacy,Event or log contains restricted source field,Value excluded or redacted,Event/log redaction test,P0,PROPOSED
+WF-113,Events,Unauthorized operator requests event replay,Replay denied and audited,Replay authorization test,P0,PROPOSED
+WF-114,Command,Command uses unsupported contract version,Stable version error; no mutation,Contract version test,P1,PROPOSED
+WF-115,Concurrency,Mutable aggregate command omits expected version,Request rejected,Command schema/handler test,P0,PROPOSED
+WF-116,Command,Command payload exceeds configured size,Bounded validation rejection,Payload limit test,P1,PROPOSED
