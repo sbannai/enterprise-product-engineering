@@ -155,3 +155,16 @@ Application context must be explicit and visible wherever users switch among aut
 - **Isolation and fairness:** show scoped throttling, provider circuit-breaker state, queue age and per-tenant/application impact without exposing other scopes.
 - **Reporting:** distinguish ingress accepted from workflow processed and outbound dispatched from provider completed. Include failed, duplicate, delayed and quarantined counts with freshness and coverage.
 - **Responsive/accessibility:** connector catalogue, schema mapping, operation timeline and webhook status remain usable on desktop/tablet/mobile, keyboard and screen readers with safe redaction.
+
+
+
+
+## Security assurance UX additions
+
+- **Identity and scope:** show verified actor, active tenant/application/resource scope, effective role, delegation basis and expiry before sensitive operations.
+- **Approval integrity:** display exact object/version and payload digest, approval purpose, separation-of-duties status and authority chain.
+- **Safe denial:** explain denied actions without confirming the existence or contents of another tenant's objects or exposing internal policy secrets.
+- **Security event timeline:** present authorized views of token/session, scope, connector, webhook, privileged change, audit-integrity and incident events with safe redaction.
+- **High-risk states:** make unknown external outcomes, quarantined callbacks, stale worker ownership, audit integrity alarms and break-glass sessions visibly distinct; never offer unsafe generic retry/override controls.
+- **Administrative safety:** show immutable change previews, requester/approver/executor separation, bulk per-item outcomes, emergency case/expiry and post-use review.
+- **Accessibility and responsive design:** use non-color status indicators, keyboard operability, clear confirmation language and desktop/tablet/mobile layouts; do not reveal secrets in tooltips, exports or screen-reader labels.
