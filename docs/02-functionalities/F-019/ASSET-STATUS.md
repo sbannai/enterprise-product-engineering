@@ -37,3 +37,10 @@
 - EPER_Role_Based_Functionality_Flowcharts_2026-11-10.md
 
 A file's presence is not proof of implementation, test execution, deployment, accessibility conformance or business acceptance. Keep these statuses separate. Do not uplift the 30% historical baseline without new attributable reviewed evidence.
+
+
+## Responsive design source update — 18-Dec-2026
+
+Added editable SVG wireframes for desktop, tablet and mobile under `wireframes/`. These supplement the existing conceptual UX/UI specification and original wireframe source. They are not production components or high-fidelity approved screens. Rendered visual inspection, native design project, PNG/PDF exports, browser/accessibility validation and design-owner approval remain outstanding.
+
+Upload receipt remains distinct from scan clearance; preview/download require current authorization and an eligible asset state.
