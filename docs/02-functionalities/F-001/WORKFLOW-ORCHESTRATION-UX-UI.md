@@ -115,3 +115,16 @@ Application context must be explicit and visible wherever users switch among aut
 - **Migration operations:** show per-instance progress, expected-version conflicts, batch checkpoints, worker lease/fence state, committed versus pending counts and stable failure reasons. Pause/abort stop future work but preserve committed records.
 - **Recovery and reporting:** make reconciliation, forward-fix and separately approved compensation explicit. Reports disclose exclusions and incomplete evidence; never equate queued, previewed or partially committed work with completion.
 - **Responsive/accessibility:** all registry, diff and migration status information must remain usable on desktop/tablet/mobile, with keyboard navigation, non-color status cues, accessible tables and safe redaction. Final rendered review and native editable design source remain required.
+
+
+
+## Observability, dashboards and alerting UX additions
+
+- **Shared dashboard context:** persistently show environment, tenant/application scope, time range, timezone, filters, last successful refresh, source coverage and completeness state.
+- **Business operations:** show starts/completions, active/aging work, cycle-time distributions, SLA risk/breach, exceptions and unresolved external outcomes with explicit denominators and drill-down scope.
+- **Process owner:** show version adoption, node bottlenecks, task/approval wait, timer state, progress classification and authorized instance-level evidence.
+- **Platform operations:** show ingress versus completion, queue depth/age, worker leases/fencing, timer lag, outbox/consumer lag, dependency health and saturation.
+- **Support/recovery:** show exception taxonomy, retry budgets, quarantine, reconciliation age and compensation state. Mutating controls are separate, reason-coded and action-time authorized.
+- **Alert experience:** group duplicates, show severity/owner/runbook/condition window, acknowledge and escalation history, suppression rationale and verified recovery state. Never hide distinct security/integrity alerts.
+- **Data trust:** CURRENT, STALE, PARTIAL, INCOMPLETE and UNVERIFIABLE states are visible; missing data is not zero or green. Reports expose lineage, restatements and exclusions.
+- **Privacy/accessibility:** scope before aggregation, redact sensitive fields, avoid raw high-cardinality labels, support keyboard navigation, screen readers, non-color status cues and responsive desktop/tablet/mobile layouts.
