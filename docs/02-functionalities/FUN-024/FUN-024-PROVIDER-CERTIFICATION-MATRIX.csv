@@ -1,0 +1,13 @@
+provider_stage,required_contract,minimum_evidence,fail_closed_condition,owner_group,status
+Registration,Provider identity and environment,Provider ID/version and account/environment mapping,Unknown provider or environment,Integration/domain,PROPOSED
+Capability discovery,Supported action/schema/operation matrix,Versioned capability manifest and drift review,Unknown or changed capability,Platform/integration,PROPOSED
+Authentication,Least privilege credential profile,Scope/audience/issuer validation and rotation evidence,Missing expired or mismatched credential,Security/integration,PROPOSED
+Request mapping,Immutable proposal to allow-listed provider request,Request digest and mapping review,Target payload or side-effect mismatch,Domain/integration,PROPOSED
+Idempotency,Stable key and receiver dedupe,Same-key replay and same-key different-body tests,No provider dedupe and ambiguous outcome,Integration/provider,PROPOSED
+Dispatch,Explicit execution authorization and enabled host composition,Exact proposal approval claim and dispatch audit,Dispatch disabled or authorization absent,Security/release,PROPOSED
+Provider outcome,Canonical status and authoritative completion evidence,Provider status contract and result evidence,Transport acceptance only or contradictory result,Domain/integration,PROPOSED
+Callback ingress,Signature timestamp nonce replay and event binding,Invalid signature replay wrong account and out-of-order tests,Unauthenticated or mismatched callback,Security/integration,PROPOSED
+Reconciliation,Provider query and conflict handling,Crash-window recovery and same-identity query evidence,Outcome remains unknown or evidence conflicts,Operations/domain,PROPOSED
+Rate limiting,Per-provider/account/tenant bounds,Quota and noisy-neighbor tests,Limit exceeded or provider outage,Operations/integration,PROPOSED
+Audit and redaction,Trace identities and sensitive-data controls,Audit manifest and redaction test,Audit unavailable or secret leakage,Audit/security,PROPOSED
+Certification,Owner/security/privacy/test/release approvals,Sandbox evidence and exact-head CI,Any mandatory gate absent,All accountable owners,NOT_CERTIFIED
