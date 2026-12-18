@@ -1,0 +1,31 @@
+# FUN-024 Asset and Evidence Status
+
+**Classification:** Supplemental package; outside controlled 46 pending portfolio decision.
+
+| Deliverable | Path | Status |
+|---|---|---|
+| Functional specification | specification.md | Draft created |
+| Source/evidence boundary | specification.md §3 | Source-reviewed; runtime not verified |
+| Editable workflow | workflows/FUN-024-business-action-lifecycle.mmd | Created |
+| Architecture infographic | diagrams/FUN-024-business-action-architecture.svg | Conceptual SVG created |
+| UX/UI specification | UX-UI.md | Draft created |
+| Desktop wireframe | wireframes/FUN-024-desktop.svg | Conceptual SVG created |
+| Tablet wireframe | wireframes/FUN-024-tablet.svg | Conceptual SVG created |
+| Mobile wireframe | wireframes/FUN-024-mobile.svg | Conceptual SVG created |
+| Proposed control catalogue | FUN-024-CONTROLS.csv | 35 proposed scenarios |
+| Native editable design source | Pending | Not supplied |
+| High-fidelity role/screen designs and exception variants | Pending | Not complete |
+| PDF/high-resolution PNG exports | Pending | Not rendered |
+| Visual/accessibility review | Pending | Not performed |
+| Requirement-to-source traceability | Pending | Partial source mapping |
+| Exact-head tests and CI evidence | Pending | Not run in this increment |
+| Target DB migration ledger/runtime verification | Pending | Not verified |
+| Provider/CRM end-to-end integration | Pending | Not established |
+| Portfolio-owner decision on FUN-024 | Pending | Controlled 46 register ends at FUN-023 |
+| Business acceptance | Pending | Not authorized |
+
+## Source observations (not acceptance evidence)
+Workflow capability catalogue/adapter and PostgreSQL execution service exist on reviewed main. Workflow outbox supports scoped at-least-once delivery, leases, bounded attempts and claim-generation fencing. Action proposal/approval contracts and PostgreSQL store exist. Execution service separately checks host authorization and independent controls; dispatch is disabled unless explicitly enabled at a host composition point. No provider/CRM adapter is supplied by the reviewed package.
+
+## Governance boundary
+No tests, migrations, runtime changes, provider activation, live dispatch, deployment or cloud resource changes are claimed. Business UAT remains **HOLD — NOT AUTHORIZED**.
