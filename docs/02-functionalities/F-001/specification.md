@@ -177,3 +177,9 @@ F-001 may be accepted only when:
 
 - [Backup, restore, disaster recovery and business continuity design](BACKUP-RESTORE-DISASTER-RECOVERY-BUSINESS-CONTINUITY-DESIGN.md)
 - [Editable disaster recovery and restore workflow](diagrams/disaster-recovery-restore-flow.mmd)
+
+
+## Data governance and retention lifecycle
+
+- [Data governance, retention, archival, privacy and secure deletion design](DATA-GOVERNANCE-RETENTION-ARCHIVAL-PRIVACY-SECURE-DELETION-DESIGN.md)
+- [Editable data governance lifecycle workflow](diagrams/data-governance-lifecycle-flow.mmd)
