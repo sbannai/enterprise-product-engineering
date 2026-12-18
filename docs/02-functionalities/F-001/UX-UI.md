@@ -204,3 +204,17 @@ Responsive design: desktop uses a role list and permission detail panel; tablet 
 - Show key IDs and envelope versions only; never render key material, raw secrets, payload plaintext or sensitive exports in operational dashboards.
 - Include exception states: unowned dataset, unclassified data, policy conflict, legal hold, retention unresolved, key unavailable, archive verification failed, deletion blocked, partial downstream completion and audit failure.
 - Provide responsive desktop/tablet/mobile variants with loading, empty, review, approval, blocked, in-progress, failed and completed states.
+
+
+## API and integration UX requirements — 18-Dec-2026
+
+- Add API catalogue views by service, endpoint, method, version, auth mode, tenant/application scope, permission, owner and maturity.
+- Show contract status separately: specified, implemented, contract-tested, CI-verified, externally integrated and production-authorized.
+- Provide request/response schema exploration with redacted examples, status codes, stable error catalogue and pagination/size constraints.
+- Display identity context and required permissions without exposing credentials or raw tokens.
+- Show operation lifecycle from accepted through queued, leased, dispatched, reconciled and terminal; distinguish timeout/unknown from definitive failure.
+- Provide event catalogue with schema version, producer, consumer, delivery semantics, deduplication and dead-letter status.
+- Provide provider integration status that clearly distinguishes synthetic adapter, test adapter, configured real adapter and approved live activation.
+- Show correlation, causation, request, operation and event references in a unified trace view.
+- Include conflict, unauthorized, tenant mismatch, rate-limited, dependency unavailable, timeout, retrying, dead-lettered and reconciliation-required states.
+- Support responsive desktop/tablet/mobile variants for API catalogue, operation detail, event detail, integration configuration and audit trace; include empty/loading/error/permission-denied states.
