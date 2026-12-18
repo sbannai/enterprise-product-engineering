@@ -200,3 +200,12 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Identified custom runner exceptions for capabilities and standalone application-data migration.
 - Recorded duplicate numeric prefixes in audit (003) and ticketing (002), and eight open migration governance findings.
 - No live database, migration ledger or catalog was inspected; no migration or test was executed.
+
+
+## Backup / restore / DR assets — 18-Dec-2026
+
+- Added a 15-control evidence matrix and recovery assessment.
+- Verified source presence of a local PostgreSQL 16 logical backup/restore smoke and its fresh-clone CI workflow.
+- Distinguished the local smoke from off-host backup, encryption/key custody, retention, WAL/PITR, HA failover and production certification.
+- Existing failover checklist remains NOT RUN; RPO 0 / RTO 15 minutes remain proposed, not approved or measured.
+- No backup/restore, CI run, failover, PITR, infrastructure action or test was executed in this increment.
