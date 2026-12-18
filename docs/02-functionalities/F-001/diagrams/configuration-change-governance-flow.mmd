@@ -1,0 +1,21 @@
+flowchart TD
+    A[Configuration or feature flag change requested] --> B[Register owner scope risk and change reference]
+    B --> C[Validate schema values environment and dependencies]
+    C --> D{Validation passed?}
+    D -->|No| E[Reject and record validation evidence]
+    D -->|Yes| F[Security product and operations review]
+    F --> G{Approvals complete?}
+    G -->|No| H[Hold change and preserve current state]
+    G -->|Yes| I[Create immutable proposed version and digest]
+    I --> J[Apply to approved lower environment]
+    J --> K[Verify behavior audit and tenant isolation]
+    K --> L{Promotion authorized?}
+    L -->|No| H
+    L -->|Yes| M[Promote artifact and environment-bound configuration]
+    M --> N[Observe health drift and business invariants]
+    N --> O{Within approved acceptance limits?}
+    O -->|No| P[Invoke approved rollback or forward-revert]
+    P --> Q[Verify recovery and preserve evidence]
+    O -->|Yes| R[Record approval version and close change]
+    Q --> S[Incident and corrective action review]
+    R --> T[Schedule expiry and periodic configuration review]
