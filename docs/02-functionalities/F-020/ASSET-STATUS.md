@@ -52,3 +52,10 @@ The 17-Dec tracker ties the 60% estimate to PR #531: scanner child runtime prefl
 - EPER_Status_2026-12-17_Functionality_Progress_Reestimated.xlsx
 
 No tests were run, migrations inspected/applied, or deployment performed for this documentation package.
+
+
+## Responsive design source update — 18-Dec-2026
+
+Added editable SVG wireframes for desktop, tablet and mobile under `wireframes/`. These supplement the existing conceptual UX/UI specification and original wireframe source. They are not production components or high-fidelity approved screens. Rendered visual inspection, native design project, PNG/PDF exports, browser/accessibility validation and design-owner approval remain outstanding.
+
+Synthetic runtime remains metadata-only, in-memory and network-free. POS/till-specific scanner behavior remains deferred until POS/till deployment; no real scanner/provider activation or deployment is included.
