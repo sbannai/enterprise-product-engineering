@@ -54,3 +54,24 @@ WF-052,Migration,Migration command is replayed,Idempotent outcome without duplic
 WF-053,Migration,Migration batch hits invariant violation,Batch halts and migrated/pending sets remain explicit,Partial-batch recovery test,P0,PROPOSED
 WF-054,Migration,External side effect occurred after migration,Forward recovery or compensation; no blind rollback,Migration recovery test,P0,PROPOSED
 WF-055,Migration,Migration materially changes approved payload,Reapproval required by policy,Approval migration test,P0,PROPOSED
+WF-056,Graph,Graph acceptance scenario GRAPH-020 is evaluated against the catalog,All 20 graph scenarios have a corresponding control record,Control catalogue reconciliation,P1,PROPOSED
+WF-057,Expression,Expression contains executable source, eval or an unknown AST node,Publication rejected,AST parser/validator negative test,P0,PROPOSED
+WF-058,Expression,Expression references an undeclared variable,Type/contract validation fails,Schema validation test,P0,PROPOSED
+WF-059,Scope,Client forges tenant/application/actor context in process data,Trusted server context prevails; forged values rejected or ignored,Authentication and scope negative tests,P0,PROPOSED
+WF-060,Privacy,Expression reads secret or unauthorized classified field,Denied without value disclosure,Field-level authorization and redaction tests,P0,PROPOSED
+WF-061,Expression,Reference resolves to MISSING,UNKNOWN semantics applied; no implicit false,Evaluator truth-table test,P0,PROPOSED
+WF-062,Expression,Reference resolves to NULL,NULL remains distinct and UNKNOWN semantics apply,Evaluator truth-table test,P0,PROPOSED
+WF-063,Expression,Boolean operators combine UNKNOWN values,Ratified three-valued truth table is followed,Property-based truth-table test,P0,PROPOSED
+WF-064,Graph,Gateway receives multiple TRUE conditions,Ambiguity failure; no arbitrary route,Gateway evaluator integration test,P0,PROPOSED
+WF-065,Graph,Gateway conditions all resolve UNKNOWN,Explicit default/error route or safe failure,Gateway null/missing test,P0,PROPOSED
+WF-066,Expression,Decimal calculation exceeds declared precision/scale,Stable error; no undeclared rounding,Decimal boundary test,P1,PROPOSED
+WF-067,Expression,Expression invokes time/random/I/O or unapproved function,Function unavailable; evaluation blocked,Function registry negative test,P0,PROPOSED
+WF-068,Security,AST or evaluation exceeds configured budget,Bounded failure; no truncation or fallback,Resource-budget test,P0,PROPOSED
+WF-069,Versioning,Function semantics change after instance start,Existing instance uses pinned function version,Two-version replay test,P0,PROPOSED
+WF-070,Transformation,Transformation omits a required output field,Output rejected; no partial commit,Transformation schema test,P0,PROPOSED
+WF-071,Privacy,Transformation moves restricted data to lower classification,Blocked without approved declassification,Classification-flow test,P0,PROPOSED
+WF-072,Graph,Parallel branches write conflicting process-variable keys,Declared reducer/conflict policy; no last-write-wins,Concurrent merge test,P0,PROPOSED
+WF-073,Versioning,Process-data schema changes after instance start,Instance remains pinned to original schema,Schema pinning integration test,P0,PROPOSED
+WF-074,Replay,Pinned evaluator version is unavailable during replay,Replay blocked or approved compatibility path; no silent substitution,Replay compatibility test,P1,PROPOSED
+WF-075,Privacy,Evaluation error contains restricted field value,Response, log and audit metadata redact the value,Redaction negative test,P0,PROPOSED
+WF-076,Expression,Same canonical input is evaluated with pinned evaluator,Same typed result and digest,Deterministic replay test,P1,PROPOSED
