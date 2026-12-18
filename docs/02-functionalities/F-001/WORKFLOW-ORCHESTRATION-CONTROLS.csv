@@ -475,3 +475,43 @@ WF-473,Extended recovery,Extended interruption creates backlog,Catch-up bounded 
 WF-474,Security under load,Peak traffic exercises security paths,Authorization isolation signature and replay protections remain effective,Security load test,P1,PROPOSED
 WF-475,Overload boundary,Demand exceeds supported capacity,Explicit reject/degrade before correctness or isolation failure,Overload boundary test,P1,PROPOSED
 WF-476,Reproducible evidence,Load test run is finalized,Commit config workload environment and harness manifest enables reproduction,Load test evidence manifest,P1,PROPOSED
+WF-477,Backup coverage,Backup schedule completes,Completion source coverage and age evidenced,Backup coverage report,P1,PROPOSED
+WF-478,Backup integrity,Backup integrity verification runs,Digest signature and catalog checks succeed,Backup integrity report,P1,PROPOSED
+WF-479,Backup immutability,Privileged actor attempts backup deletion or tampering,Independent protection detects or prevents unauthorized change,Backup protection exercise,P1,PROPOSED
+WF-480,Definition restore,Workflow definitions are restored,Immutable versions and dependency digests validate,Definition restore report,P1,PROPOSED
+WF-481,Instance restore,Workflow instances are restored,State and ownership invariants validate,Instance restore report,P1,PROPOSED
+WF-482,Inbox/idempotency restore,Inbox and idempotency records are restored,Duplicate delivery cannot repeat business effects,Inbox restore test,P1,PROPOSED
+WF-483,Outbox recovery,Outbox and consumer offsets are restored,Delivery reconciles without loss or unsafe duplicate effects,Outbox restore test,P1,PROPOSED
+WF-484,Timer restore,Timer state is restored,No due timer is lost fired early or fired twice,Timer restore test,P1,PROPOSED
+WF-485,Evidence object restore,Attachments and evidence objects are restored,Content digests and scoped access validate,Evidence restore test,P1,PROPOSED
+WF-486,Audit restore,Audit evidence and checkpoints are restored,Integrity verifies or evidence gap is declared,Audit restore test,P1,PROPOSED
+WF-487,Identity restore,Identity and grants are restored,Current revocations remain effective,Identity restore reconciliation,P1,PROPOSED
+WF-488,Connector restore,Connector configuration is restored,No dispatch before credential and endpoint revalidation,Connector restore gate,P1,PROPOSED
+WF-489,PITR/broker consistency,Database PITR leaves newer broker state,Outbox/offset reconciliation prevents duplicate or stranded transitions,PITR broker consistency test,P1,PROPOSED
+WF-490,Broker/database consistency,Broker restore leaves newer database state,Pending event reconciliation restores delivery safely,Broker restore consistency test,P1,PROPOSED
+WF-491,Worker fencing,Worker continues after failover,Stale fencing epoch blocks writes,Failover fencing test,P1,PROPOSED
+WF-492,Scheduler split brain,Two schedulers claim leadership,Lease/fencing prevents concurrent ownership,Scheduler leader election test,P1,PROPOSED
+WF-493,Durable retry,API fails after durable commit,Client retry returns idempotent acceptance/result,Post-commit failure test,P1,PROPOSED
+WF-494,Pre-commit failure,API fails before durable commit,No false durable-acceptance response,Pre-commit failure test,P1,PROPOSED
+WF-495,Queue outage,Queue becomes unavailable,Bounded backlog; no silent loss of accepted command,Queue outage recovery test,P1,PROPOSED
+WF-496,Database outage,Database becomes unavailable,Admission fails explicitly or approved durable alternate path used,Database outage test,P1,PROPOSED
+WF-497,Identity dependency outage,Identity provider is unavailable,Sensitive actions fail safely; no authorization bypass,Identity outage test,P1,PROPOSED
+WF-498,Key service outage,Secret/key service unavailable,Protected operations stop safely; no plaintext fallback,Key dependency outage test,P1,PROPOSED
+WF-499,Timer scheduler recovery,Timer scheduler is unavailable,Due work recovers with correct due-time/calendar semantics,Timer scheduler recovery test,P1,PROPOSED
+WF-500,Timer backlog recovery,Extended timer backlog accumulates,Fair bounded catch-up; no downstream retry storm,Timer backlog recovery test,P1,PROPOSED
+WF-501,Provider unknown outcome,Provider outcome unknown during recovery,Reconciliation before replay,Provider recovery reconciliation test,P1,PROPOSED
+WF-502,Late provider callback,Provider callback arrives after restore,Correlation and dedupe prevent invalid transition,Late callback restore test,P1,PROPOSED
+WF-503,Provider outage,External provider remains unavailable,Connector isolated; workflow explicitly pending/exception,Provider outage recovery test,P1,PROPOSED
+WF-504,Audit dependency outage,Audit store unavailable during recovery,Evidence gap visible and gated; no silent success claim,Audit recovery dependency test,P1,PROPOSED
+WF-505,Projection rebuild,Search/report projection is lost,Deterministic rebuild from verified source watermark,Projection rebuild test,P2,PROPOSED
+WF-506,Scope-safe restore,Tenant/application backup is restored,Ownership and isolation verified for every restored object,Scope isolation restore test,P1,PROPOSED
+WF-507,Revocation reconciliation,Revoked user/session appears in old backup,Revocation reconciliation prevents restored access,Revoked grant restore test,P1,PROPOSED
+WF-508,Credential rotation,Compromised connector credential appears in backup,Credential rotation/revocation before dispatch,Credential restore security test,P1,PROPOSED
+WF-509,Version compatibility,Recovery target has incompatible schema/application version,Restore blocked pending compatibility decision,Restore compatibility test,P1,PROPOSED
+WF-510,Key recovery,Backup key unavailable or corrupted,Restore fails closed and incident escalated,Key recovery test,P1,PROPOSED
+WF-511,Recovery isolation,Recovery environment risks data leakage,Isolation and access controls prevent unauthorized access,Recovery environment isolation test,P1,PROPOSED
+WF-512,Site/region recovery,Site or region outage occurs,Approved recovery path meets owner objectives or records gap,Site recovery exercise,P1,PROPOSED
+WF-513,RTO measurement,Recovery run exceeds approved RTO,Objective breach recorded and escalated,RTO measurement report,P1,PROPOSED
+WF-514,RPO measurement,Recovery point exceeds approved RPO,Data-loss exposure measured and escalated,RPO measurement report,P1,PROPOSED
+WF-515,Recovery sign-off,Recovery is declared complete,Technical security data and business evidence present,Recovery sign-off record,P1,PROPOSED
+WF-516,Post-recovery reconciliation,Recovery reconciliation is completed,Accepted commands terminal or explicitly pending/quarantined; exceptions owned,Recovery reconciliation report,P1,PROPOSED
