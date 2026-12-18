@@ -193,3 +193,33 @@ WF-191,Operator evidence,Operator marks outcome applied without evidence,Denied 
 WF-192,Exception closure,Operator closes exception with open dependent work,Closure blocked,Exception closure precondition test,P0,PROPOSED
 WF-193,Privacy,Sensitive provider payload appears in error/log,Redaction prevents disclosure,Exception payload redaction test,P0,PROPOSED
 WF-194,Audit durability,Recovery service cannot persist audit record,Protected side effect fails closed,Recovery audit fail-closed test,P0,PROPOSED
+WF-195,Audit completeness,Protected action is committed,Attributable audit record durably linked,Audit linkage test,P0,PROPOSED
+WF-196,Audit durability,Protected action cannot persist mandatory audit intent,Action fails closed,Audit fail-closed test,P0,PROPOSED
+WF-197,Audit provenance,Caller forges actor, tenant or event timestamp,Trusted server metadata is authoritative,Trusted metadata test,P0,PROPOSED
+WF-198,Delegation traceability,Delegated approval is recorded,Actor and delegator both traceable,Delegation audit test,P0,PROPOSED
+WF-199,Worker traceability,Worker executes triggered action,Service identity and causation recorded separately,Worker provenance test,P0,PROPOSED
+WF-200,Event idempotency,Duplicate event is redelivered,One logical event identity; duplicate delivery deduped,Audit event dedupe test,P0,PROPOSED
+WF-201,Event ordering,Cross-service events arrive out of order,Causation/version semantics preserve trace,Causation ordering test,P0,PROPOSED
+WF-202,Integrity,Audit record content is modified,Integrity verification fails,Record digest verification test,P0,PROPOSED
+WF-203,Integrity,Audit record deleted or sequence truncated,Checkpoint/chain verification detects gap,Tamper/truncation test,P0,PROPOSED
+WF-204,Integrity,Records reordered or inserted,Integrity verification detects mismatch,Sequence integrity test,P0,PROPOSED
+WF-205,Key lifecycle,Signing key rotates,Historical records remain verifiable,Key rotation verification test,P0,PROPOSED
+WF-206,Key lifecycle,Signing key is revoked,Verification reports key status; evidence preserved,Key revocation test,P1,PROPOSED
+WF-207,Audit operations,Audit pipeline is delayed,Lag visible; no false completeness claim,Audit lag monitoring test,P1,PROPOSED
+WF-208,Outbox,Publisher crashes after send,At-least-once recovery without new logical event,Outbox crash recovery test,P0,PROPOSED
+WF-209,Audit reconciliation,Orphaned business/audit link detected,Gap recorded and investigated; history not rewritten,Audit reconciliation test,P0,PROPOSED
+WF-210,Privacy,Secret appears in event payload,Redaction prevents persistence/disclosure,Audit redaction test,P0,PROPOSED
+WF-211,Audit authorization,User queries another tenant's audit record,No cross-scope disclosure,Audit tenant isolation test,P0,PROPOSED
+WF-212,Evidence authorization,User accesses evidence object without permission,Denied and access attempt audited,Evidence access authorization test,P0,PROPOSED
+WF-213,Export authorization,Bulk export requested without required approval,Denied,Bulk export dual-control test,P0,PROPOSED
+WF-214,Legal hold,Legal hold is applied,Eligible disposal suspended and hold audited,Legal hold activation test,P0,PROPOSED
+WF-215,Retention,Retention expires while legal hold is active,Disposal blocked,Retention hold precedence test,P0,PROPOSED
+WF-216,Disposal,Authorized disposal occurs after hold release,Disposal audited; integrity consequences documented,Evidence disposal test,P0,PROPOSED
+WF-217,Compliance reporting,Report contains missing source records,Coverage gap disclosed; not reported as zero,Report completeness test,P0,PROPOSED
+WF-218,Export integrity,Export bundle is altered,Independent verification returns INVALID,Export tamper test,P0,PROPOSED
+WF-219,Export completeness,Export bundle omits required manifest item,Verification returns INCOMPLETE,Export manifest completeness test,P0,PROPOSED
+WF-220,Export verification,Audit integrity proof cannot be checked,Status UNVERIFIABLE, never VALID,Unverifiable proof test,P0,PROPOSED
+WF-221,Audit correction,Correction to historical event is required,New linked correction event; original preserved,Append-only correction test,P0,PROPOSED
+WF-222,Compliance reporting,Compliance report is generated,Scope, filters, logic, source versions and coverage included,Report provenance test,P1,PROPOSED
+WF-223,Audit availability,Audit store unavailable during privileged operation,Declared fail-closed policy enforced,Audit availability policy test,P0,PROPOSED
+WF-224,Time traceability,Report spans daylight-saving boundary,Explicit timezone and UTC interval semantics preserved,Report time boundary test,P1,PROPOSED
