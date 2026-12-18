@@ -401,3 +401,14 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Added WF-225–WF-256 (32 proposed multi-tenancy/isolation controls). Catalogue now contains 256 rows (WF-001–WF-256); all remain PROPOSED and unexecuted.
 - Explicit blocker retained: capability records with tenant-only scope do not prove application isolation where workflow/identity records are tenant/application scoped. Requires entity inventory and owner-approved architecture decision; no schema change authorized.
 - Documentation only. No tenant/application schema, ownership data, roles, permissions, RLS, federation grants, APIs, queries, caches, queues, storage, search, migrations, tests, deployments or cloud resources were changed or executed. Business UAT remains HOLD — NOT AUTHORIZED.
+
+
+
+## Workflow version governance and migration UX update — 18-Dec-2026
+
+- Added `WORKFLOW-ORCHESTRATION-VERSION-GOVERNANCE-CHANGE-MANAGEMENT-AND-ACTIVE-INSTANCE-MIGRATION.md` and editable `workflows/workflow-version-governance-and-migration.mmd`.
+- Defined immutable published versions and digest/canonicalization identity; draft/review/approval/publish/deprecate/retire/withdraw lifecycle; semantic change classification; dependency closure; default active-instance pinning; explicit migration manifests, dry-run, separate authorization, bounded fenced batches, partial progress, rollback limits, forward recovery and evidence.
+- Added 35 proposed VER acceptance scenarios and WF-257–WF-291 (35 proposed controls). Catalogue now contains 291 data rows (WF-001–WF-291); all remain PROPOSED and unexecuted.
+- Owner decisions remain open for semantic-version and canonicalization policy, change-classification rules, approval authorities/quorums, supported mapping language, in-flight task/timer policy, dependency compatibility windows, batch limits/SLOs, rollback eligibility, emergency withdrawal and retirement/retention criteria.
+- UX specification updated for immutable version registry, semantic diff, digest-bound approval, explicit adoption and migration planning/operations. Rendered responsive design assets, native editable design source, accessibility/visual review and design-owner sign-off remain pending.
+- Documentation only. No runtime code, API, schema, migration runner, worker, policy, role, permission, database, test, CI, deployment or cloud resource was changed or executed. Business UAT remains HOLD — NOT AUTHORIZED.
