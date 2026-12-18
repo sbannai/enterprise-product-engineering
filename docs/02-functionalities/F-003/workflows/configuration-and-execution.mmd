@@ -1,0 +1,33 @@
+flowchart LR
+  subgraph CONFIG["CONFIGURE — Workflow Design Lifecycle"]
+    A["Draft workflow"] --> B["Configure activities & transitions"]
+    B --> C["Attach versioned rules"]
+    C --> D["Validate graph, roles, rules & exceptions"]
+    D --> E["Simulate sample paths — no live side effects"]
+    E --> F{"Review / approve?"}
+    F -- Changes requested --> B
+    F -- Rejected --> X["Reject draft; retain audit"]
+    F -- Approved --> G["Publish immutable version + digest"]
+    G --> H["Retire version when policy permits"]
+  end
+  subgraph EXEC["EXECUTE — Workflow Execution Lifecycle"]
+    I["Authorized start: user / API / schedule"] --> J["Check tenant / application / actor scope"]
+    J --> K["Pin published workflow version + digest"]
+    K --> L["Evaluate pinned rules server-side"]
+    L --> M["Authorize requested transition"]
+    M --> N{"Valid and expected version current?"}
+    N -- No --> O["Reject safely + audit"]
+    N -- Yes --> P["Atomic commit: state + transition + idempotency + audit + outbox"]
+    P --> Q["Dispatch event via authorized worker"]
+    Q --> R{"Delivery outcome"}
+    R -- Delivered --> S["Continue / wait / terminal outcome"]
+    R -- Transient failure --> T["Bounded retry with lease fencing"]
+    T --> Q
+    R -- Repeated failure --> U["Dead letter + reason + alert"]
+    U --> V["Separately authorized audited requeue"]
+    V --> Q
+  end
+  G --> K
+  W["Security invariants: trusted identity • tenant isolation • deny by default • authorization recheck before side effects"] -.-> J
+  W -.-> M
+  W -.-> Q
