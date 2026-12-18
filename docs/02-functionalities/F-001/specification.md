@@ -1,0 +1,157 @@
+# F-001 — Six Capability Families and Execution Routing
+
+**Package status:** Documentation baseline — draft for architecture review  
+**Implementation status:** Not re-verified by this documentation check-in  
+**Acceptance status:** Not accepted  
+**Evidence boundary:** Architecture proposal and design artifacts only; this package does not certify implementation, production readiness, or Business UAT.
+
+## 1. Purpose
+
+Establish a common, governed execution architecture through which EPER applications invoke reusable capability services. Applications share platform infrastructure while retaining application-specific configuration, business rules, permissions, and tenant data boundaries.
+
+## 2. Capability families
+
+The working architecture groups platform responsibilities into six families. These labels must be reconciled with the controlled EPER capability registry before being treated as approved canonical names.
+
+| ID | Working family | Scope |
+|---|---|---|
+| CF-01 | Tenant & Application Administration | Customers, tenants, applications, configuration, entitlements |
+| CF-02 | Workflow & Execution | Workflow definitions, rules, approvals, schedules, execution, retries |
+| CF-03 | Commercial & Payments | Products, pricing, plans, payments, invoices, receipts |
+| CF-04 | Identity, Policy & Audit | Users, roles, permissions, policy decisions, audit |
+| CF-05 | Engagement, CRM & AI | Leads, contacts, campaigns, AI drafts, governed actions |
+| CF-06 | Integrations, Assets, Support & Analytics | Providers, storage, notifications, conferencing, tickets, reporting |
+
+These are domain boundaries, not six independently deployed applications.
+
+## 3. Actors and trust boundaries
+
+- End user or calling application
+- Tenant/application administrator
+- Identity and policy services
+- Execution router
+- Capability service and domain adapter
+- Persistence, event/outbox, and audit infrastructure
+- Operations/support personnel with explicitly scoped access
+
+Every request must carry or resolve trusted tenant, application, actor, correlation, and operation context. Caller-supplied identity or tenant claims must not be trusted without verification.
+
+## 4. Primary workflow
+
+1. An application is registered and configured.
+2. A user action or API request enters through the approved application boundary.
+3. EPER resolves authenticated actor, tenant, application, and correlation context.
+4. The router validates operation name, payload schema, and contract version.
+5. Policy and entitlement checks run before execution.
+6. The router dispatches to the designated capability service.
+7. The domain service validates business invariants and performs authorized work.
+8. Protected state is persisted transactionally; durable events/outbox records are written where required.
+9. Audit records capture actor, tenant, application, operation, decision, and outcome without leaking secrets.
+10. A standardized success or failure response is returned to the caller.
+
+Unauthorized requests are rejected and audited. Retryable failures use bounded retry and idempotency controls. Non-retryable failures return stable error codes. Partial execution must be recoverable and observable.
+
+## 5. Functional requirements
+
+- Single governed execution entry point for supported application operations.
+- Explicit capability and operation registry; no arbitrary dynamic dispatch.
+- Versioned request/response schemas and compatibility policy.
+- Tenant and application isolation enforced server-side.
+- Deny-by-default authorization and entitlement enforcement.
+- Idempotency keys for operations that may be retried.
+- Correlation IDs and traceable execution history.
+- Durable persistence for protected writes; no silent in-memory fallback.
+- Bounded retries, timeout handling, cancellation, and dead-letter/recovery procedures where applicable.
+- Auditability of authorization decisions and execution outcomes.
+- Capability interfaces that support controlled extension without breaking compatible clients.
+- Configuration versioning, validation, and controlled upgrade behavior.
+
+## 6. Application scenarios
+
+| Application | Example |
+|---|---|
+| School ERP | Admission submission → document verification → approval → fee invoice |
+| Construction ERP | Purchase request → budget check → approval → work order |
+| E-commerce | Cart → checkout → payment verification → receipt |
+| CRM | Lead capture → qualification → assignment |
+| HR ERP | Employee onboarding → manager approval → access provisioning |
+| Support platform | Ticket creation → assignment → escalation → resolution |
+
+These are illustrative scenarios; application-specific workflows and policies remain owned by each application.
+
+## 7. Validation scenarios
+
+| Test ID | Scenario | Expected result |
+|---|---|---|
+| F001-T01 | Register an application | Registration is validated and uniquely scoped |
+| F001-T02 | Invoke an enabled capability | Correct service receives validated context |
+| F001-T03 | Invoke a disabled/unassigned capability | Request is rejected |
+| F001-T04 | Attempt cross-tenant access | Denied without data disclosure |
+| F001-T05 | Submit invalid operation/schema | Stable validation error |
+| F001-T06 | Invoke without required permission | Denied and audited |
+| F001-T07 | Replay an idempotent request | No duplicate protected side effect |
+| F001-T08 | Persistence unavailable during protected write | Safe failure; no false success |
+| F001-T09 | Worker interruption during execution | Recoverable state; no duplicate side effect |
+| F001-T10 | Upgrade a capability contract | Supported clients remain compatible |
+| F001-T11 | Required audit dependency unavailable | Sensitive operation follows fail-closed policy |
+| F001-T12 | Concurrent tenant requests | No tenant leakage or inconsistent state |
+
+## 8. UI/UX scope
+
+The package requires role-based, responsive designs for:
+- Platform administration: application registry, capability catalogue, tenant assignments, entitlement controls.
+- Application configuration: capability selection, workflow configuration, versioning, validation, upgrade status.
+- Execution monitoring: status, failures, retries, audit trail, correlation and diagnostics.
+
+Each screen package must include desktop, tablet, and mobile variants; empty/loading/success/error/permission-denied states; field validation; keyboard/accessibility behavior; and role-specific journeys. These UI/UX assets are not yet complete in this baseline.
+
+## 9. API and data design obligations
+
+Before implementation acceptance, define:
+- Operation registry and API contracts with versioning.
+- Trusted context propagation and validation.
+- Idempotency and concurrency semantics.
+- Execution state model and lifecycle transitions.
+- Persistence ownership and transaction boundaries.
+- Event/outbox contracts and delivery guarantees.
+- Error taxonomy, retryability, timeout, cancellation, and recovery semantics.
+- Audit schema, retention, access controls, and redaction.
+
+PostgreSQL is the approved target persistence engine for local development and integration-test scope. This document does not authorize cloud provisioning or production database changes.
+
+## 10. Security and governance
+
+- Deny by default; least privilege.
+- Enforce tenant and application boundaries at the service/data layer.
+- Validate authorization before dispatch and before asynchronous side effects.
+- Prevent untrusted direct invocation of internal capability handlers.
+- Protect secrets and redact sensitive values from logs and audit payloads.
+- Maintain tamper-evident or appropriately protected audit records.
+- Review schema changes and capability upgrades.
+- Keep production activation and Business UAT gated by separately evidenced approvals.
+
+## 11. Acceptance criteria
+
+F-001 may be accepted only when:
+1. Canonical six-family taxonomy and ownership are approved against the controlled registry.
+2. Router contract, operation registry, context model, and error model are documented and reviewed.
+3. Tenant isolation, authorization, idempotency, persistence, audit, and recovery tests pass with retained evidence.
+4. API and data contracts are versioned and traceable.
+5. Required role-based UI/UX packages and responsive states are reviewed.
+6. Application scenarios demonstrate reuse without cross-tenant or cross-application leakage.
+7. Documentation, diagrams, source design files, exports, and evidence references are committed and reviewed.
+
+## 12. Open items
+
+- Confirm the six canonical family names against the approved architecture registry.
+- Link the authoritative 228-requirement registry entries and requirement-to-capability mappings.
+- Link actual implementation modules and API contracts after repository traceability review.
+- Replace illustrative UI/UX scope with reviewed screen-level designs.
+- Attach automated test run identifiers and immutable evidence references.
+- Re-verify any previously reported implementation percentage; no percentage is certified by this document.
+
+## 13. Related assets
+
+- [Primary execution workflow](workflows/execution-workflow.mmd)
+- [Architecture diagram source](diagrams/f001-architecture.svg)
+- [Asset and evidence status](ASSET-STATUS.md)
