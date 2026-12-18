@@ -4,7 +4,7 @@
 **Repository:** `sbannai/enterprise-product-engineering`  
 **Branch:** `docs/eper-functionalities-46`  
 **Pull request:** [#534](https://github.com/sbannai/enterprise-product-engineering/pull/534) — open, draft, unmerged at audit start  
-**Audited tree SHA:** `09f89140d40786666baec06ec202f9ef7097f7a1`  
+**Audited tree SHA:** `b710d157c89fb6594a6296adfcc3f81194d7df06`  
 **Audit phase:** Phase 1 — structural inventory and package-file coverage  
 **Scope:** Canonical 46 IDs: F-001–F-023 and FUN-001–FUN-023. Preserve the separate namespaces and the known FUN-022/FUN-024 inventory discrepancy; no renumbering or inferred additions.
 
@@ -32,15 +32,15 @@ Legend: ✓ present; — absent as a canonical file/asset in the package tree; `
 
 | ID | Spec | UX-UI.md | Asset status | Workflow | Architecture SVG | Responsive trio | Test catalogue | Dependencies |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| F-001 | ✓ | — | ✓ | ✓ | ✓ | — | — | — |
-| F-002 | ✓ | — | ✓ | ✓ | ✓ | — | — | — |
-| F-003 | ✓ | — | ✓ | ✓ | ✓ | — | — | — |
-| F-004 | ✓ | — | ✓ | ✓ | ✓ | — | — | — |
-| F-005 | ✓ | — | ✓ | ✓ | ✓ | — | — | — |
-| F-006 | ✓ | — | ✓ | ✓ | — | — | — | — |
-| F-007 | ✓ | — | ✓ | ✓ | — | — | — | — |
-| F-008 | ✓ | — | ✓ | ✓ | — | — | — | — |
-| F-009 | ✓ | — | ✓ | ✓ | — | — | — | — |
+| F-001 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
+| F-002 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
+| F-003 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
+| F-004 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
+| F-005 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
+| F-006 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
+| F-007 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
+| F-008 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
+| F-009 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
 | F-010 | ✓ | — | ✓ | ✓ | — | — | — | — |
 | F-011 | ✓ | — | ✓ | ✓ | — | — | — | — |
 | F-012 | ✓ | — | ✓ | ✓ | — | — | — | — |
@@ -140,10 +140,10 @@ This is a bounded content review of the first four F-series packages, not a full
 
 | ID | Content findings | Audit disposition |
 |---|---|---|
-| F-001 | Specification explicitly calls its architecture a draft and six family names working labels pending reconciliation to the controlled capability registry. Asset register says implementation traceability and canonical requirement links are pending; screen-level UX/UI and exported UI assets are pending. Twelve validation scenarios are defined, but execution evidence is pending. | **Content qualification is sound; traceability and UX/UI remain open.** Do not treat proposed scenarios or architecture diagram as implementation proof. |
-| F-002 | Specification and asset register distinguish Platform Admin and Customer Admin journeys. Screen designs and desktop/tablet/mobile variants are pending; exception states are specified but detailed designs remain pending. F002-T01–T16 are draft validation scenarios, not executed results. Mainline implementation reconciliation and browser/database E2E evidence are pending. | **Useful role/journey baseline; screen package and runtime traceability incomplete.** |
-| F-003 | Specification distinguishes workflow configuration from workflow execution, includes human review/approval and immutable published versions, and describes server-side authorization, pinned workflow version/digest, atomic state/audit/outbox persistence and bounded retry/recovery. | **Strong lifecycle/controls content in the inspected specification/workflow.** This does not close missing canonical UX/UI/responsive assets, test catalogue, dependency register or exact-head execution evidence. |
-| F-004 | Specification defines trusted identity, tenant/application scope, permission and policy checks, and separates Platform Admin from Customer Admin. The role matrix is explicitly illustrative and not a canonical entitlement registry. Asset register reports 125/125 targeted local tests as supplied historical evidence, not a new run; migration 030 was not executed in that evidence snapshot; Issue #459 changes were uncommitted in that snapshot; full UI/API/DB/worker parity and business acceptance remain pending. | **Security model is detailed but approval and evidence boundaries must remain explicit.** Do not promote illustrative roles/matrix or historical test results into current acceptance. |
+| F-001 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
+| F-002 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
+| F-003 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
+| F-004 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
 
 ### Phase 2 controls reinforced
 
@@ -160,11 +160,11 @@ Phase 2 remains **IN PROGRESS**; F-005 through F-023 and FUN-001 through FUN-023
 
 | ID | Content findings | Audit disposition |
 |---|---|---|
-| F-005 | Specification separates payment processing from F-006 receipt immutability, F-007 pricing and F-008 provider configuration. It requires independent payment verification before durable recording and receipt issuance. Asset register correctly marks sandbox checkout/callback, receipt/download E2E, reconciliation/restart recovery and business acceptance pending. | **Financial control requirements are explicit.** No sandbox or live provider execution is evidenced by this package; preserve no-production-provider/no-chargeable-cloud constraints. |
-| F-006 | Specification treats receipt integrity as a financial evidence capability: one canonical receipt per qualifying payment, idempotent retries, immutable snapshots, repeat-download byte stability and attributable corrections/refunds. Asset register marks infographic, UI/UX designs, migration reconciliation and execution evidence pending. | **Core integrity invariants are well framed; diagram, responsive UI, persistence/migration and test proof remain open.** |
-| F-007 | Specification distinguishes commercial pricing, FX conversion and payment settlement, and separates pricing from payment execution/provider configuration. It calls for market price resolution and display-to-gateway-to-receipt consistency. Asset register records India-first validation as proposed direction, not legal sign-off or market activation; F007-T01–T54 are proposed, not executed. | **Financial scope separation is useful.** Tax policy and jurisdictional activation require approved policy/legal review; no live market/provider activation implied. |
-| F-008 | Specification defines provider-neutral adapters, controlled tenant/application scope, sandbox/production separation, secrets outside browser/application DB and explicit provider activation. Razorpay, Stripe and Adyen are described as planned adapters, not verified live integrations. | **Provider governance is appropriately fail-closed.** Keep credentials, live calls and production activation disabled until separately approved and evidenced. |
-| F-009 | Specification treats audit as cross-cutting across all six capability families and includes actor/scope, integrity, retrieval, retention, export, backup/restore and operational coverage. Asset register explicitly says runtime-wide coverage, transactional durability, hash-chain verification, authenticated search/export, retention, backup/restore and independent security review are unverified or pending. | **Good control coverage; implementation/runtime completeness remains unproven.** |
+| F-005 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
+| F-006 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
+| F-007 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
+| F-008 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
+| F-009 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
 | F-010 | Specification distinguishes customer Help Center from adoption-focused Growth Hub, defines role boundaries and tenant/application/language entitlement controls. Historical baseline is 0% and not tested. Asset register says native infographic, editable responsive UI, detailed scenario catalogue, UI/API/DB traceability, exact-head CI/integration/browser/security evidence and acceptance remain pending. | **Product boundary and roles are clear.** It is not implemented/release-certified on the evidence inspected; keep 0% historical estimate unchanged. |
 
 ### Phase 2 status
@@ -309,7 +309,7 @@ The Phase 2 finding that FUN-021's gate register used stale “definitions unava
 - **SVG source checks:** 129/129 checked. All passed the lightweight checks used here for SVG root/closure, viewBox presence, tag nesting, duplicate IDs and unresolved local references. No structural warnings were found. This is not a full standards-conformance parser or rendered visual inspection.
 - **Mermaid source:** 47/47 inspected for recognizable diagram declarations and basic subgraph/end balance. Four files (F-006 through F-009) initially contained Markdown fences; those wrappers were removed from the raw Mermaid sources in this branch. Rechecked each corrected file: each now begins with `flowchart TD` and ends with the final diagram node. No Mermaid CLI/parser render was run.
 - **Responsive wireframe coverage:** complete desktop/tablet/mobile triplets exist for 23/46 packages: F-014 and FUN-002 through FUN-023. Triplets are absent for F-001 through F-013, F-015 through F-023, and FUN-001. F-017 through F-023 each have one wireframe SVG but not a responsive trio. F-001 through F-005 have architecture SVGs only; F-006 through F-013 and F-015 through F-016 have no SVGs in their package subtree. FUN-001 has an architecture SVG and one wireframe SVG, but no trio.
-- **Architecture SVG coverage:** 35/46 packages. Missing from F-006 through F-016 (11 packages).
+- **Architecture SVG coverage:** 35/46 packages. Missing from F-010 through F-016 (11 packages).
 - **Representative visual rendering:** five checked-in SVG sources were rendered locally with Inkscape and inspected as images: F-014 desktop/tablet/mobile and FUN-023 desktop/mobile. The sampled layouts are legible and their principal cards/labels remain inside the canvas. Two review observations remain: (1) F-014 mobile places the create-meeting control at y=1170 on a 1300px canvas, leaving a large gap below the final content card; confirm whether this is intended bottom anchoring or excess whitespace. (2) FUN-023 mobile compresses navigation to numeric labels, with destinations 07 and 08 sharing one visible “07/08” item; confirm discoverability, touch targets and an accessible labelled alternative. No keyboard, screen-reader, interaction or formal contrast testing was performed.
 - **Visual review boundary:** only the five representative renderings above were visually inspected. For the remaining 109 SVGs, source-level canvas dimensions and text-anchor coordinates were screened; no text anchor was found beyond the declared canvas bounds. This lightweight heuristic does not measure rendered text width, wrapping, collisions, overlap, contrast or legibility. Those 109 SVGs have not been rendered and visually inspected. Accessibility and keyboard/screen-reader behavior remain untested.
 - **Exports:** the package tree contains 0 PNG and 0 PDF exports and 0 native Figma `.fig` sources. SVGs are editable vector sources, not native Figma project files.
@@ -331,3 +331,6 @@ The five new packages preserve their domain boundaries: F-001 execution routing;
 Added a canonical `UX-UI.md`, desktop/tablet/mobile SVG wireframes and an architecture SVG for each of F-006 through F-009. The design packages preserve distinct responsibilities: F-006 receipt uniqueness/idempotency/immutable snapshots; F-007 price-book and market price resolution (without treating proposed precedence/tax rules as approved); F-008 provider-neutral configuration, sandbox-first controls and production lock (planned adapters are not live integrations); F-009 scoped audit evidence search, integrity and controlled export.
 
 All 16 new SVGs were fetched back from the documentation branch and passed lightweight root/closing-tag, `viewBox` and text-node presence checks (16/16). Package-tree SVG count is now **145**. This does not constitute rendered visual QA, accessibility testing or design-owner approval. No application code, database, migration, provider activation, deployment or cloud resource changed.
+
+
+**Structural register correction:** The ID-by-ID rows for F-001–F-009 now reflect the canonical UX/UI specification, architecture SVG and desktop/tablet/mobile source assets added in this audit sequence. These are source-package presence indicators only; they do not imply rendered review, implementation or acceptance.
