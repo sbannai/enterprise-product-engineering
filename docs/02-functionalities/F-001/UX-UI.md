@@ -320,3 +320,20 @@ Add a role-based operations and incident workspace to the F-001 design package:
 Desktop: service navigation with health summary and incident timeline. Tablet: collapsible service filters and stacked signal panels. Mobile: vertical service/incident cards with severity, owner and next permitted action visible. Include loading, stale telemetry, no data, probe timeout, dependency unavailable, alert firing/resolved, worker stalled, backlog growth, audit verification failed and access denied states. Scope and permissions are server-enforced; privileged actions require confirmation and are audited.
 
 All screen designs remain conceptual until editable desktop/tablet/mobile sources, role journeys, interaction/exception states, SVG/PDF/high-resolution PNG exports and design-owner review are committed. No live dashboard or alert state is claimed.
+
+
+## Configuration governance UX — 18-Dec-2026
+
+Add a governed configuration workspace to the F-001 design package:
+
+- **Catalogue:** resource, purpose, owner, environment, tenant/application scope, sensitivity and source of truth.
+- **Feature flags:** default state, current state by environment, prerequisites, dependencies, expiry/review date, activation approval and rollback state.
+- **Version history:** schema version, current/approved version, canonical digest, requester, approver, implementer, reason and audit reference.
+- **Secrets:** show secret reference, owner, consumers, rotation date and health only; never reveal secret values or permit export.
+- **Drift:** approved versus effective version/digest, classification, first-seen time, impact, owner and controlled remediation status.
+- **Promotion:** immutable artifact SHA, environment binding, migration baseline, approval and verification evidence.
+- **Rollback:** last-known-good reference, preconditions, authorized forward-revert/flag action and post-change checks.
+
+Desktop: catalogue with detail/change history and approval panel. Tablet: stacked configuration cards with version and drift status. Mobile: compact resource/flag cards, clear environment label and permitted next action. Include draft, validation error, stale-version conflict, approval pending/rejected, drift detected, expired flag, secret rotation due, promotion blocked, rollback in progress, audit failure and access denied states. Server-side tenant/environment scope is mandatory; privileged actions are confirmed and audited.
+
+The package remains conceptual until editable source designs, role journeys, desktop/tablet/mobile screens, interaction/exception states, SVG/PDF/high-resolution PNG exports and design-owner review are committed.
