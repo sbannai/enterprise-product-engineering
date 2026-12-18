@@ -219,3 +219,12 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Recorded material gaps: runtime-wide event coverage and writer activation, trusted attribution proof, independent signed checkpoints, live role/ACL verification, complete governed search/export, approved retention/legal hold, off-host archive, restore-chain certification and scheduled integrity monitoring.
 - The payload sanitizer is key-name based and does not prove classification-aware redaction of sensitive values under innocuous keys.
 - Source inspection only. No tests, migrations, SQL, live DB/catalog inspection, event export, archive, purge, restore, deployment or cloud provisioning performed. No compliance or acceptance claim; Business UAT remains HOLD — NOT AUTHORIZED.
+
+
+## Observability, monitoring and incident response update — 18-Dec-2026
+
+- Added `OBSERVABILITY-MONITORING-ALERTING-INCIDENT-RESPONSE.md`, `OBSERVABILITY-ALERTING-CONTROLS-MATRIX.csv` (26 controls) and editable `diagrams/observability-incident-response-flow.mmd`.
+- Reviewed API `/health` and `/readyz/payments`, worker pass/error callbacks and supervision contract, scoped outbox dead-letter operations, local-only PostgreSQL observer/API capacity probe and proposed load-test gates.
+- Distinguished build-identity health from dependency readiness; no universal whole-platform readiness route was evidenced. Worker counters exist as callbacks, but production telemetry sinks, process supervision and alert routing are host responsibilities and were not evidenced as configured.
+- Recorded audit verifier scheduling, independent checkpoint alerts, queue-age/depth alerts, on-call routing, severity policy, unified incident lifecycle, evidence preservation and measured SLOs as open controls.
+- Source inspection only. No tests, load/soak runs, metrics exporter, dashboard, alert, pager, process supervisor, monitoring agent, worker, database, deployment or cloud resource was started or changed. No SLO or operational certification is claimed.
