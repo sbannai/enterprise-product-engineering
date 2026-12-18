@@ -4,7 +4,7 @@
 **Repository:** `sbannai/enterprise-product-engineering`  
 **Branch:** `docs/eper-functionalities-46`  
 **Pull request:** [#534](https://github.com/sbannai/enterprise-product-engineering/pull/534) — open, draft, unmerged at audit start  
-**Audited tree SHA:** `3feb9243e69016e7b6cfc15b732e621f69152a25`  
+**Audited tree SHA:** `507847bf172b9a8333b814d5f252051f9c28e938`  
 **Audit phase:** Phase 1 — structural inventory and package-file coverage  
 **Scope:** Canonical 46 IDs: F-001–F-023 and FUN-001–FUN-023. Preserve the separate namespaces and the known FUN-022/FUN-024 inventory discrepancy; no renumbering or inferred additions.
 
@@ -18,9 +18,9 @@ All 46 canonical IDs are present in the documentation branch. Every package cont
 | Specification | 46/46 | 100% |
 | Asset-status register | 46/46 | 100% |
 | Mermaid workflow | 46/46 | 100% |
-| UX/UI specification named `UX-UI.md` | 39/46 | 85% |
-| Architecture SVG under `diagrams/` | 39/46 | 85% |
-| Desktop + tablet + mobile SVG variants | 32/46 | 70% |
+| UX/UI specification named `UX-UI.md` | 43/46 | 93% |
+| Architecture SVG under `diagrams/` | 43/46 | 93% |
+| Desktop + tablet + mobile SVG variants | 36/46 | 78% |
 | Test catalogue | 6/46 | 13% |
 | Dependencies/decisions register | 6/46 | 13% |
 
@@ -41,10 +41,10 @@ Legend: ✓ present; — absent as a canonical file/asset in the package tree; `
 | F-007 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
 | F-008 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
 | F-009 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
-| F-010 | ✓ | — | ✓ | ✓ | — | — | — | — |
-| F-011 | ✓ | — | ✓ | ✓ | — | — | — | — |
-| F-012 | ✓ | — | ✓ | ✓ | — | — | — | — |
-| F-013 | ✓ | — | ✓ | ✓ | — | — | — | — |
+| F-010 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
+| F-011 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
+| F-012 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
+| F-013 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
 | F-014 | ✓ | — | ✓ | ✓ | — | ✓ | — | — |
 | F-015 | ✓ | — | ✓ | ✓ | — | — | — | — |
 | F-016 | ✓ | — | ✓ | ✓ | — | — | — | — |
@@ -83,15 +83,15 @@ Legend: ✓ present; — absent as a canonical file/asset in the package tree; `
 
 ### QA-01 — UX/UI specification coverage
 
-A canonical `UX-UI.md` is now present for **F-001–F-009** and F-017–F-023 plus FUN-001–FUN-023. It remains absent for **F-010–F-016**. F-014 is a qualified exception: it has `ui-ux/F-014-UIUX-DESIGN-SPECIFICATION.md` and separate responsive SVG assets, but not the standard `UX-UI.md` filename. Reconcile rather than duplicate content.
+A canonical `UX-UI.md` is now present for **F-001–F-013** and F-017–F-023 plus FUN-001–FUN-023. It remains absent for **F-014–F-016**. F-014 is a qualified exception: it has `ui-ux/F-014-UIUX-DESIGN-SPECIFICATION.md` and separate responsive SVG assets, but not the standard `UX-UI.md` filename. Reconcile rather than duplicate content.
 
 ### QA-02 — Architecture diagrams
 
-An SVG under `diagrams/` is absent for **F-010 through F-016**. F-014 has other infographic/process assets under `assets/`; those are preserved and are not automatically reclassified as a reviewed architecture diagram.
+An SVG under `diagrams/` is absent for **F-014 through F-016**. F-014 has other infographic/process assets under `assets/`; those are preserved and are not automatically reclassified as a reviewed architecture diagram.
 
 ### QA-03 — Responsive screen assets
 
-Distinct desktop/tablet/mobile SVG variants are now present for **F-001–F-009**, F-014 and FUN-002–FUN-023. They remain absent for **F-010–F-013, F-015–F-023 and FUN-001**. F-014 has a responsive trio under `ui-ux/`; other completed trios use `wireframes/`. A single generic wireframe does not satisfy three-viewport coverage.
+Distinct desktop/tablet/mobile SVG variants are now present for **F-001–F-013**, F-014 and FUN-002–FUN-023. They remain absent for **F-015–F-023 and FUN-001**. F-014 has a responsive trio under `ui-ux/`; other completed trios use `wireframes/`. A single generic wireframe does not satisfy three-viewport coverage.
 
 ### QA-04 — Test catalogue coverage
 
@@ -165,7 +165,7 @@ Phase 2 remains **IN PROGRESS**; F-005 through F-023 and FUN-001 through FUN-023
 | F-007 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
 | F-008 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
 | F-009 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
-| F-010 | Specification distinguishes customer Help Center from adoption-focused Growth Hub, defines role boundaries and tenant/application/language entitlement controls. Historical baseline is 0% and not tested. Asset register says native infographic, editable responsive UI, detailed scenario catalogue, UI/API/DB traceability, exact-head CI/integration/browser/security evidence and acceptance remain pending. | **Product boundary and roles are clear.** It is not implemented/release-certified on the evidence inspected; keep 0% historical estimate unchanged. |
+| F-010 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
 
 ### Phase 2 status
 
@@ -176,9 +176,9 @@ Content review completed for **F-001 through F-010 (10/46)**. This is a review o
 
 | ID | Content findings | Audit disposition |
 |---|---|---|
-| F-011 | Specification correctly separates campaign creation, approval and dispatch; dispatch requires fresh server-side checks for consent, opt-out, authority, provider readiness, rate limits and idempotency. Historical baseline is 0%; no verified implementation/test evidence is claimed. Asset register says infographic, screen designs, responsive variants, traceability, exact-head CI, integration/browser/security and acceptance evidence are pending. | **Governed communication requirements are clear; no dispatch/provider activation is authorized or evidenced.** |
-| F-012 | Specification covers tenant/application-bound asset lifecycle, upload reservations, quarantine, scanning, fresh authorization for preview/download/share, digest/versioning and lifecycle audit. It explicitly says scanner-specific POS behavior is a future deployment use case, not a general EPER requirement at this stage. Asset register marks UI, diagrams/infographic, integration/browser/security and acceptance evidence pending. | **Scope correctly excludes POS scanner deployment from general requirements.** Preserve the user's scanner deployment boundary; general file-security scanning remains a distinct in-scope concern. |
-| F-013 | Specification covers authenticated encryption, key versioning, durable job/outbox, lease/fencing, worker lifecycle, cancellation/recovery, bounded retries and reconciliation. It states queue notifications are wake-up hints, not the source of truth. Asset register marks infographic, UX/UI, rendered exports, exact-head integration/browser/security evidence and acceptance pending. | **Strong security/runtime control narrative; no architecture SVG or responsive screen set is present in the package tree.** |
+| F-011 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
+| F-012 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
+| F-013 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
 | F-014 | Specification preserves application-scoped conferencing settings, managed secret references, versioned writes/audit and explicit sharing relationships. Static preview and lack of verified authenticated API/provider runtime are stated. Asset register has Mermaid and Graphviz sources, separate technical-flow and documentation-infographic SVGs, UX/UI specification, desktop/tablet/mobile SVGs and a renderer; generated PDF/PNG exports, high-fidelity states, browser/accessibility/provider-mock tests and approvals remain pending. | **Best documented design-asset exception in this first 16 IDs.** It has a responsive source trio, but not a standard architecture SVG under `diagrams/`; exports are not committed. |
 | F-015 | Specification defines governed KPI catalogue, source provenance, tenant/application scope, freshness and role boundaries. It labels priority P1 as proposed and requires confirmation against the controlled inventory. Asset register marks KPI taxonomy/formula/source ownership, infographic, responsive UI, API/DB, exact-head tests and acceptance pending. | **Inventory/title/priority confirmation is a specific traceability gate.** Do not assume KPI formulas or ownership are approved. |
 | F-016 | Specification preserves the 100 distinct, evidence-backed confirmed-P1 checkpoint, duplicate handling and separation of feedback/questions/features. It identifies ticketing domain/store/migrations/API tests/admin queue foundations on main but explicitly does not certify end-to-end or deployed completion. Asset register says migrations exist but test-bed ledger is unverified and no migration was executed; test sources exist but were not run in this update; P1 count is not established. | **Useful source-to-implementation traceability.** Current persisted P1 count, migration state, customer/admin privacy boundaries, SLA/notifications and end-to-end evidence remain open. |
@@ -334,3 +334,10 @@ All 16 new SVGs were fetched back from the documentation branch and passed light
 
 
 **Structural register correction:** The ID-by-ID rows for F-001–F-009 now reflect the canonical UX/UI specification, architecture SVG and desktop/tablet/mobile source assets added in this audit sequence. These are source-package presence indicators only; they do not imply rendered review, implementation or acceptance.
+
+
+## 12. UX/UI and architecture source additions — F-010 to F-013
+
+Added canonical `UX-UI.md`, an architecture SVG and desktop/tablet/mobile wireframe SVGs for each of F-010 through F-013. The design packages preserve the separate Help Center and Growth Hub journeys (F-010); consent, suppression, maker-checker and pre-dispatch revalidation (F-011); quarantined asset lifecycle and the deferred POS/till scanner boundary (F-012); and encrypted payload/key-reference plus durable worker/lease/fencing/recovery boundaries (F-013).
+
+All 16 new SVG files were fetched back from the branch and passed lightweight root/closing-tag, `viewBox` and text-node presence checks (16/16). Total package-tree SVG count is now **161**. This does not constitute rendered visual QA, accessibility testing or design-owner approval. Historical implementation baselines remain unchanged (F-010 0%, F-011 0%, F-012 35%, F-013 40%). No application code, database, migration, provider activation, deployment or cloud resource changed.
