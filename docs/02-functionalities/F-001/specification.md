@@ -169,3 +169,5 @@ F-001 may be accepted only when:
 - [Editable test evidence governance workflow](diagrams/test-evidence-governance.mmd)
 - [Operational monitoring, observability and administration design](OPERATIONAL-MONITORING-OBSERVABILITY-ADMIN-DESIGN.md)
 - [Editable operations observability workflow](diagrams/operations-observability-flow.mmd)
+- [Deployment, environment configuration and release management design](DEPLOYMENT-ENVIRONMENT-RELEASE-MANAGEMENT-DESIGN.md)
+- [Editable deployment/release gate workflow](diagrams/deployment-release-gate-flow.mmd)
