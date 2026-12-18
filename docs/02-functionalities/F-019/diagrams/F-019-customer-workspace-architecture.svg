@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">F-019 Customer Workspace and Upload Journey Architecture</title>
+<desc id="desc">Trusted customer session and application assignment feed workspace APIs. Policy checks tenant, actor, application, entitlement and asset permissions. Durable PostgreSQL upload session and provider grant lead to object storage; F-020 scanning must clear an asset before authorized retrieval.</desc>
+<defs><style>
+.bg{fill:#f5f8fb}.panel{fill:#fff;stroke:#b9c8d6;stroke-width:2}.user{fill:#e9f2ff;stroke:#3976a8;stroke-width:2}.policy{fill:#fff4df;stroke:#b7791f;stroke-width:2}.data{fill:#eaf6f1;stroke:#26836a;stroke-width:2}.worker{fill:#f1edff;stroke:#7662b5;stroke-width:2}.warn{fill:#fff0ef;stroke:#c35b52;stroke-width:2}.head{font:700 30px Arial;fill:#18344c}.h{font:700 20px Arial;fill:#18344c}.t{font:15px Arial;fill:#344d62}.small{font:13px Arial;fill:#52697d}.arrow{stroke:#536f85;stroke-width:3;fill:none;marker-end:url(#a)}
+</style><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#536f85"/></marker></defs>
+<rect class="bg" width="1600" height="900"/>
+<text x="64" y="62" class="head">F-019 · Customer Workspace / Upload Journey</text>
+<text x="64" y="92" class="t">Trusted identity → scoped workspace → durable upload → scan-gated availability → authorized retrieval</text>
+<rect x="60" y="145" width="300" height="250" rx="18" class="user"/>
+<text x="84" y="183" class="h">Customer Browser</text><text x="84" y="222" class="t">• OIDC sign-in entry</text><text x="84" y="252" class="t">• Same-origin session</text><text x="84" y="282" class="t">• Assigned app selector</text><text x="84" y="312" class="t">• Asset library / upload UI</text><text x="84" y="342" class="t">• Progress and lifecycle status</text><text x="84" y="372" class="small">No bearer/provider secrets in browser</text>
+<rect x="430" y="145" width="330" height="250" rx="18" class="policy"/>
+<text x="454" y="183" class="h">Customer API + Policy</text><text x="454" y="222" class="t">1. Validate trusted session</text><text x="454" y="252" class="t">2. Tenant owns application</text><text x="454" y="282" class="t">3. Actor assigned to application</text><text x="454" y="312" class="t">4. Check module / asset permission</text><text x="454" y="342" class="t">5. Recheck before download</text><text x="454" y="372" class="small">Fail closed on denial or uncertainty</text>
+<rect x="850" y="145" width="310" height="250" rx="18" class="data"/>
+<text x="874" y="183" class="h">Durable Metadata</text><text x="874" y="222" class="t">• PostgreSQL asset repository</text><text x="874" y="252" class="t">• Upload session + fingerprint</text><text x="874" y="282" class="t">• Idempotency / attempt generation</text><text x="874" y="312" class="t">• Asset scope and lifecycle</text><text x="874" y="342" class="t">• Audit event correlation</text><text x="874" y="372" class="small">Binary transfer remains separate</text>
+<rect x="1250" y="145" width="290" height="250" rx="18" class="worker"/>
+<text x="1274" y="183" class="h">F-020 Scan Runtime</text><text x="1274" y="222" class="t">• Bounded claim / fencing</text><text x="1274" y="252" class="t">• Isolated scanner child</text><text x="1274" y="282" class="t">• Clean / infected / error</text><text x="1274" y="312" class="t">• Quarantine / recovery</text><text x="1274" y="342" class="t">• Authoritative verdict</text><text x="1274" y="372" class="small">No POS deployment implied</text>
+<path d="M360 270 H430" class="arrow"/><path d="M760 270 H850" class="arrow"/><path d="M1160 270 H1250" class="arrow"/>
+<rect x="250" y="500" width="390" height="210" rx="18" class="panel"/>
+<text x="276" y="540" class="h">Upload Provider Boundary</text><text x="276" y="580" class="t">• Capability declaration controls create/lookup/renew</text><text x="276" y="610" class="t">• Grant scoped to tenant / app / asset / session</text><text x="276" y="640" class="t">• Unknown outcome reconciles same uploadSessionId</text><text x="276" y="670" class="small">No blind duplicate create; secrets stay server-side</text>
+<rect x="760" y="500" width="390" height="210" rx="18" class="data"/>
+<text x="786" y="540" class="h">Object Storage</text><text x="786" y="580" class="t">• Receives binary transfer</text><text x="786" y="610" class="t">• Not exposed as public URL</text><text x="786" y="640" class="t">• Object reference stays server-side</text><text x="786" y="670" class="small">Provider receipt alone does not mean available</text>
+<rect x="1260" y="500" width="280" height="210" rx="18" class="warn"/>
+<text x="1286" y="540" class="h">Availability Gate</text><text x="1286" y="580" class="t">Clean + active + authorized</text><text x="1286" y="615" class="t">→ Preview / download</text><text x="1286" y="650" class="t">Otherwise: deny / quarantine</text><text x="1286" y="680" class="small">Upload received ≠ scan cleared</text>
+<path d="M1005 395 V445 H445 V500" class="arrow"/><path d="M640 605 H760" class="arrow"/><path d="M1150 605 H1260" class="arrow"/><path d="M1400 500 V440 H1010 V395" class="arrow"/>
+<rect x="60" y="760" width="1480" height="85" rx="16" class="panel"/>
+<text x="88" y="795" class="h">Cross-cutting controls</text><text x="88" y="825" class="t">Tenant isolation · least privilege · CSRF/session protection · idempotency · audit correlation · safe errors · revocation · responsive accessible UI · no secrets in browser/logs</text>
+</svg>
