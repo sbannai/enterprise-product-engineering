@@ -29,3 +29,11 @@ Added `UX-UI.md` and editable desktop/tablet/mobile SVG wireframe sources under 
 ## Implementation traceability update — 18-Dec-2026
 
 Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the requirement registry, router, API routes, service composition, PostgreSQL stores and the six-pattern runtime test source. The note explicitly distinguishes source inspection from test execution, applied migrations, live database state, deployment and UAT evidence. No tests or migrations were run for this update.
+
+
+## Failure / exception / recovery package update — 18-Dec-2026
+
+- Added `FAILURE-RECOVERY.md`: proposed failure catalogue (19 conditions), execution state model, retry/idempotency rules, audit/privacy controls, user-facing states and 18 proposed acceptance scenarios.
+- Added editable Mermaid source `workflows/failure-recovery.mmd`.
+- Extended `UX-UI.md` with denied, rejected, retryable, outcome-unknown, pending-delivery, recovery-required and terminal-failure interaction states.
+- These are design artifacts, not proof of implementation or test execution. Engineering/security/design review and exact-head local test evidence remain outstanding.
