@@ -124,3 +124,13 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Recorded the existing backup runbook's explicit production gaps: approved RPO/RTO, off-host destination, encryption/key custody, retention, monitoring, restore certification and incident ownership.
 - Added cross-component recovery requirements for audit-chain continuity, immutable payment/receipt data, workflow outbox idempotency, application-data reconciliation, encrypted provider payloads and customer asset bytes.
 - Production backup, PITR, failover, restore certification and business continuity remain NOT ESTABLISHED / NOT CERTIFIED. No backup or restore was run.
+
+
+## Data governance and retention update — 18-Dec-2026
+
+- Added `DATA-GOVERNANCE-RETENTION-ARCHIVAL-PRIVACY-SECURE-DELETION-DESIGN.md` and editable `diagrams/data-governance-lifecycle-flow.mmd`.
+- Reconciled provider payload AES-256-GCM envelopes, key-version compatibility, explicit retention metadata, legal hold and audited tombstone behavior.
+- Recorded customer asset upload reservation expiry as distinct from asset binary deletion and general retention.
+- Captured append-only audit/identity events, tenant/application scope, immutable payment snapshots and idempotent workflow replay requirements.
+- Enterprise-wide data inventory, approved classification/retention schedules, legal-hold service, archive service, subject-rights workflow and universal deletion orchestration remain open.
+- No retention or legal-hold policy was changed; no data was exported, archived, anonymized, tombstoned or purged.
