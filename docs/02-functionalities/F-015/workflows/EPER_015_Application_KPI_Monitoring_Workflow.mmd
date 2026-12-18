@@ -1,0 +1,25 @@
+flowchart TD
+    A([Scheduled or event-triggered refresh]) --> B[Resolve trusted worker identity and authorized tenant/application scope]
+    B --> C[Load approved KPI definition version and source mapping]
+    C --> D[Read bounded source window using watermark]
+    D --> E{Source scope and schema valid?}
+    E -- No --> F[Record quality failure; do not advance watermark]
+    F --> Z([End])
+    E -- Yes --> G[Normalize, validate timestamps and deduplicate]
+    G --> H[Calculate deterministic KPI values]
+    H --> I{Calculation and quality checks pass?}
+    I -- No --> J[Record failed run and diagnostics; preserve prior committed value]
+    J --> Z
+    I -- Yes --> K[Persist values, definition version, provenance and run metadata]
+    K --> L[Commit and advance watermark]
+    L --> M[Update freshness and quality status]
+    M --> N[Evaluate authorized alert rules]
+    N --> O{Threshold state changed?}
+    O -- No --> P[Publish updated dashboard freshness]
+    O -- Yes --> Q[Apply deduplication and cooldown]
+    Q --> R[Persist alert event and audit]
+    R --> S[Deliver only through approved notification policy]
+    S --> P
+    P --> T[Expose tenant/application-scoped dashboard, history and drill-down]
+    T --> U[Authorize and audit any report export]
+    U --> Z([End])
