@@ -16,4 +16,4 @@ Each package should preserve its specification, workflow sources, architecture d
 - Keep all source and export assets in this repository.
 - Do not include secrets, personal data, production credentials, or unapproved production evidence.
 
-F-001 is the initial reference package. F-002 has now been added as a draft package. Its historical 35% implementation estimate is retained but not independently remeasured; mainline verification, complete UI/UX assets, test evidence and business acceptance remain pending. Remaining packages are added after reconciling against the controlled inventory.
+F-001 is the initial reference package. F-002 and F-003 have now been added as draft packages. Their historical implementation estimates are retained but not independently remeasured. Mainline verification, complete UI/UX assets, test evidence and business acceptance remain pending for both. F-003's selected workflow publication/execution/outbox foundations have historical CI/test evidence for specific slices only; the full workflow capability remains open. Remaining packages are added after reconciling against the controlled inventory.
