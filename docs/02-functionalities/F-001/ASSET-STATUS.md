@@ -107,3 +107,11 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Source-mapped `/health`, `/readyz/payments`, structured workflow outbox worker logs/counters, local-only PostgreSQL capacity observer, audit chain verification and tenant/application-scoped dead-letter administration.
 - Clearly separated existing probes/logging/utility from proposed central metrics, tracing, dashboards, alert routing, SLOs and runbooks.
 - No monitoring agent, exporter, dashboard, alert, worker, observer, database or deployment was started or changed.
+
+
+## Deployment and release management update — 18-Dec-2026
+
+- Added `DEPLOYMENT-ENVIRONMENT-RELEASE-MANAGEMENT-DESIGN.md` and editable `diagrams/deployment-release-gate-flow.mmd`.
+- Mapped CI, release-candidate packaging, container runtime, feature/configuration flags, worker configuration validation, migration checksum baseline, UAT target preflight and existing deployment/rollback decision records.
+- Confirmed the release-candidate workflow packages and smoke-tests a candidate but does not deploy it; platform selection remains undecided in the repository decision record.
+- Deployment, rollback rehearsal, target preflight, Business UAT and production release remain unauthorized/not evidenced.
