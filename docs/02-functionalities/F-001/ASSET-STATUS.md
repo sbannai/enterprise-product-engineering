@@ -183,3 +183,11 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Recorded capability XX03 as stateless at the reviewed capability persistence boundary; no validation table invented.
 - Identified scope differences: capability tenant-only; workflow/application-data tenant+application; identity service-context exception; audit/payment/ticketing isolation requires further migration/role review.
 - Source inspection only. No live database catalog inspection, migration execution, test, role change or data mutation performed.
+
+
+## Database security / privilege assets — 18-Dec-2026
+
+- Added eight-role source-derived privilege matrix covering platform admin, provider catalogue, asset expiry, workflow outbox, application-data reconciliation/execution, peripheral type catalogue and application peripheral groups.
+- Added RLS coverage comparison, transaction context, SECURITY DEFINER review, live catalog evidence requirements and DBSEC-001 through DBSEC-008 open findings.
+- Test sources were inspected, not executed. Live role memberships, ownership, effective grants, RLS catalog and secret custody remain unverified.
+- No database or role changes were performed.
