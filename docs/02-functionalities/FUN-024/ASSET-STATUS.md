@@ -43,3 +43,8 @@ No tests, migrations, runtime changes, provider activation, live dispatch, deplo
 | Business action catalogue | FUN-024-BUSINESS-ACTION-CATALOGUE.csv | 12 candidates mapped to source side-effect classes and control prompts |
 | Action risk decision workflow | workflows/FUN-024-action-risk-decision.mmd | Editable Mermaid; includes fail-closed and ambiguous-outcome paths |
 | Proposed validation catalogue | FUN-024-CONTROLS.csv | Expanded from 75 to 95 proposed scenarios; none executed |
+
+| Action payload, validation and recovery contract | FUN-024-ACTION-PAYLOAD-VALIDATION-AND-RECOVERY-CONTRACTS.md | 12 proposed action payload contracts and common envelope; not implemented |
+| Action payload field matrix | FUN-024-ACTION-PAYLOAD-FIELD-MATRIX.csv | Proposed field-level types, requiredness and validation sources |
+| Action error taxonomy | FUN-024-ACTION-ERROR-TAXONOMY.csv | 21 proposed stable error/recovery dispositions; not runtime codes |
+| Proposed validation catalogue | FUN-024-CONTROLS.csv | Expanded from 95 to 115 proposed scenarios; none executed |
