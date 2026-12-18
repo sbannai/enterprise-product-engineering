@@ -161,3 +161,5 @@ F-001 may be accepted only when:
 - [Editable data entity relationship diagram](diagrams/data-entity-relationships.mmd)
 - [Event contracts and integration design](EVENT-CONTRACTS-INTEGRATION-DESIGN.md)
 - [Editable event integration sequence](diagrams/event-integration-sequence.mmd)
+- [Security, privacy and data protection design](SECURITY-PRIVACY-DATA-PROTECTION.md)
+- [Editable security trust-boundary diagram](diagrams/security-trust-boundaries.mmd)
