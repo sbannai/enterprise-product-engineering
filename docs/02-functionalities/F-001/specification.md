@@ -343,3 +343,10 @@ The detailed governed design is maintained in:
 - Responsive editable wireframes: desktop, tablet and mobile under wireframes/workflow-orchestration-*.svg
 
 The orchestration design introduces no new approval thresholds, SLA targets, calendar authority, route names or schema changes without the relevant owner and architecture decisions. The package is design-only; no implementation, test execution, deployment or Business UAT acceptance is asserted.
+
+
+## Human-in-the-loop governance extension — 19-Dec-2026
+
+Human-reserved decisions are governed by the dedicated design package `HUMAN-IN-THE-LOOP-GOVERNANCE-APPROVAL-AND-INTERVENTION.md`, the proposed control catalogue `HUMAN-IN-THE-LOOP-CONTROLS.csv` and editable workflow `diagrams/human-in-the-loop-approval-governance-flow.mmd`.
+
+The extension requires explicit decision authority, maker/checker separation where configured, quorum and delegation validation, immutable subject/scope binding, execution-time revalidation, fail-closed behavior and append-only decision evidence. AI/automation may recommend or prepare but cannot approve its own proposed action. All 15 HITL scenarios are proposed and NOT RUN; no implementation or acceptance is claimed.
