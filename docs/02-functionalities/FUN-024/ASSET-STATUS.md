@@ -188,17 +188,18 @@ No tests, migrations, runtime changes, provider activation, live dispatch, deplo
 
 ### Documentation-artifact validation note
 
-The three JSON artefacts were parsed successfully; all 12 registry payload references resolve to schema definitions. The eight canonical strings were recomputed using a local Node implementation matching the reviewed source canonicalizer, and all eight SHA-256 values matched the published vectors. This is a source-equivalent local cross-check only: it is not an import/run of the repository module, not an automated repository test, and not a second-language conformance result.
+The three JSON artefacts were parsed successfully; all 12 registry payload references resolve to schema definitions. The eight canonical strings and SHA-256 values were cross-checked with a local JavaScript implementation matching the reviewed source canonicalizer. A separate Python reference implementation also matched all eight source-generated SHA-256 digests. These are reference-only checks: neither imports the EPER application module nor constitutes an automated repository CI run or production acceptance.
 
 
 ## Independent Python canonicalization reference check
 
 | Item | Evidence |
 |---|---|
-| Checker | canonicalization/verify_canonicalization_vectors.py |\n| Captured run evidence | canonicalization/FUN-024-python-reference-run-20261219.txt |
+| Checker | canonicalization/verify_canonicalization_vectors.py |
+| Captured run evidence | canonicalization/FUN-024-python-reference-run-20261219.txt |
 | Language/runtime | Python 3.13.5 |
 | Dependencies | Python standard library only |
-| Input set | Eight committed vector payloads and expected SHA-256 values |
+| Input set | Eight proposal-envelope records and source-generated expected digests from the committed vector set, reconstructed into an isolated fixture |
 | Vector result | 8/8 source-generated SHA-256 digests matched; canonical text is also checked by the script when run against the committed vector file |
 | Negative result | 8/8 rejection cases passed: unsupported value, NaN, positive infinity, negative infinity, tuple, set, cyclic array and cyclic object |
 | Exit status | 0 |
