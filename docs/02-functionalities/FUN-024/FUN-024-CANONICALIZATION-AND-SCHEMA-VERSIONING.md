@@ -15,7 +15,7 @@ This increment adds machine-readable JSON Schema definitions, a provisional regi
 |---|---|---|
 | `schemas/FUN-024-action-proposal.schema.json` | Draft 2020-12 schema for the source-shaped proposal envelope and BA-001–BA-012 payload definitions | Proposed; not registered |
 | `schemas/FUN-024-action-schema-registry.proposed.json` | Provisional versioned mapping from BA IDs to payload schema references | Proposed; D-002/D-005 pending |
-| `canonicalization/FUN-024-canonicalization-test-vectors.v1.proposed.json` | Input envelopes, canonical UTF-8 representations and expected SHA-256 digests | Source-observed reference vectors; not an approved cross-language standard |\n| `canonicalization/verify_canonicalization_vectors.py` | Independent standard-library Python reference checker | Added; reference-only execution recorded |\n| `canonicalization/FUN-024-python-reference-run-20261219.txt` | Captured Python 3.13.5 reference run | 8/8 source digests matched; 8/8 negative cases passed |
+| `canonicalization/FUN-024-canonicalization-test-vectors.v1.proposed.json` | Input envelopes, canonical UTF-8 representations and expected SHA-256 digests | Source-observed reference vectors; not an approved cross-language standard |\n| `canonicalization/verify_canonicalization_vectors.py` | Independent standard-library Python reference checker | Added; reference-only execution recorded |\n| `canonicalization/FUN-024-python-reference-run-20261219.txt` | Captured Python 3.13.5 reference run | 22/22 vector digests matched; 8/8 negative cases passed |
 | `FUN-024-CANONICALIZATION-AND-SCHEMA-VERSIONING.md` | Algorithm observations, versioning rules, implementation constraints and conformance gates | This document |
 
 The JSON Schema dialect is Draft 2020-12. The package version `0.1.0-proposed` is a documentation version, not a registry publication or production compatibility commitment.
@@ -84,7 +84,7 @@ Before adoption, the owner-approved registry must define:
 
 ## 4. Canonicalization conformance vectors
 
-The vector file includes eight source-shaped envelopes and expected canonical byte strings and SHA-256 digests:
+The vector file includes 22 source-shaped envelopes and expected canonical byte strings and SHA-256 digests:
 - V001 baseline source test fixture.
 - V002 object-key insertion order variation; must equal V001.
 - V003 target identity change; digest must differ.
@@ -149,7 +149,7 @@ Unavailable schema registry, policy, target resolver, consent evaluator or manda
 | Action payload schema | Each BA-001–BA-012 positive and negative fixtures after owner schemas are approved | Match exact pinned schema |
 | Conditional fields | Update without customer reference; owner and queue both/none; template/digest ambiguity; content version/digest ambiguity; refund/credit missing amount/currency | Reject |
 | Fail-closed placeholders | BA-001 fieldPatch, BA-008 filterDefinition, BA-011 payload and BA-012 filters before owner allow-lists exist | Reject every payload |
-| Canonicalization | V001–V008 exact canonical bytes and hashes | Exact match |
+| Canonicalization | V001–V022 exact canonical bytes and hashes | Exact match |
 | Mutation binding | Change target, scope, action, requester, payload, idempotency key or timestamp | Digest changes |
 | Input rejection | Undefined, NaN, Infinity, cycles, Date/class instances, sparse/unsupported arrays | Reject before hashing |
 | Unicode | UTF-16 key ordering, decomposed/precomposed values, escaping | Exact source behavior |
