@@ -145,3 +145,42 @@ Minimum acceptance gates:
 This increment is documentation-only. No tests were executed; no migration or SQL was applied; no live database or role was inspected; no event was inserted, changed, exported, archived, anonymized or purged; no retention schedule or legal hold was configured; no deployment or cloud resource was provisioned.
 
 Production readiness, compliance certification, F-001 acceptance and Business UAT are not claimed. Business UAT remains HOLD — NOT AUTHORIZED.
+
+
+## 11. Evidence custody lifecycle and independent verification
+
+The companion `AUDIT-EVIDENCE-CUSTODY-LIFECYCLE.csv` defines a proposed, evidence-gated lifecycle. It is a control design, not an implemented state machine. Every transition must be attributable, scoped, versioned and independently reviewable; no transition may silently rewrite the canonical event ledger.
+
+### 11.1 Lifecycle states
+
+1. **Captured** — a source event or evidence object is created with stable identity, trusted tenant/application attribution, actor/service identity, event time, schema version and correlation references. Missing required attribution blocks acceptance into the governed evidence set.
+2. **Committed** — the business mutation and its audit fact are committed atomically, or a separately approved outbox/degraded-mode contract records the pending evidence obligation. A successful API response alone is not proof of durable audit commit.
+3. **Integrity-checked** — canonical serialization, event digest, predecessor linkage and current chain-head consistency are verified. Record verifier version, source/build SHA, database identity, role, snapshot/time range, counts and result.
+4. **Checkpointed** — a signed checkpoint or equivalent independent witness binds a specific chain-head digest and event range. Signing authority, key version, timestamp, custody location and independent verification result are recorded. A checkpoint does not prove event completeness or prevent omission before checkpoint creation.
+5. **Archived** — a bounded, encrypted evidence package is exported with a manifest containing scope, event range, count, schema versions, content digests, checkpoint reference, encryption/key metadata and export authorization. Archive acknowledgement and retention-lock evidence are required before the package is considered archived.
+6. **Restore-verified** — a controlled restore is performed into an isolated target; source archive identity, expected/actual counts, object digests, checkpoint match, chain continuity, duplicate/replay handling and verifier report are recorded. Restore verification is distinct from production failover or disaster-recovery certification.
+7. **Retention-reviewed** — an approved data-class/jurisdiction schedule and effective date are resolved; legal holds, investigations, contractual obligations and subject-rights exceptions are evaluated by authorized owners. Missing or conflicting policy means retain and escalate, not purge.
+8. **Disposition-authorized** — an authorized decision records exact scope, rationale, policy version, hold check, requester, independent approver where required, execution boundary and expiry. Approval is not execution.
+9. **Disposition-verified** — an approved process produces a deletion/tombstone certificate, affected-object inventory, processor acknowledgements where applicable, backup/replica treatment, residual-retention exceptions and post-action verification. Evidence of disposition must not reproduce the content that was removed.
+
+### 11.2 Non-negotiable invariants
+
+- Preserve the distinction between the cross-cutting `eper_audit_events` chain and capability `audit_evidence`; their hashes, scope and storage guarantees are not interchangeable.
+- Hash-chain verification establishes consistency of the visible chain, not completeness, trusted event capture, privileged-rewrite resistance or immutable off-host custody.
+- Independent checkpoints must be stored outside the authority that can rewrite the primary ledger; key custody and signer authorization require separate approval and evidence.
+- Archive packages are not trusted merely because upload succeeded. Verify manifest, object digests, encryption metadata, retention lock and independent retrieval.
+- Restores must not append historical events again or silently reset the canonical chain head. Any replay into a new ledger requires an explicit migration/recovery identity and approved reconciliation record.
+- Retention clocks, legal holds and jurisdictional obligations must be resolved before disposition. Unknown policy, unknown hold status, incomplete archive verification or missing approval blocks destructive action.
+- A successful purge of a primary copy does not prove deletion from replicas, backups, exports, caches or processors. Each location needs an explicit disposition or approved residual-retention exception.
+- All lifecycle transitions, access, verification failures, exports, hold changes, restore operations and disposition decisions must themselves be auditable.
+- Evidence references must be immutable or version-pinned; mutable URLs or branch names alone are insufficient. Store exact commit/build, artifact digest, database identity and verifier version where relevant.
+
+### 11.3 Failure and recovery handling
+
+Treat checksum mismatch, missing predecessor, fork, orphan, checkpoint mismatch, archive retrieval failure, expired/unknown key, restore count mismatch, duplicate replay, missing hold decision, processor non-acknowledgement and incomplete replica disposition as explicit blocked or incident states. Preserve the last verified boundary, quarantine suspect packages, prevent automatic overwrite/retry where outcome is ambiguous, and require an owner-assigned investigation. Do not display a green status from a partial or stale verification.
+
+### 11.4 Acceptance evidence required
+
+The CSV defines 16 proposed lifecycle controls (AEC-001–AEC-016), each with preconditions, expected outcome, evidence, owner, priority and status. All are `PROPOSED_NOT_EXECUTED`. Closure requires approved policy and authority, controlled non-production test data, exact source/build identity, reproducible verification output, evidence custody location, independent reviewer and recorded decision. No lifecycle control is closed by this document alone.
+
+No signer, key, archive provider, WORM configuration, retention period, legal interpretation, purge role or production workflow is selected or authorized here. This increment did not run tests, create checkpoints, export/archive evidence, restore data, change retention, alter a database, deploy services or provision cloud resources.
