@@ -178,13 +178,13 @@ No decision is made by this document. The source-observed algorithm is documente
 - No JSON Schema validator, schema registry, API route, OpenAPI document or runtime action mapping was implemented.
 - No database columns, migrations, migration ledger or stored proposal hashes were changed.
 - No provider, credential, network, worker, queue, deployment or cloud resource was changed.
-- No cross-language implementation was run. The included digests are source-equivalent reference vectors, not independent-language conformance evidence.
+- No EPER runtime or production implementation was changed. The independent Python reference checker was executed against reconstructed vector records and source-generated expected digests; see the Python reference run evidence. This is not a repository CI or production acceptance result.
 - No schema, privacy, security or domain owner approval is implied.
 - BA-001–BA-012 remain candidate actions. D-002/D-003/D-005/D-006/D-026 remain open.
 - Business UAT remains **HOLD — NOT AUTHORIZED**.
 
 
-## 4.1 Independent Python reference implementation — executed
+## 10. Independent Python reference implementation — executed
 
 The checked-in standard-library checker is `canonicalization/verify_canonicalization_vectors.py`. It implements JavaScript UTF-16 code-unit key ordering, source-compatible compact JSON serialization for the committed vector domain, UTF-8 encoding and SHA-256. The source-generated digest values provide the independent-language oracle; the checker also compares canonical text when supplied the exact committed vector file.
 
