@@ -236,3 +236,12 @@ No runtime or test implementation was added. No tests, scans, penetration tests,
 See `FUN-024-ARCHITECTURE-AND-OWNER-DECISION-REGISTER.md` and `FUN-024-DECISION-REGISTER.csv`. The register consolidates 36 decisions (D-001–D-036) across portfolio governance, action catalogue, ingress trust, schema/digest governance, maker-checker, identity, risk, provider selection/security/outcomes, persistence and transaction boundaries, operations/recovery, privacy/retention, audit integrity, UX and final business acceptance.
 
 The register is a decision index, not an approval. All records remain OPEN, NOT_ESTABLISHED or NOT_AUTHORIZED as appropriate. It deliberately leaves business policy, thresholds, provider selection, credentials, retention periods, risk tiers, operational limits and release authority to named accountable owners. No implementation, activation or UAT authority is created by this increment.
+
+
+## 25. Dependency-based implementation-readiness roadmap
+
+See `FUN-024-IMPLEMENTATION-READINESS-ROADMAP.md`, `FUN-024-IMPLEMENTATION-READINESS-TRACKER.csv` and editable `workflows/FUN-024-implementation-readiness-roadmap.mmd`. The roadmap sequences 13 work packages (WP-00–WP-12) across portfolio governance, domain action/event truth, API/schema/digest contracts, identity/maker-checker, risk/consent/finance, DB/persistence, worker/recovery, privacy/audit, UX/accessibility, conditional provider integration, coordinated API/UI/DB implementation, verification/certification and release/business acceptance.
+
+Dependencies are explicit; no calendar ETA or owner assignment is invented. Implementation packages remain blocked pending their required owner decisions and separate authorization. API, UI and DB maturity must remain aligned. Provider work is conditional on an approved provider selection. The final UAT/release package requires exact-candidate evidence and explicit business authorization.
+
+No implementation, tests, scans, DB changes, migrations, provider integration, credentials, network calls, deployment or cloud resources were created or changed. FUN-024 remains supplemental pending D-001. Business UAT remains **HOLD — NOT AUTHORIZED**.
