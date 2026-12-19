@@ -165,3 +165,23 @@ No tests, migrations, runtime changes, provider activation, live dispatch, deplo
 - No runtime validators, JSON Schema/OpenAPI implementation, test fixtures, test execution, security/privacy/legal review or provider sandbox work was performed.
 - No application code, DB, schema, migration, worker, queue, provider, credential, network, deployment or cloud change.
 - Business UAT remains **HOLD — NOT AUTHORIZED**.
+
+
+## Machine-readable schema, versioning and canonicalization increment
+
+| Deliverable | Path | Status |
+|---|---|---|
+| JSON Schema bundle | schemas/FUN-024-action-proposal.schema.json | Draft 2020-12; source-shaped envelope and 12 payload definitions; not registered |
+| Proposed schema registry | schemas/FUN-024-action-schema-registry.proposed.json | Version 0.1.0-proposed; actionType mappings pending D-002 |
+| Canonicalization and schema versioning specification | FUN-024-CANONICALIZATION-AND-SCHEMA-VERSIONING.md | Documents source-observed serializer/hash projection and compatibility gates |
+| Canonicalization test vectors | canonicalization/FUN-024-canonicalization-test-vectors.v1.proposed.json | 8 reference vectors with canonical UTF-8 and SHA-256; cross-language execution not performed |
+| Control catalogue extension | FUN-024-CONTROLS.csv | FA-229–FA-248 added; total 248 proposed controls; none executed |
+| Acceptance traceability extension | FUN-024-ACCEPTANCE-TRACEABILITY.csv | FA-229–FA-248 mapped; all NOT_EXECUTED |
+
+- Source inspection confirms current `hashActionProposal` uses a custom JavaScript canonicalizer and hashes an explicit 15-field proposal projection; it is not claimed to implement RFC 8785.
+- The hash profile/version is not currently persisted separately in the source DTO or migration. D-006 must approve the versioning and historical verification strategy before runtime changes.
+- BA-001 fieldPatch, BA-008 filterDefinition, BA-011 generic payload and BA-012 report filters are explicit fail-closed schema placeholders until owner-approved allow-lists/schemas exist.
+- D-002, D-003, D-005, D-006 and D-026 remain open. No actionType mapping, schema registry, numeric limit, field allow-list or policy was approved.
+- JSON Schema validation alone does not authorize targets, actors, approvals, consent, dispatch or export.
+- No validator, runtime canonicalizer, cross-language implementation, DB column, migration, API route, provider, credential, network, deployment or cloud resource was changed.
+- All 248 acceptance controls remain NOT_EXECUTED. Business UAT remains **HOLD — NOT AUTHORIZED**.
