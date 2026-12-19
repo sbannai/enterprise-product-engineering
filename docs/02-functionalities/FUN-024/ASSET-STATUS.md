@@ -147,3 +147,21 @@ No tests, migrations, runtime changes, provider activation, live dispatch, deplo
 - No OpenAPI routes, application code, schema, migrations, DB operations, worker, queue, provider, credential, network, deployment or cloud changes.
 - No database introspection, migration-ledger verification, tests, contract tests, security scans, provider tests or UI/accessibility reviews were run.
 - API/UI/DB maturity remains independent; Business UAT remains **HOLD — NOT AUTHORIZED**.
+
+
+## BA-001–BA-012 field-level schema and negative-test increment
+
+| Deliverable | Path | Status |
+|---|---|---|
+| Field-level action schemas and guardrails | FUN-024-BA-001-TO-BA-012-FIELD-LEVEL-SCHEMAS-AND-GUARDRAILS.md | 12 action-specific field contracts; proposed; owner decisions and numeric bounds remain open |
+| Action-specific negative test matrix | FUN-024-ACTION-NEGATIVE-TEST-MATRIX.csv | 48 negative cases across BA-001–BA-012; proposed, not executed |
+| Control catalogue extension | FUN-024-CONTROLS.csv | FA-181–FA-228 added; total 228 proposed controls; none executed |
+| Acceptance traceability extension | FUN-024-ACCEPTANCE-TRACEABILITY.csv | FA-181–FA-228 mapped; all NOT_EXECUTED |
+
+- Field-level provisional classifications map to DATA-001–DATA-014; taxonomy and field assignments remain pending D-026 and relevant privacy/legal decisions.
+- Authorization requirements are constraints for owner review, not role grants. The existing persona permission matrix remains proposed.
+- Numeric bounds, finance limits, retention periods, recipient limits, schema registry and exact policy values are explicitly blocked pending owner decisions; no values were invented.
+- BA-001–BA-012 remain candidates. D-002–D-014 and related integration/privacy/finance decisions remain open.
+- No runtime validators, JSON Schema/OpenAPI implementation, test fixtures, test execution, security/privacy/legal review or provider sandbox work was performed.
+- No application code, DB, schema, migration, worker, queue, provider, credential, network, deployment or cloud change.
+- Business UAT remains **HOLD — NOT AUTHORIZED**.
