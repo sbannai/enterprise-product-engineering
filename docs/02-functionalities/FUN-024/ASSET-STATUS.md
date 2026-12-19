@@ -130,3 +130,20 @@ No tests, migrations, runtime changes, provider activation, live dispatch, deplo
 - No UI implementation, native design source, high-fidelity responsive screen set or accessibility review is included in this increment.
 - No tests, scans, schema introspection, migration-ledger verification or runtime checks were run.
 - No code, schema, migration, DB, worker, queue, provider, credential, network, deployment or cloud changes. Business UAT remains **HOLD — NOT AUTHORIZED**.
+
+
+
+## Field-level API contract and physical source mapping increment
+
+| Deliverable | Path | Status |
+|---|---|---|
+| Field-level API contract proposal | FUN-024-FIELD-LEVEL-API-CONTRACTS-AND-SOURCE-MAPPING.md | Source-derived DTO inventory and proposed transport envelopes; not approved OpenAPI or public routes |
+| Physical persistence source mapping | FUN-024-PERSISTENCE-SOURCE-MAPPING.csv | Maps source-observed table definitions to migration paths; migration application to any target DB not verified |
+
+- Reviewed main source baseline: `4697bf7a4718b1d36c211076b4185c5b590fa273`.
+- Identified a service/schema discrepancy for workflow instance status and pending activity execution fields; explicitly recorded as unresolved rather than assumed persisted.
+- Trusted tenant/application/actor context is host-owned; client-supplied scope is not authoritative.
+- Candidate BA-001–BA-012 remain proposed; action-specific payload schemas and public routes are not approved.
+- No OpenAPI routes, application code, schema, migrations, DB operations, worker, queue, provider, credential, network, deployment or cloud changes.
+- No database introspection, migration-ledger verification, tests, contract tests, security scans, provider tests or UI/accessibility reviews were run.
+- API/UI/DB maturity remains independent; Business UAT remains **HOLD — NOT AUTHORIZED**.
