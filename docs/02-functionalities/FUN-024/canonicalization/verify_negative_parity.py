@@ -134,7 +134,7 @@ def main():
         "cyclic_object": lambda: cyclic_object,
         "shared_noncyclic_reference": lambda: {"a": shared, "b": shared},
     }
-    malformed = ['{"a":', '{"a":1,}', '{a:1}', '"\\\\x"', 'null trailing', '[1,,2]', '{"a":NaN}']
+    malformed = ['{"a":', '{"a":1,}', '{a:1}', '"\\x"', 'null trailing', '[1,,2]', '{"a":NaN}']
     for index, raw in enumerate(malformed):
         name = "malformed_json_" + str(index)
         try:
