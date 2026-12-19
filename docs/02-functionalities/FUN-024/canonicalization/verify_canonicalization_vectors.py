@@ -27,11 +27,19 @@ def _js_number(value: int | float) -> str:
     if isinstance(value, bool):
         raise TypeError("boolean is not a number here")
     if isinstance(value, int):
-        # JSON numbers consumed by JavaScript are IEEE-754 Numbers. The committed
-        # vectors use safe integers; reject larger Python-only integer precision.
-        if abs(value) > (2**53 - 1):
-            raise ValueError("integer outside JavaScript safe-integer range")
-        return str(value)
+        # JavaScript parses every JSON number as an IEEE-754 binary64 Number.
+        # Python preserves arbitrary-size integer tokens, so round through binary64
+        # before formatting to reproduce the source runtime's numeric semantics.
+        try:
+            value = float(value)
+        except OverflowError as exc:
+            raise ValueError("number overflows JavaScript binary64") from exc
+        if not math.isfinite(value):
+            raise ValueError("number overflows JavaScript binary64")
+        if value == 0:
+            return "0"
+        if value.is_integer() and abs(value) < 1e21:
+            return str(int(value))
     if not math.isfinite(value):
         raise ValueError("non-finite number")
     if value == 0:
