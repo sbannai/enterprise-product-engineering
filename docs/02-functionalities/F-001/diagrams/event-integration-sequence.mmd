@@ -1,0 +1,27 @@
+sequenceDiagram
+  autonumber
+  participant API as API / Capability Service
+  participant DB as PostgreSQL Transaction
+  participant O as Outbox Event Fact
+  participant W as Outbox Worker
+  participant D as Approved Dispatcher
+  participant C as Consumer
+  API->>DB: BEGIN + set tenant/application RLS context
+  API->>DB: Validate and apply domain mutation
+  API->>DB: Append required audit evidence
+  API->>O: Insert event fact in same transaction
+  DB-->>API: COMMIT
+  Note over API,O: Durable queueing is not consumer completion
+  W->>O: Claim pending event / lease + fencing generation
+  O-->>W: Event ID, type/version, payload, scope
+  W->>D: Dispatch (at-least-once)
+  D->>C: Deliver event
+  C->>C: Validate scope/schema and deduplicate eventId
+  C-->>D: Processing result
+  D-->>W: Dispatch result
+  alt Lease still held
+    W->>O: Acknowledge delivered
+  else Lease lost / failure
+    W->>O: Retry or dead-letter under policy
+  end
+  Note over W,C: Consumers must be idempotent; duplicate delivery is possible

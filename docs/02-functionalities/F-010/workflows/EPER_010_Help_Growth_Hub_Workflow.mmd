@@ -1,0 +1,31 @@
+flowchart TD
+  A([Customer signs in]) --> B[Resolve identity, tenant, application and membership]
+  B --> C{Workspace access valid?}
+  C -- No --> D[Show access guidance and audit denial]
+  D --> Z([End])
+  C -- Yes --> E[Load role and entitlement aware navigation]
+  E --> F{Choose destination}
+  F -- Help Center --> G[Search help articles and FAQs]
+  F -- Growth Hub --> H[Discover courses, events and adoption resources]
+  G --> I[Filter by publication, locale, tenant and application scope]
+  H --> J[Filter by enabled applications and membership]
+  I --> K{Content visible and entitled?}
+  J --> K
+  K -- No --> L[Hide content and record privacy-safe denial]
+  L --> Z
+  K -- Yes --> M[Open authorized content]
+  M --> N{Learning resource?}
+  N -- Yes --> O[Recheck authoritative LMS enrollment or membership]
+  O --> P{Eligible?}
+  P -- No --> Q[Show access or enrollment guidance]
+  P -- Yes --> R[Open learning resource]
+  N -- No --> S[Display help or growth content]
+  Q --> T[Record permitted engagement]
+  R --> T
+  S --> T
+  T --> U{Need support?}
+  U -- Yes --> V[Check support entitlement and create escalation]
+  U -- No --> W[Capture optional feedback]
+  V --> X[Audit and update content analytics]
+  W --> X
+  X --> Z([End])

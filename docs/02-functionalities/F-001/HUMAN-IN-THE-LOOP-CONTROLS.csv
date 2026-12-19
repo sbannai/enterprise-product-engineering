@@ -1,0 +1,16 @@
+control_id,domain,scenario,expected_result,evidence_required,priority,status
+HITL-001,Separation of duties,Maker attempts self-approval,Denied and audited,Negative authorization test and immutable decision record,P0,PROPOSED
+HITL-002,Authorization,Approver lacks exact decision permission,Denied without disclosing restricted policy details,Permission matrix and API negative test,P0,PROPOSED
+HITL-003,Subject integrity,Approved subject digest changes,Approval invalidated before dispatch,Version/digest mutation integration test,P0,PROPOSED
+HITL-004,Scope integrity,Tenant/application/resource scope changes,Approval invalidated and no side effect,Scope mutation and isolation test,P0,PROPOSED
+HITL-005,Quorum,Required independent quorum incomplete,Request remains pending; no dispatch,Quorum boundary tests,P0,PROPOSED
+HITL-006,Idempotency,Decision command replayed,One immutable decision and one outcome,Concurrent replay test,P0,PROPOSED
+HITL-007,Concurrency,Conflicting decisions submitted concurrently,Optimistic concurrency prevents overwrite,Two-actor race test,P0,PROPOSED
+HITL-008,Expiry,Approval expires before execution,Protected side effect not executed,Clock-controlled expiry test,P0,PROPOSED
+HITL-009,AI governance,AI agent attempts to approve own recommendation,Denied; explicit human authority required,Agent identity and policy negative test,P0,PROPOSED
+HITL-010,Fail closed,Approval or audit store unavailable,Protected action fails closed,Dependency fault-injection test,P0,PROPOSED
+HITL-011,Emergency,Pre-authorized emergency containment invoked,Narrow action alert and retrospective review created,Emergency-path authorization and audit test,P0,PROPOSED
+HITL-012,Notifications,Approval notification delivery fails,Request remains pending; no implicit consent,Notification failure test,P1,PROPOSED
+HITL-013,Revocation,Approval revocation races execution,Single commit-point outcome with complete audit history,Concurrency/fault-injection test,P0,PROPOSED
+HITL-014,Audit,Auditor views decision evidence,Read-only scoped redacted evidence,Role and redaction browser/API test,P1,PROPOSED
+HITL-015,External effects,Provider outcome is ambiguous,Reconcile before retry or compensation,Provider simulation and idempotency test,P0,PROPOSED

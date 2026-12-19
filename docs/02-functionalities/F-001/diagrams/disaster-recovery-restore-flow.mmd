@@ -1,0 +1,15 @@
+flowchart TD
+  INC[Incident declared and scoped] --> AUTH[Named incident and recovery authority]
+  AUTH --> SRC[Select backup and recovery point]
+  SRC --> INTEG{Checksum, provenance and keys verified?}
+  INTEG -- No --> STOP[HOLD: preserve evidence, no cutover]
+  INTEG -- Yes --> ISO[Restore to isolated target]
+  ISO --> VERIFY[Verify schema, migrations, RLS, audit chain and data]
+  VERIFY --> EXT[Reconcile payments, providers, outbox and assets]
+  EXT --> ACCEPT{RPO/RTO and business checks pass?}
+  ACCEPT -- No --> STOP
+  ACCEPT -- Yes --> APPROVE[Service, security and business approval]
+  APPROVE --> CUTOVER[Separately authorized controlled cutover]
+  CUTOVER --> MON[Monitor, resume backups and record recovery]
+  MON --> REVIEW[Post-incident review and corrective actions]
+  style STOP stroke-width:2px

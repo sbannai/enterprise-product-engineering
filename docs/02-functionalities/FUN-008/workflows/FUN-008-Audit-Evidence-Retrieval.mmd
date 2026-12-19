@@ -1,0 +1,19 @@
+flowchart TD
+ A([Action or evidence produced]) --> B[Resolve trusted actor, tenant, application and environment]
+ B --> C[Sanitize payload and validate event context]
+ C --> D[Append event and integrity hash in transaction]
+ D --> E[Lock chain head and link predecessor hash]
+ E --> F[Commit append-only event]
+ F --> G[Authorized user submits scoped search]
+ G --> H[Enforce tenant, application, role and time bounds]
+ H --> I[Return redacted paginated event/evidence references]
+ I --> J{Integrity verification requested?}
+ J -- No --> K{Export requested?}
+ J -- Yes --> L[Verify hashes, predecessor links, forks and stored head]
+ L --> M[Return scoped verification result and anomalies]
+ M --> K
+ K -- No --> Z([End])
+ K -- Yes --> N[Recheck access and create immutable filtered snapshot]
+ N --> O[Generate bounded export and audit retrieval]
+ O --> P[Apply expiry and retention policy]
+ P --> Z

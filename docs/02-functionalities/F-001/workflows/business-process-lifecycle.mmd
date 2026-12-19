@@ -1,0 +1,56 @@
+flowchart TD
+ A[Authenticated command] --> B[Resolve trusted tenant, application and actor]
+ B --> C{Assignment and permission valid?}
+ C -- No --> D[Reject and audit safe outcome]
+ C -- Yes --> E[Load immutable published workflow version]
+ E --> F{Enabled and schema valid?}
+ F -- No --> D
+ F -- Yes --> G[Start instance with idempotency key]
+ G --> H[Persist instance, transition, audit and outbox]
+ H --> I[Evaluate next step]
+ I --> J{Automated step or human task?}
+ J -- Automated --> K[Authorize and execute bounded step]
+ J -- Human --> L[Create task and resolve eligible assignee]
+ L --> M[Claim with version or lease fence]
+ M --> N{Current claim and permission?}
+ N -- No --> O[Reject stale or unauthorized action]
+ N -- Yes --> P[Complete, reject or request changes]
+ K --> Q{Outcome confirmed?}
+ P --> Q
+ Q -- Yes --> R[Persist transition, audit and outbox]
+ Q -- Retryable safe failure --> S[Schedule bounded idempotent retry]
+ Q -- Ambiguous external outcome --> T[Reconcile authoritative status]
+ Q -- Permanent or policy failure --> U[Exception handling]
+ S --> I
+ T --> V{Reconciled?}
+ V -- Completed --> R
+ V -- Safe to retry --> S
+ V -- Unknown or conflict --> U
+ U --> W[Record exception, attempts and last confirmed stage]
+ W --> X{Automated recovery permitted?}
+ X -- Yes --> S
+ X -- No --> Y[NEEDS_ATTENTION: operator review]
+ Y --> Z{Retry, compensate, cancel or fail?}
+ Z -- Retry --> T
+ Z -- Compensate --> AA[Run separately authorized compensation]
+ Z -- Cancel --> AB[Persist cancellation]
+ Z -- Fail --> AC[Persist terminal failure]
+ AA --> AD{All compensations confirmed?}
+ AD -- Yes --> AE[COMPENSATED]
+ AD -- No --> Y
+ AB --> AF[CANCELLED]
+ AC --> AG[FAILED]
+ R --> AH{More steps or wait?}
+ AH -- More steps --> I
+ AH -- Human, timer or event --> AI[WAITING: durable timer or subscription]
+ AI --> AJ[Wake-up; recheck scope, version and idempotency]
+ AJ --> I
+ AH -- No --> AL[COMPLETED]
+ I -.-> SLA[Versioned SLA clock and calendar]
+ L -.-> SLA
+ AI -.-> SLA
+ SLA --> AM{Warning or breach?}
+ AM -- Warning --> AN[Configured warning or escalation]
+ AM -- Breach --> AO[Configured timeout or escalation route]
+ AN --> I
+ AO --> U

@@ -1,0 +1,77 @@
+# F-001 — Mainline Implementation Traceability
+
+**Review basis:** read-only source inspection of `main` at base commit `4697bf7a4718b1d36c211076b4185c5b590fa273` (18-Dec-2026 review).  
+**Documentation branch:** `docs/eper-functionalities-46`  
+**Evidence class:** repository source inspection only. No tests, migrations, database queries, deployment, or live API calls were performed for this traceability note.
+
+## 1. Important taxonomy reconciliation
+
+The F-001 draft specification and architecture infographic currently use these six *working business-domain labels*: Tenant & Application Administration; Workflow & Execution; Commercial & Payments; Identity, Policy & Audit; Engagement, CRM & AI; Integrations, Assets, Support & Analytics.
+
+The current mainline requirement registry does **not** use those labels as its six execution patterns. It defines six requirement patterns and service bindings:
+
+| Pattern | Registry capability | Service | Contract family |
+|---|---|---|---|
+| XX01 | authoritative-records | AuthoritativeRecordService | authoritative-domain / capability-resource / material-lifecycle |
+| XX02 | authorization | AuthorizationService | identity-policy / secured-capability / authorization-audit |
+| XX03 | business-validation | BusinessValidationService | domain-rules / validated-command / validation-outcome |
+| XX04 | audit-evidence | AuditEvidenceService | audit-record / audit-retrieval / audit-material-event |
+| XX05 | exception-handling | ExceptionHandlingService | workflow-exception / recovery-command / exception-lifecycle |
+| XX06 | governed-reporting | GovernedReportingService | derived-reporting / report-query / report-refresh |
+
+**Disposition:** These are two different classification dimensions unless the design authority confirms otherwise. Do not silently rename or equate the six business-domain groupings with the six executable requirement patterns. The F-001 specification, infographic, UI labels and controlled capability registry need an explicit owner-approved reconciliation decision. Until then, label the business groupings as conceptual/working and the XX01–XX06 mappings as observed mainline execution patterns.
+
+## 2. Router and registry source mapping
+
+| Layer | Mainline source | Observed responsibility | Evidence boundary |
+|---|---|---|---|
+| Requirement registry | `eper/packages/requirements/registry.ts` | Defines RequirementBinding fields: id, BRD, SRS, chapter, sequence, pattern, capability, service and data/API/event contract identifiers. | Source definition only; not proof every binding is approved or runtime-enabled. |
+| Router | `eper/packages/capability-router.ts` | `executeIntegratedRequirement(requirement,input,services)` dispatches through `services[requirement.pattern]`. | Thin pattern dispatch; it does not itself implement authentication, policy, persistence or audit. |
+| HTTP API | `eper/apps/api/server.ts` | Exposes opt-in read-only `GET /v1/requirements` and `GET /v1/requirements/:id`; execution routes are `POST /internal/requirements/:id/execute` and controlled `POST /uat/requirements/:id/execute`. | Routes are feature/configuration gated and bearer-authenticated. Presence does not establish deployed reachability. |
+| Service composition | `eper/packages/capabilities/services.ts`, `eper/packages/capabilities/postgres-services.ts` | Creates six services for XX01–XX06, with in-memory/JSON-file and PostgreSQL implementations. | Runtime persistence depends on explicit configuration; default composition is memory when persistence setting is absent or `memory`. |
+| Persistence | `eper/packages/capabilities/postgres-stores.ts`, `eper/packages/capabilities/postgres-transaction.ts` | PostgreSQL stores use tenant transactions; observed governed record writes include audit evidence and outbox event writes. | Source presence only; applied migrations, configured pool and live database state not verified. |
+| Runtime test source | `eper/tests/runtime-six-capability-families.test.mjs` | Test defines one HTTP execution case for each XX01–XX06 pattern through the local internal route. | Test source inspected, not executed in this review. Its local token/env setup is not production or UAT evidence. |
+
+## 3. API-to-service traceability
+
+| API / operation | Source binding | Service selection | Scope / control observed |
+|---|---|---|---|
+| `GET /v1/requirements` | `requirementBindings` | Registry read | Opt-in via `EPER_REQUIREMENTS_API_ENABLED=true`; bearer token must be configured; supports chapter, capability, pattern and SRS filters. |
+| `GET /v1/requirements/:id` | `requirementBindings.find(id)` | Registry read | Same opt-in and bearer controls; returns one registry binding. |
+| `POST /internal/requirements/:id/execute` | Registry binding by requirement ID | `executeIntegratedRequirement` → service keyed by XX pattern | Local API opt-in and bearer token; tenant/principal come from configured local environment; if entitlement enforcement is enabled, local route also requires the entitlement check. |
+| `POST /uat/requirements/:id/execute` | Registry binding by requirement ID | `executeIntegratedRequirement` → service keyed by XX pattern | UAT API opt-in, bearer token, tenant/principal/application/role configuration, explicit public-endpoint acknowledgement, and mandatory entitlement enforcement plus module mapping. |
+
+The HTTP server generates a correlation ID for execution context. The local route and UAT route are distinct security/configuration paths and must not be conflated.
+
+## 4. Persistence and UI implications
+
+- The capability composition factory supports memory, JSON-file and PostgreSQL modes. The source selects memory when `EPER_CAPABILITY_PERSISTENCE` is unset or set to `memory`; PostgreSQL mode requires a pool and `EPER_AUDIT_PERSISTENCE=postgres`.
+- The PostgreSQL capability services expose XX01–XX06 service implementations. PostgreSQL store source includes tenant-scoped transactions; the authoritative-record create/update/delete paths write audit evidence and outbox events in the transaction.
+- Do not present a UI status such as “durable”, “healthy”, “live” or “production” solely because a service or migration source exists. The UI must distinguish configured persistence mode, readiness/verification evidence, unavailable state and unknown state.
+- The execution trace UI should be derived from actual available registry and execution evidence. A complete customer-facing query/list/detail execution-history API was not established by this source review; do not imply one exists.
+- The current source review did not establish a general-purpose endpoint that returns all six family health states or a browsable full execution trace. Treat these as target UX until separately evidenced.
+
+## 5. Required design corrections / decisions
+
+1. Obtain design-authority confirmation of the relationship between the six business-domain groupings in the draft infographic and the six XX01–XX06 requirement patterns in mainline.
+2. If both are required, rename and depict them as separate layers (domain grouping vs executable capability pattern) and show their many-to-many mapping only when registry evidence supports it.
+3. Correct the mobile wireframe so the sixth label is not truncated semantically; it must retain the full approved label including Analytics, or use an approved compact label with the full name available accessibly.
+4. Keep the routing overview, family detail, operation detail and trace screens explicitly marked as conceptual until their supporting read APIs and data contracts are verified.
+5. Add API response schemas, error-code catalogue, role/permission matrix and data-source references to the UI specification before design sign-off.
+6. Validate the local route and UAT route separately. Never use local test configuration as UAT or production evidence.
+
+## 6. Open evidence gates
+
+| Gate | Status | Closure evidence |
+|---|---|---|
+| Canonical six-family taxonomy reconciliation | OPEN | Design-authority decision linked to controlled registry |
+| XX01–XX06 service/contract mapping | Source-mapped | Reviewed mapping against approved requirement registry |
+| Registry API availability/configuration | OPEN | Exact environment configuration and authenticated read test |
+| Execution API security and entitlement behavior | Source-mapped | Exact-head route tests and configuration evidence for each route |
+| PostgreSQL persistence mode and applied migrations | OPEN | Intended local test-bed connection, migration ledger/checksums and integration test evidence |
+| Customer-facing execution history/detail API | NOT EVIDENCED | Approved API contract, implementation and tests |
+| Responsive UI labels and accessibility review | OPEN | Corrected design source, rendered exports and review evidence |
+
+## 7. Explicit non-actions
+
+This review changed no application code, database, migration, provider configuration, deployment or cloud resource. No tests were run. No production provider was called. Business UAT remains **HOLD — NOT AUTHORIZED**.

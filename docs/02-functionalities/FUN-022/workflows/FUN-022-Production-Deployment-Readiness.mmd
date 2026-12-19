@@ -1,0 +1,24 @@
+flowchart TD
+ A[Approve source commit and release scope] --> B[Build immutable API artifact]
+ B --> C[Verify artifact ID, digest, version and provenance]
+ C --> D{Artifact integrity verified?}
+ D -- No --> X[HOLD: reject candidate]
+ D -- Yes --> E[Approve exact platform and service]
+ E --> F[Approve target environment, host and protected access]
+ F --> G[Review runtime, secrets, identity and network]
+ G --> H[Verify durable data, migrations, backup and restore]
+ H --> I[Verify API and separately managed worker topology]
+ I --> J[Deploy same artifact to authorized non-production target]
+ J --> K[Health check and exact build SHA]
+ K --> L[Authorized synthetic six-family smoke]
+ L --> M[Verify logs, metrics, alerts and support]
+ M --> N[Approve platform-specific rollback procedure]
+ N --> O[Rehearse rollback in non-production]
+ O --> P[Complete B01 E1-E13 and business acceptance gates]
+ P --> Q{All required evidence and approvals pass?}
+ Q -- No --> R[HOLD; remediate without creating a second deployment]
+ R --> F
+ Q -- Yes --> S[Release authority records explicit GO]
+ S --> T[Promote immutable artifact in approved window]
+ T --> U[Post-release health, monitoring and evidence]
+ U --> V[Close change or invoke approved rollback]

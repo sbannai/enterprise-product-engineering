@@ -1,0 +1,25 @@
+flowchart TD
+    A[Signal or service degradation] --> B[Validate impact and declare incident]
+    B --> C[Assign incident commander and technical owners]
+    C --> D[Contain safely; preserve evidence]
+    D --> E[Diagnose with read-only inspection]
+    E --> F{Recovery path approved?}
+    F -->|No| G[Maintain safe degraded mode and escalate]
+    F -->|Yes| H{Failure domain}
+    H --> I[Database restore or fenced failover]
+    H --> J[API deployment rollback]
+    H --> K[Worker lease recovery and audited replay]
+    H --> L[Asset scan / upload recovery]
+    I --> M[Validate data, audit, tenant isolation and payments]
+    J --> N[Validate build identity, readiness and customer journeys]
+    K --> O[Validate queue, idempotency and delivery evidence]
+    L --> P[Validate job state, asset safety and audit evidence]
+    M --> Q[Restore service gradually]
+    N --> Q
+    O --> Q
+    P --> Q
+    G --> R[Communicate status and next update]
+    Q --> S[Monitor stabilization and residual risk]
+    S --> T[Close incident and conduct post-incident review]
+    T --> U[Assign corrective actions with owners and evidence]
+    R --> E

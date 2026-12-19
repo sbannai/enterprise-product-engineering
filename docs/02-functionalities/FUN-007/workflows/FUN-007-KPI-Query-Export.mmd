@@ -1,0 +1,24 @@
+flowchart TD
+ A([User opens Application KPI dashboard]) --> B[Resolve trusted session, tenant, actor and application membership]
+ B --> C{Application access active?}
+ C -- No --> X[Deny and audit]
+ C -- Yes --> D[Load approved KPI definitions and versions]
+ D --> E{Definition approved and authorized?}
+ E -- No --> N[Show not configured or no permission]
+ E -- Yes --> F[Validate period and approved filters]
+ F --> G[Query authoritative sources within tenant and application scope]
+ G --> H[Calculate using versioned KPI formula]
+ H --> I[Attach source timestamp, compute time and provenance]
+ I --> J{Source completeness and freshness acceptable?}
+ J -- No --> K[Show stale, partial or unavailable state]
+ J -- Yes --> L[Render KPI cards, trends and approved breakdowns]
+ K --> L
+ L --> M{User requests drill-down or export?}
+ M -- No --> Z([End])
+ M -- Yes --> O[Recheck scope, role, filters and data access]
+ O --> P{Authorized and within limits?}
+ P -- No --> X
+ P -- Yes --> Q[Generate immutable filtered snapshot]
+ Q --> R[Export JSON, CSV, HTML or PDF]
+ R --> S[Audit requester, definition version, scope and result]
+ S --> Z

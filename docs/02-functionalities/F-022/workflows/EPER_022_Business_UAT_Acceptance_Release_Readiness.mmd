@@ -1,0 +1,29 @@
+flowchart TD
+ A([Start: readiness preparation]) --> B[Reconcile 228 requirements / 38 chapters]
+ B --> C{Controlled baseline and source versions resolved?}
+ C -- No --> X[HOLD: resolve source/approval conflict]
+ C -- Yes --> D[Prepare requirement-specific oracles and test cases]
+ D --> E{All in-scope cases reviewed and approved?}
+ E -- No --> Y[Return gaps to requirements/business owners]
+ E -- Yes --> F[Collect E1-E13 gate evidence]
+ F --> G{All required gates independently verified?}
+ G -- No --> Z[HOLD: record blocker, owner and next action]
+ G -- Yes --> H[Approve target, platform, artifact and deployment identity]
+ H --> I[Verify tester, OAuth, role/scope, data and evidence archive]
+ I --> J[Rehearse deployment, rollback, monitoring and support]
+ J --> K{All technical and operational entry conditions pass?}
+ K -- No --> Z
+ K -- Yes --> L[Submit scoped authorization packet to business owner]
+ L --> M{Explicit business owner authorization recorded?}
+ M -- No --> X
+ M -- Yes --> N[Execute only approved cases on authorized target]
+ N --> O[Capture actual results, evidence and defects/exceptions]
+ O --> P{Execution complete and evidence controlled?}
+ P -- No --> Q[Remain IN_PROGRESS / BLOCKED]
+ P -- Yes --> R[Business owner reviews each requirement]
+ R --> S{Accept / reject / approved waiver?}
+ S --> T[Record per-requirement and batch decision]
+ T --> U[Separate release go/no-go review]
+ U --> V{Release authority approves?}
+ V -- No --> W[HOLD / NO-GO; remediate or close]
+ V -- Yes --> AA([Release decision recorded])

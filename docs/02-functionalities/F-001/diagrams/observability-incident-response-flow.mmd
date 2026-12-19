@@ -1,0 +1,17 @@
+flowchart TD
+    A[API requests workers database and audit ledger] --> B[Emit safe low-cardinality signals]
+    B --> C[Metrics logs traces and health probes]
+    C --> D[Correlate with build environment and runbook]
+    D --> E{Alert condition sustained?}
+    E -->|No| F[Trend and retain telemetry]
+    E -->|Yes| G[Route alert to accountable owner]
+    G --> H[Declare severity and incident scope]
+    H --> I[Preserve telemetry audit and release evidence]
+    I --> J[Contain using approved controls]
+    J --> K[Recover service and reconcile ambiguous work]
+    K --> L[Verify readiness worker progress and audit integrity]
+    L --> M{Acceptance checks pass?}
+    M -->|No| G
+    M -->|Yes| N[Communicate and close incident]
+    N --> O[Root cause and corrective action tracker]
+    O --> P[Update runbooks dashboards and alert rules]

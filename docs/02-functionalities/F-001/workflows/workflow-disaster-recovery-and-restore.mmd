@@ -1,0 +1,18 @@
+flowchart TD
+ A[Declare incident and authorize recovery] --> B[Contain affected components and fence old workers]
+ B --> C[Select verified backup and recovery point]
+ C --> D[Verify provenance, integrity, keys and compatibility]
+ D -->|Invalid| X[Stop restore; preserve evidence and escalate]
+ D -->|Valid| E[Restore isolated consistency groups]
+ E --> F[Reconcile identity revocations and security state]
+ F --> G[Reconcile inbox, outbox, broker offsets and timers]
+ G --> H[Reconcile provider side effects; unknown outcomes quarantined]
+ H --> I[Verify tenant/application isolation and audit integrity]
+ I --> J[Start restricted recovery mode]
+ J --> K[Validate durable acceptance, authorization and observability]
+ K --> L[Resume bounded internal work]
+ L --> M[Separately authorize external dispatch]
+ M --> N[Reconcile backlog and business outcomes]
+ N --> O{Technical, security, data and business sign-off?}
+ O -->|No| P[Remain restricted; remediate and document gaps]
+ O -->|Yes| Q[Close recovery with measured RTO/RPO and evidence]

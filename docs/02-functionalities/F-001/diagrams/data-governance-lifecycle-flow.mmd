@@ -1,0 +1,24 @@
+flowchart TD
+  DATA[Dataset or data lifecycle event] --> INV[Resolve inventory, owner, class and purpose]
+  INV --> POL{Approved policy and version?}
+  POL -- No --> HOLD[Review required; block destructive action]
+  POL -- Yes --> HOLDQ{Legal hold or investigation?}
+  HOLDQ -- Yes --> PRES[Preserve data and evidence; review hold]
+  HOLDQ -- No --> ELIG{Retention trigger and eligibility reached?}
+  ELIG -- No --> ACTIVE[Retain in active store under access controls]
+  ELIG -- Yes --> DECIDE{Archive, correct, anonymize or delete?}
+  DECIDE --> ARCH[Archive; verify checksum and retrieval]
+  DECIDE --> CORR[Authorized correction with audit]
+  DECIDE --> ANON[Approved irreversible anonymization]
+  DECIDE --> DEL[Scoped deletion authorization]
+  DEL --> DEP{Dependencies and downstream copies reconciled?}
+  DEP -- No --> HOLD
+  DEP -- Yes --> EXEC[Bounded idempotent operation; recheck policy and hold]
+  EXEC --> AUDIT[Commit audit evidence and tombstone/provenance]
+  AUDIT --> VERIFY[Verify storage and downstream outcome]
+  VERIFY --> CLOSE[Record evidence and owner sign-off]
+  ARCH --> VERIFY
+  CORR --> VERIFY
+  ANON --> VERIFY
+  PRES --> HOLD
+  style HOLD stroke-width:2px

@@ -1,0 +1,28 @@
+flowchart TD
+    A[Campaign author creates schedule] --> B[Validate trusted tenant and application scope]
+    B --> C{Scope and schedule valid?}
+    C -- No --> X[Reject and audit]
+    C -- Yes --> D[Submit for approval]
+    D --> E{Independent approval?}
+    E -- No --> X
+    E -- Yes --> F[Mark approved and scheduled]
+    F --> G[Worker materializes due execution]
+    G --> H[Claim durable queue item]
+    H --> I[Re-read assignment, approval, consent, quiet-hours and channel policy]
+    I --> J{Current policy allows?}
+    J -- No --> K[Stop safely and record outcome]
+    J -- Yes --> L[Acquire single-use dispatch fence]
+    L --> M[Deployment-owned adapter dispatches with idempotency key]
+    M --> N{Outcome confirmed?}
+    N -- Yes --> O[Persist outcome and audit]
+    N -- No --> P[Dead-letter unknown outcome]
+    P --> Q[Operator reconciles provider state]
+    subgraph Governed_Agents
+      R[Maker requests CRM, sales or marketing draft] --> S[Create tenant-scoped draft and audit]
+      S --> T[Pending approval]
+      T --> U[Independent reviewer]
+      U --> V{Approve or reject?}
+      V -- Reject --> W[Rejected]
+      V -- Approve --> Y[Approved — NOT EXECUTED]
+      Y --> Z[Separate execution authorization required]
+    end

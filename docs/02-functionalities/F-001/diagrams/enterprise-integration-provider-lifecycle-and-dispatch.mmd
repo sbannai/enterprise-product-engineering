@@ -1,0 +1,30 @@
+flowchart TD
+    A[Product Admin proposes provider definition] --> B[Validate adapter, version, capabilities, auth modes and schema]
+    B --> C{Platform approval and policy valid?}
+    C -->|No| X[Reject and audit]
+    C -->|Yes| D[Publish ACTIVE catalogue definition]
+    D --> E[Customer Admin creates tenant connection]
+    E --> F[Bind explicitly to assigned application]
+    F --> G[Resolve scoped secret reference and validate]
+    G --> H{Validation succeeds on exact version?}
+    H -->|No| I[Keep binding unavailable; record safe failure]
+    H -->|Yes| J[Activate binding and audit]
+    J --> K[Authorize operation and persist encrypted payload reference]
+    K --> L[Claim scoped operation with lease and fencing token]
+    L --> M[Recheck approval, policy, binding, capability and credential]
+    M --> N{All gates valid?}
+    N -->|No| O[Fail closed / NEEDS_ATTENTION / dead letter]
+    N -->|Yes| P[Invoke allowlisted adapter with provider idempotency key]
+    P --> Q{Outcome known?}
+    Q -->|Success| R[Record bounded success outcome]
+    Q -->|Transient or ambiguous| S[Retry with same idempotency identity]
+    Q -->|Permanent| O
+    S --> T{Attempt budget exhausted?}
+    T -->|No| L
+    T -->|Yes| O
+    O --> U[Authorized operator inspects and requests audited replay]
+    U --> V[Requeue only; delivery remains unproven]
+    R --> W[Apply explicit retention and legal-hold policy]
+    W --> Y[Authorized audited tombstone / preserve evidence]
+    D --> Z[Provider suspend or deprecate]
+    Z --> AA[Block new bindings; plan existing connection migration and retirement]

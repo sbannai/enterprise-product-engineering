@@ -1,0 +1,41 @@
+Control ID,Domain,Control Objective,Source Evidence,Assessment,Required Evidence,Accountable Role (Proposed),Priority,Status
+INT-001,Authority,Separate Product Admin catalogue authority from Customer Admin connection authority,Provider catalogue contract,Source present,Approved RACI and permission review,Integration Governance Owner,P0,OPEN
+INT-002,Provider Catalogue,Use stable immutable provider keys and versioned definitions,Provider catalogue repository and migration 012,Source present,Exact-head integration tests and catalogue audit,Platform Product Owner,P0,OPEN
+INT-003,Adapter Governance,Allowlist adapter key/version and declared capabilities/auth modes,Provider catalogue repository registries,Partial,Approved adapter registry and compatibility evidence,Integration Architect,P0,OPEN
+INT-004,Provider Lifecycle,Enforce ACTIVE/SUSPENDED/DEPRECATED semantics,Product Admin provider catalogue contract,Source present,End-to-end lifecycle and dispatch denial evidence,Platform Product Owner,P0,OPEN
+INT-005,No Hard Delete,Preserve provider identity and operation history,Provider catalogue contract,Design/source,Retention and referential integrity verification,Data Owner,P1,OPEN
+INT-006,Tenant Isolation,Scope every connection and operation to trusted tenant/application,Provider repositories and RLS migrations,Partial,Live RLS/grants and cross-tenant negative test evidence,Security Owner,P0,OPEN
+INT-007,Application Binding,Authorize each application binding independently,Provider connection API contract,Source present,Exact route and integration test evidence,Application Owner,P0,OPEN
+INT-008,Shared Connection Admin,Prevent app admin from rotating/revoking shared connection without tenant authority,Provider connection API contract,Fail-closed guard,Approved tenant-wide grant and shared-binding workflow,Identity Owner,P0,OPEN
+INT-009,Credential Secrecy,Never return/store raw provider secrets in ordinary records,Migration 012 and provider contract,Source present,Production secret-manager and response/log review,Security Owner,P0,OPEN
+INT-010,Secret Resolution,Resolve secret references server-side in exact scope,Credential resolution service,Source present,Production secret resolver and failure tests,Security Owner,P0,OPEN
+INT-011,Credential Rotation,Version and audit rotation; suspend until revalidated,Provider connection API contract,synthetic-only,Real secret manager rotation and end-to-end evidence,Integration Owner,P0,OPEN
+INT-012,Validation,Bind validation result to exact connection version and application,Migration 013 and validation contract,Source present,Live provider validation evidence,Integration Owner,P0,OPEN
+INT-013,Synthetic Boundary,Keep synthetic validation endpoints disabled in production,Provider connection API contract,Explicit source gate,Production configuration attestation,Release Owner,P0,OPEN
+INT-014,Dispatch Approval,Recheck exact durable approval immediately before side effect,Provider worker/outbox contracts,Contract required,Approved dispatcher implementation and revocation race tests,Security Owner,P0,OPEN
+INT-015,Payload Handoff,Store payload encrypted and pass opaque scoped reference,Payload handoff contract and migration 040,Source/contract present,Atomic enqueue/read/digest integration evidence,Integration Architect,P0,OPEN
+INT-016,Payload Confidentiality,Never log raw payload/provider response/credential,Payload handoff contract,Source requirement,Log/audit redaction tests and review,Security Owner,P0,OPEN
+INT-017,Idempotency,Reuse immutable event/operation ID for provider retries,Outbox and payload handoff contracts,At-least-once contract,Provider-specific idempotency proof,Integration Owner,P0,OPEN
+INT-018,Delivery Semantics,Describe external delivery as at-least-once not exactly-once,Outbox operations contract,Source present,Customer-facing and operator documentation,Service Owner,P1,OPEN
+INT-019,Lease Fencing,Require current lease owner and fencing token for DB outcomes,Migration 019 and worker contracts,Source present,Concurrency/recovery test evidence,Operations Owner,P0,OPEN
+INT-020,Retry Policy,Bound attempts and exponential capped retry delay,Outbox worker operations,Source present,Approved per-provider limits and alert thresholds,Operations Owner,P1,OPEN
+INT-021,Dead Letter,Inspect dead letters within tenant/application scope,Outbox admin operations,Source present,Authorized operator exercise,Delivery Operations Owner,P1,OPEN
+INT-022,Replay,Require reason/idempotency and atomic replay audit; requeue is not delivery proof,Outbox admin operations,Source present,Controlled replay exercise and reconciliation evidence,Delivery Operations Owner,P0,OPEN
+INT-023,Graceful Shutdown,Leave ambiguous external outcome for lease recovery,Outbox worker operations,Source present,Worker termination and provider idempotency tests,Operations Owner,P1,OPEN
+INT-024,Worker Runtime,Require restricted login approved dispatcher and external supervision,Outbox worker operations,Disabled pending host configuration,Exact role attestation and supervised runtime evidence,Operations Owner,P0,OPEN
+INT-025,Telemetry,Export counters/errors and alert on retry/dead-letter/lease/process health,Outbox operations contract,Host responsibility,Dashboard alert and on-call evidence,Operations Owner,P0,OPEN
+INT-026,Webhook Authentication,Verify provider signature and replay window,Provider contract lists as follow-on,Gap,Provider-specific signature/replay implementation and tests,Integration Security Owner,P0,OPEN
+INT-027,Webhook Durability,Persist inbound event and outbox atomically with dedupe,Provider contract lists as follow-on,Gap,Durable inbox/outbox and duplicate-event tests,Integration Owner,P0,OPEN
+INT-028,Payload Retention,Resolve explicit versioned retention policy; no implicit expiry,Payload retention contract,Resolver open,Approved policy resolver and bounded purge evidence,Privacy Owner,P0,OPEN
+INT-029,Legal Hold,Block payload purge during legal hold,Payload retention contract and tombstone migration 044,Source requirement,Hold lifecycle and purge negative tests,Privacy Owner,P0,OPEN
+INT-030,Key Lifecycle,Rotate keyring without losing retained payload decryptability,Keyring contract,Partial,Key custody rotation and old/new envelope evidence,Security Owner,P0,OPEN
+INT-031,Tombstone,Require actor decision and audit while scrubbing ciphertext,Migration 044 and payload store,Source present,Exact-head integration test and audit-chain evidence,Audit Owner,P1,OPEN
+INT-032,Vendor Inventory,Maintain dependency policy and installation inventory by tenant/application,Migration 051,Schema present,Trusted discovery and verified inventory evidence,Vendor Risk Owner,P1,OPEN
+INT-033,Vendor Notice,Keep dependency notice evidence immutable and attributable,Migration 051,Source present,Vendor notice ingestion and review workflow,Vendor Risk Owner,P1,OPEN
+INT-034,Vendor Exit,Maintain portability, replacement and end-of-life plan,Partial dependency metadata,Gap,Approved vendor exit and continuity plan,Vendor Risk Owner,P1,OPEN
+INT-035,Rate Limits,Respect provider quotas and bounded concurrency,Worker contracts and runtime policy,Partial,Per-provider quota and load test evidence,Integration Owner,P0,OPEN
+INT-036,Endpoint Security,Enforce TLS and deployment-owned endpoint allowlists,Provider runtime deployment policy,Source present,Production policy attestation and SSRF tests,Security Owner,P0,OPEN
+INT-037,Provider Incident,Contain and reconcile ambiguous provider outcomes,Proposed incident playbook,Design only,Approved provider incident runbooks and exercise,Operations Owner,P1,OPEN
+INT-038,Interoperability,Version API/event schemas and preserve backwards compatibility,API governance and provider contracts,Partial,Contract conformance suite for each adapter/provider,API Owner,P1,OPEN
+INT-039,Data Residency,Document provider processing region/subprocessors and data transfer basis,Not comprehensively evidenced,Gap,Approved vendor data-flow and residency assessment,Privacy Owner,P0,OPEN
+INT-040,Release Gate,Keep real dispatch and UAT disabled until all integration gates evidenced,Provider release guard and UAT governance,Source requirement,Independent gate review and explicit approval,Release Authority,P0,OPEN

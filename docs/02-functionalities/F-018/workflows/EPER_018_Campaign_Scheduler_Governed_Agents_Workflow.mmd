@@ -1,0 +1,44 @@
+flowchart TD
+ A["User selects assigned application"] --> B["Open Campaigns & Agents"]
+ B --> C{"Trusted identity, app assignment and role valid?"}
+ C -- No --> D["Deny and audit"]
+ C -- Yes --> E{"Choose workstream"}
+ E --> F["Campaign planner"]
+ E --> G["CRM / Sales / Marketing agent"]
+ F --> H["Create scoped schedule draft"]
+ H --> I["Validate trigger, timezone, campaign and audience policy"]
+ I --> J{"Valid?"}
+ J -- No --> K["Return field errors; remain draft"]
+ J -- Yes --> L["Submit for maker-checker review"]
+ L --> M{"Reviewer authorized and distinct?"}
+ M -- No --> N["Reject review action and audit"]
+ M -- Yes --> O["Approve exact version/hash"]
+ O --> P["Explicit schedule operation"]
+ P --> Q["Durable schedule becomes eligible"]
+ Q --> R["Worker claims execution with lease and generation"]
+ R --> S["Recheck app, approval, membership, consent, quiet-hours and provider policy"]
+ S --> T{"Authorized at dispatch time?"}
+ T -- No --> U["Suppress / cancel safely and audit"]
+ T -- Yes --> V["Acquire single-use dispatch fence"]
+ V --> W["Deployment-owned adapter dispatches with idempotency key"]
+ W --> X{"Provider outcome"}
+ X -- Known success --> Y["Persist result and audit"]
+ X -- Safe transient failure --> Z["Bounded retry"]
+ X -- Ambiguous after fence --> AA["Dead-letter; operator reconciliation"]
+ Z --> W
+ G --> AB["Validate intent and enqueue idempotent agent job (202)"]
+ AB --> AC["Bounded worker claims job"]
+ AC --> AD["Authorize registered tools and retrieve scoped sources"]
+ AD --> AE["Generate typed draft with provenance and warnings"]
+ AE --> AF["Persist durable draft and audit"]
+ AF --> AG["Maker-checker review bound to content hash/version"]
+ AG --> AH{"Decision"}
+ AH -- Reject --> AI["Record rejection; no side effect"]
+ AH -- Approve --> AJ["Record approval only; no side effect"]
+ AJ --> AK["Separate execution approval/job required for any CRM write/send/publish"]
+ AK --> AL["Fresh policy and authorization; action remains disabled absent approved adapter"]
+ Y --> AM["Scoped status, audit and diagnostics"]
+ U --> AM
+ AA --> AM
+ AI --> AM
+ AL --> AM

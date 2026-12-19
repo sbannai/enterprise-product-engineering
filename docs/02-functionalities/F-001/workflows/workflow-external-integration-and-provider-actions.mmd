@@ -1,0 +1,25 @@
+flowchart TD
+  A[External producer or provider] --> B[Authenticated ingress or connector boundary]
+  B --> C[Verify identity, signature, replay window and trusted scope]
+  C -->|Invalid| D[Reject or quarantine and audit]
+  C -->|Valid| E[Validate schema, event type and correlation]
+  E --> F[Durable inbox/outbox and idempotency ledger]
+  F --> G{Inbound or outbound}
+  G -->|Inbound| H[Dispatch workflow command with expected version]
+  G -->|Outbound| I[Authorize and validate connector operation]
+  I --> J[Resolve scoped secret and approved destination]
+  J --> K[Bounded provider dispatch]
+  K --> L{Provider outcome}
+  L -->|Definite success| M[Validate response and record result]
+  L -->|Definite no-effect/rejection| N[Record outcome; bounded policy retry if eligible]
+  L -->|Unknown| O[Reconciliation required; no blind retry]
+  O --> P[Authenticated status query or callback]
+  P --> Q{Verified provider state}
+  Q -->|Completed/rejected| M
+  Q -->|Pending/ambiguous| O
+  Q -->|Conflict| R[Quarantine and operator review]
+  H --> S[Workflow transition and audit evidence]
+  M --> S
+  N --> T[Retry budget, circuit breaker and fair scheduling]
+  T --> K
+  R --> U[Authorized resolution and evidence]

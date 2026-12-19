@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+<title id="title">EPER F-002 Customer, Tenant and Application Administration</title>
+<desc id="desc">Two-plane administration model: Platform Admin controls tenants, application catalogue, assignments, plans and access state. Customer Admin configures assigned applications only. A server-enforced isolation boundary separates them.</desc>
+<defs>
+ <linearGradient id="navy" x2="1" y2="0"><stop stop-color="#0b2e4c"/><stop offset="1" stop-color="#174b70"/></linearGradient>
+ <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#e8f4fb"/><stop offset="1" stop-color="#d8ebf7"/></linearGradient>
+ <linearGradient id="green" x2="0" y2="1"><stop stop-color="#e9f9f4"/><stop offset="1" stop-color="#d9f3eb"/></linearGradient>
+ <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6Z" fill="#153d5b"/></marker>
+ <style>
+ .h{font:700 34px Arial,sans-serif;fill:#fff}.sub{font:600 20px Arial,sans-serif;fill:#102f4b}
+ .plane{font:700 24px Arial,sans-serif;fill:white}.desc{font:600 18px Arial,sans-serif;fill:#102f4b}
+ .node{fill:#fff;stroke:#153d5b;stroke-width:2.2;rx:16}.ntext{font:700 19px Arial,sans-serif;fill:#0b253a;text-anchor:middle}
+ .small{font:16px Arial,sans-serif;fill:#18374e;text-anchor:middle}.arrow{stroke:#153d5b;stroke-width:3;fill:none;marker-end:url(#arrow)}
+ .foot{font:600 18px Arial,sans-serif;fill:#102b47}
+ </style>
+</defs>
+<rect width="1600" height="1000" fill="#f7fbfe"/>
+<path d="M0 0H1600V82H0Z" fill="url(#navy)"/>
+<text x="44" y="55" class="h">EPER  |  F-002: Customer / Tenant / Application Administration</text>
+<rect x="90" y="100" width="1420" height="52" rx="15" fill="#e3f1f9"/>
+<text x="800" y="133" text-anchor="middle" class="sub">Manage customers, register and assign applications, map plans &amp; entitlements, control access</text>
+<rect x="28" y="175" width="1544" height="320" rx="22" fill="url(#blue)"/>
+<rect x="55" y="195" width="510" height="48" rx="14" fill="url(#navy)"/>
+<text x="310" y="227" text-anchor="middle" class="plane">PLATFORM CONTROL PLANE</text>
+<text x="600" y="227" class="desc">Platform Admin — platform-wide authority</text>
+<g>
+ <rect class="node" x="55" y="285" width="190" height="140"/><text class="ntext" x="150" y="335"><tspan x="150">Platform Admin</tspan><tspan x="150" dy="26">Sign-in</tspan></text>
+ <rect class="node" x="285" y="285" width="190" height="140"/><text class="ntext" x="380" y="335"><tspan x="380">Create / select</tspan><tspan x="380" dy="26">customer tenant</tspan></text>
+ <rect class="node" x="515" y="285" width="190" height="140"/><text class="ntext" x="610" y="335"><tspan x="610">Register / select</tspan><tspan x="610" dy="26">application</tspan></text>
+ <rect class="node" x="745" y="285" width="190" height="140"/><text class="ntext" x="840" y="335"><tspan x="840">Assign application</tspan><tspan x="840" dy="26">to tenant</tspan></text>
+ <rect class="node" x="975" y="285" width="190" height="140"/><text class="ntext" x="1070" y="335"><tspan x="1070">Map approved</tspan><tspan x="1070" dy="26">plan &amp; entitlements</tspan></text>
+ <rect class="node" x="1205" y="285" width="190" height="140"/><text class="ntext" x="1300" y="335"><tspan x="1300">Set access state</tspan><tspan x="1300" dy="26">Active / inactive</tspan></text>
+ <path class="arrow" d="M245 355H280 M475 355H510 M705 355H740 M935 355H970 M1165 355H1200"/>
+</g>
+<rect x="355" y="465" width="890" height="58" rx="18" fill="#e9f7f5" stroke="#0e6662" stroke-width="2"/>
+<text x="800" y="502" text-anchor="middle" class="desc">SERVER-ENFORCED TENANT &amp; APPLICATION ISOLATION</text>
+<rect x="28" y="550" width="1544" height="350" rx="22" fill="url(#green)"/>
+<rect x="55" y="570" width="510" height="48" rx="14" fill="#08735f"/>
+<text x="310" y="602" text-anchor="middle" class="plane">CUSTOMER OPERATIONAL PLANE</text>
+<text x="600" y="602" class="desc">Customer Admin — assigned applications only</text>
+<g>
+ <rect class="node" x="50" y="675" width="160" height="130"/><text class="ntext" x="130" y="725"><tspan x="130">Customer Admin</tspan><tspan x="130" dy="25">Sign-in</tspan></text>
+ <rect class="node" x="245" y="675" width="160" height="130"/><text class="ntext" x="325" y="725"><tspan x="325">My</tspan><tspan x="325" dy="25">Applications</tspan></text>
+ <rect class="node" x="440" y="675" width="160" height="130"/><text class="ntext" x="520" y="725"><tspan x="520">Select assigned</tspan><tspan x="520" dy="25">application</tspan></text>
+ <rect class="node" x="635" y="675" width="180" height="130"/><text class="ntext" x="725" y="725"><tspan x="725">Application</tspan><tspan x="725" dy="25">settings</tspan></text>
+ <rect class="node" x="850" y="675" width="210" height="130"/><text class="ntext" x="955" y="713"><tspan x="955">Validate role, scope,</tspan><tspan x="955" dy="24">entitlement &amp;</tspan><tspan x="955" dy="24">config schema</tspan></text>
+ <rect class="node" x="1095" y="675" width="190" height="130"/><text class="ntext" x="1190" y="725"><tspan x="1190">Save configuration</tspan><tspan x="1190" dy="25">+ audit</tspan></text>
+ <rect x="1320" y="675" width="210" height="130" rx="16" fill="#e7f8ed" stroke="#17864e" stroke-width="2"/><text class="ntext" x="1425" y="725"><tspan x="1425">Sanitized status</tspan><tspan x="1425" dy="25">Success</tspan></text>
+ <path class="arrow" d="M210 740H240 M405 740H435 M600 740H630 M815 740H845 M1060 740H1090 M1285 740H1315"/>
+</g>
+<rect x="60" y="835" width="1480" height="42" rx="12" fill="#e7eef5"/>
+<text x="800" y="863" text-anchor="middle" class="foot">Tenant creation ≠ application registration ≠ user registration  •  Deny by default  •  Audit privileged changes</text>
+</svg>

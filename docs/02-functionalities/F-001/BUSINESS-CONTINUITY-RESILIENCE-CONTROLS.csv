@@ -1,0 +1,33 @@
+Control ID,Domain,Control Objective,Source Evidence,Assessment,Required Evidence,Owner Role,Priority,Status
+BC-001,BIA,Map critical business processes and dependencies across 46 functionalities,No complete approved BIA in reviewed scope,Gap,Owner-approved BIA and dependency map,Business Owner,P0,OPEN
+BC-002,Criticality,Assign service criticality and maximum tolerable downtime,Proposed capability impact map only,Gap,Approved criticality and MTD per capability,Business Continuity Owner,P0,OPEN
+BC-003,RPO/RTO,Approve service-specific recovery objectives,Database doc proposes RPO 0 financial/audit and RTO 15m but labels them proposed,Proposed only,Approved measurable objectives and risk acceptance,Service Owner,P0,OPEN
+BC-004,Incident command,Assign incident commander and backup,No named roster evidenced,Gap,Named primary/secondary and authority,Operations Owner,P0,OPEN
+BC-005,On-call,Provide staffed escalation and paging route,No paging integration evidenced,Gap,On-call schedule and alert delivery test,Operations Owner,P0,OPEN
+BC-006,Incident severity,Define impact-based severity and declaration rules,No complete incident classification workflow evidenced,Gap,Approved severity rubric and incident record,Incident Commander,P1,OPEN
+BC-007,Communications,Prepare internal/customer/regulatory communication paths,No approved communications plan evidenced,Gap,Templates, approvers and update cadence,Communications Owner,P1,OPEN
+BC-008,Evidence custody,Preserve exact SHA, timestamps, logs and decision trail,Runbooks specify evidence fields,Partial,Tested evidence retention/custody procedure,Incident Scribe,P1,OPEN
+BC-009,Postmortem,Conduct blameless review and corrective actions,No completed exercise evidenced,Gap,Post-incident review template and action closure,Incident Commander,P1,OPEN
+BC-010,Database backup,Provide production backup destination and schedule,Local disposable smoke/runbook only,Gap,Approved off-host backup design and schedule,DBA,P0,OPEN
+BC-011,Backup encryption,Control encryption/key custody and rotation,Runbook lists requirements only,Gap,Key custody and restore key recovery evidence,Security Operations,P0,OPEN
+BC-012,Backup retention,Apply approved retention/legal hold/deletion,Runbook lists requirements only,Gap,Approved schedule and deletion evidence,Data Governance,P0,OPEN
+BC-013,PITR,Provide point-in-time recovery capability,Not established by runbook,Gap,Configured WAL/PITR and isolated restore test,DBA,P0,OPEN
+BC-014,Restore drill,Restore to isolated target and validate schema/data,Local smoke and ephemeral CI design; production certification absent,Partial,Independent restore exercise and measured RTO/RPO,DBA,P0,OPEN
+BC-015,HA standby,Maintain verified recovery standby,Policy describes target; no configured standby evidenced,Gap,Provider config and replication health,DBA,P0,OPEN
+BC-016,Single writer,Fence old primary before promotion,Failover checklist describes gate; no live evidence,Partial,Provider fencing evidence and no-split-brain test,DBA,P0,OPEN
+BC-017,Payment integrity,Reconcile unknown commit by durable idempotency key,Design and failover checklist describe behavior,Partial,Failure-injection and reconciliation results,Payments Owner,P0,OPEN
+BC-018,Audit integrity,Verify chain and mutation-to-audit consistency,Audit store readiness and verifier source exists,Partial,Recovery drill with verified chain and event coverage,Audit Owner,P0,OPEN
+BC-019,Tenant isolation,Re-test tenant/application boundaries after recovery,Checklist includes isolation tests,Not run,Multi-tenant recovery test evidence,Security Owner,P0,OPEN
+BC-020,API recovery,Restore service only after dependencies/readiness pass,Build health and payment readiness paths exist,Partial,Exact-build outage/recovery test,API Owner,P1,OPEN
+BC-021,Worker supervision,Restart and graceful shutdown independent workers,Worker signal handling documented; host supervision remains responsibility,Gap,Supervisor config and restart exercise,Worker Owner,P0,OPEN
+BC-022,Outbox durability,Recover ambiguous dispatch by lease/idempotency,Leases, fencing, retries and dead-letter source contract,Partial,Provider idempotency and crash-recovery exercise,Workflow Owner,P0,OPEN
+BC-023,Outbox alerting,Alert on backlog age/depth/retries/dead letters/lease loss,Counters callbacks described; metrics sink absent,Gap,Dashboard, alert thresholds and paging test,Operations Owner,P1,OPEN
+BC-024,Audited replay,Require authorized reason and audit event for dead-letter replay,Admin replay contract exists,Source present,Exact-build replay test and operator evidence,Workflow Owner,P1,OPEN
+BC-025,Asset scan recovery,Recover exhausted leases without cross-tenant access,Supervisor recovery worker and migration source exist,Partial,Live restricted-role recovery test and alerting,Asset Owner,P1,OPEN
+BC-026,Upload expiry,Run bounded expiry worker with tenant scope and audit,Worker disabled by default; runbook and protected scope design exist,Partial,Approved role/scope/supervision and queue-age alert,Asset Owner,P1,OPEN
+BC-027,Capacity,Validate pool budget and measured throughput,Capacity plan and observer/bench scripts exist,Plan only,Approved load/failure-injection report,DBA,P1,OPEN
+BC-028,Deployment rollback,Rehearse rollback using immutable last-known-good artifact,RC4 gate says rollback not executed,Gap,Approved rollback rehearsal evidence,Release Owner,P0,OPEN
+BC-029,Business workaround,Define manual continuity and reconciliation for every functionality,No complete 46-item workaround map evidenced,Gap,Owner-approved workaround and reconciliation matrix,Business Owner,P1,OPEN
+BC-030,Security/privacy escalation,Integrate security/privacy incident handling,No complete staffed escalation evidence,Gap,Approved escalation and notification decision tree,Security/Privacy Owner,P0,OPEN
+BC-031,Dependency inventory,Map critical third-party and internal dependencies,Partial source-level dependencies; no complete map,Gap,Approved dependency register and outage contacts,Architecture Owner,P1,OPEN
+BC-032,Exercise governance,Run independent end-to-end recovery exercise,Failover checklist explicitly NOT RUN,Gap,Authorized exercise record and independent sign-off,Continuity Owner,P0,OPEN

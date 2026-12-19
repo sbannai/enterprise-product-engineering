@@ -1,0 +1,25 @@
+flowchart TD
+  API[API service] --> H[Health: build identity]
+  API --> R[Subsystem readiness probes]
+  API --> A[Request ID + structured API errors]
+  W[Worker process] --> L[Structured lifecycle logs]
+  W --> M[Per-pass counters]
+  W --> O[Outbox delivery state]
+  DB[PostgreSQL] --> C[Local aggregate capacity observer]
+  API --> AU[Audit event with actor, scope, outcome, correlation]
+  W --> AU
+  H --> OBS[Central observability target]
+  R --> OBS
+  A --> OBS
+  L --> OBS
+  M --> OBS
+  O --> DASH[Operations dashboards]
+  C --> DASH
+  AU --> SEC[Audit/security operations]
+  DASH --> ALERT[Approved alert rules]
+  SEC --> ALERT
+  ALERT --> RUN[Owned operational runbooks]
+  RUN --> ACTION[Authorized, audited intervention]
+  style OBS stroke-dasharray: 5 5
+  style DASH stroke-dasharray: 5 5
+  style ALERT stroke-dasharray: 5 5

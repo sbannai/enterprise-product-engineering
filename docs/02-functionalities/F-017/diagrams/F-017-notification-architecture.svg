@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">F-017 Tenant Notification Center and Firebase Configuration</title>
+<desc id="desc">A conceptual architecture diagram showing trusted tenant and application context, application-scoped notification policy, shared or dedicated Firebase project references, durable notification records, in-app inbox, FCM dispatcher, consent checks and audited delivery outcomes.</desc>
+<defs><style>
+.bg{fill:#f6f8fb}.card{fill:#fff;stroke:#9fb3c8;stroke-width:2}.blue{fill:#eaf2fb;stroke:#3973a8;stroke-width:2}.teal{fill:#e6f5f2;stroke:#16877a;stroke-width:2}.amber{fill:#fff4df;stroke:#c58a28;stroke-width:2}.red{fill:#fff0f0;stroke:#c44;stroke-width:2}.heading{font:700 30px Arial;fill:#102a43}.sub{font:16px Arial;fill:#53677b}.label{font:700 20px Arial;fill:#17324d}.small{font:15px Arial;fill:#526477}.white{font:700 20px Arial;fill:#fff}.arrow{stroke:#58738b;stroke-width:3;fill:none;marker-end:url(#arr)}
+</style><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#58738b"/></marker></defs>
+<rect class="bg" width="1600" height="900"/>
+<text x="60" y="62" class="heading">F-017 · Tenant Notification Center & Firebase Configuration</text>
+<text x="60" y="94" class="sub">Conceptual target flow — requirements baseline, not proof of runtime implementation</text>
+<rect x="60" y="145" width="280" height="105" rx="16" class="blue"/><text x="200" y="185" text-anchor="middle" class="label">Trusted Identity</text><text x="200" y="215" text-anchor="middle" class="small">Tenant · Application · Actor</text>
+<rect x="410" y="145" width="310" height="105" rx="16" class="blue"/><text x="565" y="185" text-anchor="middle" class="label">Application Notification</text><text x="565" y="215" text-anchor="middle" class="small">Subscriptions · Templates · Audience</text>
+<rect x="790" y="130" width="330" height="135" rx="16" class="amber"/><text x="955" y="178" text-anchor="middle" class="label">Firebase Topology</text><text x="955" y="210" text-anchor="middle" class="small">Shared project mapping OR dedicated project</text><text x="955" y="236" text-anchor="middle" class="small">Opaque credential reference only</text>
+<rect x="1190" y="145" width="340" height="105" rx="16" class="red"/><text x="1360" y="185" text-anchor="middle" class="label">Consent & Authorization</text><text x="1360" y="215" text-anchor="middle" class="small">Membership · Preferences · Suppression</text>
+<path class="arrow" d="M340 198 H400 M720 198 H780 M1120 198 H1180"/>
+<rect x="410" y="340" width="310" height="110" rx="16" class="teal"/><text x="565" y="382" text-anchor="middle" class="label">Durable Notification</text><text x="565" y="412" text-anchor="middle" class="small">Inbox record · Idempotency · TTL</text>
+<rect x="60" y="340" width="280" height="110" rx="16" class="blue"/><text x="200" y="382" text-anchor="middle" class="label">Registered Event</text><text x="200" y="412" text-anchor="middle" class="small">Schema and scope validation</text>
+<path class="arrow" d="M340 395 H400 M565 250 V330"/>
+<rect x="790" y="340" width="300" height="110" rx="16" class="blue"/><text x="940" y="382" text-anchor="middle" class="label">In-App Notification</text><text x="940" y="412" text-anchor="middle" class="small">Customer Notification Center</text>
+<rect x="1160" y="340" width="370" height="110" rx="16" class="blue"/><text x="1345" y="382" text-anchor="middle" class="label">FCM Dispatcher</text><text x="1345" y="412" text-anchor="middle" class="small">Reauthorize before asynchronous send</text>
+<path class="arrow" d="M720 395 H780 M1090 395 H1150"/>
+<path class="arrow" d="M1360 250 V330"/>
+<rect x="1160" y="540" width="370" height="110" rx="16" class="teal"/><text x="1345" y="582" text-anchor="middle" class="label">Delivery Outcomes</text><text x="1345" y="612" text-anchor="middle" class="small">Accepted · Retry · Suppressed · Failed</text>
+<rect x="790" y="540" width="300" height="110" rx="16" class="amber"/><text x="940" y="582" text-anchor="middle" class="label">Bounded Retry & TTL</text><text x="940" y="612" text-anchor="middle" class="small">Durable state is authoritative</text>
+<rect x="410" y="540" width="310" height="110" rx="16" class="card"/><text x="565" y="582" text-anchor="middle" class="label">Audit & Diagnostics</text><text x="565" y="612" text-anchor="middle" class="small">Redacted · Correlated · App-scoped</text>
+<path class="arrow" d="M1345 450 V530 M1160 595 H1100 M790 595 H730"/>
+<rect x="60" y="730" width="1470" height="95" rx="16" class="card"/><text x="795" y="770" text-anchor="middle" class="label">Non-negotiable invariants</text><text x="795" y="800" text-anchor="middle" class="small">Tenant/application isolation · No raw secrets · Consent recheck at send · Idempotency · No production dispatch without explicit release authorization</text>
+</svg>

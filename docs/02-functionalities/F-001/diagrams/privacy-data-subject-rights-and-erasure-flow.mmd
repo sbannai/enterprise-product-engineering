@@ -1,0 +1,15 @@
+flowchart TD
+    A[Privacy request received] --> B[Verify identity and representative authority]
+    B -->|Not verified| C[Request clarification; disclose nothing]
+    B -->|Verified| D[Resolve subject and scope across tenant/application systems]
+    D --> E[Classify data and identify processors backups and audit evidence]
+    E --> F[Review retention lawful basis and legal holds]
+    F --> G{Decision}
+    G -->|Denied or exception| H[Document reason authority and response]
+    G -->|Approved / partial| I[Create scoped execution plan]
+    I --> J[Execute export correction restriction or erasure]
+    J --> K[Propagate to external processors objects caches and indexes]
+    K --> L[Verify outcomes and retained exceptions]
+    L --> M[Record minimal audit evidence]
+    M --> N[Respond and close case]
+    H --> N

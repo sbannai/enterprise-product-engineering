@@ -1,0 +1,15 @@
+flowchart TD
+ A[User, service, worker or integration action] --> B[Resolve trusted actor and tenant/application context]
+ B --> C[Build canonical versioned audit event]
+ C --> D[Append with hash and predecessor linkage]
+ D --> E{Required audit persistence succeeds?}
+ E -- No --> F[Rollback or fail closed for protected mutation]
+ E -- Yes --> G[Commit protected action and append-only evidence]
+ G --> H[Monitor chain head, writer health and integrity]
+ H --> I[Authorized caller requests evidence]
+ I --> J[Authorize tenant, application, role and purpose]
+ J --> K{Authorized?}
+ K -- No --> L[Deny and audit access attempt]
+ K -- Yes --> M[Search/view with redaction and bounded scope]
+ M --> N[Export/download with reason, expiry and self-audit]
+ N --> O[Retention, legal hold, archive and restore verification]

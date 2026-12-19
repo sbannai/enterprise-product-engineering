@@ -1,0 +1,41 @@
+flowchart TD
+ A([Asset upload confirmed]) --> B[Persist durable scan dispatch]
+ B --> C[Worker claims job with lease and generation]
+ C --> D{Claim current and lease valid?}
+ D -- No --> E[Do not execute or finalize]
+ D -- Yes --> F[Launch supervised scanner child]
+ F --> G[Preflight exact child runtime before DB pool]
+ G --> H{Runtime preflight passes?}
+ H -- No --> I[Fail closed; sanitized failure]
+ H -- Yes --> J[Child obtains SPIFFE workload identity]
+ J --> K{Identity, audience and expiry valid?}
+ K -- No --> I
+ K -- Yes --> L[Resolve scoped scan input through approved DB function]
+ L --> M[Resolve provider credentials inside child]
+ M --> N[Verify object and run provider-neutral scan]
+ N --> O{Trusted result?}
+ O -- Unknown / timeout / malformed --> P[Map to error; bounded retry]
+ O -- Infected --> Q[Quarantine / reject asset]
+ O -- Clean --> R[Return bounded child outcome]
+ R --> S{Parent owns current generation?}
+ S -- No --> T[Reject stale result]
+ S -- Yes --> U{Asset still active and eligible?}
+ U -- No --> V[Keep unavailable; audit]
+ U -- Yes --> W[Finalize clean verdict; scan gate may clear]
+ P --> X{Attempts exhausted?}
+ X -- No --> C
+ X -- Yes --> Y[Dead-letter / controlled recovery]
+ I --> X
+ Q --> Z([End unavailable])
+ T --> Z
+ V --> Z
+ W --> Z
+ Y --> Z
+
+ subgraph Synthetic["Synthetic test runtime — isolated, metadata-only"]
+ AA[synthetic:// reference] --> AB[Marker-only secret resolver]
+ AB --> AC[In-memory synthetic storage driver]
+ AC --> AD[Default verify unknown / scan timeout]
+ AD --> AE[Explicit fixtures simulate outcomes]
+ AE --> AF[No customer bytes, no network, no real scan]
+ end
