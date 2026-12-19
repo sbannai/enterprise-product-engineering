@@ -1,0 +1,26 @@
+FUN-024 — Negative canonicalization parity reference run
+Date: 2026-12-19
+Python: 3.13.5
+JavaScript: Node.js v22.16.0
+Seed: none (fixed curated negative corpus)
+Harness: canonicalization/verify_negative_parity.py
+Result: 26/26 Python/ECMAScript acceptance decisions matched.
+
+Semantic canonicalization cases (19):
+- Rejected: undefined-like root, function root, symbol root, BigInt root, NaN, positive infinity, negative infinity, undefined nested member, function nested member, symbol nested member, BigInt nested member, Date, Map, Set, class instance, custom-prototype object, cyclic array, cyclic object.
+- Accepted: a shared child object referenced by two properties without a cycle.
+
+Malformed JSON parser cases (7), all rejected by both JSON.parse and Python json.loads with non-standard constants disabled:
+1. Truncated object.
+2. Trailing comma in object.
+3. Unquoted object key.
+4. Invalid string escape.
+5. Trailing non-JSON data.
+6. Invalid array separator.
+7. Non-standard NaN token.
+
+Result: PASS 26/26.
+The Python analogues for JavaScript-only types (Symbol, BigInt, undefined) are representative unsupported values, not claims of identical runtime types.
+
+Evidence boundary:
+This was an isolated, source-aligned reference run using local copies of the harness logic and reference canonicalizer, not a clean checkout of the committed branch. It did not execute EPER application/runtime code or repository CI and is not production, security, owner or business acceptance. No runtime, schema, migration, database, provider, credential, network, deployment or cloud resource was changed. FUN-024 remains supplemental pending D-001; Business UAT remains HOLD — NOT AUTHORIZED.
