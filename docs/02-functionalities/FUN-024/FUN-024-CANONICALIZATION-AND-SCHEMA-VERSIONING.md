@@ -228,3 +228,31 @@ The proposed vector set is now `1.2.0-proposed`, with V009–V022 extending the 
 The Python checker now converts Python integer tokens through binary64 before formatting, matching JavaScript's number model instead of rejecting values above the safe-integer boundary. It rejects values that overflow to non-finite binary64. The new vectors were checked against ECMAScript `JSON.stringify` and SHA-256 in Node v22.16.0; all 22 vectors matched. The Python reference checker also matched all 22 vectors and its eight unsupported/cyclic/non-finite negative cases.
 
 **Execution boundary:** tests ran in isolated local reference processes against a reconstructed fixture matching the proposed committed vector records. They are not an EPER runtime test, repository CI result, owner approval, or production acceptance. The numeric suite is deliberately not described as exhaustive over all binary64 values.
+
+
+## 12. Deterministic IEEE-754 binary64 differential verification
+
+A deterministic differential harness is checked in at `canonicalization/verify_binary64_differential.py`. It imports the sibling Python reference serializer, constructs exact IEEE-754 binary64 values from 64-bit patterns, and asks Node.js to serialize the same bit patterns using ECMAScript `JSON.stringify`. Values are passed by their raw 64-bit representation, avoiding decimal text as an intermediate that could alter the value under test.
+
+**Defect found and corrected:** the initial 100,000-random-value exploratory run found mismatches for large integer-valued floating-point numbers. The Python implementation had expanded such values to their exact integer value, whereas ECMAScript emits the shortest decimal representation that round-trips to the same binary64 value. The formatter was corrected to retain Python's shortest-round-trip representation and apply ECMAScript's fixed/exponent notation thresholds. Python integer tokens are still first rounded through binary64 to model JavaScript JSON number parsing.
+
+**Post-fix reference result:**
+- Python: 3.13.5.
+- JavaScript: Node.js v22.16.0.
+- Deterministic seed: `20261219`.
+- Curated edge patterns: 14.
+- Seeded random finite binary64 patterns: 1,000,000.
+- Total compared: 1,000,014.
+- Exact numeric serialization matches: 1,000,014/1,000,014.
+- Existing proposed canonicalization vectors: 22/22 canonical strings and SHA-256 digests still match.
+
+Run from this directory:
+
+```bash
+python3 canonicalization/verify_binary64_differential.py 1000000
+python3 canonicalization/verify_canonicalization_vectors.py
+```
+
+The harness excludes NaN and infinities from the finite-number corpus; the existing negative cases separately verify their rejection. It is deterministic for the recorded seed and reports up to 20 mismatches before failing.
+
+**Evidence boundary:** the differential was executed in isolated local reference processes using the source-aligned Python serializer logic and the checked-in harness logic. It is not an EPER application/runtime test, repository CI run, production acceptance, owner approval, or exhaustive enumeration of all finite binary64 values. The corpus is broad randomized differential evidence, not a formal proof.
