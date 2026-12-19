@@ -157,7 +157,7 @@ def main() -> int:
     except (OSError, subprocess.CalledProcessError) as exc:
         print(f"ERROR: Node differential process failed: {exc}", file=sys.stderr)
         return 2
-    node_lines = result.stdout.splitlines()
+    node_lines = result.stdout.split("\n")[:-1]
     if len(node_lines) != len(documents):
         print(f"ERROR: Node output count {len(node_lines)} != input count {len(documents)}", file=sys.stderr)
         return 2
