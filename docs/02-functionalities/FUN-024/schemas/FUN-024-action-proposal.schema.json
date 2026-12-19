@@ -1,0 +1,820 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:eper:fun-024:action-proposal-schema:0.1.0",
+  "title": "EPER FUN-024 proposed action proposal and payload schemas",
+  "$comment": "PROPOSED ONLY. Not registered or approved. Action IDs BA-001..BA-012 are portfolio candidates, not source runtime actionType values. Validate action payload using the owner-approved BA schema selected by an external registry mapping; do not infer actionId from actionType.",
+  "$defs": {
+    "ActionProposalEnvelope": {
+      "type": "object",
+      "properties": {
+        "proposalId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "proposalVersion": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "tenantId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        "applicationId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        "actionType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "sideEffectClass": {
+          "type": "string",
+          "enum": [
+            "crm_mutation",
+            "external_communication",
+            "publish",
+            "audience_export",
+            "financial_commitment",
+            "other_external_action"
+          ]
+        },
+        "targetType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "targetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "requestedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "requesterType": {
+          "type": "string",
+          "enum": [
+            "human",
+            "service",
+            "system"
+          ]
+        },
+        "payload": {
+          "type": "object"
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "$comment": "Strict canonical UTC ISO-8601 milliseconds are required by the current PostgreSQL store mapping; enforce semantic equality to Date.toISOString() in host validation."
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "$comment": "Strict canonical UTC ISO-8601 milliseconds are required by the current PostgreSQL store mapping; enforce semantic equality to Date.toISOString() in host validation."
+        },
+        "correlationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "proposalId",
+        "proposalVersion",
+        "tenantId",
+        "applicationId",
+        "actionType",
+        "sideEffectClass",
+        "targetType",
+        "targetId",
+        "requestedBy",
+        "requesterType",
+        "payload",
+        "idempotencyKey",
+        "createdAt",
+        "expiresAt",
+        "correlationId"
+      ],
+      "additionalProperties": false
+    },
+    "ActionProposal": {
+      "type": "object",
+      "properties": {
+        "$ref": {
+          "$ref": "#/$defs/ActionProposalEnvelope"
+        },
+        "payloadHash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "proposalId",
+        "proposalVersion",
+        "tenantId",
+        "applicationId",
+        "actionType",
+        "sideEffectClass",
+        "targetType",
+        "targetId",
+        "requestedBy",
+        "requesterType",
+        "payload",
+        "idempotencyKey",
+        "createdAt",
+        "expiresAt",
+        "correlationId",
+        "payloadHash"
+      ],
+      "additionalProperties": false
+    },
+    "BA001Payload": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "create",
+            "update"
+          ]
+        },
+        "customerReference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "fieldPatch": {
+          "type": "object",
+          "minProperties": 1,
+          "not": {},
+          "$comment": "FAIL-CLOSED placeholder: owner-approved mutable customer fields are not established. Replace this schema only after D-003 field allow-list approval."
+        },
+        "expectedTargetVersion": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "businessPurpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceReference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "dedupeKey": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "operation",
+        "fieldPatch",
+        "businessPurpose",
+        "sourceReference"
+      ],
+      "additionalProperties": false
+    },
+    "BA002Payload": {
+      "type": "object",
+      "properties": {
+        "customerReference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "fromState": {
+          "type": "string",
+          "minLength": 1
+        },
+        "toState": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reasonCode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "effectiveAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "$comment": "Strict canonical UTC ISO-8601 milliseconds are required by the current PostgreSQL store mapping; enforce semantic equality to Date.toISOString() in host validation."
+        },
+        "expectedTargetVersion": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "evidenceReference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "customerReference",
+        "fromState",
+        "toState",
+        "reasonCode",
+        "effectiveAt"
+      ],
+      "additionalProperties": false
+    },
+    "BA003Payload": {
+      "type": "object",
+      "properties": {
+        "targetReference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "targetKind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "newOwnerReference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "queueReference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "reasonCode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expectedTargetVersion": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "effectiveAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "$comment": "Strict canonical UTC ISO-8601 milliseconds are required by the current PostgreSQL store mapping; enforce semantic equality to Date.toISOString() in host validation."
+        }
+      },
+      "required": [
+        "targetReference",
+        "targetKind",
+        "reasonCode"
+      ],
+      "additionalProperties": false
+    },
+    "BA004Payload": {
+      "type": "object",
+      "properties": {
+        "recordKind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "priority": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceReference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "dedupeKey": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 128
+        },
+        "ownerReference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "dueAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "$comment": "Strict canonical UTC ISO-8601 milliseconds are required by the current PostgreSQL store mapping; enforce semantic equality to Date.toISOString() in host validation."
+        },
+        "attachmentReferences": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TypedReference"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "recordKind",
+        "subject",
+        "description",
+        "priority",
+        "sourceReference",
+        "dedupeKey"
+      ],
+      "additionalProperties": false
+    },
+    "BA005Payload": {
+      "type": "object",
+      "properties": {
+        "recipientReference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "channel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "templateId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "templateVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contentDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "consentReference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "locale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scheduledAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "$comment": "Strict canonical UTC ISO-8601 milliseconds are required by the current PostgreSQL store mapping; enforce semantic equality to Date.toISOString() in host validation."
+        },
+        "approvedVariables": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "recipientReference",
+        "channel",
+        "purpose"
+      ],
+      "additionalProperties": false
+    },
+    "BA006Payload": {
+      "type": "object",
+      "properties": {
+        "recipientScope": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "notificationType": {
+          "type": "string",
+          "minLength": 1
+        },
+        "templateVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contentDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "sourceEventId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "deepLinkReference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "expiryAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "$comment": "Strict canonical UTC ISO-8601 milliseconds are required by the current PostgreSQL store mapping; enforce semantic equality to Date.toISOString() in host validation."
+        }
+      },
+      "required": [
+        "recipientScope",
+        "notificationType",
+        "sourceEventId"
+      ],
+      "additionalProperties": false
+    },
+    "BA007Payload": {
+      "type": "object",
+      "properties": {
+        "contentReference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "contentVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contentDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "destinationReference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "audienceReference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "publishMode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scheduledAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "$comment": "Strict canonical UTC ISO-8601 milliseconds are required by the current PostgreSQL store mapping; enforce semantic equality to Date.toISOString() in host validation."
+        },
+        "withdrawalPlanReference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "moderationEvidenceReference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "contentReference",
+        "destinationReference",
+        "audienceReference",
+        "publishMode"
+      ],
+      "additionalProperties": false
+    },
+    "BA008Payload": {
+      "type": "object",
+      "properties": {
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dataCategories": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "filterDefinition": {
+          "type": "object",
+          "not": {},
+          "$comment": "FAIL-CLOSED placeholder: report/filter allow-list and query AST are not approved. Replace only after D-003/D-026 owner approval."
+        },
+        "destinationReference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "retentionPolicyReference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "authorizationReference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "maximumRecords": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "expiryAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "$comment": "Strict canonical UTC ISO-8601 milliseconds are required by the current PostgreSQL store mapping; enforce semantic equality to Date.toISOString() in host validation."
+        },
+        "deletionEvidenceRequirement": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "purpose",
+        "dataCategories",
+        "filterDefinition",
+        "destinationReference",
+        "retentionPolicyReference",
+        "authorizationReference"
+      ],
+      "additionalProperties": false
+    },
+    "BA009Payload": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "create",
+            "amend"
+          ]
+        },
+        "businessReference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "beneficiaryReference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "amount": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "termsReference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "reasonCode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expectedTargetVersion": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "limitAuthorizationReference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "operation",
+        "businessReference",
+        "beneficiaryReference",
+        "amount",
+        "currency",
+        "termsReference",
+        "reasonCode"
+      ],
+      "additionalProperties": false
+    },
+    "BA010Payload": {
+      "type": "object",
+      "properties": {
+        "originalTransactionReference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "cancel",
+            "refund",
+            "credit"
+          ]
+        },
+        "amount": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "reasonCode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "businessReference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "partialOperationReference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "expectedSettlementState": {
+          "type": "string",
+          "minLength": 1
+        },
+        "limitAuthorizationReference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "originalTransactionReference",
+        "operation",
+        "reasonCode",
+        "businessReference"
+      ],
+      "additionalProperties": false
+    },
+    "BA011Payload": {
+      "type": "object",
+      "properties": {
+        "actionType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "actionSchemaVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "targetReference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "businessPurpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expectedOutcome": {
+          "type": "string",
+          "minLength": 1
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 128
+        },
+        "payload": {
+          "type": "object",
+          "not": {},
+          "$comment": "FAIL-CLOSED: BA-011 has no approved action-specific schema. This catch-all must not dispatch until a domain owner registers a complete schema."
+        },
+        "recoveryOwner": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "actionType",
+        "actionSchemaVersion",
+        "targetReference",
+        "businessPurpose",
+        "expectedOutcome",
+        "idempotencyKey",
+        "payload",
+        "recoveryOwner"
+      ],
+      "additionalProperties": false
+    },
+    "BA012Payload": {
+      "type": "object",
+      "properties": {
+        "reportId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "filters": {
+          "type": "object",
+          "not": {},
+          "$comment": "FAIL-CLOSED: report filter properties and row/column allow-lists are not established."
+        },
+        "scopeReference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "asOf": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "$comment": "Strict canonical UTC ISO-8601 milliseconds are required by the current PostgreSQL store mapping; enforce semantic equality to Date.toISOString() in host validation."
+        },
+        "outputFormat": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exportDestination": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "retentionPolicyReference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "reportId",
+        "filters",
+        "scopeReference",
+        "asOf"
+      ],
+      "additionalProperties": false
+    },
+    "TypedReference": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "type",
+        "id"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
