@@ -504,3 +504,15 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Extended `UX-UI.md` with role-scoped threat/assurance views and integrity-incident states.
 - All 18 cases are `PROPOSED_NOT_EXECUTED`. No penetration test, destructive test, key exercise, archive alteration, restore, purge, provider call, database operation, deployment or cloud provisioning was performed. No residual risk is accepted.
 - Security/key-custodian/legal/data-governance approvals, independent assurance, editable responsive screen assets, exports and design review remain pending. F-001 remains incomplete; Business UAT remains **HOLD — NOT AUTHORIZED**.
+
+
+## Human-in-the-loop governance package — 19-Dec-2026
+
+| Asset | Path | Format | Status |
+|---|---|---|---|
+| Decision authority, approval and intervention design | `HUMAN-IN-THE-LOOP-GOVERNANCE-APPROVAL-AND-INTERVENTION.md` | Markdown | Draft; architecture review pending |
+| Approval governance workflow | `diagrams/human-in-the-loop-approval-governance-flow.mmd` | Editable Mermaid | Source added; render/export review pending |
+| Human approval control catalogue | `HUMAN-IN-THE-LOOP-CONTROLS.csv` | CSV | 15 proposed controls; all NOT RUN |
+| Approval inbox and decision detail UX | `UX-UI.md` | Markdown design specification | Requirements added; high-fidelity screens and browser evidence pending |
+
+No tests, migrations, application code, provider actions, deployments or cloud resources were changed for this documentation increment.
