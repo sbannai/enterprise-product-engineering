@@ -101,3 +101,15 @@ No tests, migrations, runtime changes, provider activation, live dispatch, deplo
 - No business, security, privacy, finance, provider, architecture or portfolio policy was decided by this increment.
 - No implementation, schema, DB, migration, provider, credential, network, deployment or cloud changes.
 - No tests or assurance reviews were run. Business UAT remains **HOLD — NOT AUTHORIZED**.
+
+
+## Dependency-based implementation-readiness roadmap increment
+
+| Implementation-readiness roadmap | FUN-024-IMPLEMENTATION-READINESS-ROADMAP.md | 13 sequenced work packages with entry dependencies, domains, exit evidence and hold conditions; no ETAs assigned |
+| Readiness work-package tracker | FUN-024-IMPLEMENTATION-READINESS-TRACKER.csv | 13 rows WP-00–WP-12; decision IDs, dependencies, exit evidence, priority, status and guardrails |
+| Dependency workflow | workflows/FUN-024-implementation-readiness-roadmap.mmd | Editable Mermaid; governance through explicit UAT authorization path |
+
+- Owner assignments and dates remain unfilled pending accountable-owner confirmation.
+- No implementation work is authorized by this planning artifact.
+- API/UI/DB parity is an explicit delivery guardrail; provider work remains conditional.
+- No tests, scans, DB/migration, runtime, provider, credential, network, deployment or cloud changes. Business UAT remains **HOLD — NOT AUTHORIZED**.
