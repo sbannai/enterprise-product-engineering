@@ -122,10 +122,11 @@ function canonical(value: unknown, seen = new Set<object>()): string {
     // anything Object.entries would silently omit, and reject accessors so
     // canonicalization cannot trigger caller-controlled getter side effects.
     const ownKeys = Reflect.ownKeys(value);
-    if (ownKeys.some((key) => typeof key !== "string")) {
+    const stringKeys = ownKeys.filter((key): key is string => typeof key === "string");
+    if (stringKeys.length !== ownKeys.length) {
       throw new Error("ACTION_PROPOSAL_PAYLOAD_INVALID");
     }
-    const entries = ownKeys.map((key) => {
+    const entries = stringKeys.map((key) => {
       const descriptor = Object.getOwnPropertyDescriptor(value, key);
       if (!descriptor || !descriptor.enumerable || !("value" in descriptor)) {
         throw new Error("ACTION_PROPOSAL_PAYLOAD_INVALID");
