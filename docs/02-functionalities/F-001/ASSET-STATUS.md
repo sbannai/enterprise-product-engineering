@@ -486,3 +486,12 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Each scenario maps to the existing PRIV control catalogue, names an accountable owner role and priority, and specifies minimum evidence.
 - All 22 scenarios are `PROPOSED_NOT_EXECUTED`. The 30 PRIV controls remain open as recorded; no control closure or test execution is inferred.
 - Data governance remains design-only pending policy/legal approvals, named owners, inventory completion, implementation and independent evidence. No policy, legal hold, record, key, database, runtime, provider, deployment or cloud resource was changed. Business UAT remains HOLD — NOT AUTHORIZED.
+
+
+## Audit evidence custody lifecycle update — 19-Dec-2026
+
+- Added `AUDIT-EVIDENCE-CUSTODY-LIFECYCLE.csv` with 16 proposed controls (AEC-001–AEC-016) spanning capture, atomic commit, integrity verification, independent checkpointing, archive custody, restore, retention/legal hold and disposition.
+- Extended `AUDIT-LOGGING-CHAIN-INTEGRITY-RETENTION-VERIFICATION.md` with lifecycle states, invariants, failure handling and acceptance evidence requirements.
+- Extended `UX-UI.md` with custody timeline, checkpoint/archive/restore/retention/disposition review panels, role journeys and exception states.
+- All 16 controls are `PROPOSED_NOT_EXECUTED`; no test, checkpoint, export, archive, restore, retention change, purge, database operation, deployment or cloud provisioning was performed. No signer/key/archive provider/WORM configuration/retention period/purge authority is approved.
+- Editable rendered screen sources and exports, design-owner review, approved policy/authority, controlled verification evidence and independent assurance remain pending. F-001 is not complete; Business UAT remains **HOLD — NOT AUTHORIZED**.
