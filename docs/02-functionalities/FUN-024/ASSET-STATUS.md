@@ -200,9 +200,9 @@ The three JSON artefacts were parsed successfully; all 12 registry payload refer
 | Language/runtime | Python 3.13.5 |
 | Dependencies | Python standard library only |
 | Input set | Eight proposal-envelope records and source-generated expected digests from the committed vector set, reconstructed into an isolated fixture |
-| Vector result | 8/8 source-generated SHA-256 digests matched; canonical text is also checked by the script when run against the committed vector file |
+| Vector result | 8/8 canonical UTF-8 strings and 8/8 source-generated SHA-256 digests matched in the reconstructed vector fixture |
 | Negative result | 8/8 rejection cases passed: unsupported value, NaN, positive infinity, negative infinity, tuple, set, cyclic array and cyclic object |
 | Exit status | 0 |
 | Scope | Independent Python reference implementation only; not application/runtime, repository CI, production or business acceptance |
 
-The checked-in script logic was executed in an isolated Python 3.13.5 process against the eight vector payloads and source-generated expected digests. All eight SHA-256 digests matched. The temporary execution fixture reconstructed the vector records; the script's canonicalUtf8 comparison is fully meaningful when run against the committed vector file itself. The captured run records this limitation. No EPER runtime files were changed. Controls FA-249–FA-256 record reference-only execution; their catalogue status remains PROPOSED and they do not establish product acceptance.
+The checked-in script logic was executed in an isolated Python 3.13.5 process against a reconstructed fixture of the eight vector records, including canonicalUtf8 strings transcribed from the committed vector artefact and the source-generated expected digests. All eight canonical strings and all eight SHA-256 digests matched. The captured run records this reference-only boundary. No EPER runtime files were changed. Controls FA-249–FA-256 record reference-only execution; their catalogue status remains PROPOSED and they do not establish product acceptance.
