@@ -29,7 +29,7 @@ PASS: 8 canonicalization vectors and 8 negative cases.
 Exit status: 0
 
 Interpretation:
-- All eight independently computed SHA-256 digests matched the source-generated expected digest values.
+- All eight independently computed canonical UTF-8 strings matched the vector artefact's canonicalUtf8 values, and all eight SHA-256 digests matched the source-generated expected digest values.
 - The checker compares canonical UTF-8 text to the vector file's canonicalUtf8 field when run with that exact file. This isolated run's primary independent cross-language oracle is the committed source-generated digest values; its temporary test input was reconstructed from the eight vector records.
 - Eight negative input cases were rejected as expected.
 - This is reference-tool evidence only. It does not establish full ECMAScript binary64 number-format conformance, EPER runtime behavior, CI success, production acceptance, owner approval or Business UAT.
