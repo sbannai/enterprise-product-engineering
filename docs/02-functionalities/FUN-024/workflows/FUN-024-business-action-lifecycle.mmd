@@ -1,0 +1,28 @@
+flowchart TD
+ A[Trusted business event or authorized request] --> B[Start published workflow version]
+ B --> C[Evaluate supported task form approval and condition nodes]
+ C --> D[Create durable action intent]
+ D --> E[Validate action type target scope payload and idempotency]
+ E -->|Invalid| X[Reject with stable diagnostic and audit]
+ E -->|Valid| F[Persist versioned proposal and payload hash]
+ F --> G[Resolve host-owned approval policy]
+ G --> H{Approval required?}
+ H -->|No| I[Execution authorization gate]
+ H -->|Yes| J[Independent approver reviews exact proposal snapshot]
+ J --> K{Approve?}
+ K -->|Reject| R[Record rejection and return workflow outcome]
+ K -->|Approve| L[Persist approval bound to proposal hash and policy version]
+ L --> I
+ I --> M[Recheck authorization expiry revocation and independent controls]
+ M -->|Denied| N[Block execution and audit decision]
+ M -->|Allowed| O[Atomically claim execution with worker lease]
+ O --> P[Dispatch through explicitly enabled adapter using same idempotency key]
+ P --> Q{Definitive result?}
+ Q -->|Success| S[Persist result and correlated outcome event]
+ Q -->|Failure| T[Classify failure and apply bounded policy]
+ Q -->|Unknown| U[Mark reconciliation required; do not blindly retry]
+ U --> V[Reconcile against external system]
+ V --> W{Outcome established?}
+ W -->|Yes| S
+ W -->|No| Y[Quarantine for authorized operator review]
+ S --> Z[Advance workflow and append audit evidence]

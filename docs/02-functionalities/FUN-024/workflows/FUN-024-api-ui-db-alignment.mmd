@@ -1,0 +1,49 @@
+flowchart TD
+  A[Trusted trigger / authorized actor] --> B[Workflow instance and pinned definition]
+  B --> C[Workflow transition and action intent]
+  C --> D[Validate target, schema, scope and idempotency]
+  D --> E[Persist proposal and canonical digest]
+  E --> F{Host approval policy}
+  F -->|Required| G[Approver reviews exact proposal]
+  F -->|Not required by approved policy| H[Execution authorization]
+  G --> I{Decision}
+  I -->|Reject / revoke / expire| X[Blocked; audit decision]
+  I -->|Approve| H
+  H --> J[Recheck scope, authorization, controls and expiry]
+  J --> K[Atomic execution claim and outbox]
+  K --> L{Provider adapter explicitly enabled?}
+  L -->|No| Y[Remain approved / queued; no dispatch]
+  L -->|Yes, after separate authorization| M[Dispatch with stable idempotency key]
+  M --> N{Authoritative outcome?}
+  N -->|Definitive| O[Record outcome and audit]
+  N -->|Unknown / conflicting| P[Reconciliation queue]
+  P --> Q[Verify external state before any retry]
+  Q --> R[Resolve or propose separately governed compensation]
+  O --> S[Update workflow projection and evidence]
+  R --> S
+  X --> S
+  Y --> S
+  subgraph API[API contract boundary]
+    D
+    E
+    H
+    J
+    K
+    M
+    N
+    P
+  end
+  subgraph UI[UI / role workspace boundary]
+    C
+    G
+    Y
+    P
+    S
+  end
+  subgraph DB[Persistence / outbox boundary]
+    B
+    E
+    K
+    O
+    P
+  end

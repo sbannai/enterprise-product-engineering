@@ -1,0 +1,41 @@
+FUN-024 — Negative canonicalization parity reference run
+Date: 2026-12-19
+Python: 3.13.5
+JavaScript: Node.js v22.16.0
+Harness: canonicalization/verify_negative_parity.py
+Expanded corpus: 28 paired decisions
+Result: 26/28 acceptance decisions matched; two cross-language divergences found.
+
+Commonly matched semantic cases:
+- Both reject: undefined-like root, function root, symbol root, BigInt root, NaN, positive infinity, negative infinity, unsupported nested members, Date, Map, Set, class instance, custom-prototype object, cyclic array and cyclic object.
+- Both accept: a shared child object referenced twice without a cycle.
+
+Divergence 1 — symbol-keyed own property:
+- Python analogue: a dictionary containing a non-string key is rejected.
+- Source-aligned JavaScript: an object with an enumerable own Symbol-keyed property is accepted; Object.entries omits the symbol-keyed property from the canonical output.
+- Disposition: FAIL / FA-283. Hidden data is silently omitted. This requires an explicit source-contract decision and fail-closed regression test.
+
+Divergence 2 — sparse array hole:
+- Python analogue: an unsupported/missing-element sentinel is rejected.
+- Source-aligned JavaScript: a one-element sparse array is accepted and canonicalizes to [] because Array.prototype.map skips the hole and join elides it.
+- Disposition: FAIL / FA-284. A sparse array can collapse to the same canonical value as an empty array. This requires source-level remediation and a regression test.
+
+Malformed JSON parser cases (7):
+1. Truncated object — both reject.
+2. Trailing comma in object — both reject.
+3. Unquoted object key — both reject.
+4. Invalid string escape — both reject.
+5. Trailing non-JSON data — both reject.
+6. Invalid array separator — both reject.
+7. Non-standard NaN token — both reject (Python parse_constant explicitly rejects it).
+
+Summary:
+- 18 semantic invalid-value cases reject in both languages.
+- One shared-but-acyclic-reference case is accepted in both.
+- Two semantic cases diverge (JavaScript accepts; Python analogue rejects).
+- Seven malformed JSON strings reject in both.
+- 26/28 decisions match; 2/28 are known failures.
+- The harness exits non-zero when these mismatches occur, as a regression gate should.
+
+Evidence boundary:
+This was an isolated, source-aligned reference run using local copies of the harness logic and reference canonicalizer, not a clean checkout of the committed branch. It did not execute EPER application/runtime code or repository CI and is not production, security, owner or business acceptance. Python analogues for Symbol-keyed properties and sparse holes are representative unsupported inputs, not identical runtime values. No runtime, schema, migration, database, provider, credential, network, deployment or cloud resource was changed. FUN-024 remains supplemental pending D-001; Business UAT remains HOLD — NOT AUTHORIZED.

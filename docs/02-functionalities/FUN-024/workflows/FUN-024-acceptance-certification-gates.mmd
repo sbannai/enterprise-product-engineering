@@ -1,0 +1,16 @@
+flowchart TD
+  A["G0 Governance and scope"] --> B["G1 Contract and implementation baseline"]
+  B --> C["G2 Security and control assurance"]
+  B --> D["G3 Runtime and recovery assurance"]
+  B --> E{"Provider selected and separately authorized?"}
+  E -->|Yes| F["G4 Provider sandbox certification"]
+  E -->|No| G["G4 Conditional / not applicable with owner rationale"]
+  C --> H["G5 UX and accessibility assurance"]
+  D --> H
+  F --> I["Exact-head evidence manifest and review"]
+  G --> I
+  H --> I
+  I --> J{"All entry gates evidenced and owners signed?"}
+  J -->|No| K["HOLD — NOT AUTHORIZED"]
+  J -->|Yes| L["G6 Release and business acceptance review"]
+  L --> M["Explicit business owner authorization required"]
