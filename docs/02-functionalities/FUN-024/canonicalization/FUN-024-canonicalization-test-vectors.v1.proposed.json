@@ -1,6 +1,6 @@
 {
   "vectorSet": "EPER source-observed proposal hash vectors",
-  "vectorSetVersion": "1.1.0-proposed",
+  "vectorSetVersion": "1.2.0-proposed",
   "status": "PROPOSED_REFERENCE_VECTORS_NOT_APPROVED",
   "sourceBaselineCommit": "4697bf7a4718b1d36c211076b4185c5b590fa273",
   "sourceFile": "eper/packages/approvals/action-approval-contracts.ts",
@@ -502,11 +502,111 @@
       "canonicalUtf8": "{\"actionType\":\"crm.contact.update\",\"applicationId\":\"app-01\",\"correlationId\":\"corr-001\",\"createdAt\":\"2026-10-31T10:00:00.000Z\",\"expiresAt\":\"2026-10-31T12:00:00.000Z\",\"idempotencyKey\":\"idem-proposal-001\",\"payload\":{\"numericValue\":-0.0000012},\"proposalId\":\"proposal-001\",\"proposalVersion\":1,\"requestedBy\":\"human-requester\",\"requesterType\":\"human\",\"sideEffectClass\":\"crm_mutation\",\"targetId\":\"contact-99\",\"targetType\":\"contact\",\"tenantId\":\"tenant-01\"}",
       "sha256": "c6ce11ae3f42db339aa85a2c63f8821c852067477e1c614dbc9cd5d1187795a4",
       "meaning": "Negative fixed-notation boundary value."
+    },
+    {
+      "id": "V019_BINARY64_ROUNDING",
+      "inputEnvelope": {
+        "proposalId": "proposal-001",
+        "proposalVersion": 1,
+        "tenantId": "tenant-01",
+        "applicationId": "app-01",
+        "actionType": "crm.contact.update",
+        "sideEffectClass": "crm_mutation",
+        "targetType": "contact",
+        "targetId": "contact-99",
+        "requestedBy": "human-requester",
+        "requesterType": "human",
+        "idempotencyKey": "idem-proposal-001",
+        "createdAt": "2026-10-31T10:00:00.000Z",
+        "expiresAt": "2026-10-31T12:00:00.000Z",
+        "correlationId": "corr-001",
+        "payload": {
+          "numericValue": 9007199254740993
+        }
+      },
+      "canonicalUtf8": "{\"actionType\":\"crm.contact.update\",\"applicationId\":\"app-01\",\"correlationId\":\"corr-001\",\"createdAt\":\"2026-10-31T10:00:00.000Z\",\"expiresAt\":\"2026-10-31T12:00:00.000Z\",\"idempotencyKey\":\"idem-proposal-001\",\"payload\":{\"numericValue\":9007199254740992},\"proposalId\":\"proposal-001\",\"proposalVersion\":1,\"requestedBy\":\"human-requester\",\"requesterType\":\"human\",\"sideEffectClass\":\"crm_mutation\",\"targetId\":\"contact-99\",\"targetType\":\"contact\",\"tenantId\":\"tenant-01\"}",
+      "sha256": "05c7e828c18d7ce434def8e402a9c64e462b79d6bbef5d4d9738a1b4a9dd5d55",
+      "meaning": "Integer JSON token 9007199254740993 rounds to 9007199254740992 in JavaScript binary64."
+    },
+    {
+      "id": "V020_ADJACENT_BINARY64_FRACTION",
+      "inputEnvelope": {
+        "proposalId": "proposal-001",
+        "proposalVersion": 1,
+        "tenantId": "tenant-01",
+        "applicationId": "app-01",
+        "actionType": "crm.contact.update",
+        "sideEffectClass": "crm_mutation",
+        "targetType": "contact",
+        "targetId": "contact-99",
+        "requestedBy": "human-requester",
+        "requesterType": "human",
+        "idempotencyKey": "idem-proposal-001",
+        "createdAt": "2026-10-31T10:00:00.000Z",
+        "expiresAt": "2026-10-31T12:00:00.000Z",
+        "correlationId": "corr-001",
+        "payload": {
+          "numericValue": 1.0000000000000002
+        }
+      },
+      "canonicalUtf8": "{\"actionType\":\"crm.contact.update\",\"applicationId\":\"app-01\",\"correlationId\":\"corr-001\",\"createdAt\":\"2026-10-31T10:00:00.000Z\",\"expiresAt\":\"2026-10-31T12:00:00.000Z\",\"idempotencyKey\":\"idem-proposal-001\",\"payload\":{\"numericValue\":1.0000000000000002},\"proposalId\":\"proposal-001\",\"proposalVersion\":1,\"requestedBy\":\"human-requester\",\"requesterType\":\"human\",\"sideEffectClass\":\"crm_mutation\",\"targetId\":\"contact-99\",\"targetType\":\"contact\",\"tenantId\":\"tenant-01\"}",
+      "sha256": "a62e86ed1230a94183e10cb81877aed8b67e7be0c0c35715169f6ae2ffb166c9",
+      "meaning": "Shortest round-trip representation for adjacent binary64 value."
+    },
+    {
+      "id": "V021_SUBNORMAL_UNDERFLOW",
+      "inputEnvelope": {
+        "proposalId": "proposal-001",
+        "proposalVersion": 1,
+        "tenantId": "tenant-01",
+        "applicationId": "app-01",
+        "actionType": "crm.contact.update",
+        "sideEffectClass": "crm_mutation",
+        "targetType": "contact",
+        "targetId": "contact-99",
+        "requestedBy": "human-requester",
+        "requesterType": "human",
+        "idempotencyKey": "idem-proposal-001",
+        "createdAt": "2026-10-31T10:00:00.000Z",
+        "expiresAt": "2026-10-31T12:00:00.000Z",
+        "correlationId": "corr-001",
+        "payload": {
+          "numericValue": 1e-324
+        }
+      },
+      "canonicalUtf8": "{\"actionType\":\"crm.contact.update\",\"applicationId\":\"app-01\",\"correlationId\":\"corr-001\",\"createdAt\":\"2026-10-31T10:00:00.000Z\",\"expiresAt\":\"2026-10-31T12:00:00.000Z\",\"idempotencyKey\":\"idem-proposal-001\",\"payload\":{\"numericValue\":0},\"proposalId\":\"proposal-001\",\"proposalVersion\":1,\"requestedBy\":\"human-requester\",\"requesterType\":\"human\",\"sideEffectClass\":\"crm_mutation\",\"targetId\":\"contact-99\",\"targetType\":\"contact\",\"tenantId\":\"tenant-01\"}",
+      "sha256": "7f8ffd07847322e7176e2a729689976bc886f6413a6334042a12db1d09a8de30",
+      "meaning": "JSON number 1e-324 underflows to positive zero in JavaScript binary64."
+    },
+    {
+      "id": "V022_MAX_FINITE_BINARY64",
+      "inputEnvelope": {
+        "proposalId": "proposal-001",
+        "proposalVersion": 1,
+        "tenantId": "tenant-01",
+        "applicationId": "app-01",
+        "actionType": "crm.contact.update",
+        "sideEffectClass": "crm_mutation",
+        "targetType": "contact",
+        "targetId": "contact-99",
+        "requestedBy": "human-requester",
+        "requesterType": "human",
+        "idempotencyKey": "idem-proposal-001",
+        "createdAt": "2026-10-31T10:00:00.000Z",
+        "expiresAt": "2026-10-31T12:00:00.000Z",
+        "correlationId": "corr-001",
+        "payload": {
+          "numericValue": 1.7976931348623157e+308
+        }
+      },
+      "canonicalUtf8": "{\"actionType\":\"crm.contact.update\",\"applicationId\":\"app-01\",\"correlationId\":\"corr-001\",\"createdAt\":\"2026-10-31T10:00:00.000Z\",\"expiresAt\":\"2026-10-31T12:00:00.000Z\",\"idempotencyKey\":\"idem-proposal-001\",\"payload\":{\"numericValue\":1.7976931348623157e+308},\"proposalId\":\"proposal-001\",\"proposalVersion\":1,\"requestedBy\":\"human-requester\",\"requesterType\":\"human\",\"sideEffectClass\":\"crm_mutation\",\"targetId\":\"contact-99\",\"targetType\":\"contact\",\"tenantId\":\"tenant-01\"}",
+      "sha256": "f2e2563d2fd701b61ce04ce68a9e1147b8b00e2b5af2d394f6c7dd82deaeaeb3",
+      "meaning": "Largest finite IEEE-754 binary64 value."
     }
   ],
   "numericSerializationCoverage": {
     "status": "PROPOSED_REFERENCE_VECTORS_NOT_APPROVED",
-    "cases": "zero negative-zero fraction exponent-thresholds safe-integer shortest-roundtrip and negative fractional boundary",
-    "note": "Numeric vectors are independently cross-checked with Node JSON.stringify semantics and the Python reference checker. This does not prove all IEEE-754 binary64 values."
+    "cases": "zero negative-zero fractions exponent thresholds safe integer shortest-roundtrip adjacent binary64 value maximum finite binary64 binary64 rounding of unsafe integer tokens and subnormal underflow",
+    "note": "Numeric vectors are checked with JavaScript JSON.stringify semantics and the independent Python reference checker. They do not prove every possible binary64 edge case."
   }
 }
