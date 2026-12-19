@@ -245,3 +245,14 @@ See `FUN-024-IMPLEMENTATION-READINESS-ROADMAP.md`, `FUN-024-IMPLEMENTATION-READI
 Dependencies are explicit; no calendar ETA or owner assignment is invented. Implementation packages remain blocked pending their required owner decisions and separate authorization. API, UI and DB maturity must remain aligned. Provider work is conditional on an approved provider selection. The final UAT/release package requires exact-candidate evidence and explicit business authorization.
 
 No implementation, tests, scans, DB changes, migrations, provider integration, credentials, network calls, deployment or cloud resources were created or changed. FUN-024 remains supplemental pending D-001. Business UAT remains **HOLD — NOT AUTHORIZED**.
+
+
+## 26. API / UI / DB contract alignment
+
+See `FUN-024-API-UI-DB-CONTRACT-ALIGNMENT.md`, `FUN-024-API-UI-DB-ALIGNMENT-MATRIX.csv` and editable `workflows/FUN-024-api-ui-db-alignment.mmd`. The alignment increment maps 13 shared lifecycle stages and all 12 candidate business actions (BA-001–BA-012) across logical API operations, role/screen states, conceptual persistence responsibilities, authorization controls, owner decisions and proposed acceptance controls.
+
+Logical operation labels are design placeholders, not existing HTTP routes. Database entities are conceptual responsibilities, not asserted physical table names; no target migration application is claimed. API, UI and DB maturity are recorded separately. Existing workflow execution, approval, outbox and authorization source contracts are marked PARTIAL_SOURCE only where observed; public routes, production screens, physical schema mapping and provider outcomes remain NOT_ESTABLISHED or PROPOSED.
+
+The matrix explicitly preserves the approval-versus-dispatch distinction, immutable proposal binding, scope consistency, idempotency, expected-version concurrency, outbox at-least-once semantics, unknown-outcome reconciliation, privacy parity and D-036 transaction-boundary decisions. The 12 action candidates remain proposed and are not owner-approved. No endpoint, role, policy, table, migration, provider or external action was activated.
+
+No runtime code, schema, migration, DB, UI implementation, test, scan, provider, credential, network, deployment or cloud resource changed. FUN-024 remains supplemental pending D-001. Business UAT remains **HOLD — NOT AUTHORIZED**.
