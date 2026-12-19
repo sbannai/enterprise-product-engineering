@@ -189,7 +189,7 @@ No decision is made by this document. The source-observed algorithm is documente
 The checked-in standard-library checker is `canonicalization/verify_canonicalization_vectors.py`. It implements JavaScript UTF-16 code-unit key ordering, source-compatible compact JSON serialization for the committed vector domain, UTF-8 encoding and SHA-256. The source-generated digest values provide the independent-language oracle; the checker also compares canonical text against the vector artefact's canonicalUtf8 values.
 
 **Executed reference result (Python 3.13.5):**
-- V001–V008: all eight canonical UTF-8 strings matched the vector artefact's canonicalUtf8 values, and all eight SHA-256 digests matched the source-generated expected values. The isolated fixture was reconstructed from the committed vector records, including canonical strings transcribed from the artefact.
+- V001–V022: all 22 canonical UTF-8 strings and SHA-256 digests matched in the reconstructed fixture. Node v22.16.0 independently matched the same 22 values using ECMAScript JSON.stringify and SHA-256.
 - Negative cases: all eight passed — unsupported value, NaN, positive infinity, negative infinity, tuple, set, cyclic array and cyclic object.
 - Process exit status: `0`.
 
@@ -199,4 +199,25 @@ Run from this directory:
 python3 canonicalization/verify_canonicalization_vectors.py
 ```
 
-The checker reads the sibling vector file by default. It is dependency-free and does not import EPER application modules. This is independent-language reference evidence, not an EPER runtime test, CI run, production acceptance or proof of full ECMAScript number-format compatibility for every possible binary64 value. The committed vectors currently exercise integer-valued numeric fields; expanding numeric edge-case vectors is a separate conformance improvement.
+The checker reads the sibling vector file by default. It is dependency-free and does not import EPER application modules. This is independent-language reference evidence, not an EPER runtime test, CI run, production acceptance or proof of full ECMAScript number-format compatibility for every possible binary64 value. The numeric vectors now cover zero/negative zero, fractions, exponent-format boundaries, maximum safe integer, unsafe-integer binary64 rounding, subnormal underflow and maximum finite binary64. They do not prove every possible binary64 edge case; further property-based and differential testing remains appropriate.
+
+
+## 11. Numeric serialization and binary64 edge vectors
+
+The proposed vector set is now `1.2.0-proposed`, with V009–V022 extending the original eight vectors to 22 total.
+
+| Numeric boundary | Expected ECMAScript behavior |
+|---|---|
+| Positive and negative zero | Both serialize as `0` |
+| (1.5) | Shortest decimal `1.5` |
+| (10^{-6}) / (10^{-7}) | Fixed notation at (10^{-6}); exponent notation below it |
+| (10^{20}) / (10^{21}) | Fixed notation at (10^{20}); exponent notation at (10^{21}) |
+| Maximum safe integer | Preserve `9007199254740991` |
+| Unsafe integer token | JSON token `9007199254740993` rounds to binary64 `9007199254740992` |
+| Adjacent binary64 fraction | Preserve shortest round-trip `1.0000000000000002` |
+| Subnormal underflow | JSON token `1e-324` becomes positive zero |
+| Maximum finite binary64 | Preserve `1.7976931348623157e+308` |
+
+The Python checker now converts Python integer tokens through binary64 before formatting, matching JavaScript's number model instead of rejecting values above the safe-integer boundary. It rejects values that overflow to non-finite binary64. The new vectors were checked against ECMAScript `JSON.stringify` and SHA-256 in Node v22.16.0; all 22 vectors matched. The Python reference checker also matched all 22 vectors and its eight unsupported/cyclic/non-finite negative cases.
+
+**Execution boundary:** tests ran in isolated local reference processes against a reconstructed fixture matching the proposed committed vector records. They are not an EPER runtime test, repository CI result, owner approval, or production acceptance. The numeric suite is deliberately not described as exhaustive over all binary64 values.
