@@ -495,3 +495,12 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - Extended `UX-UI.md` with custody timeline, checkpoint/archive/restore/retention/disposition review panels, role journeys and exception states.
 - All 16 controls are `PROPOSED_NOT_EXECUTED`; no test, checkpoint, export, archive, restore, retention change, purge, database operation, deployment or cloud provisioning was performed. No signer/key/archive provider/WORM configuration/retention period/purge authority is approved.
 - Editable rendered screen sources and exports, design-owner review, approved policy/authority, controlled verification evidence and independent assurance remain pending. F-001 is not complete; Business UAT remains **HOLD — NOT AUTHORIZED**.
+
+
+## Audit evidence threat model and abuse-case update — 19-Dec-2026
+
+- Extended the existing `WORKFLOW-ORCHESTRATION-SECURITY-THREAT-MODEL-ABUSE-CASES-AND-ASSURANCE.md` rather than creating a duplicate threat model. The new section specializes threats to audit-evidence custody and explicitly extends the existing SEC-030–SEC-040 scenarios.
+- Added `AUDIT-EVIDENCE-ABUSE-CASE-MATRIX.csv` with 18 targeted cases AE-ABUSE-001–018 covering privileged ledger rewrite, DDL/trigger bypass, checkpoint/signing compromise, archive substitution, stale restore, replay duplication, event omission, attribution spoofing, cross-scope export, payload exfiltration, hold bypass, self-approved disposition, distributed-copy gaps, forged processor acknowledgement, stale verifier status, audit-of-audit gaps and quarantine bypass.
+- Extended `UX-UI.md` with role-scoped threat/assurance views and integrity-incident states.
+- All 18 cases are `PROPOSED_NOT_EXECUTED`. No penetration test, destructive test, key exercise, archive alteration, restore, purge, provider call, database operation, deployment or cloud provisioning was performed. No residual risk is accepted.
+- Security/key-custodian/legal/data-governance approvals, independent assurance, editable responsive screen assets, exports and design review remain pending. F-001 remains incomplete; Business UAT remains **HOLD — NOT AUTHORIZED**.
