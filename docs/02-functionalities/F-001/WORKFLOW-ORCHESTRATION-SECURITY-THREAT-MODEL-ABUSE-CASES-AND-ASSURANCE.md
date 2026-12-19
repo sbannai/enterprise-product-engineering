@@ -264,3 +264,46 @@ These are proposed assurance scenarios and have not been executed.
 - Security review and owner approval: pending.
 - Test execution and assurance evidence: none.
 - Production risk acceptance: none.
+
+
+## 12. Audit-evidence custody threat model and abuse cases
+
+This section specializes the general workflow security model for the audit-evidence custody lifecycle defined in `AUDIT-LOGGING-CHAIN-INTEGRITY-RETENTION-VERIFICATION.md` and `AUDIT-EVIDENCE-CUSTODY-LIFECYCLE.csv`. It extends, rather than duplicates, SEC-030–SEC-040: those scenarios already cover audit-writer outage, event modification, incomplete reporting, backup restore and ambiguous replay at a general level. The additional register below focuses on privileged rewrite, independent witness compromise, archive custody, retention authority and distributed disposition.
+
+### 12.1 Protected assets and trust boundaries
+
+- **Primary ledger:** canonical event rows, predecessor links, chain head, schema, triggers, verifier and database role/ACL state.
+- **Independent witness:** checkpoint payload, signing authority, key version, signer authorization, timestamp and off-host custody.
+- **Archive package:** event selection/range, manifest, object versions, digests, encryption metadata, retention lock, retrieval identity and access history.
+- **Recovery evidence:** selected source snapshot, restore boundary, restored count/digests, chain continuity, replay mapping, revocation/hold reconciliation and reviewer disposition.
+- **Governance authority:** data-class/jurisdiction policy, retention schedule, legal hold/investigation state, disposition request, independent approval and deletion certificate.
+- **Distributed copies:** replicas, backups, exports, caches, endpoints and processors with acknowledgement and residual-retention exceptions.
+- **Presentation and consumption:** verifier status, evidence search/export, downstream approvals and workflows that consume integrity or disposition state.
+
+Trust boundaries exist between the application writer and database; database administrators and independent checkpoint custody; primary storage and archive; archive and isolated restore target; retention requester and approver; EPER and processors; and verifier output and dashboard/decision consumers. A control in one boundary must not be assumed to protect another.
+
+### 12.2 Threat actors and abuse assumptions
+
+Consider an external tenant user, compromised service identity, malicious integration/processor, privileged database operator, storage administrator, signer/key custodian, retention administrator, disposition requester, recovery operator and insider with legitimate read access. Assume credentials may be stolen, a privileged operator may misuse legitimate access, a backup may be stale, a control plane may be compromised independently of data plane, and operational telemetry may be delayed or incomplete. These are design assumptions, not claims of a detected incident.
+
+### 12.3 Required security properties
+
+- **Authenticity:** attribution, approval and processor acknowledgements are bound to authenticated identities and exact scope.
+- **Integrity:** event, manifest, checkpoint and restored-object digests are independently verifiable.
+- **Completeness:** business-operation inventories reconcile to captured events; a consistent chain alone is insufficient.
+- **Separation of authority:** database write/admin, checkpoint signing, archive custody, retention policy, disposition request and disposition approval are not silently combined.
+- **Confidentiality:** tenant/application scope and field-level redaction apply to search, diagnostics, exports, archives and restore evidence.
+- **Availability and recoverability:** integrity incidents quarantine suspect evidence while preserving the last verified boundary and safe recovery path.
+- **Non-repudiation limits:** signatures establish that a key signed a payload, not that the source event was true or complete; key compromise and signer authorization remain separate threats.
+
+### 12.4 Abuse-case register and acceptance boundary
+
+The companion `AUDIT-EVIDENCE-ABUSE-CASE-MATRIX.csv` records 18 targeted abuse cases (AE-ABUSE-001–018), including attack preconditions, required controls, expected outcomes, evidence and accountable owner roles. All are proposed and unexecuted. Critical cases include full-chain privileged rewrite, trigger/DDL bypass, forged checkpoints, archive substitution, event omission, spoofed attribution, legal-hold bypass, self-approved disposition and quarantine bypass.
+
+Acceptance requires controlled adversarial fixtures in an isolated non-production environment, exact source/build identity, independently reviewed results and evidence retention. Do not conduct destructive tests against a shared or production database. No penetration test, key exercise, archive alteration, restore, purge, provider call or risk acceptance is authorized by this document.
+
+### 12.5 Response and decision rules
+
+On suspected evidence compromise, freeze the affected evidence range from downstream use, preserve the last independently verified checkpoint, record scope and custody, and open an incident with an accountable owner. Do not overwrite or "repair" the original evidence in place. Rebuild/restore only into an isolated target and preserve both suspect and recovered identities. Downstream approvals, exports and disposition remain blocked until independent assurance and explicit design-authority release. A processor acknowledgement, successful object upload or green UI label alone is not closure.
+
+No threat severity is accepted as residual risk here; the matrix uses design-priority labels only. Security owner, key custodian, legal/data-governance authority and independent assurance reviewer must approve the controls before implementation or testing.
