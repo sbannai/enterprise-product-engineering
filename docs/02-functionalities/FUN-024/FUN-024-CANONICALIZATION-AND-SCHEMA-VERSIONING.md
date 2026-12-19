@@ -256,3 +256,25 @@ python3 canonicalization/verify_canonicalization_vectors.py
 The harness excludes NaN and infinities from the finite-number corpus; the existing negative cases separately verify their rejection. It is deterministic for the recorded seed and reports up to 20 mismatches before failing.
 
 **Evidence boundary:** the differential was executed in isolated local reference processes using the source-aligned Python serializer logic and the checked-in harness logic. It is not an EPER application/runtime test, repository CI run, production acceptance, owner approval, or exhaustive enumeration of all finite binary64 values. The corpus is broad randomized differential evidence, not a formal proof.
+
+
+## 13. Complete nested JSON differential reference verification
+
+A second differential harness, `canonicalization/verify_nested_json_differential.py`, compares the complete recursive Python `canonical()` output with a Node.js ECMAScript reference model. Numeric values are transported as raw IEEE-754 binary64 bit-pattern markers and reconstructed with `Buffer.readDoubleBE` in Node, so the two runtimes receive the same binary64 values rather than independently parsing a decimal approximation. The harness is deterministic (seed `20261219`) and defaults to 25,000 generated nested documents in addition to five curated structures.
+
+Coverage includes nested plain objects and arrays, null, booleans, mixed numeric values, escaped strings and keys, control characters, U+2028, non-ASCII and supplementary-plane keys, combining sequences, UTF-16 code-unit key ordering, and preservation of array order. No Unicode normalization is performed. The Node reference sorts keys using JavaScript's default string ordering and serializes primitives using `JSON.stringify`.
+
+**Reference result (Python 3.13.5; Node.js v22.16.0):**
+- Curated nested structures: 5.
+- Seeded generated nested documents: 25,000.
+- Total complete canonical documents compared: 25,005.
+- Exact complete canonical-string matches: 25,005/25,005.
+- Seed: `20261219`.
+
+The local run used an isolated source-aligned copy of the harness logic and the canonicalizer logic; it was not executed from a clean Git checkout. The committed harness was reviewed and its record parsing was corrected to split only on LF, because Python's `str.splitlines()` also treats U+2028 inside a JSON string as a line boundary. The recorded result is reference-only and does not establish repository CI, EPER runtime conformance, production acceptance, owner approval or exhaustive correctness for all JSON values. FA-274–FA-277 capture the associated proposed controls and reference-only evidence.
+
+Run from this directory:
+
+```bash
+python3 canonicalization/verify_nested_json_differential.py 25000
+```
