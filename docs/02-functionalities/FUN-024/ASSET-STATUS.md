@@ -265,3 +265,13 @@ The differential exposed a harness-output parsing issue: Python's broad `splitli
 | Scope | Isolated source-aligned reference run; not clean-checkout, EPER runtime, repository CI, production acceptance, owner approval or business UAT |
 
 The shared-reference case is intentionally accepted by both implementations: repeated object identity is not itself a cycle. Seven malformed JSON strings are rejected using strict JSON parsing, including an explicit parse_constant rejection for non-standard NaN. Unsupported Python analogues are used to model JavaScript-only values such as Symbol and BigInt. The harness does not establish exhaustive coverage of every exotic JavaScript object or malformed byte encoding.
+
+
+## Negative-parity follow-up — open source-level findings
+
+The original 26-case comparison was expanded with symbol-keyed object properties and sparse arrays. The expanded result is 26/28 acceptance decisions matching, with two confirmed divergences in the source-aligned JavaScript canonicalizer:
+
+- Enumerable Symbol-keyed own properties are ignored by Object.entries and therefore omitted rather than rejected.
+- Sparse array holes are skipped by Array.prototype.map and elided by join; a one-hole array canonicalizes to [].
+
+FA-283 and FA-284 are recorded as EXECUTED_FAIL_REFERENCE_ONLY. These findings are not fixed by this documentation increment. They require source-level remediation and regression tests before the canonicalization behaviour can be considered fail-closed for arbitrary in-memory values. No application runtime code was modified.
