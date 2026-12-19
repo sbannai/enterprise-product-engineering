@@ -38,14 +38,10 @@ def _js_number(value: int | float) -> str:
             raise ValueError("number overflows JavaScript binary64")
         if value == 0:
             return "0"
-        if value.is_integer() and abs(value) < 1e21:
-            return str(int(value))
     if not math.isfinite(value):
         raise ValueError("non-finite number")
     if value == 0:
         return "0"
-    if value.is_integer() and abs(value) < 1e21:
-        return str(int(value))
     # Python and ECMAScript both use shortest-round-trip representations, but
     # choose different exponent thresholds. Normalize Python's exponent form to
     # ECMAScript's JSON.stringify thresholds for finite binary64 values.
