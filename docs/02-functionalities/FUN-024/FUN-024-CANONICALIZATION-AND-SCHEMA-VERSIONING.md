@@ -278,3 +278,19 @@ Run from this directory:
 ```bash
 python3 canonicalization/verify_nested_json_differential.py 25000
 ```
+
+
+## Unsupported-value and malformed-input rejection parity
+
+| Item | Evidence |
+|---|---|
+| Differential harness | canonicalization/verify_negative_parity.py; Python standard library plus Node.js |
+| Captured run | canonicalization/FUN-024-negative-parity-run-20261219.txt |
+| Runtimes | Python 3.13.5; Node.js v22.16.0 |
+| Corpus | 26 paired cases: 18 semantic canonicalization cases and seven malformed JSON strings |
+| Result | 26/26 Python/ECMAScript acceptance decisions matched; unsupported values, cycles, non-plain objects and malformed JSON rejected; a shared but acyclic reference accepted by both |
+| Scope | Isolated source-aligned reference run only; not a clean-checkout run, EPER runtime test, repository CI, production acceptance, owner approval or business UAT |
+
+Semantic cases cover undefined-like values, functions, symbols, BigInt, NaN and positive/negative infinity, unsupported nested members, Date/Map/Set/class/custom-prototype objects, cyclic arrays and objects, and a shared non-cyclic child reference. The malformed-input set covers truncated JSON, trailing commas, unquoted keys, invalid escapes, trailing data, invalid array separators and non-standard NaN tokens. Python parsing explicitly rejects non-standard constants so it does not inherit Python's permissive default handling of NaN/Infinity. The Python equivalents model unsupported JavaScript value categories; they are not claimed to be identical runtime types.
+
+The source canonicalizer's plain-object rule is mirrored: only ordinary objects and null-prototype objects are accepted. The reference test confirms rejection parity for representative host objects; it does not prove exhaustive coverage of proxies, getters, symbols on objects, sparse arrays or all exotic ECMAScript objects. No runtime implementation or policy was changed. FA-278–FA-282 remain PROPOSED in the control catalogue; acceptance traceability records reference-only execution, not product acceptance.
