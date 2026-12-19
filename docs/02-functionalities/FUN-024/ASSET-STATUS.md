@@ -250,3 +250,18 @@ The first 100,000-value exploratory differential run exposed mismatches for larg
 | Scope | Isolated reference run using a source-aligned local copy; not a clean-checkout run, EPER runtime test, repository CI, production acceptance, owner approval or business UAT |
 
 The differential exposed a harness-output parsing issue: Python's broad `splitlines()` treats U+2028 as a line boundary even though it is valid content inside JSON output. The checked-in harness now splits only on the actual LF record delimiter. This preserves Unicode line-separator characters for exact comparison. The reference result is retained as supporting evidence only; no product acceptance is implied.
+
+
+## Unsupported-value and malformed-input rejection parity increment
+
+| Item | Evidence |
+|---|---|
+| Differential harness | canonicalization/verify_negative_parity.py |
+| Captured run | canonicalization/FUN-024-negative-parity-run-20261219.txt |
+| Runtimes | Python 3.13.5; Node.js v22.16.0 |
+| Cases | 26 paired cases: unsupported root/nested values, non-finite numbers, cycles, non-plain objects, shared acyclic reference and malformed JSON strings |
+| Result | 26/26 Python/ECMAScript acceptance decisions matched |
+| Controls | FA-278–FA-282 added; catalogue remains PROPOSED; acceptance traceability is reference-only |
+| Scope | Isolated source-aligned reference run; not clean-checkout, EPER runtime, repository CI, production acceptance, owner approval or business UAT |
+
+The shared-reference case is intentionally accepted by both implementations: repeated object identity is not itself a cycle. Seven malformed JSON strings are rejected using strict JSON parsing, including an explicit parse_constant rejection for non-standard NaN. Unsupported Python analogues are used to model JavaScript-only values such as Symbol and BigInt. The harness does not establish exhaustive coverage of every exotic JavaScript object or malformed byte encoding.
