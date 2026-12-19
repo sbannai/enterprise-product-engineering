@@ -432,3 +432,12 @@ Editable responsive vector wireframes:
 - `wireframes/workflow-orchestration-mobile.svg`
 
 The companion infographic is `diagrams/workflow-orchestration-infographic.svg`; the actual editable technical flow is `workflows/business-process-lifecycle.mmd`. These are separate asset types. Design-owner review, rendered visual validation, accessibility review, native design source and PNG/PDF exports remain pending. No deployed UI is claimed.
+
+
+## Data governance acceptance and evidence UX — 19-Dec-2026
+
+Add a scenario-linked evidence panel to the data lifecycle workspace. Each DG-AT item must show its linked PRIV control IDs, accountable owner role, priority, proposed/executed status, evidence locator, source/build identity, reviewer and closure decision. Proposed scenarios must be visibly distinct from executed test evidence.
+
+Provide explicit exception journeys for missing classification/purpose, unresolved retention policy, active legal hold, cross-scope denial, subject identity verification failure, partial erasure, processor acknowledgement pending, archive checksum mismatch, provider deletion unknown outcome, backup replay failure and privacy incident escalation. Destructive actions remain unavailable until policy, scope, authority, dependency and legal-hold checks are evidenced; the UI must never imply that a request submission equals approval or completion.
+
+The design remains conceptual. Native editable design source, rendered responsive screens, interaction/exception-state exports, accessibility/visual review and design-owner sign-off remain pending. No dashboard or operational control was configured or deployed.
