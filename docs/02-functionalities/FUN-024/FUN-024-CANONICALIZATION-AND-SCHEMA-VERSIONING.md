@@ -15,7 +15,9 @@ This increment adds machine-readable JSON Schema definitions, a provisional regi
 |---|---|---|
 | `schemas/FUN-024-action-proposal.schema.json` | Draft 2020-12 schema for the source-shaped proposal envelope and BA-001–BA-012 payload definitions | Proposed; not registered |
 | `schemas/FUN-024-action-schema-registry.proposed.json` | Provisional versioned mapping from BA IDs to payload schema references | Proposed; D-002/D-005 pending |
-| `canonicalization/FUN-024-canonicalization-test-vectors.v1.proposed.json` | Input envelopes, canonical UTF-8 representations and expected SHA-256 digests | Source-observed reference vectors; not an approved cross-language standard |\n| `canonicalization/verify_canonicalization_vectors.py` | Independent standard-library Python reference checker | Added; reference-only execution recorded |\n| `canonicalization/FUN-024-python-reference-run-20261219.txt` | Captured Python 3.13.5 reference run | 22/22 vector digests matched; 8/8 negative cases passed |
+| `canonicalization/FUN-024-canonicalization-test-vectors.v1.proposed.json` | Input envelopes, canonical UTF-8 representations and expected SHA-256 digests | 22 proposed vectors; v1.2.0-proposed |
+| `canonicalization/verify_canonicalization_vectors.py` | Independent standard-library Python reference checker | Added; binary64 integer-token handling corrected; reference-only execution recorded |
+| `canonicalization/FUN-024-python-reference-run-20261219.txt` | Captured Python and Node reference runs | 22/22 vector digests matched in both runtimes; 8/8 negative cases passed |
 | `FUN-024-CANONICALIZATION-AND-SCHEMA-VERSIONING.md` | Algorithm observations, versioning rules, implementation constraints and conformance gates | This document |
 
 The JSON Schema dialect is Draft 2020-12. The package version `0.1.0-proposed` is a documentation version, not a registry publication or production compatibility commitment.
@@ -93,8 +95,13 @@ The vector file includes 22 source-shaped envelopes and expected canonical byte 
 - V006 JSON string escaping.
 - V007 UTF-16 code-unit key ordering, including an astral-plane key.
 - V008 no Unicode normalization.
+- V009–V018 zero, negative zero, fractional values, exponent-format thresholds, safe integer and shortest-roundtrip decimal cases.
+- V019 unsafe integer-token rounding to binary64.
+- V020 adjacent binary64 fractional value.
+- V021 subnormal underflow to zero.
+- V022 maximum finite binary64 value.
 
-The vectors are generated against a source-equivalent implementation of the reviewed canonicalizer and checked against the source algorithm's rules. They are reference vectors, not evidence that a second language implementation or production runtime has passed conformance.
+The vectors are proposed reference vectors. V001–V008 preserve the source-shaped behavior; V009–V022 add numeric boundary coverage. The 22 records were checked in isolated Python and Node reference processes, but this is not a test of the EPER application module, repository CI or production runtime.
 
 A conforming implementation must:
 1. Produce byte-for-byte identical canonical UTF-8 output for each input.
