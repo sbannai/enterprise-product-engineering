@@ -125,3 +125,89 @@ test("rejects malformed payloads and invalid gate time", () => {
   const { proposal, approval } = fixture();
   assert.equal(evaluate({ proposal, approval, now: "not-a-date" }).reason, "INVALID_GATE_TIMESTAMP");
 });
+
+
+test("rejects enumerable symbol-keyed payload properties instead of silently omitting them", () => {
+  const payload = { visible: "included" };
+  payload[Symbol("hidden")] = "must-not-be-omitted";
+  assert.throws(
+    () => hashActionProposal({ ...baseEnvelope, payload }),
+    /ACTION_PROPOSAL_PAYLOAD_INVALID/,
+  );
+});
+
+test("rejects non-enumerable payload properties that canonicalization would otherwise omit", () => {
+  const payload = { visible: "included" };
+  Object.defineProperty(payload, "hidden", { value: "must-not-be-omitted", enumerable: false });
+  assert.throws(
+    () => hashActionProposal({ ...baseEnvelope, payload }),
+    /ACTION_PROPOSAL_PAYLOAD_INVALID/,
+  );
+});
+
+test("rejects accessor properties without invoking their getters", () => {
+  let getterCalls = 0;
+  const payload = {};
+  Object.defineProperty(payload, "computed", {
+    enumerable: true,
+    get() {
+      getterCalls += 1;
+      return "side effect";
+    },
+  });
+  assert.throws(
+    () => hashActionProposal({ ...baseEnvelope, payload }),
+    /ACTION_PROPOSAL_PAYLOAD_INVALID/,
+  );
+  assert.equal(getterCalls, 0);
+});
+
+test("rejects sparse arrays rather than canonicalizing holes as missing values", () => {
+  const sparse = new Array(1);
+  assert.throws(
+    () => hashActionProposal({ ...baseEnvelope, payload: { values: sparse } }),
+    /ACTION_PROPOSAL_PAYLOAD_INVALID/,
+  );
+});
+
+test("rejects arrays with extra string or symbol properties", () => {
+  const withExtraString = [1, 2];
+  withExtraString.metadata = "not part of JSON array data";
+  const withExtraSymbol = [1, 2];
+  withExtraSymbol[Symbol("metadata")] = "not part of JSON array data";
+
+  assert.throws(
+    () => hashActionProposal({ ...baseEnvelope, payload: { values: withExtraString } }),
+    /ACTION_PROPOSAL_PAYLOAD_INVALID/,
+  );
+  assert.throws(
+    () => hashActionProposal({ ...baseEnvelope, payload: { values: withExtraSymbol } }),
+    /ACTION_PROPOSAL_PAYLOAD_INVALID/,
+  );
+});
+
+test("rejects accessor array elements without invoking getters", () => {
+  let getterCalls = 0;
+  const values = [];
+  Object.defineProperty(values, "0", {
+    enumerable: true,
+    configurable: true,
+    get() {
+      getterCalls += 1;
+      return "side effect";
+    },
+  });
+  values.length = 1;
+
+  assert.throws(
+    () => hashActionProposal({ ...baseEnvelope, payload: { values } }),
+    /ACTION_PROPOSAL_PAYLOAD_INVALID/,
+  );
+  assert.equal(getterCalls, 0);
+});
+
+test("continues to accept dense arrays and plain null-prototype objects", () => {
+  const payload = Object.create(null);
+  payload.values = [null, false, 0, "value", { nested: true }];
+  assert.doesNotThrow(() => hashActionProposal({ ...baseEnvelope, payload }));
+});
