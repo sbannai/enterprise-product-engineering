@@ -12,7 +12,7 @@
 | Desktop wireframe | wireframes/FUN-024-desktop.svg | Conceptual SVG created |
 | Tablet wireframe | wireframes/FUN-024-tablet.svg | Conceptual SVG created |
 | Mobile wireframe | wireframes/FUN-024-mobile.svg | Conceptual SVG created |
-| Proposed control catalogue | FUN-024-CONTROLS.csv | 270 proposed controls; reference-only execution recorded separately |
+| Proposed control catalogue | FUN-024-CONTROLS.csv | 273 proposed controls; reference-only execution recorded separately |
 | Native editable design source | Pending | Not supplied |
 | High-fidelity role/screen designs and exception variants | Pending | Not complete |
 | PDF/high-resolution PNG exports | Pending | Not rendered |
@@ -184,7 +184,7 @@ No tests, migrations, runtime changes, provider activation, live dispatch, deplo
 - D-002, D-003, D-005, D-006 and D-026 remain open. No actionType mapping, schema registry, numeric limit, field allow-list or policy was approved.
 - JSON Schema validation alone does not authorize targets, actors, approvals, consent, dispatch or export.
 - No validator, runtime canonicalizer, cross-language implementation, DB column, migration, API route, provider, credential, network, deployment or cloud resource was changed.
-- FA-001–FA-248 remain NOT_EXECUTED; FA-249–FA-270 are EXECUTED_PASS_REFERENCE_ONLY and do not constitute product acceptance. Business UAT remains **HOLD — NOT AUTHORIZED**.
+- FA-001–FA-248 remain NOT_EXECUTED; FA-249–FA-273 are EXECUTED_PASS_REFERENCE_ONLY and do not constitute product acceptance. Business UAT remains **HOLD — NOT AUTHORIZED**.
 
 ### Documentation-artifact validation note
 
@@ -205,7 +205,7 @@ The JSON schema, registry and vector artefacts were parsed successfully; all 12 
 | Exit status | 0 |
 | Scope | Independent Python reference implementation only; not application/runtime, repository CI, production or business acceptance |
 
-The checked-in checker logic was executed in an isolated Python 3.13.5 process against a reconstructed fixture matching the 22 committed vector records. Node v22.16.0 independently checked the same fixture using JSON.stringify and SHA-256. Both passed 22/22 canonical strings and digests. No EPER runtime files were changed. Controls FA-249–FA-270 record reference-only execution; their catalogue status remains PROPOSED and they do not establish product acceptance.
+The checked-in checker logic was executed in an isolated Python 3.13.5 process against a reconstructed fixture matching the 22 committed vector records. Node v22.16.0 independently checked the same fixture using JSON.stringify and SHA-256. Both passed 22/22 canonical strings and digests. No EPER runtime files were changed. Controls FA-249–FA-273 record reference-only execution; their catalogue status remains PROPOSED and they do not establish product acceptance.
 
 
 ## Numeric serialization and binary64 conformance extension
@@ -218,3 +218,19 @@ The checked-in checker logic was executed in an isolated Python 3.13.5 process a
 | Numeric control coverage | FA-257–FA-270 | 14 proposed numeric controls; reference-only execution recorded |
 
 Numeric cases include negative zero, exponent thresholds, safe-integer boundary, shortest-roundtrip fractions, unsafe integer-token rounding, subnormal underflow and maximum finite binary64. These vectors are still proposed reference vectors, not an approved hash standard or exhaustive proof across every binary64 value.
+
+
+## Deterministic binary64 differential extension
+
+| Item | Evidence |
+|---|---|
+| Python serializer | canonicalization/verify_canonicalization_vectors.py; integer-valued binary64 floats now use shortest-round-trip formatting rather than exact Python integer expansion |
+| Differential harness | canonicalization/verify_binary64_differential.py; standard library only, invokes Node.js |
+| Captured run | canonicalization/FUN-024-binary64-differential-run-20261219.txt |
+| Runtimes | Python 3.13.5; Node.js v22.16.0 |
+| Corpus | 14 curated IEEE-754 boundaries plus 1,000,000 deterministic seeded finite bit patterns (seed 20261219) |
+| Result | 1,000,014/1,000,014 exact numeric serialization matches |
+| Regression | 22/22 proposed canonicalization strings and SHA-256 digests still match |
+| Scope | Isolated reference execution; not EPER runtime, CI, production, owner approval or exhaustive proof over all binary64 encodings |
+
+The first 100,000-value exploratory differential run exposed mismatches for large integer-valued floats. The Python formatter was corrected, and the 1,000,014-value differential run then passed. This finding and correction are retained in the evidence file; do not describe the initial run as passing.
