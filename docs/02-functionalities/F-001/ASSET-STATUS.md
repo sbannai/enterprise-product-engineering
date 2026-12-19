@@ -478,3 +478,11 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 - UX/UI additions specify degraded/recovery states, durable acceptance clarity, restore preview, reconciliation and external-dispatch gates.
 - Outstanding: authoritative component/failure-domain inventory; owner-approved RTO/RPO and service tiers; backup source/cadence/retention/immutability/key custody; consistency-group and PITR/broker ordering; incident/restore authority; provider reconciliation agreements; isolated restore environment; executable restore evidence; native editable design source, complete responsive screens, exports, visual/accessibility review and sign-off.
 - Status boundary: design-only. No actual backup, restore, failover, HA validation, DR exercise, runtime/database change, deployment or cloud provisioning is claimed.
+
+
+## Data governance acceptance traceability update — 19-Dec-2026
+
+- Added `DATA-GOVERNANCE-ACCEPTANCE-TRACEABILITY.csv` with 22 proposed scenarios DG-AT-001–DG-AT-022, covering inventory/classification, purpose/legal basis, retention, legal holds, tenant/application isolation, subject access/correction/erasure, processor propagation, archive integrity/retrieval, secure deletion, external asset bytes, provider payloads, audit integrity, backup restore, export expiry and privacy incidents.
+- Each scenario maps to the existing PRIV control catalogue, names an accountable owner role and priority, and specifies minimum evidence.
+- All 22 scenarios are `PROPOSED_NOT_EXECUTED`. The 30 PRIV controls remain open as recorded; no control closure or test execution is inferred.
+- Data governance remains design-only pending policy/legal approvals, named owners, inventory completion, implementation and independent evidence. No policy, legal hold, record, key, database, runtime, provider, deployment or cloud resource was changed. Business UAT remains HOLD — NOT AUTHORIZED.
