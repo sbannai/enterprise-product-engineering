@@ -88,23 +88,59 @@ function canonical(value: unknown, seen = new Set<object>()): string {
   }
   if (Array.isArray(value)) {
     if (seen.has(value)) throw new Error("ACTION_PROPOSAL_PAYLOAD_INVALID");
+
+    // Arrays must be dense JSON arrays with only their standard own index
+    // properties and length. Array#map skips holes, while join elides them,
+    // which would otherwise make a sparse array collide with a shorter array.
+    const ownKeys = Reflect.ownKeys(value);
+    if (ownKeys.length !== value.length + 1 || !ownKeys.includes("length")) {
+      throw new Error("ACTION_PROPOSAL_PAYLOAD_INVALID");
+    }
+
     seen.add(value);
-    const result = "[" + value.map((item) => canonical(item, seen)).join(",") + "]";
-    seen.delete(value);
-    return result;
+    try {
+      const items: string[] = [];
+      for (let index = 0; index < value.length; index += 1) {
+        const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
+        // Do not invoke getters; canonicalization only accepts data elements.
+        if (!descriptor || !descriptor.enumerable || !("value" in descriptor)) {
+          throw new Error("ACTION_PROPOSAL_PAYLOAD_INVALID");
+        }
+        items.push(canonical(descriptor.value, seen));
+      }
+      return "[" + items.join(",") + "]";
+    } finally {
+      seen.delete(value);
+    }
   }
   if (typeof value === "object" && value !== null) {
     if (seen.has(value)) throw new Error("ACTION_PROPOSAL_PAYLOAD_INVALID");
     const prototype = Object.getPrototypeOf(value);
     if (prototype !== Object.prototype && prototype !== null) throw new Error("ACTION_PROPOSAL_PAYLOAD_INVALID");
+
+    // Reflect.ownKeys includes symbols and non-enumerable properties. Reject
+    // anything Object.entries would silently omit, and reject accessors so
+    // canonicalization cannot trigger caller-controlled getter side effects.
+    const ownKeys = Reflect.ownKeys(value);
+    if (ownKeys.some((key) => typeof key !== "string")) {
+      throw new Error("ACTION_PROPOSAL_PAYLOAD_INVALID");
+    }
+    const entries = ownKeys.map((key) => {
+      const descriptor = Object.getOwnPropertyDescriptor(value, key);
+      if (!descriptor || !descriptor.enumerable || !("value" in descriptor)) {
+        throw new Error("ACTION_PROPOSAL_PAYLOAD_INVALID");
+      }
+      return [key, descriptor.value] as const;
+    }).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+
     seen.add(value);
-    const entries = Object.entries(value as Record<string, unknown>).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
-    const result = "{" + entries.map(([key, item]) => {
-      if (item === undefined) throw new Error("ACTION_PROPOSAL_PAYLOAD_INVALID");
-      return JSON.stringify(key) + ":" + canonical(item, seen);
-    }).join(",") + "}";
-    seen.delete(value);
-    return result;
+    try {
+      return "{" + entries.map(([key, item]) =>
+        JSON.stringify(key) + ":" + canonical(item, seen)
+      ).join(",") + "}";
+    } finally {
+      seen.delete(value);
+    }
   }
   throw new Error("ACTION_PROPOSAL_PAYLOAD_INVALID");
 }
