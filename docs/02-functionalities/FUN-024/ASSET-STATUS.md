@@ -234,3 +234,19 @@ Numeric cases include negative zero, exponent thresholds, safe-integer boundary,
 | Scope | Isolated reference execution; not EPER runtime, CI, production, owner approval or exhaustive proof over all binary64 encodings |
 
 The first 100,000-value exploratory differential run exposed mismatches for large integer-valued floats. The Python formatter was corrected, and the 1,000,014-value differential run then passed. This finding and correction are retained in the evidence file; do not describe the initial run as passing.
+
+
+## Nested JSON canonicalization differential extension
+
+| Item | Evidence |
+|---|---|
+| Differential harness | `canonicalization/verify_nested_json_differential.py`; Python standard library plus Node.js |
+| Captured run | `canonicalization/FUN-024-nested-json-differential-run-20261219.txt` |
+| Runtimes | Python 3.13.5; Node.js v22.16.0 |
+| Corpus | 5 curated nested structures plus 25,000 deterministic seeded nested JSON documents (seed 20261219) |
+| Result | 25,005/25,005 complete canonical documents matched the ECMAScript reference model |
+| Coverage | Nested objects/arrays, null, booleans, strings and escaping, Unicode keys (including supplementary-plane and combining sequences), UTF-16 key order, array order, and mixed raw-bit binary64 values |
+| Controls | FA-274–FA-277 added; catalogue controls remain PROPOSED; acceptance traceability records reference-only execution |
+| Scope | Isolated reference run using a source-aligned local copy; not a clean-checkout run, EPER runtime test, repository CI, production acceptance, owner approval or business UAT |
+
+The differential exposed a harness-output parsing issue: Python's broad `splitlines()` treats U+2028 as a line boundary even though it is valid content inside JSON output. The checked-in harness now splits only on the actual LF record delimiter. This preserves Unicode line-separator characters for exact comparison. The reference result is retained as supporting evidence only; no product acceptance is implied.
