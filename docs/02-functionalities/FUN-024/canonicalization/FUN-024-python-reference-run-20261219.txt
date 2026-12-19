@@ -1,64 +1,38 @@
-EPER FUN-024 Python reference canonicalization run
+EPER FUN-024 Python and Node canonicalization reference checks
 Date: 2026-12-19
-Interpreter: Python 3.13.5
-Dependencies: standard library only
-Checker: verify_canonicalization_vectors.py
-Source behavior: eper/packages/approvals/action-approval-contracts.ts at main baseline 4697bf7a4718b1d36c211076b4185c5b590fa273
-Input set: eight proposal-envelope vector records and source-generated expected SHA-256 digests from FUN-024-canonicalization-test-vectors.v1.proposed.json
-Execution boundary: isolated Python process; no EPER runtime import or repository CI
+Proposed vector set: 1.2.0-proposed
+Source baseline: main commit 4697bf7a4718b1d36c211076b4185c5b590fa273
+Source function: eper/packages/approvals/action-approval-contracts.ts :: hashActionProposal
+Checked-in reference checker: canonicalization/verify_canonicalization_vectors.py
+Vector file: canonicalization/FUN-024-canonicalization-test-vectors.v1.proposed.json
+Execution boundary: isolated local reference processes against a reconstructed fixture matching the proposed committed 22 vector records. No EPER application import or repository CI execution.
 
-PASS V001_BASE canonical=match sha256=match
-PASS V002_OBJECT_KEY_ORDER_ONLY canonical=match sha256=match
-PASS V003_TARGET_CHANGED canonical=match sha256=match
-PASS V004_ARRAY_ORDER_CHANGED canonical=match sha256=match
-PASS V005_EXPLICIT_NULL canonical=match sha256=match
-PASS V006_STRING_ESCAPING canonical=match sha256=match
-PASS V007_UTF16_KEY_ORDER canonical=match sha256=match
-PASS V008_NO_UNICODE_NORMALIZATION canonical=match sha256=match
-PASS reject undefined-like sentinel
-PASS reject non-finite NaN
-PASS reject positive infinity
-PASS reject negative infinity
-PASS reject tuple is not a JSON array
-PASS reject set is unsupported
-PASS reject cyclic array
-PASS reject cyclic object
-
-PASS: 8 canonicalization vectors and 8 negative cases.
-
-Exit status: 0
-
-Interpretation:
-- All eight independently computed canonical UTF-8 strings matched the vector artefact's canonicalUtf8 values, and all eight SHA-256 digests matched the source-generated expected digest values.
-- The checker compares canonical UTF-8 text to the vector file's canonicalUtf8 field when run with that exact file. This isolated run's primary independent cross-language oracle is the committed source-generated digest values; its temporary test input was reconstructed from the eight vector records.
-- Eight negative input cases were rejected as expected.
-- This is reference-tool evidence only. It does not establish full ECMAScript binary64 number-format conformance, EPER runtime behavior, CI success, production acceptance, owner approval or Business UAT.
-
-
-## Numeric and direct-reference extension — 2026-12-19
-
-Proposed vector set: **1.2.0-proposed**, 22 vectors (V001–V022).
-
-Python 3.13.5 reference checker:
-- V001–V022: 22/22 canonical UTF-8 strings matched; 22/22 SHA-256 digests matched.
-- Negative inputs: 8/8 rejected as expected.
+PYTHON 3.13.5
+- V001–V022: 22/22 canonical UTF-8 strings matched.
+- V001–V022: 22/22 SHA-256 digests matched.
+- Negative input cases: 8/8 rejected as expected (unsupported sentinel, NaN, positive infinity, negative infinity, tuple, set, cyclic array, cyclic object).
 - Exit status: 0.
 
-Node.js v22.16.0 reference cross-check using ECMAScript JSON.stringify, UTF-8 and SHA-256:
-- V001–V022: 22/22 canonical strings and SHA-256 digests matched.
+NODE.JS v22.16.0
+- ECMAScript JSON.stringify-compatible canonicalization and SHA-256.
+- V001–V022: 22/22 canonical strings and digests matched.
 - Exit status: 0.
 
-Additional numeric cases:
-- positive and negative zero;
-- 1.5 fractional value;
-- fixed/exponent notation boundaries at 1e-6, 1e-7, 1e20 and 1e21;
-- maximum safe integer;
-- shortest-roundtrip decimal;
-- unsafe integer token 9007199254740993 rounding to binary64 9007199254740992;
-- adjacent binary64 fraction 1.0000000000000002;
-- subnormal token 1e-324 underflowing to zero;
-- maximum finite binary64 value 1.7976931348623157e308.
+NUMERIC CASES V009–V022
+- Positive and negative zero; fractional binary64 values.
+- Fixed/exponent notation thresholds at 1e-6, 1e-7, 1e20 and 1e21.
+- Maximum safe integer; shortest-roundtrip decimal.
+- Unsafe integer JSON token 9007199254740993 rounding to binary64 9007199254740992.
+- Adjacent binary64 fraction 1.0000000000000002.
+- Subnormal token 1e-324 underflowing to positive zero.
+- Maximum finite binary64 value 1.7976931348623157e308.
 
-The Python implementation was updated to round Python integer tokens through IEEE-754 binary64 before formatting, rather than incorrectly rejecting integers above the JavaScript safe-integer boundary.
+The Python checker was corrected to convert Python integer tokens through IEEE-754 binary64 before formatting, matching JavaScript number semantics rather than rejecting integers above the safe-integer boundary.
 
-Execution boundary: isolated reference runs against a reconstructed fixture matching the proposed committed vector records. No EPER runtime, repository CI, production, provider, database, migration or deployment execution is claimed. Numeric coverage is not exhaustive over every binary64 value. The vector set and schema/hash policy remain proposed pending D-005/D-006 owner decisions.
+LIMITATIONS
+- These were isolated reference checks against a reconstructed fixture matching the committed vector records, not a direct checkout or execution from the GitHub working tree.
+- No EPER runtime module, repository CI, production, provider, database, migration or deployment execution is claimed.
+- Numeric coverage is not exhaustive over every binary64 value.
+- Vector set, canonicalization profile and schema/hash policy remain proposed pending D-005/D-006 and other owner decisions.
+- FA-249–FA-270 are reference-only results, not product acceptance.
+- Business UAT remains HOLD — NOT AUTHORIZED.
