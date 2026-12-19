@@ -1,0 +1,35 @@
+EPER FUN-024 Python reference canonicalization run
+Date: 2026-12-19
+Interpreter: Python 3.13.5
+Dependencies: standard library only
+Checker: verify_canonicalization_vectors.py
+Source behavior: eper/packages/approvals/action-approval-contracts.ts at main baseline 4697bf7a4718b1d36c211076b4185c5b590fa273
+Input set: eight proposal-envelope vector records and source-generated expected SHA-256 digests from FUN-024-canonicalization-test-vectors.v1.proposed.json
+Execution boundary: isolated Python process; no EPER runtime import or repository CI
+
+PASS V001_BASE canonical=match sha256=match
+PASS V002_OBJECT_KEY_ORDER_ONLY canonical=match sha256=match
+PASS V003_TARGET_CHANGED canonical=match sha256=match
+PASS V004_ARRAY_ORDER_CHANGED canonical=match sha256=match
+PASS V005_EXPLICIT_NULL canonical=match sha256=match
+PASS V006_STRING_ESCAPING canonical=match sha256=match
+PASS V007_UTF16_KEY_ORDER canonical=match sha256=match
+PASS V008_NO_UNICODE_NORMALIZATION canonical=match sha256=match
+PASS reject undefined-like sentinel
+PASS reject non-finite NaN
+PASS reject positive infinity
+PASS reject negative infinity
+PASS reject tuple is not a JSON array
+PASS reject set is unsupported
+PASS reject cyclic array
+PASS reject cyclic object
+
+PASS: 8 canonicalization vectors and 8 negative cases.
+
+Exit status: 0
+
+Interpretation:
+- All eight independently computed SHA-256 digests matched the source-generated expected digest values.
+- The checker compares canonical UTF-8 text to the vector file's canonicalUtf8 field when run with that exact file. This isolated run's primary independent cross-language oracle is the committed source-generated digest values; its temporary test input was reconstructed from the eight vector records.
+- Eight negative input cases were rejected as expected.
+- This is reference-tool evidence only. It does not establish full ECMAScript binary64 number-format conformance, EPER runtime behavior, CI success, production acceptance, owner approval or Business UAT.
