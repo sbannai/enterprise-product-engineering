@@ -1,229 +1,229 @@
-id,control_area,precondition,expected_outcome,evidence_required,priority,status
-FA-001,Workflow binding,Action intent emitted by workflow,Correct instance transition and definition version/digest referenced,Workflow/action trace,P1,PROPOSED
-FA-002,Proposal validation,Proposal malformed or missing fields,Invalid envelope rejected with stable diagnostic,Proposal validation,P1,PROPOSED
-FA-003,Canonical hash,Equivalent canonical payload submitted,Stable digest for equivalent canonical values,Hash test,P1,PROPOSED
-FA-004,Payload mutation,Payload target or scope changes after proposal,Digest mismatch invalidates prior approval,Mutation negative test,P1,PROPOSED
-FA-005,Scope isolation,Proposal references another tenant/application,Denied without cross-scope disclosure,Scope denial evidence,P1,PROPOSED
-FA-006,Requester attribution,Human/service/system requester types used,Actor type and identity preserved accurately,Attribution evidence,P1,PROPOSED
-FA-007,Approval separation,Requester attempts own approval,Host maker-checker policy denies where required,Policy decision,P1,PROPOSED
-FA-008,Policy unavailable,Host authorization callback unavailable,Action fails closed,Authorization failure,P1,PROPOSED
-FA-009,Policy version,Approval policy version differs at execution,Execution blocked,Policy mismatch,P1,PROPOSED
-FA-010,Approval expiry,Approval expires before execution claim,Execution blocked,Expiry negative test,P1,PROPOSED
-FA-011,Approval revocation,Approval revoked before execution,Execution blocked,Revocation negative test,P1,PROPOSED
-FA-012,Approval hash binding,Approval references different proposal hash,Execution blocked,Hash binding evidence,P1,PROPOSED
-FA-013,Independent controls,Consent or domain control denies action,No execution claim/dispatch,Control denial evidence,P1,PROPOSED
-FA-014,Audit dependency,Mandatory audit persistence unavailable,Sensitive decision/dispatch fails closed,Audit failure evidence,P1,PROPOSED
-FA-015,Dispatch disabled,Host composition does not enable dispatch,Execution service rejects dispatch,Disabled-by-default test,P1,PROPOSED
-FA-016,Worker identity,Human audit identity supplied for worker,Worker construction/claim rejected,Worker identity evidence,P1,PROPOSED
-FA-017,Execution claim,Two workers race for same proposal,Only one valid claim owns execution,Claim concurrency evidence,P1,PROPOSED
-FA-018,Outbox duplicate,Same event delivered more than once,Consumer deduplicates without repeating side effect,Duplicate delivery evidence,P1,PROPOSED
-FA-019,Outbox fencing,Old worker acknowledges after lease takeover,Stale claim generation rejected,Fencing evidence,P1,PROPOSED
-FA-020,Retry budget,Delivery repeatedly fails,Bounded attempts lead to dead-letter,Retry/dead-letter evidence,P1,PROPOSED
-FA-021,Dead-letter replay,Operator requests replay without authorization,Replay denied and audited,Replay authorization,P1,PROPOSED
-FA-022,Replay identity,Authorized replay requested,Original event identity and digest preserved,Replay integrity,P1,PROPOSED
-FA-023,Idempotency,Adapter times out after possible side effect,Same key retained; no blind new dispatch,Ambiguous outcome evidence,P1,PROPOSED
-FA-024,Provider reconciliation,External outcome unknown,Reconciliation precedes retry,Provider reconciliation,P1,PROPOSED
-FA-025,Duplicate callback,Provider callback repeated,Dedupe prevents duplicate transition,Callback dedupe,P1,PROPOSED
-FA-026,Conflicting callback,Callback conflicts with stored outcome,Quarantined for authorized review,Conflict evidence,P1,PROPOSED
-FA-027,Unsupported routing,Legacy priority cannot map to capability graph,Adapter rejects rather than reinterprets,Compatibility diagnostic,P1,PROPOSED
-FA-028,Version pinning,Definition changes while instance runs,Instance remains bound to original version/digest,Version pin evidence,P1,PROPOSED
-FA-029,Correlation,Action passes through workflow, approval and execution,One trace links all lifecycle records,Traceability report,P1,PROPOSED
-FA-030,Tenant/application UI,User opens queue/detail/export,Only authorized scope visible,UI scope review,P1,PROPOSED
-FA-031,Approved-not-dispatched UX,Approved action not yet claimed,UI shows approved-not-dispatched, not completed,UX state review,P1,PROPOSED
-FA-032,Outcome-unknown UX,Adapter outcome ambiguous,UI blocks ordinary retry and directs reconciliation,UX exception review,P1,PROPOSED
-FA-033,Audit timeline,Auditor opens action history,Workflow, decision, execution and audit links visible,Audit timeline review,P2,PROPOSED
-FA-034,Adapter disabled,Integration not enabled,Dispatch blocked with actionable status,Adapter enablement test,P1,PROPOSED
-FA-035,End-to-end lifecycle,Action completes through business adapter,Correlated trace proves trigger to reconciled outcome,E2E evidence,P1,PROPOSED
-FA-036,Ingress authentication,Business event arrives from untrusted producer,Reject or quarantine; never trust caller-supplied scope,Authentication and scope evidence,P1,PROPOSED
-FA-037,Identity propagation,Event advances through workflow transition,Preserve business event, instance, definition digest and correlation IDs,End-to-end identity trace,P1,PROPOSED
-FA-038,Intent deduplication,Same action intent is redelivered,Resolve to same logical proposal mapping,Intent dedupe evidence,P1,PROPOSED
-FA-039,Proposal request fingerprint,Same idempotency key is reused with changed payload,Return stable conflict; do not mutate original proposal,Fingerprint conflict test,P1,PROPOSED
-FA-040,Decision idempotency,Same approval decision request is submitted twice,No duplicate approval grant or audit ambiguity,Decision replay evidence,P1,PROPOSED
-FA-041,Transaction boundary,Workflow transition commits with action intent,No committed transition can silently lose its required intent,Atomicity/failure-injection evidence,P1,PROPOSED
-FA-042,Proposal boundary,Intent consumer crashes during proposal persistence,Redelivery safely resolves one proposal,Crash/replay evidence,P1,PROPOSED
-FA-043,Execution TOCTOU,Approval expires or is revoked during policy checks,Claim boundary recheck blocks stale approval,Claim-time validation evidence,P1,PROPOSED
-FA-044,Dispatch crash window,Worker crashes after provider accepts request,Outcome becomes unknown and is reconciled; no blind new operation,Crash injection evidence,P1,PROPOSED
-FA-045,Provider idempotency retention,Retry occurs beyond receiver dedupe horizon,Block automated retry or require owner-approved reconciliation,Retention compatibility evidence,P1,PROPOSED
-FA-046,Callback authenticity,Forged or replayed provider callback arrives,Reject before workflow mutation,Callback authenticity evidence,P1,PROPOSED
-FA-047,Callback payload conflict,Same provider event identity has different payload,Quarantine and alert; do not overwrite prior evidence,Callback conflict evidence,P1,PROPOSED
-FA-048,Identity chain completeness,Audit timeline is generated,Every lifecycle object links parent and correlation/causation identifiers,Trace completeness report,P1,PROPOSED
-FA-049,Sensitive payload minimization,Event/audit/log payload contains sensitive fields,Redact/minimize and use protected references,Privacy review evidence,P1,PROPOSED
-FA-050,Schema compatibility,Producer sends unsupported contract version,Reject/quarantine with stable compatibility error,Schema compatibility test,P1,PROPOSED
-FA-051,Provider acknowledgement semantics,Provider returns transport acceptance only,Do not mark business operation completed without authoritative evidence,Outcome semantics test,P1,PROPOSED
-FA-052,Reconciliation idempotency,Same external evidence is reconciled repeatedly,Stable disposition without duplicate workflow transition,Reconciliation replay evidence,P1,PROPOSED
-FA-053,Evidence completeness,Acceptance packet assembled,Include exact SHA, tests, CI, provider sandbox and owner approvals,Evidence manifest,P1,PROPOSED
-FA-054,Scope derivation,Payload scope differs from authenticated context,Authenticated scope prevails; mismatch denied and audited,Scope spoofing negative test,P1,PROPOSED
-FA-055,Cross-store atomicity,Workflow and proposal/audit stores are separate,Document durable handoff and demonstrate gap recovery,Failure/reconciliation evidence,P1,PROPOSED
-FA-056,Authorization operation coverage,Each lifecycle API requests an operation,Only the exact host-authorized operation is allowed,Operation-to-endpoint authorization evidence,P1,PROPOSED
-FA-057,Queue versus proposal visibility,Actor may view queue but not a specific proposal,Queue listing does not leak proposal details,Queue/detail permission test,P1,PROPOSED
-FA-058,Requester self-approval,Maker submits and attempts to approve same proposal,Denied where approved maker-checker policy applies,Self-approval negative test,P1,PROPOSED
-FA-059,Unconditional maker-checker policy,Gate rejects approver matching requester,Owner decision recorded on unconditional versus policy-configurable behavior,Architecture decision record,P1,PROPOSED
-FA-060,Approver eligibility,Approver lacks current action/scope eligibility,Approval denied,Approver eligibility test,P1,PROPOSED
-FA-061,Multiple approver quorum,Policy requires more than one checker,Execution blocked until required independent decisions exist,Quorum test,P1,PROPOSED
-FA-062,Duplicate approver identity,Same person attempts to satisfy multiple quorum slots,Policy rejects duplicate identity where independence required,Quorum independence test,P1,PROPOSED
-FA-063,Delegation expiry,Delegated approver acts after delegation expiry,Decision denied,Delegation expiry test,P1,PROPOSED
-FA-064,Delegation scope,Delegation applies to another tenant/application or action class,Decision denied,Delegation scope test,P1,PROPOSED
-FA-065,Approver revocation,Approver loses authority after approval but before execution,Host policy re-evaluation blocks or requires reapproval,Stale approver authority test,P1,PROPOSED
-FA-066,Policy version mismatch,Approval policy version differs from current required version,Execution blocked pending defined re-evaluation,Policy version test,P1,PROPOSED
-FA-067,Conflict of interest,Approver has declared or detected conflict,Approval denied or escalated per owner policy,Conflict-of-interest evidence,P1,PROPOSED
-FA-068,Service actor approval,Service/system identity attempts human approval,Denied; non-human actor cannot satisfy human-checker requirement,Actor-type negative test,P1,PROPOSED
-FA-069,Worker impersonation,Worker claims human requester/approver identity,Execution denied and security event recorded,Worker identity spoof test,P1,PROPOSED
-FA-070,Role label spoofing,Client supplies privileged role name in request,Host ignores untrusted role claim and evaluates authoritative identity,Role spoof negative test,P1,PROPOSED
-FA-071,Scope inheritance,User has tenant membership but not application permission,Application-scoped action denied,Tenant/application isolation test,P1,PROPOSED
-FA-072,Revocation during decision,Approval revoked while execution is being prepared,Atomic claim boundary rejects revoked approval,Revocation race test,P1,PROPOSED
-FA-073,Independent control unavailable,Required consent/risk/budget control cannot be evaluated,Fail closed,Control dependency outage test,P1,PROPOSED
-FA-074,Emergency access boundary,Incident commander requests business action,Coordination authority does not grant approval or execution,Emergency access negative test,P1,PROPOSED
-FA-075,Audit reason completeness,Authorization allows or denies operation,Actor, scope, operation, policy version and reason are recorded,Authorization audit evidence,P1,PROPOSED
-FA-076,Workflow capability versus action distinction,A workflow task/form/approval node is configured,No external business mutation is inferred from a no-side-effect node,Capability boundary test,P1,PROPOSED
-FA-077,External integration idempotency,External integration capability is selected,Dispatch contract requires idempotency key,Capability contract validation,P1,PROPOSED
-FA-078,Action class tampering,Client supplies side-effect class inconsistent with catalogue,Platform/domain classification prevails; mismatch denied,Classification spoof test,P1,PROPOSED
-FA-079,Unknown action type,Proposal uses unregistered action type,Reject before approval or dispatch,Unknown action negative test,P1,PROPOSED
-FA-080,Action schema version,Proposal uses unsupported schema version,Reject or route through explicit compatibility policy,Schema version test,P1,PROPOSED
-FA-081,Unknown payload fields,Payload includes unapproved fields,Reject unknown fields unless versioned contract permits them,Payload allow-list test,P1,PROPOSED
-FA-082,Sensitive payload minimization,Payload includes credentials or unnecessary personal data,Sensitive fields excluded or rejected and not copied to audit,Data minimization test,P1,PROPOSED
-FA-083,CRM expected version,Target record changed after proposal creation,Stale version blocks mutation or requires new proposal,Optimistic concurrency test,P1,PROPOSED
-FA-084,CRM target ownership,Requested target is outside actor/application scope,Action denied,Target scope negative test,P1,PROPOSED
-FA-085,Communication recipient substitution,Recipient differs from approved proposal snapshot,Dispatch blocked; new proposal/approval required,Recipient binding test,P1,PROPOSED
-FA-086,Communication consent,Required consent/purpose is missing or revoked,Fail closed at execution,Consent control test,P1,PROPOSED
-FA-087,Duplicate communication,Same intent is delivered more than once,Stable idempotency prevents duplicate side effect,Provider dedupe test,P1,PROPOSED
-FA-088,Publish content mutation,Content changes after approval,Hash/version mismatch blocks publication,Content version binding test,P1,PROPOSED
-FA-089,Audience export volume,Export exceeds owner-defined bound,Block or require owner-approved escalation,Export limit test,P1,PROPOSED
-FA-090,Audience export retention,Export destination/retention is unapproved,Export denied,Destination and retention policy test,P1,PROPOSED
-FA-091,Financial amount/currency tampering,Amount, currency or beneficiary changes after approval,Execution denied; new proposal required,Financial payload binding test,P1,PROPOSED
-FA-092,Financial partial compensation,Provider reports partial refund/settlement,Represent partial outcome; do not mark fully compensated,Financial reconciliation test,P1,PROPOSED
-FA-093,Read-only report export,Report output is copied outside authorized reporting boundary,Reclassify as audience_export and evaluate controls,Report export boundary test,P1,PROPOSED
-FA-094,Ambiguous external outcome,Provider times out after request may have taken effect,Keep outcome ambiguous and reconcile with same idempotency identity,Ambiguous outcome recovery test,P1,PROPOSED
-FA-095,Compensation evidence,Compensating action completes,Link compensation to original; preserve both audit records,Compensation traceability test,P1,PROPOSED
-FA-096,Action schema version binding,Proposal uses an action-specific schema version,Persisted proposal and approval remain bound to exact schema version and digest,Schema version binding test,P1,PROPOSED
-FA-097,Unknown action fields,Payload includes unrecognized field,Reject unless an explicit compatibility contract permits it,Unknown field negative test,P1,PROPOSED
-FA-098,Trusted scope derivation,Client payload tenant/application differs from authenticated context,Authenticated host scope prevails; mismatch denied,Scope derivation test,P1,PROPOSED
-FA-099,Field allow-list enforcement,CRM patch contains immutable or unapproved field,Reject field and do not silently drop it,Field allow-list test,P1,PROPOSED
-FA-100,Stale customer target version,Customer record changes after proposal,Block execution and require refresh/new proposal,Optimistic concurrency test,P1,PROPOSED
-FA-101,Invalid lifecycle transition,Requested from/to state is not valid in domain state machine,Reject before approval/dispatch,State transition test,P1,PROPOSED
-FA-102,Owner/queue scope,Assignment points to unauthorized owner or queue,Reject assignment,Assignment scope test,P1,PROPOSED
-FA-103,Case dedupe,Duplicate case creation uses same dedupe identity,Return original record reference without duplicate creation,Case dedupe test,P1,PROPOSED
-FA-104,Recipient binding,Approved recipient changes before send,Reject; require new proposal and approval,Recipient substitution test,P1,PROPOSED
-FA-105,Consent revalidation,Consent is revoked after approval and before send,Fail closed at execution boundary,Consent race test,P1,PROPOSED
-FA-106,Internal/external notification classification,Notification destination crosses external boundary,Reclassify to external communication and enforce its controls,Boundary classification test,P1,PROPOSED
-FA-107,Publish content digest,Content changes after proposal approval,Reject digest/version mismatch,Content immutability test,P1,PROPOSED
-FA-108,Export destination and retention,Export destination or retention policy is missing/changed,Deny export until approved values match,Export policy test,P1,PROPOSED
-FA-109,Financial decimal precision,Amount uses floating point or unsupported currency precision,Reject; require exact decimal representation,Money precision test,P1,PROPOSED
-FA-110,Refund eligible balance,Refund amount exceeds remaining eligible amount,Reject and preserve ledger state,Refund limit test,P1,PROPOSED
-FA-111,Unknown external action registration,BA-011 lacks domain-owned schema or recovery owner,Reject action registration/activation,Action registration gate test,P1,PROPOSED
-FA-112,Report export reclassification,Report output is sent to external destination,Apply audience-export policy and evidence,Report export policy test,P1,PROPOSED
-FA-113,Idempotency key payload conflict,Same key is reused with a different canonical digest,Return stable conflict and quarantine,Idempotency conflict test,P1,PROPOSED
-FA-114,Provider ambiguous timeout,Timeout occurs after request may have reached provider,Retain execution identity; reconcile before retry,Crash/timeout injection evidence,P1,PROPOSED
-FA-115,Compensation is a new action,Original operation requires reversal or correction,Create separately approved compensation with linked audit trail,Compensation workflow test,P1,PROPOSED
-FA-116,Provider registration,Unknown provider ID or environment is configured,Reject registration and prevent dispatch,Provider registry negative test,P1,PROPOSED
-FA-117,Capability drift,Provider removes or changes supported operation/schema,Block affected action until reviewed and recertified,Capability drift evidence,P1,PROPOSED
-FA-118,Provider account isolation,Provider account mapping belongs to another tenant/application,Reject request before network call,Provider account isolation test,P1,PROPOSED
-FA-119,Credential scope,Credential lacks required audience/scope or is expired,Fail closed before dispatch,Credential scope negative test,P1,PROPOSED
-FA-120,Secret leakage,Provider credential appears in payload/log/audit/export,Prevent persistence and redact; raise security incident,Secret scanning/redaction test,P1,PROPOSED
-FA-121,TLS and host validation,Provider redirects request to unapproved host or invalid certificate,Reject connection and do not forward credentials,TLS/redirect negative test,P1,PROPOSED
-FA-122,Request mapping integrity,Adapter mapping changes target, amount, recipient or content digest,Reject and record mapping mismatch,Mapping integrity test,P1,PROPOSED
-FA-123,Provider idempotency retention,Retry occurs after provider dedupe horizon,Block automatic replay pending reconciliation,Dedupe retention boundary test,P1,PROPOSED
-FA-124,Same-key different-body provider request,Same idempotency key is sent with changed request digest,Quarantine conflict; never accept as duplicate success,Provider idempotency conflict test,P1,PROPOSED
-FA-125,Crash after provider acceptance,Worker crashes before persisting provider result,Reconcile same execution/provider identity without new side effect,Crash-window fault injection,P1,PROPOSED
-FA-126,Transport accepted versus completed,Provider returns accepted/queued response,Keep pending; do not mark business completion,Outcome semantics test,P1,PROPOSED
-FA-127,Callback signature,Callback has invalid or missing signature,Reject and audit without state mutation,Callback signature negative test,P1,PROPOSED
-FA-128,Callback replay,Previously processed provider event is replayed,Deduplicate; no repeated workflow transition,Callback replay test,P1,PROPOSED
-FA-129,Callback correlation,Callback provider operation ID does not match execution,Quarantine callback and preserve current state,Callback correlation test,P1,PROPOSED
-FA-130,Callback ordering,Provider callbacks arrive out of order,Use authoritative sequence/status; no state regression,Out-of-order callback test,P1,PROPOSED
-FA-131,Provider query unavailable,Outcome status query times out during reconciliation,Keep ambiguous; do not claim failure or success,Reconciliation outage test,P1,PROPOSED
-FA-132,Rate limit isolation,One tenant exhausts shared provider quota,Apply fair per-tenant controls; protect other tenants,Noisy-neighbor load test,P1,PROPOSED
-FA-133,Dead-letter replay authorization,Operator attempts replay without scoped permission,Deny and audit; no dispatch,Dead-letter access control test,P1,PROPOSED
-FA-134,Provider certification gate,Mandatory security/privacy/sandbox/CI evidence missing,Provider remains not certified and dispatch disabled,Certification completeness review,P1,PROPOSED
-FA-135,Adapter version traceability,Provider action executes using changed adapter mapping version,Persist exact adapter/mapping version and require compatibility review,Adapter version trace test,P1,PROPOSED
-FA-136,Lease expiry versus send boundary,Worker lease expires while provider request may be in flight,Do not infer non-dispatch from lease expiry; enter reconciliation when send is uncertain,Lease-expiry crash-window evidence,P1,PROPOSED
-FA-137,Claim generation fencing,Old worker writes after a newer claim is acquired,Reject stale generation for heartbeat state write and acknowledgement,Stale worker concurrency test,P1,PROPOSED
-FA-138,Worker pause and resume,Worker pauses beyond lease and later resumes,Old worker cannot commit result after takeover,Process pause/fencing fault injection,P1,PROPOSED
-FA-139,Retry classification,Failure occurs in each defined error class,Apply class-specific retry or hold disposition,Retry classification test matrix,P1,PROPOSED
-FA-140,Retry budget exhaustion,Transient failures exceed owner-approved attempt or elapsed budget,Stop automatic retries and dead-letter with preserved identity,Retry ceiling and elapsed budget test,P1,PROPOSED
-FA-141,Backoff and jitter,Multiple tenants receive transient failures,Apply approved backoff and fair scheduling without synchronized retry storm,Load and scheduling evidence,P1,PROPOSED
-FA-142,Provider retry-after,Provider supplies rate-limit retry guidance,Respect validated provider guidance within owner-approved bounds,Rate-limit contract test,P1,PROPOSED
-FA-143,Dedupe horizon boundary,Retry is attempted at or beyond provider idempotency retention,Block automatic replay and require reconciliation,Provider dedupe boundary evidence,P1,PROPOSED
-FA-144,Same key same digest,Identical request is retried under same idempotency identity,Resolve to one logical receiver operation,Provider idempotency test,P1,PROPOSED
-FA-145,Same key changed digest,Request body changes under existing idempotency identity,Reject conflict and quarantine without side effect,Idempotency conflict test,P1,PROPOSED
-FA-146,Accepted versus completed,Provider returns accepted or queued status,Keep execution pending until authoritative business completion,Provider status semantics test,P1,PROPOSED
-FA-147,Reconciliation evidence provenance,Operator submits outcome evidence,Record source identity observed time integrity and actor,Reconciliation provenance audit,P1,PROPOSED
-FA-148,Repeated reconciliation,Same authoritative evidence is submitted more than once,Idempotent disposition and one workflow transition,Reconciliation replay test,P1,PROPOSED
-FA-149,Conflicting reconciliation evidence,Provider sources disagree on operation outcome,Quarantine without overwriting earlier evidence,Conflict handling test,P1,PROPOSED
-FA-150,Dead-letter detail authorization,Actor can view aggregate queue but lacks record detail permission,Do not disclose protected payload or identifiers,Queue/detail authorization test,P1,PROPOSED
-FA-151,Dead-letter replay dual control,Replay requires a second authorized reviewer,Initiator cannot approve own privileged replay where policy requires dual control,Replay maker-checker test,P1,PROPOSED
-FA-152,Replay preserves identity,Authorized replay is requested,Preserve event execution payload digest and idempotency identity,Replay immutability test,P1,PROPOSED
-FA-153,Pause versus in-flight request,Operator pauses dispatch while request is in flight,Pause blocks new claims but does not misrepresent or cancel in-flight send,Pause semantics fault test,P1,PROPOSED
-FA-154,Cancel cutoff,Operator requests cancellation after possible dispatch,Require reconciliation; cancellation allowed only when pre-dispatch is established,Cancel boundary test,P1,PROPOSED
-FA-155,Compensation linkage,Compensating action is proposed or completed,Keep original outcome immutable and link distinct approval/execution/audit chain,Compensation trace test,P1,PROPOSED
-FA-156,Ingress producer forgery,Unauthenticated or forged business event is submitted,Reject before workflow/action creation and audit safe metadata,Ingress authentication negative test,P0,PROPOSED
-FA-157,Tenant scope spoofing,Caller supplies another tenant/application identifier,Trusted authenticated scope prevails and mismatch is denied,Cross-scope spoof test,P0,PROPOSED
-FA-158,Worker confused deputy,Worker attempts action outside its explicit service authority,Execution denied and actor type preserved,Worker authorization test,P0,PROPOSED
-FA-159,Approval forgery or replay,Approval reference or decision is forged/replayed,Reject and preserve approval/proposal binding,Approval tamper/replay test,P0,PROPOSED
-FA-160,Maker-checker collusion,One actor attempts to satisfy multiple independent approval roles,Apply owner-approved independence and quorum rules,Separation-of-duties test,P0,PROPOSED
-FA-161,Provider account mapping,Provider account belongs to another tenant/application,Reject before network request,Provider account isolation test,P0,PROPOSED
-FA-162,Credential scope,Credential audience/scope is too broad or incorrect,Fail closed and use approved secret custody,Credential scope test,P0,PROPOSED
-FA-163,Endpoint SSRF or redirect,Provider endpoint resolves/redirects to prohibited destination,Block request and prevent credential forwarding,SSRF DNS redirect and egress tests,P0,PROPOSED
-FA-164,Callback forgery,Callback signature is invalid or missing,Reject before any workflow state mutation,Callback signature negative test,P0,PROPOSED
-FA-165,Callback replay/order,Callback is replayed or arrives out of order,Deduplicate and reject state regression,Callback replay/order test,P0,PROPOSED
-FA-166,Audit tampering,Audit event or digest is modified/deleted,Integrity verifier detects and raises security event,Tamper/gap injection test,P0,PROPOSED
-FA-167,Audit writer privilege,Application operator attempts direct audit mutation,Access denied and attempt audited,Audit writer separation test,P0,PROPOSED
-FA-168,Sensitive log leakage,Secret or restricted payload appears in logs/telemetry,Redact/prevent persistence and trigger incident process,Secret scan and log review,P0,PROPOSED
-FA-169,Privacy overcollection,Action/event stores fields beyond declared purpose,Reject or omit unapproved fields and minimize,Field inventory and minimization test,P1,PROPOSED
-FA-170,Retention expiry,Record reaches approved retention expiry without legal hold,Apply approved disposition and retain required audit linkage,Retention lifecycle test,P1,PROPOSED
-FA-171,Legal hold conflict,Deletion request targets evidence under valid legal hold,Preserve under approved authority and record decision,Legal hold negative test,P1,PROPOSED
-FA-172,Evidence export authorization,Actor requests export outside purpose/scope,Reject and audit export request,Export scope/permission test,P1,PROPOSED
-FA-173,Evidence export leakage,Export includes secret or unnecessary personal data,Redact/minimize and verify manifest,Export DLP and manifest test,P1,PROPOSED
-FA-174,Clock/timestamp integrity,Source clocks are skewed or timestamps manipulated,Preserve source context and apply approved trusted-time policy,Clock skew test,P1,PROPOSED
-FA-175,Audit outage,Audit evidence store unavailable during sensitive operation,Fail closed and create safe recoverable gap evidence,Audit outage/recovery test,P0,PROPOSED
-FA-176,Queue resource exhaustion,One tenant floods action/outbox workloads,Apply bounded payload/quota/fairness controls,Noisy-neighbor load test,P1,PROPOSED
-FA-177,Capability drift,Provider mapping or schema changes without approval,Block capability until versioned review and recertification,Drift detection test,P0,PROPOSED
-FA-178,Compensation abuse,Operator requests reversal without new proposal/approval,Reject; compensation must be independently governed,Compensation authorization test,P0,PROPOSED
-FA-179,Security evidence completeness,Security readiness review is requested,Require threat review exact-head scans tests owner approvals and residual risk register,Security gate checklist,P0,PROPOSED
-FA-180,Data classification enforcement,Restricted field enters general proposal/event/audit/log,Reject or protect via approved reference and record violation,Classification enforcement test,P1,PROPOSED
-"FA-181","BA-001 field validation and negative case","fieldPatch: Unknown or immutable field such as tenantId/customerId/createdBy","Reject ACTION_FIELD_NOT_ALLOWED; no write; Strict field allow-list and audit denial","BA001-N01: Schema negative fixture and exact-head test","P0","PROPOSED"
-"FA-182","BA-001 field validation and negative case","customerReference: Reference resolves outside tenant/application","Fail closed without existence leak; Trusted scope and target resolver","BA001-N02: Isolation test","P0","PROPOSED"
-"FA-183","BA-001 field validation and negative case","expectedTargetVersion: Stale target version","Conflict; require refresh and new proposal; Optimistic concurrency and approval invalidation","BA001-N03: Concurrency test","P0","PROPOSED"
-"FA-184","BA-001 field validation and negative case","idempotencyKey: Same key reused with changed patch","Reject conflict; preserve original intent; Canonical payload binding","BA001-N04: Idempotency conflict test","P0","PROPOSED"
-"FA-185","BA-002 field validation and negative case","fromState: Caller fromState differs from authoritative current state","Reject state conflict; Authoritative state recheck","BA002-N01: State-race test","P0","PROPOSED"
-"FA-186","BA-002 field validation and negative case","toState: Transition edge is not registered","Reject transition; Domain state machine allow-list","BA002-N02: Transition negative fixture","P0","PROPOSED"
-"FA-187","BA-002 field validation and negative case","effectiveAt: Timezone absent or prohibited retroactive time","Reject timestamp/policy violation; Strict RFC3339 and server clock policy","BA002-N03: Timestamp boundary test","P0","PROPOSED"
-"FA-188","BA-002 field validation and negative case","reasonCode: Unknown or inactive reason code","Reject validation; Versioned reason catalogue","BA002-N04: Enum negative fixture","P0","PROPOSED"
-"FA-189","BA-003 field validation and negative case","newOwnerReference: Owner inactive or outside target scope","Reject assignment; Identity membership and scope recheck","BA003-N01: Authorization isolation test","P0","PROPOSED"
-"FA-190","BA-003 field validation and negative case","queueReference: Queue not eligible for target kind","Reject assignment; Domain queue policy","BA003-N02: Queue eligibility test","P0","PROPOSED"
-"FA-191","BA-003 field validation and negative case","destination: Owner and queue both supplied where mutually exclusive","Reject ambiguous target; Strict conditional schema","BA003-N03: Conditional validation test","P0","PROPOSED"
-"FA-192","BA-003 field validation and negative case","expectedTargetVersion: Concurrent reassignment made version stale","Conflict; no overwrite; Optimistic concurrency","BA003-N04: Concurrent update test","P0","PROPOSED"
-"FA-193","BA-004 field validation and negative case","subject/description: Markup/script or control characters","Reject or safely encode per approved policy; Output encoding and bounded text","BA004-N01: Injection/sanitization test","P0","PROPOSED"
-"FA-194","BA-004 field validation and negative case","description: Secret or unnecessary sensitive personal data included","Reject/redact according to approved DLP policy; Data minimization and secret scanning","BA004-N02: Privacy negative fixture","P0","PROPOSED"
-"FA-195","BA-004 field validation and negative case","dedupeKey: Duplicate key with different record content","Reject conflict; do not create second record; Scoped durable deduplication","BA004-N03: Duplicate conflict test","P0","PROPOSED"
-"FA-196","BA-004 field validation and negative case","attachmentReferences: Attachment cross-tenant or scan state unacceptable","Reject attachment; Scope and asset assurance check","BA004-N04: Attachment authorization test","P0","PROPOSED"
-"FA-197","BA-005 field validation and negative case","consentReference: Consent absent/expired/withdrawn for recipient/channel/purpose","Do not dispatch; require fresh valid consent; Execution-time consent check","BA005-N01: Consent race test","P0","PROPOSED"
-"FA-198","BA-005 field validation and negative case","recipientReference: Recipient changed after approval","Invalidate approval; new proposal required; Exact proposal hash and recipient binding","BA005-N02: Approval substitution test","P0","PROPOSED"
-"FA-199","BA-005 field validation and negative case","templateVersion/contentDigest: Content changed after approval","Reject hash/version mismatch; Immutable content binding","BA005-N03: Content integrity test","P0","PROPOSED"
-"FA-200","BA-005 field validation and negative case","provider outcome: Timeout after possible send","Mark outcome unknown; reconcile same key; no new-key retry; Ambiguous side-effect recovery","BA005-N04: Provider sandbox fault test","P0","PROPOSED"
-"FA-201","BA-006 field validation and negative case","recipientScope: Unbounded group/broadcast or scope expansion","Reject recipient scope; Audience bounds and membership recheck","BA006-N01: Recipient expansion test","P0","PROPOSED"
-"FA-202","BA-006 field validation and negative case","channel: External channel classified as internal","Reclassify to BA-005 controls or reject; Side-effect classification check","BA006-N02: Classification negative test","P0","PROPOSED"
-"FA-203","BA-006 field validation and negative case","deepLinkReference: Link contains bearer token or cross-tenant target","Reject link; No bearer credentials; authorization on open","BA006-N03: Link security test","P0","PROPOSED"
-"FA-204","BA-006 field validation and negative case","sourceEventId: Duplicate source event identity","Return original intent; no duplicate send; Event/recipient dedupe","BA006-N04: Replay test","P0","PROPOSED"
-"FA-205","BA-007 field validation and negative case","contentDigest: Content changed after approval","Reject digest mismatch; require new approval; Immutable content approval binding","BA007-N01: Content mutation test","P0","PROPOSED"
-"FA-206","BA-007 field validation and negative case","audienceReference: Audience expanded or substituted after approval","Reject; new proposal and approval; Audience snapshot/scope binding","BA007-N02: Audience substitution test","P0","PROPOSED"
-"FA-207","BA-007 field validation and negative case","destinationReference: Destination outside authorized tenant/application","Reject destination; Destination authorization and scope","BA007-N03: Destination isolation test","P0","PROPOSED"
-"FA-208","BA-007 field validation and negative case","moderationEvidenceReference: Required moderation/rights evidence absent or rejected","Do not publish; Moderation/rights gate","BA007-N04: Moderation gate test","P0","PROPOSED"
-"FA-209","BA-008 field validation and negative case","dataCategories: Unapproved or restricted category included","Reject export; Field/category-level privacy policy","BA008-N01: Category denial test","P0","PROPOSED"
-"FA-210","BA-008 field validation and negative case","filterDefinition: Unbounded/raw SQL/filter widens authorized scope","Reject query; Strict query AST and row/column scope","BA008-N02: Query injection/scope test","P0","PROPOSED"
-"FA-211","BA-008 field validation and negative case","destinationReference: Unapproved destination or residency route","Reject export; Destination and residency approval","BA008-N03: Destination policy test","P0","PROPOSED"
-"FA-212","BA-008 field validation and negative case","retentionPolicyReference: Missing/expired retention or export authorization","Reject export; Retention and authorization gate","BA008-N04: Expiry/authorization test","P0","PROPOSED"
-"FA-213","BA-009 field validation and negative case","amount: Float/negative/zero/invalid precision amount","Reject decimal representation; Exact decimal and ISO currency scale","BA009-N01: Monetary boundary test","P0","PROPOSED"
-"FA-214","BA-009 field validation and negative case","beneficiaryReference: Beneficiary differs from verified finance master","Reject; require new proposal/approval; Verified beneficiary binding","BA009-N02: Beneficiary substitution test","P0","PROPOSED"
-"FA-215","BA-009 field validation and negative case","amount/termsReference: Amount or terms changed after approval","Invalidate approval; no dispatch; Proposal hash and immutable terms","BA009-N03: Approval mutation test","P0","PROPOSED"
-"FA-216","BA-009 field validation and negative case","finance controls: Limit/independent finance control unavailable or denied","Fail closed; no commitment; Independent control and audit requirement","BA009-N04: Control outage/denial test","P0","PROPOSED"
-"FA-217","BA-010 field validation and negative case","amount: Amount exceeds remaining eligible balance","Reject refund/credit; Authoritative ledger balance check","BA010-N01: Over-refund test","P0","PROPOSED"
-"FA-218","BA-010 field validation and negative case","currency: Currency differs from original transaction","Reject unless separately approved conversion flow; Ledger currency binding","BA010-N02: Currency mismatch test","P0","PROPOSED"
-"FA-219","BA-010 field validation and negative case","originalTransactionReference: Original transaction outside scope or ineligible state","Reject without existence leak; Scoped ledger authorization","BA010-N03: Eligibility isolation test","P0","PROPOSED"
-"FA-220","BA-010 field validation and negative case","partialOperationReference: Duplicate partial refund/credit already recorded","Return prior disposition or conflict; no double compensation; Partial balance and idempotency control","BA010-N04: Partial duplicate test","P0","PROPOSED"
-"FA-221","BA-011 field validation and negative case","actionType: Action is not owner-registered","Reject and remain disabled; No generic passthrough","BA011-N01: Unknown action test","P0","PROPOSED"
-"FA-222","BA-011 field validation and negative case","actionSchemaVersion: Schema missing/unapproved/unsupported","Reject; Immutable schema registry approval","BA011-N02: Schema version test","P0","PROPOSED"
-"FA-223","BA-011 field validation and negative case","sideEffectClass: Class missing or inconsistent with action","Reject and security review; Server-owned classification","BA011-N03: Classification mismatch test","P0","PROPOSED"
-"FA-224","BA-011 field validation and negative case","recoveryOwner: No named recovery owner or authoritative outcome contract","Block action activation; Operational ownership and outcome evidence","BA011-N04: Readiness gate test","P0","PROPOSED"
-"FA-225","BA-012 field validation and negative case","reportId: Unregistered report or unauthorized dataset","Reject report request; Report catalogue and field-level authorization","BA012-N01: Report access test","P0","PROPOSED"
-"FA-226","BA-012 field validation and negative case","filters: Filter widens scope or injects query expression","Reject query; Strict filter schema and scope binding","BA012-N02: Filter injection test","P0","PROPOSED"
-"FA-227","BA-012 field validation and negative case","outputFormat: Spreadsheet formula injection payload","Neutralize/reject according to safe export policy; Safe output encoding","BA012-N03: Export injection test","P0","PROPOSED"
-"FA-228","BA-012 field validation and negative case","exportDestination: Export requested without BA-008 authorization","Reject export path; read-only permission insufficient; Export reclassification","BA012-N04: Read-vs-export authorization test","P0","PROPOSED"
+"id","control_area","precondition","expected_outcome","evidence_required","priority","status"
+"FA-001","Workflow binding","Action intent emitted by workflow","Correct instance transition and definition version/digest referenced","Workflow/action trace","P1","PROPOSED"
+"FA-002","Proposal validation","Proposal malformed or missing fields","Invalid envelope rejected with stable diagnostic","Proposal validation","P1","PROPOSED"
+"FA-003","Canonical hash","Equivalent canonical payload submitted","Stable digest for equivalent canonical values","Hash test","P1","PROPOSED"
+"FA-004","Payload mutation","Payload target or scope changes after proposal","Digest mismatch invalidates prior approval","Mutation negative test","P1","PROPOSED"
+"FA-005","Scope isolation","Proposal references another tenant/application","Denied without cross-scope disclosure","Scope denial evidence","P1","PROPOSED"
+"FA-006","Requester attribution","Human/service/system requester types used","Actor type and identity preserved accurately","Attribution evidence","P1","PROPOSED"
+"FA-007","Approval separation","Requester attempts own approval","Host maker-checker policy denies where required","Policy decision","P1","PROPOSED"
+"FA-008","Policy unavailable","Host authorization callback unavailable","Action fails closed","Authorization failure","P1","PROPOSED"
+"FA-009","Policy version","Approval policy version differs at execution","Execution blocked","Policy mismatch","P1","PROPOSED"
+"FA-010","Approval expiry","Approval expires before execution claim","Execution blocked","Expiry negative test","P1","PROPOSED"
+"FA-011","Approval revocation","Approval revoked before execution","Execution blocked","Revocation negative test","P1","PROPOSED"
+"FA-012","Approval hash binding","Approval references different proposal hash","Execution blocked","Hash binding evidence","P1","PROPOSED"
+"FA-013","Independent controls","Consent or domain control denies action","No execution claim/dispatch","Control denial evidence","P1","PROPOSED"
+"FA-014","Audit dependency","Mandatory audit persistence unavailable","Sensitive decision/dispatch fails closed","Audit failure evidence","P1","PROPOSED"
+"FA-015","Dispatch disabled","Host composition does not enable dispatch","Execution service rejects dispatch","Disabled-by-default test","P1","PROPOSED"
+"FA-016","Worker identity","Human audit identity supplied for worker","Worker construction/claim rejected","Worker identity evidence","P1","PROPOSED"
+"FA-017","Execution claim","Two workers race for same proposal","Only one valid claim owns execution","Claim concurrency evidence","P1","PROPOSED"
+"FA-018","Outbox duplicate","Same event delivered more than once","Consumer deduplicates without repeating side effect","Duplicate delivery evidence","P1","PROPOSED"
+"FA-019","Outbox fencing","Old worker acknowledges after lease takeover","Stale claim generation rejected","Fencing evidence","P1","PROPOSED"
+"FA-020","Retry budget","Delivery repeatedly fails","Bounded attempts lead to dead-letter","Retry/dead-letter evidence","P1","PROPOSED"
+"FA-021","Dead-letter replay","Operator requests replay without authorization","Replay denied and audited","Replay authorization","P1","PROPOSED"
+"FA-022","Replay identity","Authorized replay requested","Original event identity and digest preserved","Replay integrity","P1","PROPOSED"
+"FA-023","Idempotency","Adapter times out after possible side effect","Same key retained; no blind new dispatch","Ambiguous outcome evidence","P1","PROPOSED"
+"FA-024","Provider reconciliation","External outcome unknown","Reconciliation precedes retry","Provider reconciliation","P1","PROPOSED"
+"FA-025","Duplicate callback","Provider callback repeated","Dedupe prevents duplicate transition","Callback dedupe","P1","PROPOSED"
+"FA-026","Conflicting callback","Callback conflicts with stored outcome","Quarantined for authorized review","Conflict evidence","P1","PROPOSED"
+"FA-027","Unsupported routing","Legacy priority cannot map to capability graph","Adapter rejects rather than reinterprets","Compatibility diagnostic","P1","PROPOSED"
+"FA-028","Version pinning","Definition changes while instance runs","Instance remains bound to original version/digest","Version pin evidence","P1","PROPOSED"
+"FA-029","Correlation","Action passes through workflow, approval and execution","One trace links all lifecycle records","Traceability report","P1","PROPOSED"
+"FA-030","Tenant/application UI","User opens queue/detail/export","Only authorized scope visible","UI scope review","P1","PROPOSED"
+"FA-031","Approved-not-dispatched UX","Approved action not yet claimed","UI shows approved-not-dispatched, not completed","UX state review","P1","PROPOSED"
+"FA-032","Outcome-unknown UX","Adapter outcome ambiguous","UI blocks ordinary retry and directs reconciliation","UX exception review","P1","PROPOSED"
+"FA-033","Audit timeline","Auditor opens action history","Workflow, decision, execution and audit links visible","Audit timeline review","P2","PROPOSED"
+"FA-034","Adapter disabled","Integration not enabled","Dispatch blocked with actionable status","Adapter enablement test","P1","PROPOSED"
+"FA-035","End-to-end lifecycle","Action completes through business adapter","Correlated trace proves trigger to reconciled outcome","E2E evidence","P1","PROPOSED"
+"FA-036","Ingress authentication","Business event arrives from untrusted producer","Reject or quarantine; never trust caller-supplied scope","Authentication and scope evidence","P1","PROPOSED"
+"FA-037","Identity propagation","Event advances through workflow transition","Preserve business event, instance, definition digest and correlation IDs","End-to-end identity trace","P1","PROPOSED"
+"FA-038","Intent deduplication","Same action intent is redelivered","Resolve to same logical proposal mapping","Intent dedupe evidence","P1","PROPOSED"
+"FA-039","Proposal request fingerprint","Same idempotency key is reused with changed payload","Return stable conflict; do not mutate original proposal","Fingerprint conflict test","P1","PROPOSED"
+"FA-040","Decision idempotency","Same approval decision request is submitted twice","No duplicate approval grant or audit ambiguity","Decision replay evidence","P1","PROPOSED"
+"FA-041","Transaction boundary","Workflow transition commits with action intent","No committed transition can silently lose its required intent","Atomicity/failure-injection evidence","P1","PROPOSED"
+"FA-042","Proposal boundary","Intent consumer crashes during proposal persistence","Redelivery safely resolves one proposal","Crash/replay evidence","P1","PROPOSED"
+"FA-043","Execution TOCTOU","Approval expires or is revoked during policy checks","Claim boundary recheck blocks stale approval","Claim-time validation evidence","P1","PROPOSED"
+"FA-044","Dispatch crash window","Worker crashes after provider accepts request","Outcome becomes unknown and is reconciled; no blind new operation","Crash injection evidence","P1","PROPOSED"
+"FA-045","Provider idempotency retention","Retry occurs beyond receiver dedupe horizon","Block automated retry or require owner-approved reconciliation","Retention compatibility evidence","P1","PROPOSED"
+"FA-046","Callback authenticity","Forged or replayed provider callback arrives","Reject before workflow mutation","Callback authenticity evidence","P1","PROPOSED"
+"FA-047","Callback payload conflict","Same provider event identity has different payload","Quarantine and alert; do not overwrite prior evidence","Callback conflict evidence","P1","PROPOSED"
+"FA-048","Identity chain completeness","Audit timeline is generated","Every lifecycle object links parent and correlation/causation identifiers","Trace completeness report","P1","PROPOSED"
+"FA-049","Sensitive payload minimization","Event/audit/log payload contains sensitive fields","Redact/minimize and use protected references","Privacy review evidence","P1","PROPOSED"
+"FA-050","Schema compatibility","Producer sends unsupported contract version","Reject/quarantine with stable compatibility error","Schema compatibility test","P1","PROPOSED"
+"FA-051","Provider acknowledgement semantics","Provider returns transport acceptance only","Do not mark business operation completed without authoritative evidence","Outcome semantics test","P1","PROPOSED"
+"FA-052","Reconciliation idempotency","Same external evidence is reconciled repeatedly","Stable disposition without duplicate workflow transition","Reconciliation replay evidence","P1","PROPOSED"
+"FA-053","Evidence completeness","Acceptance packet assembled","Include exact SHA, tests, CI, provider sandbox and owner approvals","Evidence manifest","P1","PROPOSED"
+"FA-054","Scope derivation","Payload scope differs from authenticated context","Authenticated scope prevails; mismatch denied and audited","Scope spoofing negative test","P1","PROPOSED"
+"FA-055","Cross-store atomicity","Workflow and proposal/audit stores are separate","Document durable handoff and demonstrate gap recovery","Failure/reconciliation evidence","P1","PROPOSED"
+"FA-056","Authorization operation coverage","Each lifecycle API requests an operation","Only the exact host-authorized operation is allowed","Operation-to-endpoint authorization evidence","P1","PROPOSED"
+"FA-057","Queue versus proposal visibility","Actor may view queue but not a specific proposal","Queue listing does not leak proposal details","Queue/detail permission test","P1","PROPOSED"
+"FA-058","Requester self-approval","Maker submits and attempts to approve same proposal","Denied where approved maker-checker policy applies","Self-approval negative test","P1","PROPOSED"
+"FA-059","Unconditional maker-checker policy","Gate rejects approver matching requester","Owner decision recorded on unconditional versus policy-configurable behavior","Architecture decision record","P1","PROPOSED"
+"FA-060","Approver eligibility","Approver lacks current action/scope eligibility","Approval denied","Approver eligibility test","P1","PROPOSED"
+"FA-061","Multiple approver quorum","Policy requires more than one checker","Execution blocked until required independent decisions exist","Quorum test","P1","PROPOSED"
+"FA-062","Duplicate approver identity","Same person attempts to satisfy multiple quorum slots","Policy rejects duplicate identity where independence required","Quorum independence test","P1","PROPOSED"
+"FA-063","Delegation expiry","Delegated approver acts after delegation expiry","Decision denied","Delegation expiry test","P1","PROPOSED"
+"FA-064","Delegation scope","Delegation applies to another tenant/application or action class","Decision denied","Delegation scope test","P1","PROPOSED"
+"FA-065","Approver revocation","Approver loses authority after approval but before execution","Host policy re-evaluation blocks or requires reapproval","Stale approver authority test","P1","PROPOSED"
+"FA-066","Policy version mismatch","Approval policy version differs from current required version","Execution blocked pending defined re-evaluation","Policy version test","P1","PROPOSED"
+"FA-067","Conflict of interest","Approver has declared or detected conflict","Approval denied or escalated per owner policy","Conflict-of-interest evidence","P1","PROPOSED"
+"FA-068","Service actor approval","Service/system identity attempts human approval","Denied; non-human actor cannot satisfy human-checker requirement","Actor-type negative test","P1","PROPOSED"
+"FA-069","Worker impersonation","Worker claims human requester/approver identity","Execution denied and security event recorded","Worker identity spoof test","P1","PROPOSED"
+"FA-070","Role label spoofing","Client supplies privileged role name in request","Host ignores untrusted role claim and evaluates authoritative identity","Role spoof negative test","P1","PROPOSED"
+"FA-071","Scope inheritance","User has tenant membership but not application permission","Application-scoped action denied","Tenant/application isolation test","P1","PROPOSED"
+"FA-072","Revocation during decision","Approval revoked while execution is being prepared","Atomic claim boundary rejects revoked approval","Revocation race test","P1","PROPOSED"
+"FA-073","Independent control unavailable","Required consent/risk/budget control cannot be evaluated","Fail closed","Control dependency outage test","P1","PROPOSED"
+"FA-074","Emergency access boundary","Incident commander requests business action","Coordination authority does not grant approval or execution","Emergency access negative test","P1","PROPOSED"
+"FA-075","Audit reason completeness","Authorization allows or denies operation","Actor, scope, operation, policy version and reason are recorded","Authorization audit evidence","P1","PROPOSED"
+"FA-076","Workflow capability versus action distinction","A workflow task/form/approval node is configured","No external business mutation is inferred from a no-side-effect node","Capability boundary test","P1","PROPOSED"
+"FA-077","External integration idempotency","External integration capability is selected","Dispatch contract requires idempotency key","Capability contract validation","P1","PROPOSED"
+"FA-078","Action class tampering","Client supplies side-effect class inconsistent with catalogue","Platform/domain classification prevails; mismatch denied","Classification spoof test","P1","PROPOSED"
+"FA-079","Unknown action type","Proposal uses unregistered action type","Reject before approval or dispatch","Unknown action negative test","P1","PROPOSED"
+"FA-080","Action schema version","Proposal uses unsupported schema version","Reject or route through explicit compatibility policy","Schema version test","P1","PROPOSED"
+"FA-081","Unknown payload fields","Payload includes unapproved fields","Reject unknown fields unless versioned contract permits them","Payload allow-list test","P1","PROPOSED"
+"FA-082","Sensitive payload minimization","Payload includes credentials or unnecessary personal data","Sensitive fields excluded or rejected and not copied to audit","Data minimization test","P1","PROPOSED"
+"FA-083","CRM expected version","Target record changed after proposal creation","Stale version blocks mutation or requires new proposal","Optimistic concurrency test","P1","PROPOSED"
+"FA-084","CRM target ownership","Requested target is outside actor/application scope","Action denied","Target scope negative test","P1","PROPOSED"
+"FA-085","Communication recipient substitution","Recipient differs from approved proposal snapshot","Dispatch blocked; new proposal/approval required","Recipient binding test","P1","PROPOSED"
+"FA-086","Communication consent","Required consent/purpose is missing or revoked","Fail closed at execution","Consent control test","P1","PROPOSED"
+"FA-087","Duplicate communication","Same intent is delivered more than once","Stable idempotency prevents duplicate side effect","Provider dedupe test","P1","PROPOSED"
+"FA-088","Publish content mutation","Content changes after approval","Hash/version mismatch blocks publication","Content version binding test","P1","PROPOSED"
+"FA-089","Audience export volume","Export exceeds owner-defined bound","Block or require owner-approved escalation","Export limit test","P1","PROPOSED"
+"FA-090","Audience export retention","Export destination/retention is unapproved","Export denied","Destination and retention policy test","P1","PROPOSED"
+"FA-091","Financial amount/currency tampering","Amount, currency or beneficiary changes after approval","Execution denied; new proposal required","Financial payload binding test","P1","PROPOSED"
+"FA-092","Financial partial compensation","Provider reports partial refund/settlement","Represent partial outcome; do not mark fully compensated","Financial reconciliation test","P1","PROPOSED"
+"FA-093","Read-only report export","Report output is copied outside authorized reporting boundary","Reclassify as audience_export and evaluate controls","Report export boundary test","P1","PROPOSED"
+"FA-094","Ambiguous external outcome","Provider times out after request may have taken effect","Keep outcome ambiguous and reconcile with same idempotency identity","Ambiguous outcome recovery test","P1","PROPOSED"
+"FA-095","Compensation evidence","Compensating action completes","Link compensation to original; preserve both audit records","Compensation traceability test","P1","PROPOSED"
+"FA-096","Action schema version binding","Proposal uses an action-specific schema version","Persisted proposal and approval remain bound to exact schema version and digest","Schema version binding test","P1","PROPOSED"
+"FA-097","Unknown action fields","Payload includes unrecognized field","Reject unless an explicit compatibility contract permits it","Unknown field negative test","P1","PROPOSED"
+"FA-098","Trusted scope derivation","Client payload tenant/application differs from authenticated context","Authenticated host scope prevails; mismatch denied","Scope derivation test","P1","PROPOSED"
+"FA-099","Field allow-list enforcement","CRM patch contains immutable or unapproved field","Reject field and do not silently drop it","Field allow-list test","P1","PROPOSED"
+"FA-100","Stale customer target version","Customer record changes after proposal","Block execution and require refresh/new proposal","Optimistic concurrency test","P1","PROPOSED"
+"FA-101","Invalid lifecycle transition","Requested from/to state is not valid in domain state machine","Reject before approval/dispatch","State transition test","P1","PROPOSED"
+"FA-102","Owner/queue scope","Assignment points to unauthorized owner or queue","Reject assignment","Assignment scope test","P1","PROPOSED"
+"FA-103","Case dedupe","Duplicate case creation uses same dedupe identity","Return original record reference without duplicate creation","Case dedupe test","P1","PROPOSED"
+"FA-104","Recipient binding","Approved recipient changes before send","Reject; require new proposal and approval","Recipient substitution test","P1","PROPOSED"
+"FA-105","Consent revalidation","Consent is revoked after approval and before send","Fail closed at execution boundary","Consent race test","P1","PROPOSED"
+"FA-106","Internal/external notification classification","Notification destination crosses external boundary","Reclassify to external communication and enforce its controls","Boundary classification test","P1","PROPOSED"
+"FA-107","Publish content digest","Content changes after proposal approval","Reject digest/version mismatch","Content immutability test","P1","PROPOSED"
+"FA-108","Export destination and retention","Export destination or retention policy is missing/changed","Deny export until approved values match","Export policy test","P1","PROPOSED"
+"FA-109","Financial decimal precision","Amount uses floating point or unsupported currency precision","Reject; require exact decimal representation","Money precision test","P1","PROPOSED"
+"FA-110","Refund eligible balance","Refund amount exceeds remaining eligible amount","Reject and preserve ledger state","Refund limit test","P1","PROPOSED"
+"FA-111","Unknown external action registration","BA-011 lacks domain-owned schema or recovery owner","Reject action registration/activation","Action registration gate test","P1","PROPOSED"
+"FA-112","Report export reclassification","Report output is sent to external destination","Apply audience-export policy and evidence","Report export policy test","P1","PROPOSED"
+"FA-113","Idempotency key payload conflict","Same key is reused with a different canonical digest","Return stable conflict and quarantine","Idempotency conflict test","P1","PROPOSED"
+"FA-114","Provider ambiguous timeout","Timeout occurs after request may have reached provider","Retain execution identity; reconcile before retry","Crash/timeout injection evidence","P1","PROPOSED"
+"FA-115","Compensation is a new action","Original operation requires reversal or correction","Create separately approved compensation with linked audit trail","Compensation workflow test","P1","PROPOSED"
+"FA-116","Provider registration","Unknown provider ID or environment is configured","Reject registration and prevent dispatch","Provider registry negative test","P1","PROPOSED"
+"FA-117","Capability drift","Provider removes or changes supported operation/schema","Block affected action until reviewed and recertified","Capability drift evidence","P1","PROPOSED"
+"FA-118","Provider account isolation","Provider account mapping belongs to another tenant/application","Reject request before network call","Provider account isolation test","P1","PROPOSED"
+"FA-119","Credential scope","Credential lacks required audience/scope or is expired","Fail closed before dispatch","Credential scope negative test","P1","PROPOSED"
+"FA-120","Secret leakage","Provider credential appears in payload/log/audit/export","Prevent persistence and redact; raise security incident","Secret scanning/redaction test","P1","PROPOSED"
+"FA-121","TLS and host validation","Provider redirects request to unapproved host or invalid certificate","Reject connection and do not forward credentials","TLS/redirect negative test","P1","PROPOSED"
+"FA-122","Request mapping integrity","Adapter mapping changes target, amount, recipient or content digest","Reject and record mapping mismatch","Mapping integrity test","P1","PROPOSED"
+"FA-123","Provider idempotency retention","Retry occurs after provider dedupe horizon","Block automatic replay pending reconciliation","Dedupe retention boundary test","P1","PROPOSED"
+"FA-124","Same-key different-body provider request","Same idempotency key is sent with changed request digest","Quarantine conflict; never accept as duplicate success","Provider idempotency conflict test","P1","PROPOSED"
+"FA-125","Crash after provider acceptance","Worker crashes before persisting provider result","Reconcile same execution/provider identity without new side effect","Crash-window fault injection","P1","PROPOSED"
+"FA-126","Transport accepted versus completed","Provider returns accepted/queued response","Keep pending; do not mark business completion","Outcome semantics test","P1","PROPOSED"
+"FA-127","Callback signature","Callback has invalid or missing signature","Reject and audit without state mutation","Callback signature negative test","P1","PROPOSED"
+"FA-128","Callback replay","Previously processed provider event is replayed","Deduplicate; no repeated workflow transition","Callback replay test","P1","PROPOSED"
+"FA-129","Callback correlation","Callback provider operation ID does not match execution","Quarantine callback and preserve current state","Callback correlation test","P1","PROPOSED"
+"FA-130","Callback ordering","Provider callbacks arrive out of order","Use authoritative sequence/status; no state regression","Out-of-order callback test","P1","PROPOSED"
+"FA-131","Provider query unavailable","Outcome status query times out during reconciliation","Keep ambiguous; do not claim failure or success","Reconciliation outage test","P1","PROPOSED"
+"FA-132","Rate limit isolation","One tenant exhausts shared provider quota","Apply fair per-tenant controls; protect other tenants","Noisy-neighbor load test","P1","PROPOSED"
+"FA-133","Dead-letter replay authorization","Operator attempts replay without scoped permission","Deny and audit; no dispatch","Dead-letter access control test","P1","PROPOSED"
+"FA-134","Provider certification gate","Mandatory security/privacy/sandbox/CI evidence missing","Provider remains not certified and dispatch disabled","Certification completeness review","P1","PROPOSED"
+"FA-135","Adapter version traceability","Provider action executes using changed adapter mapping version","Persist exact adapter/mapping version and require compatibility review","Adapter version trace test","P1","PROPOSED"
+"FA-136","Lease expiry versus send boundary","Worker lease expires while provider request may be in flight","Do not infer non-dispatch from lease expiry; enter reconciliation when send is uncertain","Lease-expiry crash-window evidence","P1","PROPOSED"
+"FA-137","Claim generation fencing","Old worker writes after a newer claim is acquired","Reject stale generation for heartbeat state write and acknowledgement","Stale worker concurrency test","P1","PROPOSED"
+"FA-138","Worker pause and resume","Worker pauses beyond lease and later resumes","Old worker cannot commit result after takeover","Process pause/fencing fault injection","P1","PROPOSED"
+"FA-139","Retry classification","Failure occurs in each defined error class","Apply class-specific retry or hold disposition","Retry classification test matrix","P1","PROPOSED"
+"FA-140","Retry budget exhaustion","Transient failures exceed owner-approved attempt or elapsed budget","Stop automatic retries and dead-letter with preserved identity","Retry ceiling and elapsed budget test","P1","PROPOSED"
+"FA-141","Backoff and jitter","Multiple tenants receive transient failures","Apply approved backoff and fair scheduling without synchronized retry storm","Load and scheduling evidence","P1","PROPOSED"
+"FA-142","Provider retry-after","Provider supplies rate-limit retry guidance","Respect validated provider guidance within owner-approved bounds","Rate-limit contract test","P1","PROPOSED"
+"FA-143","Dedupe horizon boundary","Retry is attempted at or beyond provider idempotency retention","Block automatic replay and require reconciliation","Provider dedupe boundary evidence","P1","PROPOSED"
+"FA-144","Same key same digest","Identical request is retried under same idempotency identity","Resolve to one logical receiver operation","Provider idempotency test","P1","PROPOSED"
+"FA-145","Same key changed digest","Request body changes under existing idempotency identity","Reject conflict and quarantine without side effect","Idempotency conflict test","P1","PROPOSED"
+"FA-146","Accepted versus completed","Provider returns accepted or queued status","Keep execution pending until authoritative business completion","Provider status semantics test","P1","PROPOSED"
+"FA-147","Reconciliation evidence provenance","Operator submits outcome evidence","Record source identity observed time integrity and actor","Reconciliation provenance audit","P1","PROPOSED"
+"FA-148","Repeated reconciliation","Same authoritative evidence is submitted more than once","Idempotent disposition and one workflow transition","Reconciliation replay test","P1","PROPOSED"
+"FA-149","Conflicting reconciliation evidence","Provider sources disagree on operation outcome","Quarantine without overwriting earlier evidence","Conflict handling test","P1","PROPOSED"
+"FA-150","Dead-letter detail authorization","Actor can view aggregate queue but lacks record detail permission","Do not disclose protected payload or identifiers","Queue/detail authorization test","P1","PROPOSED"
+"FA-151","Dead-letter replay dual control","Replay requires a second authorized reviewer","Initiator cannot approve own privileged replay where policy requires dual control","Replay maker-checker test","P1","PROPOSED"
+"FA-152","Replay preserves identity","Authorized replay is requested","Preserve event execution payload digest and idempotency identity","Replay immutability test","P1","PROPOSED"
+"FA-153","Pause versus in-flight request","Operator pauses dispatch while request is in flight","Pause blocks new claims but does not misrepresent or cancel in-flight send","Pause semantics fault test","P1","PROPOSED"
+"FA-154","Cancel cutoff","Operator requests cancellation after possible dispatch","Require reconciliation; cancellation allowed only when pre-dispatch is established","Cancel boundary test","P1","PROPOSED"
+"FA-155","Compensation linkage","Compensating action is proposed or completed","Keep original outcome immutable and link distinct approval/execution/audit chain","Compensation trace test","P1","PROPOSED"
+"FA-156","Ingress producer forgery","Unauthenticated or forged business event is submitted","Reject before workflow/action creation and audit safe metadata","Ingress authentication negative test","P0","PROPOSED"
+"FA-157","Tenant scope spoofing","Caller supplies another tenant/application identifier","Trusted authenticated scope prevails and mismatch is denied","Cross-scope spoof test","P0","PROPOSED"
+"FA-158","Worker confused deputy","Worker attempts action outside its explicit service authority","Execution denied and actor type preserved","Worker authorization test","P0","PROPOSED"
+"FA-159","Approval forgery or replay","Approval reference or decision is forged/replayed","Reject and preserve approval/proposal binding","Approval tamper/replay test","P0","PROPOSED"
+"FA-160","Maker-checker collusion","One actor attempts to satisfy multiple independent approval roles","Apply owner-approved independence and quorum rules","Separation-of-duties test","P0","PROPOSED"
+"FA-161","Provider account mapping","Provider account belongs to another tenant/application","Reject before network request","Provider account isolation test","P0","PROPOSED"
+"FA-162","Credential scope","Credential audience/scope is too broad or incorrect","Fail closed and use approved secret custody","Credential scope test","P0","PROPOSED"
+"FA-163","Endpoint SSRF or redirect","Provider endpoint resolves/redirects to prohibited destination","Block request and prevent credential forwarding","SSRF DNS redirect and egress tests","P0","PROPOSED"
+"FA-164","Callback forgery","Callback signature is invalid or missing","Reject before any workflow state mutation","Callback signature negative test","P0","PROPOSED"
+"FA-165","Callback replay/order","Callback is replayed or arrives out of order","Deduplicate and reject state regression","Callback replay/order test","P0","PROPOSED"
+"FA-166","Audit tampering","Audit event or digest is modified/deleted","Integrity verifier detects and raises security event","Tamper/gap injection test","P0","PROPOSED"
+"FA-167","Audit writer privilege","Application operator attempts direct audit mutation","Access denied and attempt audited","Audit writer separation test","P0","PROPOSED"
+"FA-168","Sensitive log leakage","Secret or restricted payload appears in logs/telemetry","Redact/prevent persistence and trigger incident process","Secret scan and log review","P0","PROPOSED"
+"FA-169","Privacy overcollection","Action/event stores fields beyond declared purpose","Reject or omit unapproved fields and minimize","Field inventory and minimization test","P1","PROPOSED"
+"FA-170","Retention expiry","Record reaches approved retention expiry without legal hold","Apply approved disposition and retain required audit linkage","Retention lifecycle test","P1","PROPOSED"
+"FA-171","Legal hold conflict","Deletion request targets evidence under valid legal hold","Preserve under approved authority and record decision","Legal hold negative test","P1","PROPOSED"
+"FA-172","Evidence export authorization","Actor requests export outside purpose/scope","Reject and audit export request","Export scope/permission test","P1","PROPOSED"
+"FA-173","Evidence export leakage","Export includes secret or unnecessary personal data","Redact/minimize and verify manifest","Export DLP and manifest test","P1","PROPOSED"
+"FA-174","Clock/timestamp integrity","Source clocks are skewed or timestamps manipulated","Preserve source context and apply approved trusted-time policy","Clock skew test","P1","PROPOSED"
+"FA-175","Audit outage","Audit evidence store unavailable during sensitive operation","Fail closed and create safe recoverable gap evidence","Audit outage/recovery test","P0","PROPOSED"
+"FA-176","Queue resource exhaustion","One tenant floods action/outbox workloads","Apply bounded payload/quota/fairness controls","Noisy-neighbor load test","P1","PROPOSED"
+"FA-177","Capability drift","Provider mapping or schema changes without approval","Block capability until versioned review and recertification","Drift detection test","P0","PROPOSED"
+"FA-178","Compensation abuse","Operator requests reversal without new proposal/approval","Reject; compensation must be independently governed","Compensation authorization test","P0","PROPOSED"
+"FA-179","Security evidence completeness","Security readiness review is requested","Require threat review exact-head scans tests owner approvals and residual risk register","Security gate checklist","P0","PROPOSED"
+"FA-180","Data classification enforcement","Restricted field enters general proposal/event/audit/log","Reject or protect via approved reference and record violation","Classification enforcement test","P1","PROPOSED"
+"""FA-181""","""BA-001 field validation and negative case""","""fieldPatch: Unknown or immutable field such as tenantId/customerId/createdBy""","""Reject ACTION_FIELD_NOT_ALLOWED; no write; Strict field allow-list and audit denial""","""BA001-N01: Schema negative fixture and exact-head test""","""P0""","""PROPOSED"""
+"""FA-182""","""BA-001 field validation and negative case""","""customerReference: Reference resolves outside tenant/application""","""Fail closed without existence leak; Trusted scope and target resolver""","""BA001-N02: Isolation test""","""P0""","""PROPOSED"""
+"""FA-183""","""BA-001 field validation and negative case""","""expectedTargetVersion: Stale target version""","""Conflict; require refresh and new proposal; Optimistic concurrency and approval invalidation""","""BA001-N03: Concurrency test""","""P0""","""PROPOSED"""
+"""FA-184""","""BA-001 field validation and negative case""","""idempotencyKey: Same key reused with changed patch""","""Reject conflict; preserve original intent; Canonical payload binding""","""BA001-N04: Idempotency conflict test""","""P0""","""PROPOSED"""
+"""FA-185""","""BA-002 field validation and negative case""","""fromState: Caller fromState differs from authoritative current state""","""Reject state conflict; Authoritative state recheck""","""BA002-N01: State-race test""","""P0""","""PROPOSED"""
+"""FA-186""","""BA-002 field validation and negative case""","""toState: Transition edge is not registered""","""Reject transition; Domain state machine allow-list""","""BA002-N02: Transition negative fixture""","""P0""","""PROPOSED"""
+"""FA-187""","""BA-002 field validation and negative case""","""effectiveAt: Timezone absent or prohibited retroactive time""","""Reject timestamp/policy violation; Strict RFC3339 and server clock policy""","""BA002-N03: Timestamp boundary test""","""P0""","""PROPOSED"""
+"""FA-188""","""BA-002 field validation and negative case""","""reasonCode: Unknown or inactive reason code""","""Reject validation; Versioned reason catalogue""","""BA002-N04: Enum negative fixture""","""P0""","""PROPOSED"""
+"""FA-189""","""BA-003 field validation and negative case""","""newOwnerReference: Owner inactive or outside target scope""","""Reject assignment; Identity membership and scope recheck""","""BA003-N01: Authorization isolation test""","""P0""","""PROPOSED"""
+"""FA-190""","""BA-003 field validation and negative case""","""queueReference: Queue not eligible for target kind""","""Reject assignment; Domain queue policy""","""BA003-N02: Queue eligibility test""","""P0""","""PROPOSED"""
+"""FA-191""","""BA-003 field validation and negative case""","""destination: Owner and queue both supplied where mutually exclusive""","""Reject ambiguous target; Strict conditional schema""","""BA003-N03: Conditional validation test""","""P0""","""PROPOSED"""
+"""FA-192""","""BA-003 field validation and negative case""","""expectedTargetVersion: Concurrent reassignment made version stale""","""Conflict; no overwrite; Optimistic concurrency""","""BA003-N04: Concurrent update test""","""P0""","""PROPOSED"""
+"""FA-193""","""BA-004 field validation and negative case""","""subject/description: Markup/script or control characters""","""Reject or safely encode per approved policy; Output encoding and bounded text""","""BA004-N01: Injection/sanitization test""","""P0""","""PROPOSED"""
+"""FA-194""","""BA-004 field validation and negative case""","""description: Secret or unnecessary sensitive personal data included""","""Reject/redact according to approved DLP policy; Data minimization and secret scanning""","""BA004-N02: Privacy negative fixture""","""P0""","""PROPOSED"""
+"""FA-195""","""BA-004 field validation and negative case""","""dedupeKey: Duplicate key with different record content""","""Reject conflict; do not create second record; Scoped durable deduplication""","""BA004-N03: Duplicate conflict test""","""P0""","""PROPOSED"""
+"""FA-196""","""BA-004 field validation and negative case""","""attachmentReferences: Attachment cross-tenant or scan state unacceptable""","""Reject attachment; Scope and asset assurance check""","""BA004-N04: Attachment authorization test""","""P0""","""PROPOSED"""
+"""FA-197""","""BA-005 field validation and negative case""","""consentReference: Consent absent/expired/withdrawn for recipient/channel/purpose""","""Do not dispatch; require fresh valid consent; Execution-time consent check""","""BA005-N01: Consent race test""","""P0""","""PROPOSED"""
+"""FA-198""","""BA-005 field validation and negative case""","""recipientReference: Recipient changed after approval""","""Invalidate approval; new proposal required; Exact proposal hash and recipient binding""","""BA005-N02: Approval substitution test""","""P0""","""PROPOSED"""
+"""FA-199""","""BA-005 field validation and negative case""","""templateVersion/contentDigest: Content changed after approval""","""Reject hash/version mismatch; Immutable content binding""","""BA005-N03: Content integrity test""","""P0""","""PROPOSED"""
+"""FA-200""","""BA-005 field validation and negative case""","""provider outcome: Timeout after possible send""","""Mark outcome unknown; reconcile same key; no new-key retry; Ambiguous side-effect recovery""","""BA005-N04: Provider sandbox fault test""","""P0""","""PROPOSED"""
+"""FA-201""","""BA-006 field validation and negative case""","""recipientScope: Unbounded group/broadcast or scope expansion""","""Reject recipient scope; Audience bounds and membership recheck""","""BA006-N01: Recipient expansion test""","""P0""","""PROPOSED"""
+"""FA-202""","""BA-006 field validation and negative case""","""channel: External channel classified as internal""","""Reclassify to BA-005 controls or reject; Side-effect classification check""","""BA006-N02: Classification negative test""","""P0""","""PROPOSED"""
+"""FA-203""","""BA-006 field validation and negative case""","""deepLinkReference: Link contains bearer token or cross-tenant target""","""Reject link; No bearer credentials; authorization on open""","""BA006-N03: Link security test""","""P0""","""PROPOSED"""
+"""FA-204""","""BA-006 field validation and negative case""","""sourceEventId: Duplicate source event identity""","""Return original intent; no duplicate send; Event/recipient dedupe""","""BA006-N04: Replay test""","""P0""","""PROPOSED"""
+"""FA-205""","""BA-007 field validation and negative case""","""contentDigest: Content changed after approval""","""Reject digest mismatch; require new approval; Immutable content approval binding""","""BA007-N01: Content mutation test""","""P0""","""PROPOSED"""
+"""FA-206""","""BA-007 field validation and negative case""","""audienceReference: Audience expanded or substituted after approval""","""Reject; new proposal and approval; Audience snapshot/scope binding""","""BA007-N02: Audience substitution test""","""P0""","""PROPOSED"""
+"""FA-207""","""BA-007 field validation and negative case""","""destinationReference: Destination outside authorized tenant/application""","""Reject destination; Destination authorization and scope""","""BA007-N03: Destination isolation test""","""P0""","""PROPOSED"""
+"""FA-208""","""BA-007 field validation and negative case""","""moderationEvidenceReference: Required moderation/rights evidence absent or rejected""","""Do not publish; Moderation/rights gate""","""BA007-N04: Moderation gate test""","""P0""","""PROPOSED"""
+"""FA-209""","""BA-008 field validation and negative case""","""dataCategories: Unapproved or restricted category included""","""Reject export; Field/category-level privacy policy""","""BA008-N01: Category denial test""","""P0""","""PROPOSED"""
+"""FA-210""","""BA-008 field validation and negative case""","""filterDefinition: Unbounded/raw SQL/filter widens authorized scope""","""Reject query; Strict query AST and row/column scope""","""BA008-N02: Query injection/scope test""","""P0""","""PROPOSED"""
+"""FA-211""","""BA-008 field validation and negative case""","""destinationReference: Unapproved destination or residency route""","""Reject export; Destination and residency approval""","""BA008-N03: Destination policy test""","""P0""","""PROPOSED"""
+"""FA-212""","""BA-008 field validation and negative case""","""retentionPolicyReference: Missing/expired retention or export authorization""","""Reject export; Retention and authorization gate""","""BA008-N04: Expiry/authorization test""","""P0""","""PROPOSED"""
+"""FA-213""","""BA-009 field validation and negative case""","""amount: Float/negative/zero/invalid precision amount""","""Reject decimal representation; Exact decimal and ISO currency scale""","""BA009-N01: Monetary boundary test""","""P0""","""PROPOSED"""
+"""FA-214""","""BA-009 field validation and negative case""","""beneficiaryReference: Beneficiary differs from verified finance master""","""Reject; require new proposal/approval; Verified beneficiary binding""","""BA009-N02: Beneficiary substitution test""","""P0""","""PROPOSED"""
+"""FA-215""","""BA-009 field validation and negative case""","""amount/termsReference: Amount or terms changed after approval""","""Invalidate approval; no dispatch; Proposal hash and immutable terms""","""BA009-N03: Approval mutation test""","""P0""","""PROPOSED"""
+"""FA-216""","""BA-009 field validation and negative case""","""finance controls: Limit/independent finance control unavailable or denied""","""Fail closed; no commitment; Independent control and audit requirement""","""BA009-N04: Control outage/denial test""","""P0""","""PROPOSED"""
+"""FA-217""","""BA-010 field validation and negative case""","""amount: Amount exceeds remaining eligible balance""","""Reject refund/credit; Authoritative ledger balance check""","""BA010-N01: Over-refund test""","""P0""","""PROPOSED"""
+"""FA-218""","""BA-010 field validation and negative case""","""currency: Currency differs from original transaction""","""Reject unless separately approved conversion flow; Ledger currency binding""","""BA010-N02: Currency mismatch test""","""P0""","""PROPOSED"""
+"""FA-219""","""BA-010 field validation and negative case""","""originalTransactionReference: Original transaction outside scope or ineligible state""","""Reject without existence leak; Scoped ledger authorization""","""BA010-N03: Eligibility isolation test""","""P0""","""PROPOSED"""
+"""FA-220""","""BA-010 field validation and negative case""","""partialOperationReference: Duplicate partial refund/credit already recorded""","""Return prior disposition or conflict; no double compensation; Partial balance and idempotency control""","""BA010-N04: Partial duplicate test""","""P0""","""PROPOSED"""
+"""FA-221""","""BA-011 field validation and negative case""","""actionType: Action is not owner-registered""","""Reject and remain disabled; No generic passthrough""","""BA011-N01: Unknown action test""","""P0""","""PROPOSED"""
+"""FA-222""","""BA-011 field validation and negative case""","""actionSchemaVersion: Schema missing/unapproved/unsupported""","""Reject; Immutable schema registry approval""","""BA011-N02: Schema version test""","""P0""","""PROPOSED"""
+"""FA-223""","""BA-011 field validation and negative case""","""sideEffectClass: Class missing or inconsistent with action""","""Reject and security review; Server-owned classification""","""BA011-N03: Classification mismatch test""","""P0""","""PROPOSED"""
+"""FA-224""","""BA-011 field validation and negative case""","""recoveryOwner: No named recovery owner or authoritative outcome contract""","""Block action activation; Operational ownership and outcome evidence""","""BA011-N04: Readiness gate test""","""P0""","""PROPOSED"""
+"""FA-225""","""BA-012 field validation and negative case""","""reportId: Unregistered report or unauthorized dataset""","""Reject report request; Report catalogue and field-level authorization""","""BA012-N01: Report access test""","""P0""","""PROPOSED"""
+"""FA-226""","""BA-012 field validation and negative case""","""filters: Filter widens scope or injects query expression""","""Reject query; Strict filter schema and scope binding""","""BA012-N02: Filter injection test""","""P0""","""PROPOSED"""
+"""FA-227""","""BA-012 field validation and negative case""","""outputFormat: Spreadsheet formula injection payload""","""Neutralize/reject according to safe export policy; Safe output encoding""","""BA012-N03: Export injection test""","""P0""","""PROPOSED"""
+"""FA-228""","""BA-012 field validation and negative case""","""exportDestination: Export requested without BA-008 authorization""","""Reject export path; read-only permission insufficient; Export reclassification""","""BA012-N04: Read-vs-export authorization test""","""P0""","""PROPOSED"""
