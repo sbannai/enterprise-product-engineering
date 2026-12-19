@@ -1,0 +1,184 @@
+# FUN-024 — Canonicalization, schema versioning and cross-language conformance
+
+**Status:** Proposed design and reference artefacts; not an approved platform standard, published schema registry or deployed validator.  
+**Source baseline:** `main` commit `4697bf7a4718b1d36c211076b4185c5b590fa273`.  
+**Source implementation:** `eper/packages/approvals/action-approval-contracts.ts`, `hashActionProposal` and its internal `canonical` function.  
+**Decision dependencies:** D-002, D-003, D-005, D-006 and D-026 remain open.  
+**Portfolio:** FUN-024 remains supplemental pending D-001.  
+**Business UAT:** **HOLD — NOT AUTHORIZED**.
+
+## 1. Purpose and artefacts
+
+This increment adds machine-readable JSON Schema definitions, a provisional registry manifest and hash conformance vectors for the 12 candidate actions.
+
+| Artefact | Purpose | Status |
+|---|---|---|
+| `schemas/FUN-024-action-proposal.schema.json` | Draft 2020-12 schema for the source-shaped proposal envelope and BA-001–BA-012 payload definitions | Proposed; not registered |
+| `schemas/FUN-024-action-schema-registry.proposed.json` | Provisional versioned mapping from BA IDs to payload schema references | Proposed; D-002/D-005 pending |
+| `canonicalization/FUN-024-canonicalization-test-vectors.v1.proposed.json` | Input envelopes, canonical UTF-8 representations and expected SHA-256 digests | Source-observed reference vectors; not an approved cross-language standard |
+| `FUN-024-CANONICALIZATION-AND-SCHEMA-VERSIONING.md` | Algorithm observations, versioning rules, implementation constraints and conformance gates | This document |
+
+The JSON Schema dialect is Draft 2020-12. The package version `0.1.0-proposed` is a documentation version, not a registry publication or production compatibility commitment.
+
+## 2. Exact source-observed hash behavior
+
+The reviewed source defines `ActionProposalEnvelope` with these fields:
+
+`proposalId`, `proposalVersion`, `tenantId`, `applicationId`, `actionType`, `sideEffectClass`, `targetType`, `targetId`, `requestedBy`, `requesterType`, `payload`, `idempotencyKey`, `createdAt`, `expiresAt`, `correlationId`.
+
+The source `hashActionProposal` constructs a new projection containing exactly those fields, canonicalizes that projection, encodes the result as UTF-8 and calculates SHA-256. `payloadHash` is not part of the hash input. Object insertion order in the original envelope therefore does not affect the digest.
+
+The current internal canonicalizer behaves as follows:
+
+1. `null` becomes the JSON token `null`.
+2. Strings and booleans are serialized with JavaScript `JSON.stringify`.
+3. Finite numbers are serialized with JavaScript `JSON.stringify`; non-finite numbers are rejected.
+4. Arrays preserve element order and recursively canonicalize each element.
+5. Plain objects and null-prototype objects are accepted. Their own enumerable string keys are sorted using JavaScript string comparison (`<` / `>`), then keys and values are serialized recursively without optional whitespace.
+6. Undefined object properties, unsupported values, non-plain object prototypes and detected cycles are rejected.
+7. Strings are not Unicode-normalized. Array order is meaningful. Explicit `null` differs from an absent property.
+
+This is a description of the current source implementation. It is **not** a claim that the code implements RFC 8785/JCS. In particular, key ordering and number/string serialization must be matched to the source runtime's ECMAScript behavior. A cross-language implementation must pass every vector, including UTF-16 key ordering and escaping, before it can be considered compatible.
+
+### 2.1 Hash projection and omissions
+
+The hash projection is deliberately explicit. It binds proposal identity/version, tenant/application scope, action and side-effect class, target identity, requester identity/type, payload, idempotency key, creation/expiry times and correlation ID.
+
+It does not currently bind a schema registry version, canonicalization version, policy version or provider adapter version as separate fields. Do not silently add these fields to the hash projection or assume that changing the hash input is backward compatible with persisted proposal hashes. D-006 must decide how algorithm/version identity is recorded and how historical hashes remain verifiable.
+
+### 2.2 Source validation versus storage constraints
+
+The source envelope validator checks non-empty text, positive safe-integer proposal version, known side-effect class, object payload and parseable timestamps with expiry later than creation. The persistence migration adds column lengths and key constraints. The PostgreSQL store path additionally requires canonical ISO timestamps equivalent to `Date.toISOString()`.
+
+The JSON Schema file captures source-observed and migration-observed limits where they are established. JSON Schema `format: date-time` is not guaranteed to be asserted by every validator; implementations must enable format assertion or perform strict host validation. The cross-field rule `expiresAt > createdAt` also requires semantic validation.
+
+## 3. Schema package design
+
+### 3.1 Envelope schema
+
+The common envelope schema intentionally mirrors the source DTO and does not invent an HTTP route or transport wrapper. It requires the source fields and restricts side-effect class and requester type to the source-defined enumerations.
+
+The companion `ActionProposal` schema adds the source-generated lowercase SHA-256 `payloadHash`. The hash is derived by trusted code and must not be accepted as client authority.
+
+The schema does not add `actionId`, `actionSchemaVersion` or `canonicalizationVersion` to the hashed envelope. The provisional registry selects a payload schema out of band. The BA ID-to-runtime `actionType` mapping remains `PENDING_D-002` until product/domain owners approve the canonical catalogue.
+
+### 3.2 Action-specific payload definitions
+
+The schema bundle contains definitions BA-001 through BA-012. Unknown top-level payload properties are rejected. Conditional structures are represented with JSON Schema `if/then` or `oneOf` where the proposed contract supports it.
+
+Some field allow-lists are not yet known. BA-001 customer `fieldPatch`, BA-008 export `filterDefinition`, BA-011 generic action `payload`, and BA-012 report `filters` are deliberately fail-closed placeholders (`not: {}`). They cannot validate any value until the owning domain approves and replaces them with a bounded, explicit schema. This prevents a draft schema from accidentally authorizing arbitrary fields, queries or generic external operations.
+
+The schema file is not a complete substitute for host policy. It cannot establish target existence, tenant/application membership, consent validity, current state, approver eligibility, concurrency, amount limits, retention, provider idempotency or authoritative outcome. These remain semantic and authorization checks.
+
+### 3.3 Registry proposal
+
+The registry manifest uses `0.1.0-proposed` as a draft package version and references the payload definitions. All BA IDs are candidates. No runtime `actionType` binding is asserted. The manifest is not registered in an API gateway, schema registry, package registry or deployment.
+
+Before adoption, the owner-approved registry must define:
+- Canonical action ID and exact runtime `actionType` for each action.
+- Immutable schema identifier and version, owner, lifecycle state and effective date.
+- Compatibility/deprecation policy and allowed additive changes.
+- Action-specific field allow-lists, enum sources, limits, nullability and semantics.
+- How an existing proposal records the exact schema identity used when created and approved.
+- How the exact schema and hash profile remain resolvable for audit and historical verification.
+
+## 4. Canonicalization conformance vectors
+
+The vector file includes eight source-shaped envelopes and expected canonical byte strings and SHA-256 digests:
+- V001 baseline source test fixture.
+- V002 object-key insertion order variation; must equal V001.
+- V003 target identity change; digest must differ.
+- V004 array order change; digest must differ.
+- V005 explicit null; digest must differ from omitted property.
+- V006 JSON string escaping.
+- V007 UTF-16 code-unit key ordering, including an astral-plane key.
+- V008 no Unicode normalization.
+
+The vectors are generated against a source-equivalent implementation of the reviewed canonicalizer and checked against the source algorithm's rules. They are reference vectors, not evidence that a second language implementation or production runtime has passed conformance.
+
+A conforming implementation must:
+1. Produce byte-for-byte identical canonical UTF-8 output for each input.
+2. Produce the exact SHA-256 digest shown for each vector.
+3. Preserve the equal digest for V001/V002.
+4. Reject unsupported input values consistently (undefined, non-finite numbers, cycles and unsupported prototypes in the source runtime).
+5. Avoid silently normalizing Unicode, reordering arrays, coercing types, dropping nulls or changing timestamp strings.
+6. Demonstrate equivalent behavior in at least two independently implemented language runtimes before any cross-language compatibility claim.
+
+Duplicate JSON object keys require special ingress handling. Once ordinary JSON parsing has collapsed duplicate keys, the source canonicalizer cannot recover that ambiguity. Any transport parser that accepts raw JSON must reject duplicate object member names before converting the request to an object.
+
+## 5. Versioning and compatibility rules — proposed
+
+| Versioned item | Proposed rule | Current status |
+|---|---|---|
+| Schema dialect | JSON Schema Draft 2020-12 | Declared in draft files |
+| Schema package | Semantic version, immutable once published | `0.1.0-proposed`; not registered |
+| Per-action schema | Independently versioned immutable identifier | Not assigned; D-005 open |
+| Registry mapping | Versioned BA ID to runtime actionType and schema ref | Unmapped; D-002/D-005 open |
+| Hash profile | Explicit identifier for canonicalization and hash projection | Source behavior observed; formal version not persisted |
+| Proposal hash | SHA-256 of the explicit source projection | Current source behavior |
+| Breaking schema change | New major schema version; existing proposal remains pinned to prior version | Policy not approved |
+| Additive change | Minor only when old validators and hash semantics remain compatible | Policy not approved |
+| Documentation-only correction | Patch version only when semantics and bytes consumed by validators are unchanged | Policy not approved |
+
+Do not reinterpret an existing proposal under a newer schema. The schema version used for validation must be immutable for that proposal's lifecycle. A material change to target, action, payload, recipient, amount, purpose or scope requires a new proposal version and fresh approval under the approved policy.
+
+The current source DTO does not persist a schema version or hash-profile version as separate columns. Adding persistence fields, modifying hash projection or migrating existing records is outside this documentation increment and requires separate architecture, migration and implementation approval.
+
+## 6. Required validation pipeline
+
+A future host validator should execute in this order:
+
+1. Parse raw request bytes with duplicate-key detection and strict JSON parsing.
+2. Authenticate the caller and derive trusted tenant/application/actor context outside the body.
+3. Resolve the approved registry entry for the action and schema version; fail closed if absent, disabled or incompatible.
+4. Validate the source-shaped envelope and action-specific payload against the exact pinned JSON Schema.
+5. Apply semantic checks not expressible in JSON Schema: target scope/existence, expected version, timestamp ordering/canonical form, action policy, consent, limits, classification and purpose.
+6. Construct the exact source-defined hash projection; never include caller-supplied `payloadHash`.
+7. Canonicalize and hash using the approved, versioned profile; compare any persisted digest on retrieval.
+8. Bind approval to exact proposal ID/version/hash/scope and policy version.
+9. Revalidate authorization, target state, consent, policy and independent controls at execution time.
+10. Record schema/hash profile identity, decision and evidence in the approved audit model once owner decisions define the persistence contract.
+
+Unavailable schema registry, policy, target resolver, consent evaluator or mandatory audit path must fail closed. A successful JSON Schema validation is not an authorization decision and does not authorize dispatch.
+
+## 7. Required conformance and negative tests
+
+| Test family | Minimum cases | Expected result |
+|---|---|---|
+| Envelope schema | Missing fields, unknown envelope property, invalid side-effect class, invalid actor type, malformed digest | Reject |
+| Action payload schema | Each BA-001–BA-012 positive and negative fixtures after owner schemas are approved | Match exact pinned schema |
+| Conditional fields | Update without customer reference; owner and queue both/none; template/digest ambiguity; content version/digest ambiguity; refund/credit missing amount/currency | Reject |
+| Fail-closed placeholders | BA-001 fieldPatch, BA-008 filterDefinition, BA-011 payload and BA-012 filters before owner allow-lists exist | Reject every payload |
+| Canonicalization | V001–V008 exact canonical bytes and hashes | Exact match |
+| Mutation binding | Change target, scope, action, requester, payload, idempotency key or timestamp | Digest changes |
+| Input rejection | Undefined, NaN, Infinity, cycles, Date/class instances, sparse/unsupported arrays | Reject before hashing |
+| Unicode | UTF-16 key ordering, decomposed/precomposed values, escaping | Exact source behavior |
+| Duplicate keys | Duplicate member names in raw JSON | Reject before ordinary object parsing |
+| Cross-version | Old proposal retrieved after registry update | Validate using pinned historical schema/hash profile; never silently upgrade |
+| Approval binding | Proposal version/hash/schema identity mismatch | Deny execution |
+| Storage round-trip | JSONB parse, timestamp conversion, stored hash verification | Exact hash re-verification or fail closed |
+
+All proposed control IDs added in this increment remain `NOT_EXECUTED`. The vectors are not a substitute for executed cross-language conformance tests.
+
+## 8. Decisions still required
+
+| Decision | Owner group | Required disposition |
+|---|---|---|
+| D-002 — canonical action catalogue | Product/domain | Approve BA IDs, runtime actionType bindings, side-effect class and lifecycle |
+| D-003 — target and field semantics | Domain/data | Approve target identity, field allow-lists, enums, bounds, concurrency and null semantics |
+| D-005 — schema registry/versioning | Platform/API architecture | Select registry, immutable identifiers, compatibility and deprecation policy |
+| D-006 — canonicalization/digest | Platform/security architecture | Decide whether to retain/version the source algorithm or adopt a standard; approve hash projection, encoding, vectors, migration/compatibility and version persistence |
+| D-026 — data classification | Privacy/security/data | Approve enterprise taxonomy and per-field mapping |
+
+No decision is made by this document. The source-observed algorithm is documented to preserve present behavior, not to prevent the accountable owners from selecting a future standard through a versioned migration plan.
+
+## 9. Non-actions and explicit status
+
+- No source/runtime canonicalizer was changed.
+- No JSON Schema validator, schema registry, API route, OpenAPI document or runtime action mapping was implemented.
+- No database columns, migrations, migration ledger or stored proposal hashes were changed.
+- No provider, credential, network, worker, queue, deployment or cloud resource was changed.
+- No cross-language implementation was run. The included digests are source-equivalent reference vectors, not independent-language conformance evidence.
+- No schema, privacy, security or domain owner approval is implied.
+- BA-001–BA-012 remain candidate actions. D-002/D-003/D-005/D-006/D-026 remain open.
+- Business UAT remains **HOLD — NOT AUTHORIZED**.
