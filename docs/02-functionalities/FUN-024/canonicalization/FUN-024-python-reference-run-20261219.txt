@@ -33,3 +33,32 @@ Interpretation:
 - The checker compares canonical UTF-8 text to the vector file's canonicalUtf8 field when run with that exact file. This isolated run's primary independent cross-language oracle is the committed source-generated digest values; its temporary test input was reconstructed from the eight vector records.
 - Eight negative input cases were rejected as expected.
 - This is reference-tool evidence only. It does not establish full ECMAScript binary64 number-format conformance, EPER runtime behavior, CI success, production acceptance, owner approval or Business UAT.
+
+
+## Numeric and direct-reference extension — 2026-12-19
+
+Proposed vector set: **1.2.0-proposed**, 22 vectors (V001–V022).
+
+Python 3.13.5 reference checker:
+- V001–V022: 22/22 canonical UTF-8 strings matched; 22/22 SHA-256 digests matched.
+- Negative inputs: 8/8 rejected as expected.
+- Exit status: 0.
+
+Node.js v22.16.0 reference cross-check using ECMAScript JSON.stringify, UTF-8 and SHA-256:
+- V001–V022: 22/22 canonical strings and SHA-256 digests matched.
+- Exit status: 0.
+
+Additional numeric cases:
+- positive and negative zero;
+- 1.5 fractional value;
+- fixed/exponent notation boundaries at 1e-6, 1e-7, 1e20 and 1e21;
+- maximum safe integer;
+- shortest-roundtrip decimal;
+- unsafe integer token 9007199254740993 rounding to binary64 9007199254740992;
+- adjacent binary64 fraction 1.0000000000000002;
+- subnormal token 1e-324 underflowing to zero;
+- maximum finite binary64 value 1.7976931348623157e308.
+
+The Python implementation was updated to round Python integer tokens through IEEE-754 binary64 before formatting, rather than incorrectly rejecting integers above the JavaScript safe-integer boundary.
+
+Execution boundary: isolated reference runs against a reconstructed fixture matching the proposed committed vector records. No EPER runtime, repository CI, production, provider, database, migration or deployment execution is claimed. Numeric coverage is not exhaustive over every binary64 value. The vector set and schema/hash policy remain proposed pending D-005/D-006 owner decisions.
