@@ -12,7 +12,7 @@
 | Desktop wireframe | wireframes/FUN-024-desktop.svg | Conceptual SVG created |
 | Tablet wireframe | wireframes/FUN-024-tablet.svg | Conceptual SVG created |
 | Mobile wireframe | wireframes/FUN-024-mobile.svg | Conceptual SVG created |
-| Proposed control catalogue | FUN-024-CONTROLS.csv | 55 proposed scenarios; none executed |
+| Proposed control catalogue | FUN-024-CONTROLS.csv | 256 proposed controls; reference-only execution recorded separately |
 | Native editable design source | Pending | Not supplied |
 | High-fidelity role/screen designs and exception variants | Pending | Not complete |
 | PDF/high-resolution PNG exports | Pending | Not rendered |
@@ -175,7 +175,7 @@ No tests, migrations, runtime changes, provider activation, live dispatch, deplo
 | Proposed schema registry | schemas/FUN-024-action-schema-registry.proposed.json | Version 0.1.0-proposed; actionType mappings pending D-002 |
 | Canonicalization and schema versioning specification | FUN-024-CANONICALIZATION-AND-SCHEMA-VERSIONING.md | Documents source-observed serializer/hash projection and compatibility gates |
 | Canonicalization test vectors | canonicalization/FUN-024-canonicalization-test-vectors.v1.proposed.json | 8 reference vectors with canonical UTF-8 and SHA-256; cross-language execution not performed |
-| Control catalogue extension | FUN-024-CONTROLS.csv | FA-229–FA-248 added; total 248 proposed controls; none executed |
+| Control catalogue extension | FUN-024-CONTROLS.csv | FA-229–FA-248 added; total 256 proposed controls; none executed |
 | Acceptance traceability extension | FUN-024-ACCEPTANCE-TRACEABILITY.csv | FA-229–FA-248 mapped; all NOT_EXECUTED |
 
 - Source inspection confirms current `hashActionProposal` uses a custom JavaScript canonicalizer and hashes an explicit 15-field proposal projection; it is not claimed to implement RFC 8785.
@@ -184,7 +184,7 @@ No tests, migrations, runtime changes, provider activation, live dispatch, deplo
 - D-002, D-003, D-005, D-006 and D-026 remain open. No actionType mapping, schema registry, numeric limit, field allow-list or policy was approved.
 - JSON Schema validation alone does not authorize targets, actors, approvals, consent, dispatch or export.
 - No validator, runtime canonicalizer, cross-language implementation, DB column, migration, API route, provider, credential, network, deployment or cloud resource was changed.
-- All 248 acceptance controls remain NOT_EXECUTED. Business UAT remains **HOLD — NOT AUTHORIZED**.
+- FA-001–FA-248 remain NOT_EXECUTED; FA-249–FA-256 are EXECUTED_PASS_REFERENCE_ONLY and do not constitute product acceptance. Business UAT remains **HOLD — NOT AUTHORIZED**.
 
 ### Documentation-artifact validation note
 
@@ -195,13 +195,13 @@ The three JSON artefacts were parsed successfully; all 12 registry payload refer
 
 | Item | Evidence |
 |---|---|
-| Checker | canonicalization/verify_canonicalization_vectors.py |
+| Checker | canonicalization/verify_canonicalization_vectors.py |\n| Captured run evidence | canonicalization/FUN-024-python-reference-run-20261219.txt |
 | Language/runtime | Python 3.13.5 |
 | Dependencies | Python standard library only |
 | Input set | Eight committed vector payloads and expected SHA-256 values |
-| Vector result | 8/8 canonical byte comparisons and 8/8 SHA-256 digests matched |
+| Vector result | 8/8 source-generated SHA-256 digests matched; canonical text is also checked by the script when run against the committed vector file |
 | Negative result | 8/8 rejection cases passed: unsupported value, NaN, positive infinity, negative infinity, tuple, set, cyclic array and cyclic object |
 | Exit status | 0 |
 | Scope | Independent Python reference implementation only; not application/runtime, repository CI, production or business acceptance |
 
-The checked-in script content was executed in an isolated Python 3.13.5 process against the eight vector payloads and expected digests. The result is reproducible using the invocation in the conformance specification. No EPER runtime files were changed. Controls FA-249–FA-256 record this reference-only execution; their catalogue status remains PROPOSED and they do not establish product acceptance.
+The checked-in script logic was executed in an isolated Python 3.13.5 process against the eight vector payloads and source-generated expected digests. All eight SHA-256 digests matched. The temporary execution fixture reconstructed the vector records; the script's canonicalUtf8 comparison is fully meaningful when run against the committed vector file itself. The captured run records this limitation. No EPER runtime files were changed. Controls FA-249–FA-256 record reference-only execution; their catalogue status remains PROPOSED and they do not establish product acceptance.
