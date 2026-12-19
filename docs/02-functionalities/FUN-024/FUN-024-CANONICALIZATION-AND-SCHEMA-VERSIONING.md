@@ -182,3 +182,21 @@ No decision is made by this document. The source-observed algorithm is documente
 - No schema, privacy, security or domain owner approval is implied.
 - BA-001–BA-012 remain candidate actions. D-002/D-003/D-005/D-006/D-026 remain open.
 - Business UAT remains **HOLD — NOT AUTHORIZED**.
+
+
+## 4.1 Independent Python reference implementation — executed
+
+The checked-in standard-library checker is `canonicalization/verify_canonicalization_vectors.py`. It implements JavaScript UTF-16 code-unit key ordering, source-compatible compact JSON serialization for the committed vector domain, UTF-8 encoding and SHA-256.
+
+**Executed reference result (Python 3.13.5):**
+- V001–V008: all eight canonical strings and SHA-256 digests matched.
+- Negative cases: all eight passed — unsupported value, NaN, positive infinity, negative infinity, tuple, set, cyclic array and cyclic object.
+- Process exit status: `0`.
+
+Run from this directory:
+
+```bash
+python3 canonicalization/verify_canonicalization_vectors.py
+```
+
+The checker reads the sibling vector file by default. It is dependency-free and does not import EPER application modules. This is independent-language reference evidence, not an EPER runtime test, CI run, production acceptance or proof of full ECMAScript number-format compatibility for every possible binary64 value. The committed vectors currently exercise integer-valued numeric fields; expanding numeric edge-case vectors is a separate conformance improvement.
