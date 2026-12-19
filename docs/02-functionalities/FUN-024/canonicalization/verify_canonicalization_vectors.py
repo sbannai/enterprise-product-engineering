@@ -89,11 +89,11 @@ def canonical(value: Any, active: set[int] | None = None) -> str:
             raise ValueError("cyclic object")
         if type(value) is not dict:
             raise TypeError("only plain dictionaries are supported")
+        if not all(isinstance(key, str) for key in value):
+            raise TypeError("object keys must be strings")
         active.add(identity)
         try:
             keys = sorted(value.keys(), key=_js_string_order)
-            if not all(isinstance(key, str) for key in keys):
-                raise TypeError("object keys must be strings")
             return "{" + ",".join(
                 json.dumps(key, ensure_ascii=False, separators=(",", ":"))
                 + ":"
