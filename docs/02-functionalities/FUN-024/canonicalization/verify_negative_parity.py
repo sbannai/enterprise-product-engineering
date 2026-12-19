@@ -64,6 +64,8 @@ add("map_non_plain_object", () => new Map([["x", 1]]));
 add("set_non_plain_object", () => new Set([1]));
 add("class_non_plain_object", () => new (class Example { constructor() { this.x = 1; } })());
 add("custom_prototype_object", () => Object.create({inherited: true}));
+add("symbol_keyed_member", () => { const o = {x: 1}; o[Symbol("hidden")] = 2; return o; });
+add("sparse_array_hole", () => new Array(1));
 add("cyclic_array", () => { const a = []; a.push(a); return a; });
 add("cyclic_object", () => { const o = {}; o.self = o; return o; });
 add("shared_noncyclic_reference", () => { const x = {v: 1}; return {a: x, b: x}; });
@@ -130,6 +132,8 @@ def main():
         "set_non_plain_object": lambda: {1},
         "class_non_plain_object": lambda: CustomMapping(),
         "custom_prototype_object": lambda: DictSubclass(x=1),
+        "symbol_keyed_member": lambda: {1: 2, "x": 1},
+        "sparse_array_hole": lambda: [Unsupported()],
         "cyclic_array": lambda: cyclic_array,
         "cyclic_object": lambda: cyclic_object,
         "shared_noncyclic_reference": lambda: {"a": shared, "b": shared},
