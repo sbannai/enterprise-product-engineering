@@ -294,3 +294,13 @@ python3 canonicalization/verify_nested_json_differential.py 25000
 Semantic cases cover undefined-like values, functions, symbols, BigInt, NaN and positive/negative infinity, unsupported nested members, Date/Map/Set/class/custom-prototype objects, cyclic arrays and objects, and a shared non-cyclic child reference. The malformed-input set covers truncated JSON, trailing commas, unquoted keys, invalid escapes, trailing data, invalid array separators and non-standard NaN tokens. Python parsing explicitly rejects non-standard constants so it does not inherit Python's permissive default handling of NaN/Infinity. The Python equivalents model unsupported JavaScript value categories; they are not claimed to be identical runtime types.
 
 The source canonicalizer's plain-object rule is mirrored: only ordinary objects and null-prototype objects are accepted. The reference test confirms rejection parity for representative host objects; it does not prove exhaustive coverage of proxies, getters, symbols on objects, sparse arrays or all exotic ECMAScript objects. No runtime implementation or policy was changed. FA-278–FA-282 remain PROPOSED in the control catalogue; acceptance traceability records reference-only execution, not product acceptance.
+
+
+### Negative-parity follow-up — two source-level divergences found
+
+The expanded corpus supersedes the earlier 26/26 reference result. With two additional JavaScript-only edge cases, the current source-aligned comparison is 26/28 matching decisions. Two cases expose fail-open behaviour in the source canonicalizer:
+
+1. Symbol-keyed own property: Object.entries() omits symbol-keyed properties. A plain object with an ordinary property plus an enumerable Symbol-keyed property is accepted and the symbol-keyed data is silently omitted from the canonical string. The Python analogue (a non-string dictionary key) is rejected.
+2. Sparse array hole: Array.prototype.map() skips missing array indices and join() elides the holes. A one-element sparse array is accepted and canonicalizes to [], collapsing it with an actually empty array. The Python analogue for a missing/unsupported element is rejected.
+
+These are not successful parity cases. They are recorded as EXECUTED_FAIL_REFERENCE_ONLY in FA-283 and FA-284. They can cause hidden data omission or canonical-value collisions and must be resolved at the source-contract level before this canonicalization profile is treated as safe for arbitrary in-memory JavaScript values. A candidate fail-closed implementation should explicitly inspect own keys (including symbols) and verify every array index is present before recursion; this is a recommendation, not an implemented patch. Runtime changes remain outside this documentation/test increment.
