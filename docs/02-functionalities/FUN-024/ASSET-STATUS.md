@@ -189,3 +189,19 @@ No tests, migrations, runtime changes, provider activation, live dispatch, deplo
 ### Documentation-artifact validation note
 
 The three JSON artefacts were parsed successfully; all 12 registry payload references resolve to schema definitions. The eight canonical strings were recomputed using a local Node implementation matching the reviewed source canonicalizer, and all eight SHA-256 values matched the published vectors. This is a source-equivalent local cross-check only: it is not an import/run of the repository module, not an automated repository test, and not a second-language conformance result.
+
+
+## Independent Python canonicalization reference check
+
+| Item | Evidence |
+|---|---|
+| Checker | canonicalization/verify_canonicalization_vectors.py |
+| Language/runtime | Python 3.13.5 |
+| Dependencies | Python standard library only |
+| Input set | Eight committed vector payloads and expected SHA-256 values |
+| Vector result | 8/8 canonical byte comparisons and 8/8 SHA-256 digests matched |
+| Negative result | 8/8 rejection cases passed: unsupported value, NaN, positive infinity, negative infinity, tuple, set, cyclic array and cyclic object |
+| Exit status | 0 |
+| Scope | Independent Python reference implementation only; not application/runtime, repository CI, production or business acceptance |
+
+The checked-in script content was executed in an isolated Python 3.13.5 process against the eight vector payloads and expected digests. The result is reproducible using the invocation in the conformance specification. No EPER runtime files were changed. Controls FA-249–FA-256 record this reference-only execution; their catalogue status remains PROPOSED and they do not establish product acceptance.
