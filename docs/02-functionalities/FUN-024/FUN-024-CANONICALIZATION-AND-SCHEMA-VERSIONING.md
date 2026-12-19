@@ -15,7 +15,7 @@ This increment adds machine-readable JSON Schema definitions, a provisional regi
 |---|---|---|
 | `schemas/FUN-024-action-proposal.schema.json` | Draft 2020-12 schema for the source-shaped proposal envelope and BA-001–BA-012 payload definitions | Proposed; not registered |
 | `schemas/FUN-024-action-schema-registry.proposed.json` | Provisional versioned mapping from BA IDs to payload schema references | Proposed; D-002/D-005 pending |
-| `canonicalization/FUN-024-canonicalization-test-vectors.v1.proposed.json` | Input envelopes, canonical UTF-8 representations and expected SHA-256 digests | Source-observed reference vectors; not an approved cross-language standard |
+| `canonicalization/FUN-024-canonicalization-test-vectors.v1.proposed.json` | Input envelopes, canonical UTF-8 representations and expected SHA-256 digests | Source-observed reference vectors; not an approved cross-language standard |\n| `canonicalization/verify_canonicalization_vectors.py` | Independent standard-library Python reference checker | Added; reference-only execution recorded |\n| `canonicalization/FUN-024-python-reference-run-20261219.txt` | Captured Python 3.13.5 reference run | 8/8 source digests matched; 8/8 negative cases passed |
 | `FUN-024-CANONICALIZATION-AND-SCHEMA-VERSIONING.md` | Algorithm observations, versioning rules, implementation constraints and conformance gates | This document |
 
 The JSON Schema dialect is Draft 2020-12. The package version `0.1.0-proposed` is a documentation version, not a registry publication or production compatibility commitment.
@@ -186,10 +186,10 @@ No decision is made by this document. The source-observed algorithm is documente
 
 ## 4.1 Independent Python reference implementation — executed
 
-The checked-in standard-library checker is `canonicalization/verify_canonicalization_vectors.py`. It implements JavaScript UTF-16 code-unit key ordering, source-compatible compact JSON serialization for the committed vector domain, UTF-8 encoding and SHA-256.
+The checked-in standard-library checker is `canonicalization/verify_canonicalization_vectors.py`. It implements JavaScript UTF-16 code-unit key ordering, source-compatible compact JSON serialization for the committed vector domain, UTF-8 encoding and SHA-256. The source-generated digest values provide the independent-language oracle; the checker also compares canonical text when supplied the exact committed vector file.
 
 **Executed reference result (Python 3.13.5):**
-- V001–V008: all eight canonical strings and SHA-256 digests matched.
+- V001–V008: all eight SHA-256 digests matched the source-generated expected values. The canonical-text comparison is available in the script and should be run directly against the committed vector file; the captured isolated run reconstructed the eight input records.
 - Negative cases: all eight passed — unsupported value, NaN, positive infinity, negative infinity, tuple, set, cyclic array and cyclic object.
 - Process exit status: `0`.
 
