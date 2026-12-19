@@ -113,3 +113,20 @@ No tests, migrations, runtime changes, provider activation, live dispatch, deplo
 - No implementation work is authorized by this planning artifact.
 - API/UI/DB parity is an explicit delivery guardrail; provider work remains conditional.
 - No tests, scans, DB/migration, runtime, provider, credential, network, deployment or cloud changes. Business UAT remains **HOLD — NOT AUTHORIZED**.
+
+
+## API / UI / DB contract alignment increment
+
+| Deliverable | Path | Status |
+|---|---|---|
+| API / UI / DB alignment specification | FUN-024-API-UI-DB-CONTRACT-ALIGNMENT.md | Proposed; source-informed; not an approved implementation contract |
+| Lifecycle and action alignment matrix | FUN-024-API-UI-DB-ALIGNMENT-MATRIX.csv | 13 lifecycle rows + 12 candidate-action rows; independent API/UI/DB maturity recorded |
+| Editable alignment workflow | workflows/FUN-024-api-ui-db-alignment.mmd | Mermaid source created; conceptual boundaries only |
+
+- Candidate business actions BA-001–BA-012 remain proposed; no action inventory approval inferred.
+- Logical API operation names are not existing HTTP paths or confirmed exported functions.
+- DB responsibilities are conceptual aggregates; physical table mapping and target migration state remain unverified.
+- API source contracts, workflow execution and outbox behavior are partially observed; no public API surface, production UI or provider outcome is established.
+- No UI implementation, native design source, high-fidelity responsive screen set or accessibility review is included in this increment.
+- No tests, scans, schema introspection, migration-ledger verification or runtime checks were run.
+- No code, schema, migration, DB, worker, queue, provider, credential, network, deployment or cloud changes. Business UAT remains **HOLD — NOT AUTHORIZED**.
