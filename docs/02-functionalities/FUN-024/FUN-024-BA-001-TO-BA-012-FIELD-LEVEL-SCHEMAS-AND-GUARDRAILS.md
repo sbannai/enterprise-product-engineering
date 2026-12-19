@@ -352,3 +352,10 @@ Before an action schema can move from proposed to approved:
 - No application code, schema, migration, DB, worker, queue, provider, credential, network, deployment or cloud resource was changed.
 - All BA-001–BA-012 remain candidate actions. Dispatch remains subject to separately authorized host composition.
 - Business UAT remains **HOLD — NOT AUTHORIZED**.
+
+
+## Machine-readable schema and hash conformance references
+
+The source-shaped envelope and BA-001–BA-012 payload definitions are in `schemas/FUN-024-action-proposal.schema.json`. The provisional BA ID-to-schema references are in `schemas/FUN-024-action-schema-registry.proposed.json`. The current source-observed hash projection and canonicalization behavior, plus eight expected canonical byte/digest vectors, are documented in `FUN-024-CANONICALIZATION-AND-SCHEMA-VERSIONING.md` and `canonicalization/FUN-024-canonicalization-test-vectors.v1.proposed.json`.
+
+The schemas and registry are proposed only. The hash profile describes the current JavaScript implementation; it is not an approved cross-language standard. D-002, D-003, D-005, D-006 and D-026 remain open. Four unapproved field/filter definitions deliberately fail closed. No runtime validator or cross-language conformance test is claimed.
