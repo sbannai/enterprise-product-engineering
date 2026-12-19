@@ -186,10 +186,10 @@ No decision is made by this document. The source-observed algorithm is documente
 
 ## 10. Independent Python reference implementation — executed
 
-The checked-in standard-library checker is `canonicalization/verify_canonicalization_vectors.py`. It implements JavaScript UTF-16 code-unit key ordering, source-compatible compact JSON serialization for the committed vector domain, UTF-8 encoding and SHA-256. The source-generated digest values provide the independent-language oracle; the checker also compares canonical text when supplied the exact committed vector file.
+The checked-in standard-library checker is `canonicalization/verify_canonicalization_vectors.py`. It implements JavaScript UTF-16 code-unit key ordering, source-compatible compact JSON serialization for the committed vector domain, UTF-8 encoding and SHA-256. The source-generated digest values provide the independent-language oracle; the checker also compares canonical text against the vector artefact's canonicalUtf8 values.
 
 **Executed reference result (Python 3.13.5):**
-- V001–V008: all eight SHA-256 digests matched the source-generated expected values. The canonical-text comparison is available in the script and should be run directly against the committed vector file; the captured isolated run reconstructed the eight input records.
+- V001–V008: all eight canonical UTF-8 strings matched the vector artefact's canonicalUtf8 values, and all eight SHA-256 digests matched the source-generated expected values. The isolated fixture was reconstructed from the committed vector records, including canonical strings transcribed from the artefact.
 - Negative cases: all eight passed — unsupported value, NaN, positive infinity, negative infinity, tuple, set, cyclic array and cyclic object.
 - Process exit status: `0`.
 
