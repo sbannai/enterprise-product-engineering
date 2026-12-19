@@ -321,3 +321,12 @@ These are proposed acceptance criteria. Source inspection is not test execution,
 No retention policy was changed or approved; no legal hold was created/released; no personal data was exported; no record was archived, anonymized, tombstoned or purged; no key was rotated or destroyed; no database, migration or cloud resource was changed.
 
 **Current decision:** Enterprise data governance, retention and privacy lifecycle are NOT FULLY ESTABLISHED. Domain-specific controls exist as listed above. Business UAT remains HOLD — NOT AUTHORIZED.
+
+
+## 17. Acceptance traceability and evidence control
+
+The 22 proposed scenarios in `DATA-GOVERNANCE-ACCEPTANCE-TRACEABILITY.csv` provide the execution-oriented traceability layer for the acceptance criteria in Section 13. They map each scenario to the privacy control catalogue (`DATA-PRIVACY-RETENTION-ERASURE-CONTROLS.csv`), an accountable owner role, priority and minimum evidence artifact.
+
+**Status rule:** all DG-AT-001 through DG-AT-022 are `PROPOSED_NOT_EXECUTED`. They are not test results, implementation evidence, policy approval, legal advice, privacy certification or Business UAT evidence. Closure requires an approved owner, controlled test environment, exact source/build identity, reproducible result, retained evidence reference and independent review where required.
+
+The scenario matrix is additive to (not a replacement for) the 30 PRIV controls. A PRIV control describes a governance/control objective; a DG-AT scenario describes a testable acceptance condition and evidence expectation. Do not mark a PRIV control closed solely because a proposed scenario exists.
