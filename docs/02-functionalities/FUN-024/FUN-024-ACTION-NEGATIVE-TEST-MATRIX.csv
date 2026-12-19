@@ -1,49 +1,49 @@
 action_id,negative_case_id,field_or_boundary,negative_input_or_condition,expected_disposition,security_privacy_control,required_evidence,status
-BA-001,BA001-N01,fieldPatch,Unknown or immutable field such as tenantId/customerId/createdBy,Reject ACTION_FIELD_NOT_ALLOWED; no write,Strict field allow-list and audit denial,Schema negative fixture and exact-head test,PROPOSED_NOT_EXECUTED
-BA-001,BA001-N02,customerReference,Reference resolves outside tenant/application,Fail closed without existence leak,Trusted scope and target resolver,Isolation test,PROPOSED_NOT_EXECUTED
-BA-001,BA001-N03,expectedTargetVersion,Stale target version,Conflict; require refresh and new proposal,Optimistic concurrency and approval invalidation,Concurrency test,PROPOSED_NOT_EXECUTED
-BA-001,BA001-N04,idempotencyKey,Same key reused with changed patch,Reject conflict; preserve original intent,Canonical payload binding,Idempotency conflict test,PROPOSED_NOT_EXECUTED
-BA-002,BA002-N01,fromState,Caller fromState differs from authoritative current state,Reject state conflict,Authoritative state recheck,State-race test,PROPOSED_NOT_EXECUTED
-BA-002,BA002-N02,toState,Transition edge is not registered,Reject transition,Domain state machine allow-list,Transition negative fixture,PROPOSED_NOT_EXECUTED
-BA-002,BA002-N03,effectiveAt,Timezone absent or prohibited retroactive time,Reject timestamp/policy violation,Strict RFC3339 and server clock policy,Timestamp boundary test,PROPOSED_NOT_EXECUTED
-BA-002,BA002-N04,reasonCode,Unknown or inactive reason code,Reject validation,Versioned reason catalogue,Enum negative fixture,PROPOSED_NOT_EXECUTED
-BA-003,BA003-N01,newOwnerReference,Owner inactive or outside target scope,Reject assignment,Identity membership and scope recheck,Authorization isolation test,PROPOSED_NOT_EXECUTED
-BA-003,BA003-N02,queueReference,Queue not eligible for target kind,Reject assignment,Domain queue policy,Queue eligibility test,PROPOSED_NOT_EXECUTED
-BA-003,BA003-N03,destination,Owner and queue both supplied where mutually exclusive,Reject ambiguous target,Strict conditional schema,Conditional validation test,PROPOSED_NOT_EXECUTED
-BA-003,BA003-N04,expectedTargetVersion,Concurrent reassignment made version stale,Conflict; no overwrite,Optimistic concurrency,Concurrent update test,PROPOSED_NOT_EXECUTED
-BA-004,BA004-N01,subject/description,Markup/script or control characters,Reject or safely encode per approved policy,Output encoding and bounded text,Injection/sanitization test,PROPOSED_NOT_EXECUTED
-BA-004,BA004-N02,description,Secret or unnecessary sensitive personal data included,Reject/redact according to approved DLP policy,Data minimization and secret scanning,Privacy negative fixture,PROPOSED_NOT_EXECUTED
-BA-004,BA004-N03,dedupeKey,Duplicate key with different record content,Reject conflict; return no second record,Scoped durable deduplication,Duplicate conflict test,PROPOSED_NOT_EXECUTED
-BA-004,BA004-N04,attachmentReferences,Attachment cross-tenant or scan state unacceptable,Reject attachment,Scope and asset assurance check,Attachment authorization test,PROPOSED_NOT_EXECUTED
-BA-005,BA005-N01,consentReference,Consent absent/expired/withdrawn for recipient/channel/purpose,Do not dispatch; require fresh valid consent,Execution-time consent check,Consent race test,PROPOSED_NOT_EXECUTED
-BA-005,BA005-N02,recipientReference,Recipient changed after approval,Invalidate approval; new proposal required,Exact proposal hash and recipient binding,Approval substitution test,PROPOSED_NOT_EXECUTED
-BA-005,BA005-N03,templateVersion/contentDigest,Content changed after approval,Reject hash/version mismatch,Immutable content binding,Content integrity test,PROPOSED_NOT_EXECUTED
-BA-005,BA005-N04,provider outcome,Timeout after possible send,Mark outcome unknown; reconcile same key; no new-key retry,Ambiguous side-effect recovery,Provider sandbox fault test,PROPOSED_NOT_EXECUTED
-BA-006,BA006-N01,recipientScope,Unbounded group/broadcast or scope expansion,Reject recipient scope,Audience bounds and membership recheck,Recipient expansion test,PROPOSED_NOT_EXECUTED
-BA-006,BA006-N02,channel,External channel classified as internal,Reclassify to BA-005 controls or reject,Side-effect classification check,Classification negative test,PROPOSED_NOT_EXECUTED
-BA-006,BA006-N03,deepLinkReference,Link contains bearer token or cross-tenant target,Reject link,No bearer credentials; authorization on open,Link security test,PROPOSED_NOT_EXECUTED
-BA-006,BA006-N04,sourceEventId,Duplicate source event identity,Return original notification intent; no duplicate send,Event/recipient dedupe,Replay test,PROPOSED_NOT_EXECUTED
-BA-007,BA007-N01,contentDigest,Content changed after approval,Reject digest mismatch; require new approval,Immutable content approval binding,Content mutation test,PROPOSED_NOT_EXECUTED
-BA-007,BA007-N02,audienceReference,Audience expanded or substituted after approval,Reject; new proposal and approval,Audience snapshot/scope binding,Audience substitution test,PROPOSED_NOT_EXECUTED
-BA-007,BA007-N03,destinationReference,Destination outside authorized tenant/application,Reject destination,Destination authorization and scope,Destination isolation test,PROPOSED_NOT_EXECUTED
-BA-007,BA007-N04,moderationEvidenceReference,Required moderation/rights evidence absent or rejected,Do not publish,Moderation/rights gate,Moderation gate test,PROPOSED_NOT_EXECUTED
-BA-008,BA008-N01,dataCategories,Unapproved or restricted category included,Reject export,Field/category-level privacy policy,Category denial test,PROPOSED_NOT_EXECUTED
-BA-008,BA008-N02,filterDefinition,Unbounded/raw SQL/filter widens authorized scope,Reject query,Strict query AST and row/column scope,Query injection/scope test,PROPOSED_NOT_EXECUTED
-BA-008,BA008-N03,destinationReference,Unapproved destination or residency route,Reject export,Destination and residency approval,Destination policy test,PROPOSED_NOT_EXECUTED
-BA-008,BA008-N04,retentionPolicyReference,Missing/expired retention or export authorization,Reject export,Retention and authorization gate,Expiry/authorization test,PROPOSED_NOT_EXECUTED
-BA-009,BA009-N01,amount,Float/negative/zero/invalid precision amount,Reject decimal representation,Exact decimal and ISO currency scale,Monetary boundary test,PROPOSED_NOT_EXECUTED
-BA-009,BA009-N02,beneficiaryReference,Beneficiary differs from verified finance master,Reject; require new proposal/approval,Verified beneficiary binding,Beneficiary substitution test,PROPOSED_NOT_EXECUTED
-BA-009,BA009-N03,amount/termsReference,Amount or terms changed after approval,Invalidate approval; no dispatch,Proposal hash and immutable terms,Approval mutation test,PROPOSED_NOT_EXECUTED
-BA-009,BA009-N04,finance controls,Limit/independent finance control unavailable or denied,Fail closed; no commitment,Independent control and audit requirement,Control outage/denial test,PROPOSED_NOT_EXECUTED
-BA-010,BA010-N01,amount,Amount exceeds remaining eligible balance,Reject refund/credit,Authoritative ledger balance check,Over-refund test,PROPOSED_NOT_EXECUTED
-BA-010,BA010-N02,currency,Currency differs from original transaction,Reject unless separately approved conversion flow,Ledger currency binding,Currency mismatch test,PROPOSED_NOT_EXECUTED
-BA-010,BA010-N03,originalTransactionReference,Original transaction outside scope or ineligible state,Reject without existence leak,Scoped ledger authorization,Eligibility isolation test,PROPOSED_NOT_EXECUTED
-BA-010,BA010-N04,partialOperationReference,Duplicate partial refund/credit already recorded,Return prior disposition or conflict; no double compensation,Partial balance and idempotency control,Partial duplicate test,PROPOSED_NOT_EXECUTED
-BA-011,BA011-N01,actionType,Action is not owner-registered,Reject and remain disabled,No generic passthrough,Unknown action test,PROPOSED_NOT_EXECUTED
-BA-011,BA011-N02,actionSchemaVersion,Schema missing/unapproved/unsupported,Reject,Immutable schema registry approval,Schema version test,PROPOSED_NOT_EXECUTED
-BA-011,BA011-N03,sideEffectClass,Class missing or inconsistent with action,Reject and security review,Server-owned classification,Classification mismatch test,PROPOSED_NOT_EXECUTED
-BA-011,BA011-N04,recoveryOwner,No named recovery owner or authoritative outcome contract,Block action activation,Operational ownership and outcome evidence,Readiness gate test,PROPOSED_NOT_EXECUTED
-BA-012,BA012-N01,reportId,Unregistered report or unauthorized dataset,Reject report request,Report catalogue and field-level authorization,Report access test,PROPOSED_NOT_EXECUTED
-BA-012,BA012-N02,filters,Filter widens scope or injects query expression,Reject query,Strict filter schema and scope binding,Filter injection test,PROPOSED_NOT_EXECUTED
-BA-012,BA012-N03,outputFormat,Spreadsheet formula injection payload,Neutralize/reject according to safe export policy,Safe output encoding,Export injection test,PROPOSED_NOT_EXECUTED
-BA-012,BA012-N04,exportDestination,Export requested without BA-008 authorization,Reject export path; read-only permission insufficient,Export reclassification,Read-vs-export authorization test,PROPOSED_NOT_EXECUTED
+"BA-001","BA001-N01","fieldPatch","Unknown or immutable field such as tenantId/customerId/createdBy","Reject ACTION_FIELD_NOT_ALLOWED; no write","Strict field allow-list and audit denial","Schema negative fixture and exact-head test",PROPOSED_NOT_EXECUTED
+"BA-001","BA001-N02","customerReference","Reference resolves outside tenant/application","Fail closed without existence leak","Trusted scope and target resolver","Isolation test",PROPOSED_NOT_EXECUTED
+"BA-001","BA001-N03","expectedTargetVersion","Stale target version","Conflict; require refresh and new proposal","Optimistic concurrency and approval invalidation","Concurrency test",PROPOSED_NOT_EXECUTED
+"BA-001","BA001-N04","idempotencyKey","Same key reused with changed patch","Reject conflict; preserve original intent","Canonical payload binding","Idempotency conflict test",PROPOSED_NOT_EXECUTED
+"BA-002","BA002-N01","fromState","Caller fromState differs from authoritative current state","Reject state conflict","Authoritative state recheck","State-race test",PROPOSED_NOT_EXECUTED
+"BA-002","BA002-N02","toState","Transition edge is not registered","Reject transition","Domain state machine allow-list","Transition negative fixture",PROPOSED_NOT_EXECUTED
+"BA-002","BA002-N03","effectiveAt","Timezone absent or prohibited retroactive time","Reject timestamp/policy violation","Strict RFC3339 and server clock policy","Timestamp boundary test",PROPOSED_NOT_EXECUTED
+"BA-002","BA002-N04","reasonCode","Unknown or inactive reason code","Reject validation","Versioned reason catalogue","Enum negative fixture",PROPOSED_NOT_EXECUTED
+"BA-003","BA003-N01","newOwnerReference","Owner inactive or outside target scope","Reject assignment","Identity membership and scope recheck","Authorization isolation test",PROPOSED_NOT_EXECUTED
+"BA-003","BA003-N02","queueReference","Queue not eligible for target kind","Reject assignment","Domain queue policy","Queue eligibility test",PROPOSED_NOT_EXECUTED
+"BA-003","BA003-N03","destination","Owner and queue both supplied where mutually exclusive","Reject ambiguous target","Strict conditional schema","Conditional validation test",PROPOSED_NOT_EXECUTED
+"BA-003","BA003-N04","expectedTargetVersion","Concurrent reassignment made version stale","Conflict; no overwrite","Optimistic concurrency","Concurrent update test",PROPOSED_NOT_EXECUTED
+"BA-004","BA004-N01","subject/description","Markup/script or control characters","Reject or safely encode per approved policy","Output encoding and bounded text","Injection/sanitization test",PROPOSED_NOT_EXECUTED
+"BA-004","BA004-N02","description","Secret or unnecessary sensitive personal data included","Reject/redact according to approved DLP policy","Data minimization and secret scanning","Privacy negative fixture",PROPOSED_NOT_EXECUTED
+"BA-004","BA004-N03","dedupeKey","Duplicate key with different record content","Reject conflict; do not create second record","Scoped durable deduplication","Duplicate conflict test",PROPOSED_NOT_EXECUTED
+"BA-004","BA004-N04","attachmentReferences","Attachment cross-tenant or scan state unacceptable","Reject attachment","Scope and asset assurance check","Attachment authorization test",PROPOSED_NOT_EXECUTED
+"BA-005","BA005-N01","consentReference","Consent absent/expired/withdrawn for recipient/channel/purpose","Do not dispatch; require fresh valid consent","Execution-time consent check","Consent race test",PROPOSED_NOT_EXECUTED
+"BA-005","BA005-N02","recipientReference","Recipient changed after approval","Invalidate approval; new proposal required","Exact proposal hash and recipient binding","Approval substitution test",PROPOSED_NOT_EXECUTED
+"BA-005","BA005-N03","templateVersion/contentDigest","Content changed after approval","Reject hash/version mismatch","Immutable content binding","Content integrity test",PROPOSED_NOT_EXECUTED
+"BA-005","BA005-N04","provider outcome","Timeout after possible send","Mark outcome unknown; reconcile same key; no new-key retry","Ambiguous side-effect recovery","Provider sandbox fault test",PROPOSED_NOT_EXECUTED
+"BA-006","BA006-N01","recipientScope","Unbounded group/broadcast or scope expansion","Reject recipient scope","Audience bounds and membership recheck","Recipient expansion test",PROPOSED_NOT_EXECUTED
+"BA-006","BA006-N02","channel","External channel classified as internal","Reclassify to BA-005 controls or reject","Side-effect classification check","Classification negative test",PROPOSED_NOT_EXECUTED
+"BA-006","BA006-N03","deepLinkReference","Link contains bearer token or cross-tenant target","Reject link","No bearer credentials; authorization on open","Link security test",PROPOSED_NOT_EXECUTED
+"BA-006","BA006-N04","sourceEventId","Duplicate source event identity","Return original intent; no duplicate send","Event/recipient dedupe","Replay test",PROPOSED_NOT_EXECUTED
+"BA-007","BA007-N01","contentDigest","Content changed after approval","Reject digest mismatch; require new approval","Immutable content approval binding","Content mutation test",PROPOSED_NOT_EXECUTED
+"BA-007","BA007-N02","audienceReference","Audience expanded or substituted after approval","Reject; new proposal and approval","Audience snapshot/scope binding","Audience substitution test",PROPOSED_NOT_EXECUTED
+"BA-007","BA007-N03","destinationReference","Destination outside authorized tenant/application","Reject destination","Destination authorization and scope","Destination isolation test",PROPOSED_NOT_EXECUTED
+"BA-007","BA007-N04","moderationEvidenceReference","Required moderation/rights evidence absent or rejected","Do not publish","Moderation/rights gate","Moderation gate test",PROPOSED_NOT_EXECUTED
+"BA-008","BA008-N01","dataCategories","Unapproved or restricted category included","Reject export","Field/category-level privacy policy","Category denial test",PROPOSED_NOT_EXECUTED
+"BA-008","BA008-N02","filterDefinition","Unbounded/raw SQL/filter widens authorized scope","Reject query","Strict query AST and row/column scope","Query injection/scope test",PROPOSED_NOT_EXECUTED
+"BA-008","BA008-N03","destinationReference","Unapproved destination or residency route","Reject export","Destination and residency approval","Destination policy test",PROPOSED_NOT_EXECUTED
+"BA-008","BA008-N04","retentionPolicyReference","Missing/expired retention or export authorization","Reject export","Retention and authorization gate","Expiry/authorization test",PROPOSED_NOT_EXECUTED
+"BA-009","BA009-N01","amount","Float/negative/zero/invalid precision amount","Reject decimal representation","Exact decimal and ISO currency scale","Monetary boundary test",PROPOSED_NOT_EXECUTED
+"BA-009","BA009-N02","beneficiaryReference","Beneficiary differs from verified finance master","Reject; require new proposal/approval","Verified beneficiary binding","Beneficiary substitution test",PROPOSED_NOT_EXECUTED
+"BA-009","BA009-N03","amount/termsReference","Amount or terms changed after approval","Invalidate approval; no dispatch","Proposal hash and immutable terms","Approval mutation test",PROPOSED_NOT_EXECUTED
+"BA-009","BA009-N04","finance controls","Limit/independent finance control unavailable or denied","Fail closed; no commitment","Independent control and audit requirement","Control outage/denial test",PROPOSED_NOT_EXECUTED
+"BA-010","BA010-N01","amount","Amount exceeds remaining eligible balance","Reject refund/credit","Authoritative ledger balance check","Over-refund test",PROPOSED_NOT_EXECUTED
+"BA-010","BA010-N02","currency","Currency differs from original transaction","Reject unless separately approved conversion flow","Ledger currency binding","Currency mismatch test",PROPOSED_NOT_EXECUTED
+"BA-010","BA010-N03","originalTransactionReference","Original transaction outside scope or ineligible state","Reject without existence leak","Scoped ledger authorization","Eligibility isolation test",PROPOSED_NOT_EXECUTED
+"BA-010","BA010-N04","partialOperationReference","Duplicate partial refund/credit already recorded","Return prior disposition or conflict; no double compensation","Partial balance and idempotency control","Partial duplicate test",PROPOSED_NOT_EXECUTED
+"BA-011","BA011-N01","actionType","Action is not owner-registered","Reject and remain disabled","No generic passthrough","Unknown action test",PROPOSED_NOT_EXECUTED
+"BA-011","BA011-N02","actionSchemaVersion","Schema missing/unapproved/unsupported","Reject","Immutable schema registry approval","Schema version test",PROPOSED_NOT_EXECUTED
+"BA-011","BA011-N03","sideEffectClass","Class missing or inconsistent with action","Reject and security review","Server-owned classification","Classification mismatch test",PROPOSED_NOT_EXECUTED
+"BA-011","BA011-N04","recoveryOwner","No named recovery owner or authoritative outcome contract","Block action activation","Operational ownership and outcome evidence","Readiness gate test",PROPOSED_NOT_EXECUTED
+"BA-012","BA012-N01","reportId","Unregistered report or unauthorized dataset","Reject report request","Report catalogue and field-level authorization","Report access test",PROPOSED_NOT_EXECUTED
+"BA-012","BA012-N02","filters","Filter widens scope or injects query expression","Reject query","Strict filter schema and scope binding","Filter injection test",PROPOSED_NOT_EXECUTED
+"BA-012","BA012-N03","outputFormat","Spreadsheet formula injection payload","Neutralize/reject according to safe export policy","Safe output encoding","Export injection test",PROPOSED_NOT_EXECUTED
+"BA-012","BA012-N04","exportDestination","Export requested without BA-008 authorization","Reject export path; read-only permission insufficient","Export reclassification","Read-vs-export authorization test",PROPOSED_NOT_EXECUTED
