@@ -459,3 +459,17 @@ Extend the audit custody workspace with a threat/assurance view linked to AE-ABU
 Provide dedicated incident states for suspected ledger rewrite, trigger/DDL bypass, checkpoint signature failure, archive substitution, stale restore, event omission, attribution spoofing, cross-tenant export attempt, sensitive payload exposure, hold conflict, approval-scope mismatch, processor acknowledgement mismatch, stale verifier result and quarantine bypass. Display last independently verified boundary and incident reference; suppress downstream PASS, export, approval and disposition actions while compromise remains unresolved.
 
 Do not expose secret values, signer material, full sensitive payloads or cross-tenant existence. Security/key custodians see checkpoint and key-version metadata; database operators see safe catalog/control evidence; auditors see scoped verification evidence; legal/data-governance roles see hold and disposition records. All roles remain least-privilege and server-enforced. The designs are conceptual; editable screen sources, responsive variants, exception-state exports, SVG/PDF/high-resolution PNG, accessibility/visual review and sign-off remain pending. No security incident dashboard or live control is claimed.
+
+
+## Human-in-the-loop approval and intervention UX — 19-Dec-2026
+
+The governed approval journey, authority model and proposed scenarios are specified in `HUMAN-IN-THE-LOOP-GOVERNANCE-APPROVAL-AND-INTERVENTION.md`; its editable flow is `diagrams/human-in-the-loop-approval-governance-flow.mmd`.
+
+- Approval inbox distinguishes pending, overdue, delegated, escalated, decided and expired items.
+- Review surface binds the action to immutable subject/version/digest, tenant/application/resource scope, policy version, evidence and deadline.
+- Self-approval conflicts, incomplete quorum, stale subject, expired delegation and changed policy are explicit blocking states.
+- AI recommendations are labelled advisory; no automated approval affordance is provided.
+- Emergency intervention is visually distinct, requires reason and scope confirmation, and displays retrospective review status.
+- Desktop uses a review queue plus detail panel; tablet stacks queue and detail; mobile uses a single-column review with persistent scope and decision summary.
+- Read-only auditor journey exposes scoped, redacted decision history and evidence references.
+- All screens require keyboard, screen-reader, contrast, responsive and authorization review. These are design requirements, not completed browser evidence.
