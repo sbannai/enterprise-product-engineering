@@ -12,7 +12,7 @@
 | Desktop wireframe | wireframes/FUN-024-desktop.svg | Conceptual SVG created |
 | Tablet wireframe | wireframes/FUN-024-tablet.svg | Conceptual SVG created |
 | Mobile wireframe | wireframes/FUN-024-mobile.svg | Conceptual SVG created |
-| Proposed control catalogue | FUN-024-CONTROLS.csv | 256 proposed controls; reference-only execution recorded separately |
+| Proposed control catalogue | FUN-024-CONTROLS.csv | 270 proposed controls; reference-only execution recorded separately |
 | Native editable design source | Pending | Not supplied |
 | High-fidelity role/screen designs and exception variants | Pending | Not complete |
 | PDF/high-resolution PNG exports | Pending | Not rendered |
@@ -174,9 +174,9 @@ No tests, migrations, runtime changes, provider activation, live dispatch, deplo
 | JSON Schema bundle | schemas/FUN-024-action-proposal.schema.json | Draft 2020-12; source-shaped envelope and 12 payload definitions; not registered |
 | Proposed schema registry | schemas/FUN-024-action-schema-registry.proposed.json | Version 0.1.0-proposed; actionType mappings pending D-002 |
 | Canonicalization and schema versioning specification | FUN-024-CANONICALIZATION-AND-SCHEMA-VERSIONING.md | Documents source-observed serializer/hash projection and compatibility gates |
-| Canonicalization test vectors | canonicalization/FUN-024-canonicalization-test-vectors.v1.proposed.json | 8 reference vectors with canonical UTF-8 and SHA-256; cross-language execution not performed |
-| Control catalogue extension | FUN-024-CONTROLS.csv | FA-229–FA-248 added; total 270 proposed controls; none executed |
-| Acceptance traceability extension | FUN-024-ACCEPTANCE-TRACEABILITY.csv | FA-229–FA-248 mapped; all NOT_EXECUTED |
+| Canonicalization test vectors | canonicalization/FUN-024-canonicalization-test-vectors.v1.proposed.json | 22 proposed reference vectors (v1.2.0); Python and Node reference checks passed |
+| Control catalogue extension | FUN-024-CONTROLS.csv | FA-229–FA-270 added; total 270 proposed controls; reference-only results tracked separately |
+| Acceptance traceability extension | FUN-024-ACCEPTANCE-TRACEABILITY.csv | FA-229–FA-270 mapped; FA-249–FA-270 reference-only pass; other controls NOT_EXECUTED |
 
 - Source inspection confirms current `hashActionProposal` uses a custom JavaScript canonicalizer and hashes an explicit 15-field proposal projection; it is not claimed to implement RFC 8785.
 - The hash profile/version is not currently persisted separately in the source DTO or migration. D-006 must approve the versioning and historical verification strategy before runtime changes.
