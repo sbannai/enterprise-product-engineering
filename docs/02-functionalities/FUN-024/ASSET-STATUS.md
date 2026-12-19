@@ -185,3 +185,7 @@ No tests, migrations, runtime changes, provider activation, live dispatch, deplo
 - JSON Schema validation alone does not authorize targets, actors, approvals, consent, dispatch or export.
 - No validator, runtime canonicalizer, cross-language implementation, DB column, migration, API route, provider, credential, network, deployment or cloud resource was changed.
 - All 248 acceptance controls remain NOT_EXECUTED. Business UAT remains **HOLD — NOT AUTHORIZED**.
+
+### Documentation-artifact validation note
+
+The three JSON artefacts were parsed successfully; all 12 registry payload references resolve to schema definitions. The eight canonical strings were recomputed using a local Node implementation matching the reviewed source canonicalizer, and all eight SHA-256 values matched the published vectors. This is a source-equivalent local cross-check only: it is not an import/run of the repository module, not an automated repository test, and not a second-language conformance result.
