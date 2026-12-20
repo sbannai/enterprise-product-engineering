@@ -377,3 +377,14 @@ No meeting, quorum, approval, decision, challenge disposition, audit export or i
 The policy lifecycle package defines the Level 3 design target: policy taxonomy/catalogue, stable identity and immutable versioning, authority-bound approval, impact assessment, source/requirement/control traceability, publication, acknowledgement, exception linkage, review, withdrawal and retirement. See [policy lifecycle design](GOVERNANCE-POLICY-LIFECYCLE-AND-CHANGE-CONTROL.md), [catalogue template](GOVERNANCE-POLICY-CATALOGUE-AND-LIFECYCLE-TEMPLATE.csv), [review/approval/acknowledgement template](GOVERNANCE-POLICY-REVIEW-APPROVAL-AND-ACKNOWLEDGEMENT-REGISTER-TEMPLATE.csv), [traceability template](GOVERNANCE-POLICY-REQUIREMENT-CONTROL-TRACEABILITY-TEMPLATE.csv) and [editable workflow](diagrams/governance-policy-lifecycle-and-change-flow.mmd). GOV-057–GOV-062 are added and remain OPEN.
 
 This defines design requirements only. It does not approve or publish policies, establish legal applicability or authority, implement enforcement, execute tests or change any UAT/release gate. Level 3 design completion and Level 4 operational verification remain separate.
+
+
+## Level 3 completion programme and Level 4 boundary — 20-Dec-2026
+
+The agreed target is to complete F-001 through **Level 3 — implementation-ready design** before Business UAT. The baseline assessment and evidence tracker are:
+- [Level 3 design readiness and gap assessment](LEVEL-3-DESIGN-READINESS-AND-GAP-ASSESSMENT.md)
+- [Level 3 design gap and evidence tracker](LEVEL-3-DESIGN-GAP-AND-EVIDENCE-TRACKER.csv)
+
+Level 3 requires consistent business rules, approved taxonomy/decision disposition, role and permission rules, API/data/event contracts, security and operational design, role-based responsive UX/UI, editable assets/exports, requirement-level acceptance oracles, cross-artifact review and exact-scope design sign-off. A file or test source existing is not proof of design completeness or execution.
+
+Level 4 is explicitly deferred until after Level 3 and separate UAT entry authorization. It includes implementation verification, executed tests, operational evidence, independent acceptance and Business UAT. No current documentation status authorizes UAT, deployment or release.
