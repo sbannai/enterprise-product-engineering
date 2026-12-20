@@ -118,3 +118,20 @@ No code/test changes or test execution should begin until the applicable authori
 **Acceptance oracle closure:** PENDING.  
 **Test execution:** NOT RUN.  
 **Business UAT:** HOLD — NOT AUTHORIZED.
+
+## 9. Addendum — exact-SHA automated PostgreSQL CI evidence (20-Dec-2026)
+
+The original structural audit above remains valid for the artifacts and status snapshot it inspected. Its historical statement that test evidence was absent is superseded by the following later evidence; the original audit was not retroactively altered.
+
+- Test implementation branch: `test/d019-postgres-cases-01-07`.
+- Corrected test commit: `b73ca103821d22a839419d42ba4578c999af6a62`.
+- PR: [#538](https://github.com/sbannai/enterprise-product-engineering/pull/538), open and draft; not merged.
+- GitHub Actions run: [50648829227](https://github.com/sbannai/enterprise-product-engineering/actions/runs/50648829227).
+- Job: `build-and-test`; command: `node --test tests/postgres-capability-live.integration.test.mjs`; live-test gate: `EPER_CAPABILITY_LIVE_TESTS=1`.
+- Result: 13 passed, 0 failed, 0 skipped. PG-D019-01, PG-D019-02, PG-D019-03, PG-D019-05, PG-D019-06 and PG-D019-07 each reported passing. Existing RLS, append-only and rollback assertions in the same live suite also passed.
+- No local/manual test execution was performed. This is automated CI evidence, not requirement-owner acceptance or independent reviewer approval.
+
+The PR diff was statically reviewed against the current `main` store and migration sources. Only the live integration test file changed; no application or migration changes were present. No blocking defect was identified in that static review. No independent review submission or merge was made.
+
+**Updated disposition:** automated exact-SHA CI execution evidence is now present for the six implemented cases. D-019 remains **PENDING** because owner decisions DEC-01–DEC-04, requirement applicability/acceptance confirmation and independent review remain open. L3-15 remains **OPEN_DESIGN_GAP**. Business UAT remains **HOLD — NOT AUTHORIZED**.
+
