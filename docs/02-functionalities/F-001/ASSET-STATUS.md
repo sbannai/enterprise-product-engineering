@@ -776,3 +776,10 @@ D-001 / F-001-TAXONOMY-DECISION-001: APPROVED WITH QUALIFICATION. The two-axis r
 - Revised CHAPTERS-491-500-SOURCE-ARTIFACT-AND-APPROVAL-RECONCILIATION.md, the source authority audit and L3-02 tracker.
 - No dedicated source was declared nonexistent; no approval, domain semantics, requirement-level oracle, test execution or acceptance was inferred.
 - L3-02 remains OPEN — DESIGN GAP; D-002 remains PENDING. Business UAT remains HOLD — NOT AUTHORIZED.
+
+
+## Consolidated source-authority disposition — 20-Dec-2026
+
+- Added `REQUIREMENT-SOURCE-AUTHORITY-AND-APPROVAL-DISPOSITION-228.md` as the chapter-range summary of the 228-row source-authority ledger.
+- Verified roll-up: 228 unique rows; 48 (Chapters 463–470) within B01 source-baseline approval scope only; 90 (Chapters 471–485) with dedicated chapter BRDs located but no equivalent approval or requirement-level binding; 90 (Chapters 486–500) with consolidated register rows only in bounded Library searches.
+- Requirement-specific measurable oracles remain unapproved for 228/228. Exact approved HLD→LLD and DATA/API/EVENT dispositions remain open. L3-02 OPEN — DESIGN GAP; D-002 PENDING; L3-18 BLOCKED / NOT READY FOR INDEPENDENT SIGN-OFF. Business UAT remains **HOLD — NOT AUTHORIZED**.
