@@ -7,6 +7,8 @@
 
 ## 1. Purpose and review boundary
 
+The subsequent static source-level reconciliation is recorded in `D-019-POSTGRES-TEST-CASE-SOURCE-LEVEL-AUDIT.md`. That audit refines the case-by-case implementation boundary, including the exact exception fingerprint fields and the distinction between direct audit-store verification and service/API verification.
+
 This mapping reconciles the ten proposed PG-D019 cases against the existing PostgreSQL live integration test and the reviewed policy test. It prevents duplicate test work and distinguishes existing source coverage from actual execution evidence.
 
 This is a static source-to-specification mapping. No tests were executed, no application code or migrations were changed, and no acceptance requirement was approved by this review.
