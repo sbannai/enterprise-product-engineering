@@ -116,3 +116,44 @@ For each decision, retain the exact source revision and change history. A decisi
 L3-17 remains **OPEN — DESIGN GAP**. The 20-decision inventory is present and D-001 is recorded with its narrow qualification; the other 19 decisions remain pending. The governance framework describes the required controls but does not demonstrate that the decision forums, delegated authority, named owners or independent review have been activated.
 
 No pending decision was made, no owner or reviewer was appointed, no authority was inferred, and no source ADR, policy, requirement baseline, risk rating, release decision or UAT approval was changed. No code, database, deployment or cloud resource changed; no tests or operational controls were executed. Business UAT remains **HOLD — NOT AUTHORIZED**.
+
+## D-019 governance and approval evidence addendum — 20-Dec-2026
+
+This addendum reconciles the four PostgreSQL-specific D-019 decisions with the governance and approval-authority evidence. It does not change the decision count, assign a decision-maker, ratify a proposed governance matrix or approve any technical option.
+
+### 1. Decision register treatment
+
+The authoritative F-001 decision register continues to contain 20 decisions: D-001 is **APPROVED WITH QUALIFICATION** and D-002 through D-020 remain **PENDING** (19 pending). The four D-019 PostgreSQL decisions are tracked as DEC-11 through DEC-14 in the Architecture Decisions Technical Governance Register and detailed in `D-019-POSTGRES-OWNER-DECISION-REGISTER.md`:
+
+| Technical decision | Decision subject | Required authority/evidence | Current state |
+|---|---|---|---|
+| DEC-11 | Audit integrity verification boundary: store-level primitive versus service/API read verification, including failure behavior | Authorized audit/data/API/design owner(s) must be identified under ratified decision rights; record exact boundary, rationale, affected contract and test evidence | OPEN; owner unassigned; no option approved |
+| DEC-12 | Duplicate source requirement ID handling: reject, normalize or preserve | Authorized reporting/data/requirements owner(s) must decide uniqueness and normalization semantics and downstream compatibility | OPEN; owner unassigned; no option approved |
+| DEC-13 | `generatedAt` validation, timestamp ownership and stable API error contract | Authorized reporting/API/data owner(s) must decide timestamp source/validation and externally observable error semantics | OPEN; owner unassigned; no policy/error value approved |
+| DEC-14 | Reporting lineage/freshness: source authority, lineage, staleness and publication behavior | Authorized reporting/data/product owner(s) must define lineage authority, freshness policy and publication behavior | OPEN; owner unassigned; no threshold or source policy approved |
+
+These role descriptions identify the affected decision domains only. They do not appoint individuals or establish delegated authority. The D-019 worksheet's accountable owner fields remain unassigned; the proposed role labels in the master register remain role-level proposals until ratified governance identifies actual authorized decision-makers.
+
+### 2. Approval evidence required for DEC-11–DEC-14
+
+Each decision record must include, at minimum:
+- The decision ID, requester, named accountable decision-maker and evidence of authority/delegation under an approved governance instrument.
+- Exact scope and affected requirement IDs, source files/revisions, data/API/UI/event contracts and environments.
+- Options considered, selected disposition (or explicit defer/return), rationale, impact and any dissent/challenge.
+- Required independent review/concurrence and reviewer identity where the ratified authority matrix requires it.
+- Effective date, conditions, review/expiry date where applicable, implementation owner assigned through governance, and exact commit/evidence references.
+- Affected artifacts updated after approval and a reviewed traceability link from decision to implementation and acceptance evidence.
+
+A technical proposal, authoring note, test mapping, PR comment, role label or entry in the architecture queue is not approval evidence. DEC-11–DEC-14 must not be recorded as approved merely because their references have been added to the F-001 trackers.
+
+### 3. Governance boundary and independence
+
+The governance decision-rights matrix remains a proposal for owner ratification. Until ratified, the project must not infer that a proposed forum, role or reviewer is active or delegated to decide these matters. Where one decision spans audit, reporting, API and data domains, the record must identify the accountable decision authority and required cross-domain concurrence; editorial documentation work cannot substitute for that authority.
+
+Independent review must be performed by authorized reviewers with demonstrated independence from the design/implementation under review. The present documentation reconciliation is not that review. No owner, reviewer, forum, quorum or delegation has been appointed through this addendum.
+
+### 4. Synchronization and closure gate
+
+The D-019 owner decision register, architecture technical governance register, master owner decision register, L3-15 gap tracker, asset status, cross-artifact review and L3-18 readiness record now cross-reference the same four open decisions. Their statuses must remain synchronized. D-019 cannot close until the four decisions have authorized dispositions (or explicit bounded deferrals accepted by the proper authority), 228 requirement-specific oracle/applicability dispositions are reviewed, and the ten proposed PostgreSQL cases PG-D019-01 through PG-D019-10 have reviewed coverage and exact-SHA execution evidence where required.
+
+**Disposition unchanged:** L3-17 remains **OPEN — DESIGN GAP**. D-001 remains APPROVED WITH QUALIFICATION; D-002–D-020 remain PENDING. DEC-11–DEC-14 remain OPEN / OWNER UNASSIGNED. L3-18 remains NOT STARTED / BLOCKED. No approval, owner appointment, authority delegation, risk acceptance, test execution, code/database change or deployment is claimed. Business UAT remains **HOLD — NOT AUTHORIZED**.
