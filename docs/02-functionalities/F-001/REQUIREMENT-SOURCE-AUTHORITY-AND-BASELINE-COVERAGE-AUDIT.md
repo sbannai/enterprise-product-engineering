@@ -12,7 +12,7 @@ The 228-row registry establishes a stable requirement identity/BRD ID/SRS ID/pat
 
 A controlled baseline approval is explicitly evidenced for **48 requirements in Chapters 463–470 only** under `B01-BASELINE-APPROVAL-001` (11-Oct-2026). That decision expressly excludes requirement-specific acceptance criteria, test oracles/cases, exact HLD–LLD bindings, DATA/API/EVENT dispositions where not evidenced, and Business UAT.
 
-Subsequent Library reconciliation located BRD/SRS artifacts and exact requirement-register rows for **60 requirements in Chapters 471–480**. Those rows are source-available but not approved: the BRD repeats six generic template statements, Batch 010 of the consolidated SRS is explicitly working draft pending approval, and its system requirement/acceptance text is generic. No equivalent approval decision was located for these chapters. Source artifacts and exact BRD/SRS requirement-register rows have now been located for all **180 requirements in Chapters 471–500**. No equivalent approval decision was located for those chapters; Batch 010 remains a working requirements baseline pending approval. This is an evidence-position finding, not a claim that no other source material exists elsewhere.
+Subsequent Library reconciliation located BRD/SRS artifacts and exact requirement-register rows for **60 requirements in Chapters 471–480**. Those rows are source-available but not approved: the BRD repeats six generic template statements, Batch 010 of the consolidated SRS is explicitly working draft pending approval, and its system requirement/acceptance text is generic. No equivalent approval decision was located for these chapters. Consolidated BRD/SRS requirement-register rows have been located for all **180 requirements in Chapters 471–500**. Dedicated Volume XIII chapter BRDs were located for Chapters 471–485 (90 requirements), but not for Chapters 486–500 in the Library searches performed. This is a bounded search result, not proof that other source material does not exist elsewhere. No equivalent approval decision was located for Chapters 471–500; Batch 010 remains a working requirements baseline pending approval.
 
 **D-002 remains PENDING. L3-02 remains OPEN — DESIGN GAP.** The 60-row source-location finding does not constitute approval; the remaining 120 rows in Chapters 481–500 still require source reconciliation.
 
@@ -116,7 +116,9 @@ Created `REQUIREMENT-SOURCE-AUTHORITY-LEDGER-228.csv` with one row per requireme
 - Chapters 471–480 (60 rows) record dedicated Volume XIII chapter BRDs and exact section ranges, but no explicit six-row requirement binding or approval.
 - Chapters 481–485 (30 rows) now record dedicated Volume XIII chapter BRDs and section ranges; chapter-level acceptance/checklists remain unapproved and unmapped to six requirement-level oracles.
 - Chapters 486–490 (30 rows) record consolidated BRD/SRS register locators only; no dedicated chapter BRD was located in the Library search for this review. This is a bounded search result, not proof of nonexistence.
-- All 180 rows in Chapters 471–500 now have located BRD/SRS artifacts and exact requirement-register locators, but remain unapproved. The source artifacts repeat generic statements/acceptance text and do not establish requirement-specific semantics oracles.
+- All 180 rows in Chapters 471–500 have consolidated BRD/SRS artifacts and exact requirement-register locators, but remain unapproved.
+- Dedicated Volume XIII chapter BRDs are located for Chapters 471–485 (90 rows); detailed sources provide chapter-level semantics/acceptance material but no explicit six-row requirement binding or approved requirement oracle.
+- For Chapters 486–500 (90 rows), no dedicated Volume XIII chapter BRD was located in the Library searches performed; consolidated content remains generic. This is a bounded search result, not proof of nonexistence elsewhere.
 - See `CHAPTERS-471-480-SOURCE-ARTIFACT-AND-APPROVAL-RECONCILIATION.md` and `CHAPTERS-481-490-SOURCE-ARTIFACT-AND-APPROVAL-RECONCILIATION.md` for source inventory, scope and limits.
 - The 228 rows retain the IDs, BRD/SRS mappings, patterns, services and source module locators from the existing end-to-end traceability matrix.
 
@@ -132,3 +134,12 @@ The ledger does not close L3-02 or D-002. It is a control surface for Requiremen
 - Updated the 228-row ledger: dedicated chapter BRD locators for Chapters 481–485; consolidated-only locator and bounded search disposition for Chapters 486–490.
 - Critical distinction: no six-row requirement-to-section mapping or approved requirement-level oracle is evidenced for Chapters 481–490. Chapter-level criteria/checklists are not six approved oracles. Batch 010 remains a working draft pending approval.
 - L3-02 remains OPEN — DESIGN GAP; D-002 remains PENDING. No owner approval, test execution, UAT or acceptance was created.
+
+
+## 10. Detailed Volume XIII BRD search — Chapters 491–500 — 20-Dec-2026
+
+- Searches for exact Volume XIII Chapter 491–500 title patterns, “Chapter-{number} Traceability-Matrix” patterns and “Volume XIII – Chapter {number}” phrases did not locate dedicated chapter-specific BRDs for this range.
+- Consolidated Master BRD and SRS artifacts and exact requirement-register rows remain located for all 60 requirements (REQ-49101–REQ-50006; SRS-FR-2491–SRS-FR-2550).
+- The consolidated BRD repeats generic technical-pattern statements; SRS Batch 010 remains WORKING DRAFT — REQUIREMENTS BASELINE PENDING APPROVAL with generic acceptance criteria.
+- Updated the 228-row ledger to preserve consolidated source locators and record the bounded search disposition; added CHAPTERS-491-500-DETAILED-BRD-SEARCH-AND-REQUIREMENT-BINDING-REVIEW.md and qualified the source reconciliation.
+- No dedicated source was declared nonexistent, no source approval or requirement-specific oracle was inferred. D-002 remains PENDING; L3-02 remains OPEN — DESIGN GAP. No tests or UAT were executed.
