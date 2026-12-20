@@ -516,3 +516,18 @@ Added `IMPLEMENTATION-TRACEABILITY.md` with mainline source mappings for the req
 | Approval inbox and decision detail UX | `UX-UI.md` | Markdown design specification | Requirements added; high-fidelity screens and browser evidence pending |
 
 No tests, migrations, application code, provider actions, deployments or cloud resources were changed for this documentation increment.
+
+
+## Governance compliance operating-cycle package — 20-Dec-2026
+
+| Asset | Path | Format | Status |
+|---|---|---|---|
+| Governance/compliance operating playbook | GOVERNANCE-COMPLIANCE-OPERATING-PLAYBOOK.md | Markdown | Draft procedure; owner/legal review pending |
+| Obligation register template | COMPLIANCE-OBLIGATION-REGISTER-TEMPLATE.csv | CSV | Blank template with explicit placeholder only; no actual obligation populated |
+| Control effectiveness review register | CONTROL-EFFECTIVENESS-REVIEW-REGISTER-TEMPLATE.csv | CSV | Blank template; no control test or effectiveness conclusion recorded |
+| Compliance operating-cycle workflow | diagrams/governance-compliance-operating-cycle.mmd | Editable Mermaid | Source added; render/export review pending |
+| Governance control catalogue | GOVERNANCE-RISK-COMPLIANCE-CONTROLS.csv | CSV | GOV-037–GOV-044 added; eight controls OPEN |
+| Governance authority design | GOVERNANCE-RISK-COMPLIANCE-AND-APPROVAL-AUTHORITY.md | Markdown | Extended with register/playbook links; ratification pending |
+| UX/UI requirements | UX-UI.md | Markdown design specification | Compliance workspace requirements added; responsive screen assets/review pending |
+
+No legal applicability assessment, policy approval, named-owner assignment, control test, evidence collection, certification, application/database change, deployment or cloud provisioning was performed. F-001 remains incomplete; Business UAT remains HOLD — NOT AUTHORIZED.
