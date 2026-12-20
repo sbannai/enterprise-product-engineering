@@ -87,3 +87,43 @@ Do not assume India-only scope or any specific statute/standard. Jurisdiction an
 10. Sensitive evidence references are scoped and redacted.
 
 All scenarios are proposals. No legal review, control test, evidence collection, certification, implementation or gate promotion is claimed.
+
+## 8. Risk appetite, ownership and delegated authority
+
+Risk appetite is an explicit owner decision, not a value inferred from engineering convenience or qualitative labels. Use the risk appetite decision register to capture domain, scope, appetite statement, measurable tolerance, metric/unit, warning and stop thresholds, measurement window, aggregation rule, source, owner, approving authority, concurrence, effective date and review date. A record remains NOT_APPROVED until the designated authority signs the exact version. Do not populate numerical thresholds without an approved risk method and accountable owner.
+
+For each governance domain, risk, control, obligation, decision and review, assign one accountable owner. Record a named principal and deputy only after appointment evidence exists. Distinguish accountable owner, operator, approver, independent reviewer and evidence custodian. The owner/delegation register must bind each delegation to an authority source, exact decisions, scope, permitted/prohibited actions, limits, start/expiry, revocation, maker-checker and conflict checks. Role membership alone does not prove delegated decision authority.
+
+Delegations are least-privilege, non-transitive unless explicitly authorized, time-bounded and revocable. A delegate cannot approve beyond the delegator's authority, self-approve their own request, or bypass required independent concurrence. Expiry, role change, conflict, identity revocation or scope change invalidates the delegation for new decisions; revalidate at action time.
+
+## 9. Risk acceptance and exception authority
+
+An exception or residual-risk acceptance must reference the linked risk, control/policy, requirement and affected gate. The record must include requester, accountable business owner, control owner, scope, rationale, alternatives, inherent/residual risk rationale, compensating controls, monitoring, start/expiry, stop condition, required reviews, approver identity and authority source, decision ID and evidence. Separate risk treatment from acceptance: mitigation in progress is not acceptance.
+
+The exception authority schedule must be approved by risk class and action scope. Until approved, no generic role or forum may be assumed to have waiver authority. Require maker-checker where applicable; prohibit self-approval. Exceptions are prospective, narrow, non-transitive and time-limited. Renewal is a new decision with fresh risk and control assessment. Expiry or revocation restores the underlying gap to active status and blocks the affected action where policy requires. An exception never becomes PASS, legal compliance, UAT acceptance or release GO.
+
+## 10. Governance review calendar and action accountability
+
+Use the governance review/action tracker to schedule only owner-approved cadence and event-driven reviews. Each review records scope, trigger, planned/actual UTC, accountable chair, participants, inputs, decisions, actions, owner, priority, due date, dependencies, blockers, evidence, escalation, decision record and next review. Do not mark a review complete because a calendar event was scheduled or minutes were drafted.
+
+At each approved review, reconcile:
+- risk register and appetite/tolerance breaches;
+- owner/deputy assignments, delegation expiry and access recertification;
+- open/expired exceptions and risk acceptances;
+- obligation applicability and source changes;
+- control effectiveness, evidence freshness and findings;
+- overdue actions, dependencies and escalation decisions;
+- G1–G14 gate state and any affected release/UAT restriction.
+
+No cadence is imposed by this template. The governance owner must approve frequencies and thresholds. A missed review, unowned action, expired delegation, tolerance breach or expired exception is visible and escalated; it must not silently roll forward.
+
+## 11. Required decision status vocabulary
+
+- NOT_APPROVED: proposal or template without authorized decision.
+- APPROVED: exact version, scope, authority and effective period are evidenced.
+- REJECTED, DEFERRED, REVOKED, EXPIRED: preserve decision history and reason.
+- UNASSIGNED: no evidenced named principal/deputy.
+- DELEGATION_PENDING, ACTIVE, SUSPENDED, EXPIRED, REVOKED: delegation lifecycle; active requires current identity and authority validation.
+- OPEN, TREATING, ACCEPTED, ESCALATED, CLOSED: risk lifecycle; ACCEPTED requires bounded authorized residual-risk decision and is not equivalent to CLOSED.
+
+All registers are templates until populated and approved. No appetite, owner appointment, delegation, exception authority or review cadence is approved by adding these files.
