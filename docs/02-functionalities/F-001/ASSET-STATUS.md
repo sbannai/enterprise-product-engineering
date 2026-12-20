@@ -547,3 +547,20 @@ No legal applicability assessment, policy approval, named-owner assignment, cont
 | Governance UX/UI | UX-UI.md | Markdown design specification | Requirements added; responsive design assets/review pending |
 
 Documentation only. No named person or deputy was appointed; no delegation, risk appetite, threshold, exception, residual risk or review cadence was approved. No tests, application/database changes, deployment or cloud resources were performed. F-001 remains incomplete and Business UAT remains HOLD — NOT AUTHORIZED.
+
+
+## Governance decision management and auditability package — 20-Dec-2026
+
+| Asset | Path | Format | Status |
+|---|---|---|---|
+| Governance decision register | GOVERNANCE-DECISION-REGISTER-TEMPLATE.csv | CSV | Blank template; no decision asserted |
+| Minutes and evidence register | GOVERNANCE-DECISION-MINUTES-AND-EVIDENCE-REGISTER-TEMPLATE.csv | CSV | Blank template; no meeting/quorum/minutes approval asserted |
+| Challenge and dissent register | GOVERNANCE-DECISION-CHALLENGE-AND-DISSENT-REGISTER-TEMPLATE.csv | CSV | Blank template; no challenge disposition asserted |
+| Audit-export manifest | GOVERNANCE-DECISION-AUDIT-EXPORT-MANIFEST-TEMPLATE.csv | CSV | Blank template; no export generated |
+| Decision record/audit workflow | diagrams/governance-decision-record-and-audit-flow.mmd | Editable Mermaid | Source added; render/export review pending |
+| Architecture decision inventory | ARCHITECTURE-DECISIONS-TECHNICAL-GOVERNANCE-REGISTER.md | Markdown | Linked to governance decision lifecycle; source ADRs remain authoritative |
+| Governance playbook and authority | GOVERNANCE-COMPLIANCE-OPERATING-PLAYBOOK.md; GOVERNANCE-RISK-COMPLIANCE-AND-APPROVAL-AUTHORITY.md | Markdown | Extended; owner/forum approval pending |
+| Governance control catalogue | GOVERNANCE-RISK-COMPLIANCE-CONTROLS.csv | CSV | GOV-051–GOV-056 added; six controls OPEN |
+| UX/UI | UX-UI.md | Markdown design specification | Requirements added; screen assets/review pending |
+
+Documentation only. No meeting, quorum, decision, approval, dissent resolution, audit export, implementation or closure occurred. No tests, database/application changes, deployment or cloud resources were performed. F-001 remains incomplete; Business UAT remains HOLD — NOT AUTHORIZED.
