@@ -66,3 +66,10 @@ For all 60 rows in Chapters 481–490:
 - No code, database, migration, deployment or cloud resource changed; no tests or UAT were executed.
 
 **Conclusion:** Chapters 481–485 have dedicated domain-specific Volume XIII BRD sources located but no evidenced formal approval or six-row requirement binding. Chapters 486–490 have consolidated BRD/SRS register locators, but no dedicated chapter BRD was located in this Library search; the consolidated content is generic. L3-02 remains **OPEN — DESIGN GAP** and D-002 remains **PENDING**. Business UAT remains **HOLD — NOT AUTHORIZED**.
+
+
+## 7. Requirements Owner intake prepared for located chapter BRDs — 20-Dec-2026
+
+- Added `REQUIREMENT-OWNER-SOURCE-BINDING-INTAKE-471-485.csv` covering all 90 controlled requirements in Chapters 471–485, the range with dedicated Volume XIII chapter BRDs located.
+- The worksheet retains the source ledger fields and adds owner-controlled exact-section binding, semantic rule, actor/authority, data/workflow/contracts, security/privacy/audit, UX, measurable oracle, evidence, disposition and approval fields. All new fields are PENDING — REQUIREMENTS OWNER INPUT.
+- This does not claim any requirement-to-section mapping or approval. The 486–490 portion remains a bounded search gap; 491–500 remains a bounded search gap. D-002/D-019 pending; L3-02 open.
