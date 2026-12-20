@@ -789,3 +789,9 @@ D-001 / F-001-TAXONOMY-DECISION-001: APPROVED WITH QUALIFICATION. The two-axis r
 
 - Added `REQUIREMENT-OWNER-SOURCE-BINDING-INTAKE-471-485.csv`: 90 rows for Chapters 471–485, preserving source ledger fields and adding 16 owner-input fields for exact source section, semantics, actors, workflow, data/contracts, security, UX, measurable oracle, evidence, disposition and approval.
 - All new fields remain PENDING — REQUIREMENTS OWNER INPUT. This is a controlled intake template only; no requirement binding, source approval or acceptance oracle has been inferred. L3-02 OPEN — DESIGN GAP; D-002/D-019 PENDING.
+
+
+## Requirements Owner source-discovery intake — Chapters 486–500 — 20-Dec-2026
+
+- Added `REQUIREMENT-OWNER-SOURCE-DISCOVERY-AND-BINDING-INTAKE-486-500.csv`: 90 rows, 44 columns, covering REQ-48601 through REQ-50006. The worksheet retains source-authority fields and adds owner confirmation for source existence, exact artifact/location/version/approval and requirement-specific semantic, contract, UX, oracle and evidence bindings.
+- All new fields are PENDING — REQUIREMENTS OWNER INPUT. The search disposition remains bounded; no source was declared nonexistent and no requirement semantics/oracle was inferred. L3-02 OPEN; D-002/D-019 PENDING; UAT HOLD — NOT AUTHORIZED.
