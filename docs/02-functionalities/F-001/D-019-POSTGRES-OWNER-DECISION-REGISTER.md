@@ -8,8 +8,11 @@
 - `D-019-POSTGRES-INTEGRATION-TEST-GAP-SPECIFICATION.md`
 - `D-019-POSTGRES-TEST-CASE-TO-SUITE-MAPPING.md`
 - `D-019-TEST-REMEDIATION-REGISTER.csv`
+- `D-019-OWNER-DECISION-QUESTIONNAIRE.md` — owner response instrument for DEC-01 through DEC-04.
 
 ## 1. Purpose and authority
+
+**Owner response instrument:** Complete `D-019-OWNER-DECISION-QUESTIONNAIRE.md` for the applicable decision(s). The questionnaire is a request for owner input; returned responses must be checked for authority and recorded here before any decision status changes.
 
 This register isolates unresolved contract and business-policy decisions discovered during static review of the PostgreSQL capability implementation. It is a decision-request worksheet, not an approval record.
 
