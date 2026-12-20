@@ -783,3 +783,9 @@ D-001 / F-001-TAXONOMY-DECISION-001: APPROVED WITH QUALIFICATION. The two-axis r
 - Added `REQUIREMENT-SOURCE-AUTHORITY-AND-APPROVAL-DISPOSITION-228.md` as the chapter-range summary of the 228-row source-authority ledger.
 - Verified roll-up: 228 unique rows; 48 (Chapters 463–470) within B01 source-baseline approval scope only; 90 (Chapters 471–485) with dedicated chapter BRDs located but no equivalent approval or requirement-level binding; 90 (Chapters 486–500) with consolidated register rows only in bounded Library searches.
 - Requirement-specific measurable oracles remain unapproved for 228/228. Exact approved HLD→LLD and DATA/API/EVENT dispositions remain open. L3-02 OPEN — DESIGN GAP; D-002 PENDING; L3-18 BLOCKED / NOT READY FOR INDEPENDENT SIGN-OFF. Business UAT remains **HOLD — NOT AUTHORIZED**.
+
+
+## Requirements Owner source-binding intake — 20-Dec-2026
+
+- Added `REQUIREMENT-OWNER-SOURCE-BINDING-INTAKE-471-485.csv`: 90 rows for Chapters 471–485, preserving source ledger fields and adding 16 owner-input fields for exact source section, semantics, actors, workflow, data/contracts, security, UX, measurable oracle, evidence, disposition and approval.
+- All new fields remain PENDING — REQUIREMENTS OWNER INPUT. This is a controlled intake template only; no requirement binding, source approval or acceptance oracle has been inferred. L3-02 OPEN — DESIGN GAP; D-002/D-019 PENDING.
