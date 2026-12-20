@@ -67,3 +67,25 @@ The Wave 31–37 review confirms the recurring XX02 setup issue (policy objects 
 
 **Status unchanged:** D-019 PENDING; L3-15 OPEN_DESIGN_GAP; tests NOT RUN; business UAT HOLD — NOT AUTHORIZED.
 
+## 8. Requirement-level remediation crosswalk — verified 20-Dec-2026
+
+The 228-row intake matrix now includes the explicit `source_test_remediation_reference` column. The crosswalk is based on the repeated source-test pattern and the wave-to-chapter mapping; it is not a determination that every underlying business requirement necessarily requires the same behavior.
+
+| Remediation | Source pattern | Exact requirement-ID scope | Matrix rows |
+|---|---|---|---:|
+| D019-R01 | XX02 — authorization policy registration and deny precedence | REQ-46402 through REQ-50002, one sequence-02 ID per Chapter 464–500 | 37 |
+| D019-R02 | XX04 — audit tamper verification and seeded two-tenant isolation | REQ-46404 through REQ-50004, one sequence-04 ID per Chapter 464–500 | 37 |
+| D019-R03 | XX05 — same-key replay and conflicting-replay oracle | REQ-46405 through REQ-50005, one sequence-05 ID per Chapter 464–500 | 37 |
+| D019-R04 | XX06 — seeded reciprocal tenant isolation and approved lineage/freshness oracle | REQ-46406 through REQ-50006, one sequence-06 ID per Chapter 464–500 | 37 |
+| **Total** | | | **148** |
+
+**Crosswalk verification:** the committed matrix contains 228 data rows and 44 columns. Exactly 148 rows carry remediation references (37 for each remediation ID); the other 80 rows have a blank reference. The matrix update was fetched back from the documentation branch and its returned blob SHA matched the committed content SHA: `574d4b0e9ae9dc19fd47dcfdf7b6c809161b17fd`. Crosswalk commit: `05f829357b6cb966fd2e66c39f46765826699564`.
+
+**Interpretation and limits:**
+- The crosswalk records source-pattern scope only. Requirement applicability, approved semantics, and any owner-approved N/A disposition remain pending per requirement.
+- It does not assert that the 148 tests are defective in the same way, that a correction is authorized, or that any test has been corrected or executed.
+- Remediation owners remain unassigned; code-change authority remains not authorized; execution remains NOT RUN; approval remains NOT APPROVED.
+- The 228-row oracle matrix remains an intake and traceability artifact, not a requirement acceptance sign-off.
+- No application or test source was changed as part of this crosswalk, and no tests were run.
+
+**Status remains unchanged:** D-019 PENDING; L3-15 OPEN_DESIGN_GAP; business UAT HOLD — NOT AUTHORIZED.
