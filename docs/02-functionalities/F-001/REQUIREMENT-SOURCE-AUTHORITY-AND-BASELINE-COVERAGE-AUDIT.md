@@ -105,7 +105,7 @@ A completed source locator does not close the semantic/design layer. A test or i
 - No acceptance oracle, test case, HLD/LLD binding or DATA/API/EVENT contract was approved.
 - No code, database, migration, deployment or cloud resource changed; no tests or UAT were executed.
 
-**Conclusion:** L3-02 remains **OPEN — DESIGN GAP**. The repository demonstrates 228 registry identity mappings; a 48-requirement B01 source baseline approved for Chapters 463–470; 60 source-available but unapproved BRD/SRS rows for Chapters 471–480; and 120 rows in Chapters 481–500 whose source-artifact/approval package remains unverified in this review. It does not yet demonstrate a complete approved BRD/SRS source-authority chain and requirement-specific semantic design for all 228 requirements. D-002 remains PENDING. Business UAT remains **HOLD — NOT AUTHORIZED**.
+**Conclusion:** L3-02 remains **OPEN — DESIGN GAP**. The repository demonstrates 228 registry identity mappings; a 48-requirement B01 source baseline approved for Chapters 463–470; 60 source-available but unapproved BRD/SRS rows for Chapters 471–480; 30 dedicated Volume XIII chapter BRDs located for Chapters 481–485 without approval or requirement-level binding; 30 consolidated-only BRD/SRS rows for Chapters 486–490 where no dedicated chapter BRD was located in the Library search; and 60 consolidated BRD/SRS rows for Chapters 491–500 pending detailed source review. It does not yet demonstrate a complete approved BRD/SRS source-authority chain and requirement-specific semantic design for all 228 requirements. D-002 remains PENDING. Business UAT remains **HOLD — NOT AUTHORIZED**.
 
 
 ## 8. 228-row source authority ledger created
@@ -113,9 +113,22 @@ A completed source locator does not close the semantic/design layer. A test or i
 Created `REQUIREMENT-SOURCE-AUTHORITY-LEDGER-228.csv` with one row per requirement and 25 fields covering identity, technical pattern, source authority, BRD/SRS document/version/locator, approval scope, semantic/oracle status, HLD/LLD pair, DATA/API/EVENT disposition, conflict status and generated source-module disposition.
 
 - 48 rows (Chapters 463–470) carry the named B01 controlled source versions and generic register locators. The ledger explicitly states that domain-specific semantics/oracles, exact HLD/LLD pairs and requirement-specific contracts remain unapproved.
-- 120 rows (Chapters 471–490) now record located BRD/SRS artifacts and exact requirement-register rows, while explicitly preserving the absence of approval and the generic-template limitation.
+- Chapters 471–480 (60 rows) record dedicated Volume XIII chapter BRDs and exact section ranges, but no explicit six-row requirement binding or approval.
+- Chapters 481–485 (30 rows) now record dedicated Volume XIII chapter BRDs and section ranges; chapter-level acceptance/checklists remain unapproved and unmapped to six requirement-level oracles.
+- Chapters 486–490 (30 rows) record consolidated BRD/SRS register locators only; no dedicated chapter BRD was located in the Library search for this review. This is a bounded search result, not proof of nonexistence.
 - All 180 rows in Chapters 471–500 now have located BRD/SRS artifacts and exact requirement-register locators, but remain unapproved. The source artifacts repeat generic statements/acceptance text and do not establish requirement-specific semantics oracles.
 - See `CHAPTERS-471-480-SOURCE-ARTIFACT-AND-APPROVAL-RECONCILIATION.md` and `CHAPTERS-481-490-SOURCE-ARTIFACT-AND-APPROVAL-RECONCILIATION.md` for source inventory, scope and limits.
 - The 228 rows retain the IDs, BRD/SRS mappings, patterns, services and source module locators from the existing end-to-end traceability matrix.
 
 The ledger does not close L3-02 or D-002. It is a control surface for Requirements Owner evidence intake and subsequent independent verification.
+
+
+## 9. Detailed Volume XIII source review — Chapters 481–490 — 20-Dec-2026
+
+- Located dedicated Volume XIII v1.0 chapter BRDs for Chapters 481–485 (30 requirement rows). These sources contain domain-specific scope/processes, roles, object models, integration boundaries and chapter-level acceptance/checklists.
+- Inspected covers for Chapters 481–484 show Version 1.0 Baseline / Stage 1 – Functional BRD Completion; no explicit In Development label is shown on those inspected covers. Chapter 485 also shows Version 1.0 Baseline / Stage 1; formal approval status is not evidenced. Cover metadata does not establish approval.
+- For Chapters 486–490 (30 rows), consolidated Master BRD and Batch 010 SRS register rows were located; no dedicated Volume XIII chapter BRD was located in the Library searches performed. This bounded search result does not prove that no source exists elsewhere.
+- Added CHAPTERS-481-490-DETAILED-BRD-SEMANTICS-AND-REQUIREMENT-BINDING-REVIEW.md and qualified CHAPTERS-481-490-SOURCE-ARTIFACT-AND-APPROVAL-RECONCILIATION.md.
+- Updated the 228-row ledger: dedicated chapter BRD locators for Chapters 481–485; consolidated-only locator and bounded search disposition for Chapters 486–490.
+- Critical distinction: no six-row requirement-to-section mapping or approved requirement-level oracle is evidenced for Chapters 481–490. Chapter-level criteria/checklists are not six approved oracles. Batch 010 remains a working draft pending approval.
+- L3-02 remains OPEN — DESIGN GAP; D-002 remains PENDING. No owner approval, test execution, UAT or acceptance was created.
