@@ -103,3 +103,14 @@ A completed source locator does not close the semantic/design layer. A test or i
 - No code, database, migration, deployment or cloud resource changed; no tests or UAT were executed.
 
 **Conclusion:** L3-02 remains **OPEN — DESIGN GAP**. The repository demonstrates 228 registry identity mappings and a narrower, explicitly approved 48-requirement B01 source baseline. It does not yet demonstrate a complete approved BRD/SRS source-authority chain and requirement-specific semantic design for all 228 requirements. D-002 remains PENDING. Business UAT remains **HOLD — NOT AUTHORIZED**.
+
+
+## 8. 228-row source authority ledger created
+
+Created `REQUIREMENT-SOURCE-AUTHORITY-LEDGER-228.csv` with one row per requirement and 25 fields covering identity, technical pattern, source authority, BRD/SRS document/version/locator, approval scope, semantic/oracle status, HLD/LLD pair, DATA/API/EVENT disposition, conflict status and generated source-module disposition.
+
+- 48 rows (Chapters 463–470) carry the named B01 controlled source versions and generic register locators. The ledger explicitly states that domain-specific semantics/oracles, exact HLD/LLD pairs and requirement-specific contracts remain unapproved.
+- 180 rows (Chapters 471–500) are explicitly marked `SOURCE_AUTHORITY_NOT_VERIFIED_IN_REVIEWED_PACKAGE`; no missing source document is inferred and no source approval is fabricated.
+- The 228 rows retain the IDs, BRD/SRS mappings, patterns, services and source module locators from the existing end-to-end traceability matrix.
+
+The ledger does not close L3-02 or D-002. It is a control surface for Requirements Owner evidence intake and subsequent independent verification.
