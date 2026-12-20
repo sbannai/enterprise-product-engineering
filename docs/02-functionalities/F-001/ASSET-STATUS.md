@@ -756,3 +756,13 @@ D-001 / F-001-TAXONOMY-DECISION-001: APPROVED WITH QUALIFICATION. The two-axis r
 - Added `CHAPTERS-471-480-DETAILED-BRD-SEMANTICS-AND-REQUIREMENT-BINDING-REVIEW.md` and updated all 60 ledger rows for these chapters with the dedicated chapter source and section locators.
 - Critical distinction: the consolidated six BRD/SRS rows remain generic; the detailed chapter sources are not explicitly mapped to each controlled requirement ID. Chapter-level acceptance criteria/checklists are not six approved requirement-level oracles.
 - L3-02 remains OPEN — DESIGN GAP; D-002 remains PENDING. Detailed Volume XIII source review for Chapters 481–500 remains outstanding. No approval, test execution, UAT or acceptance was created.
+
+
+## Detailed Volume XIII BRD review — Chapters 481–490 — 20-Dec-2026
+
+- Located dedicated Volume XIII v1.0 BRDs for Chapters 481–485, with domain-specific scope, processes, roles, object models, integration boundaries and chapter-level acceptance/checklists.
+- No dedicated Volume XIII chapter BRD for Chapters 486–490 was located in the Library searches performed; consolidated BRD/SRS register rows are available. This is a bounded search result, not proof that no source exists elsewhere.
+- Updated the 228-row source authority ledger to distinguish 30 dedicated chapter-BRD rows (481–485) from 30 consolidated-only rows (486–490).
+- Added CHAPTERS-481-490-DETAILED-BRD-SEMANTICS-AND-REQUIREMENT-BINDING-REVIEW.md and revised CHAPTERS-481-490-SOURCE-ARTIFACT-AND-APPROVAL-RECONCILIATION.md.
+- The dedicated chapter documents do not explicitly bind each of the six controlled BRD/SRS IDs to detailed sections; chapter-level acceptance/checklists are not six approved requirement-level oracles. No source approval is inferred.
+- L3-02 remains OPEN — DESIGN GAP; D-002 remains PENDING. Chapters 491–500 detailed-source review remains. No tests, implementation, UAT or acceptance were performed.
