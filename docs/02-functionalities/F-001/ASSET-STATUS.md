@@ -747,3 +747,12 @@ D-001 / F-001-TAXONOMY-DECISION-001: APPROVED WITH QUALIFICATION. The two-axis r
 - Added `CHAPTERS-491-500-SOURCE-ARTIFACT-AND-APPROVAL-RECONCILIATION.md`. The consolidated BRD repeats six generic statements; SRS standard acceptance criteria are generic and the Batch 010 source is explicitly working draft pending approval. The consolidated EM-OPS 463–500 evidence document records OPEN / EVIDENCE PENDING / NOT READY.
 - The 228-row source ledger now has complete BRD/SRS artifact locator coverage: 48 requirements (463–470) under B01-approved source scope and 180 requirements (471–500) source-available but without equivalent approval evidence.
 - L3-02 remains OPEN — DESIGN GAP; D-002 remains PENDING. No requirement-specific semantics, oracle, HLD/LLD pair, DATA/API/EVENT disposition, implementation proof, test execution, UAT or acceptance was approved by this update.
+
+
+## Detailed Volume XIII BRD review — Chapters 471–480 — 20-Dec-2026
+
+- Located dedicated Volume XIII v1.0 chapter BRDs for all ten chapters 471–480. They contain domain-specific scope/processes, roles, object models, KPIs, integration boundaries, digital threads, chapter-level acceptance criteria and validation checklists.
+- Chapters 471–479 cover pages explicitly state Stage 1 Functional BRD Completion / In Development. Chapter 480's inspected cover page states Version 1.0 / Stage 1 but does not display an explicit status.
+- Added `CHAPTERS-471-480-DETAILED-BRD-SEMANTICS-AND-REQUIREMENT-BINDING-REVIEW.md` and updated all 60 ledger rows for these chapters with the dedicated chapter source and section locators.
+- Critical distinction: the consolidated six BRD/SRS rows remain generic; the detailed chapter sources are not explicitly mapped to each controlled requirement ID. Chapter-level acceptance criteria/checklists are not six approved requirement-level oracles.
+- L3-02 remains OPEN — DESIGN GAP; D-002 remains PENDING. Detailed Volume XIII source review for Chapters 481–500 remains outstanding. No approval, test execution, UAT or acceptance was created.
