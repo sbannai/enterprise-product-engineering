@@ -1,21 +1,21 @@
 # F-001 — Canonical Taxonomy Reconciliation and Design-Authority Decision
 
 **Decision ID:** F-001-TAXONOMY-DECISION-001  
-**Status:** PROPOSED — DESIGN AUTHORITY DECISION REQUIRED  
+**Status:** APPROVED WITH QUALIFICATION — TWO-AXIS MODEL; BUSINESS-DOMAIN AXIS PROVISIONAL  
 **Scope:** F-001 taxonomy and 228-requirement baseline only  
 **Source baseline:** `main` at `4697bf7a4718b1d36c211076b4185c5b590fa273`  
 **Documentation branch:** `docs/eper-functionalities-46`
 
-## 1. Decision required
+## 1. Approved decision
 
-Confirm whether the six working business-domain groupings and the six controlled XX01–XX06 execution patterns are separate, orthogonal classification dimensions. The recommended disposition is **yes**:
+The Design Authority approved the two-axis model in principle, subject to the qualification that the six business domains remain provisional until their definitions, boundaries, ownership and requirement-assignment rules are reviewed and approved. The approved disposition is:
 
 - The six working groupings describe business-domain ownership and product-area organization.
 - XX01–XX06 describe reusable execution patterns / shared capability-service bindings used by the controlled requirement registry.
 - A business-domain requirement may need several execution patterns; a single execution pattern may serve requirements in several business domains.
 - No one-to-one mapping, domain ownership, or requirement-to-domain assignment is inferred by this proposal.
 
-This recommendation is not approved until the Design Authority records an explicit decision.
+The approval applies to the separation of the two classification dimensions only. It does not ratify the six business-domain labels as a final canonical taxonomy or approve any requirement-to-domain assignment.
 
 ## 2. Evidence reviewed
 
@@ -67,25 +67,28 @@ This proposal does not:
 
 The companion `TAXONOMY-REQUIREMENT-CROSSWALK.csv` preserves all 228 registry bindings and marks business-domain assignment as pending rather than inventing a mapping.
 
-## 5. Required Design Authority disposition
+## 5. Decision record
 
-The Design Authority must record one of these outcomes in the governance decision register:
-
-- **APPROVE:** adopt the two-axis model as proposed; retain the six business-domain labels as working until separately ratified; keep requirement-to-domain assignment pending where source evidence is absent.
-- **APPROVE WITH CHANGES:** specify the exact changed terminology, ownership and mapping rules; identify affected artifacts and baseline impact.
-- **REJECT:** state the authoritative alternative taxonomy and provide the source/decision that supersedes this proposal.
-- **DEFER:** identify the dependency, accountable decision role and review trigger; L3-01 remains blocked.
-
-Required evidence: decision ID, exact scope, authority identity/role, decision date, rationale, dissent/challenge disposition if any, impacted artifacts, baseline impact and review/approval record. No approver name or date is pre-populated.
+- **Decision ID:** F-001-TAXONOMY-DECISION-001 (D-001 in the Level 3 owner decision register)
+- **Disposition:** APPROVED WITH QUALIFICATION
+- **Authority:** Design Authority — explicit user approval in this conversation
+- **Decision date:** 20-Dec-2026
+- **Approved scope:** Separate the six business-domain groupings from the controlled XX01–XX06 execution patterns. The router continues to dispatch by the controlled execution pattern; business-domain labels are descriptive/organizational metadata only.
+- **Qualification:** The six business-domain labels remain provisional. Their definitions, inclusion/exclusion boundaries, accountable ownership and requirement-assignment rules require separate review and approval. No one-to-one relationship is assumed.
+- **Requirement mapping:** All 228 business-domain assignments remain UNASSIGNED / PENDING until supported by authoritative requirement semantics and approved mapping rules.
+- **Rationale:** The registry controls technical execution patterns and service/contract bindings; it does not establish business-domain ownership. Separating these dimensions preserves the existing architecture and avoids unsupported requirement classification.
+- **Baseline impact:** None. No requirement IDs, 38 chapter boundaries, BRD/SRS references, XX01–XX06 identifiers, capability IDs, service names or contract identifiers are changed.
+- **Impacted artifacts:** This decision record, F-001 specification, taxonomy diagram and crosswalk, Level 3 assessment, owner decision register, gap/evidence tracker and asset status.
+- **Dissent/challenge:** No dissent or challenge disposition was supplied with the approval; none is inferred.
+- **Remaining follow-up:** Ratify business-domain definitions/boundaries/ownership and approve requirement assignments from authoritative sources. These are separate decisions and do not reverse the approved two-axis separation.
 
 ## 6. Consequences for Level 3
 
-Until the decision is recorded:
-- L3-01 remains **BLOCKED — OWNER DECISION**.
-- Requirement-to-domain mapping must not be represented as complete.
-- The 228 requirement rows remain unchanged in identity and count.
-- L3-02 may proceed with the known pattern/service/contract mappings, while business-domain mapping remains an explicit unresolved column.
-- No design sign-off or Business UAT authorization is implied.
+- The two-axis relationship decision is resolved with qualification; the former taxonomy-conflict blocker is removed.
+- The six business-domain labels remain provisional, not canonical.
+- Requirement-to-domain mapping is not complete; all 228 rows remain explicitly unassigned.
+- L3-02 and other requirement-level design work must preserve the unresolved business-domain field until approved mappings exist.
+- No design sign-off, implementation approval or Business UAT authorization is implied.
 
 ## 7. Source references
 
