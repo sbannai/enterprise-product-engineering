@@ -15,6 +15,7 @@
 - `D-019-AUTHORIZATION-IDEMPOTENCY-OWNER-RESPONSE-TRACKER.csv`
 - `D-019-OWNER-RESPONSE-SUBMISSION-AND-REVIEW-PROCEDURE.md`
 - `D-019-DOCUMENTATION-CONSISTENCY-AUDIT.md`
+- `D-019-POSTGRES-TEST-CASE-SOURCE-LEVEL-AUDIT.md`
 
 ## 1. Purpose and governing boundary
 
@@ -87,11 +88,15 @@ D-019 may be proposed for closure only when all applicable conditions below are 
 - Required tests pass at an exact reviewed SHA in the approved existing test bed, with full run and cleanup evidence.
 - Independent review and owner signoff are recorded; no unresolved critical blocker is hidden by aggregate counts.
 
-## 7. Documentation consistency checkpoint
+## 7. PostgreSQL source-level audit checkpoint
+
+`D-019-POSTGRES-TEST-CASE-SOURCE-LEVEL-AUDIT.md` records a static review of PG-D019-01 through PG-D019-10 against the exact `main` source SHAs. It confirms PG-D019-04 can reuse existing assertions; PG-D019-01/02/03/05/06/07 have source-supported test gaps; PG-D019-08/09 remain characterization-only; and PG-D019-10 remains blocked by owner policy. This is not test execution or implementation authorization.
+
+## 8. Documentation consistency checkpoint
 
 `D-019-DOCUMENTATION-CONSISTENCY-AUDIT.md` records a structural consistency PASS for the audited D-019 package: 228 matrix rows, 148 source-pattern mappings, four remediation records, 74 requirement-level authorization/idempotency tracker rows, and PG-D019-01 through PG-D019-10 cross-references. This checkpoint validates documentation structure only; it does not close owner decisions, approve requirement applicability, establish executable test evidence or authorize test execution.
 
-## 8. Current status and explicit non-actions
+## 9. Current status and explicit non-actions
 
 - D-019: **PENDING**.
 - L3-15: **OPEN_DESIGN_GAP**.
