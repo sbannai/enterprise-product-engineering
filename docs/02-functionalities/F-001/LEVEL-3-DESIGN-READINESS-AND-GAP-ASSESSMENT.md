@@ -30,6 +30,12 @@ A blank template, file existence, proposed control, test source file, CI badge o
 
 D-001 / F-001-TAXONOMY-DECISION-001 is **APPROVED WITH QUALIFICATION**. The two classification axes are separate. The execution router continues to dispatch only by XX01–XX06. The six business-domain labels remain provisional organizational metadata until definitions, boundaries, ownership and assignment rules are separately reviewed and approved. No business-domain assignment is approved for any of the 228 requirements. The 228 IDs, 38 chapters, BRD/SRS references and execution contracts remain unchanged. This resolves the taxonomy relationship decision only; it does not close requirement-specific traceability, design review or Level 3 sign-off.
 
+## Chapter 463 row-level candidate mapping — 20-Dec-2026
+
+For REQ-46301–REQ-46306, the F-001 design crosswalk and acceptance-oracle catalogue now include candidate source section locators from the canonical Volume XIII Chapter 463 Procurement & Source-to-Pay source. The mapping is based on the existing review-required proposal and the source-extracted §463.46/§463.47 criteria. The source remains marked **In Development**; every candidate mapping and acceptance association is explicitly **NOT APPROVED**. Exact requirement-level semantic confirmation, approver dispositions, measurable policy values, HLD/LLD pairs, contract applicability, role/screen/security links and approved oracles remain open. See `CHAPTER-463-ROW-LEVEL-CANDIDATE-SOURCE-MAPPING.md`.
+
+This is a traceability-navigation improvement only. It does not change the 228 requirement baseline, assign business-domain taxonomy labels, authorize execution or close L3-02.
+
 ## Requirement-level source locator audit — 20-Dec-2026
 
 The mainline source tree contains 228 requirement package modules, one per controlled requirement ID across Chapters 463–500. Exact module paths are now recorded in the end-to-end traceability matrix, pattern design crosswalk and acceptance-oracle catalogue. Sample inspection of REQ-46301–REQ-46306 confirms these are generated identity/pattern/boundary stubs; they explicitly require approved contracts to be bound before execution. They are not requirement-specific business specifications or proof of implemented behavior.
