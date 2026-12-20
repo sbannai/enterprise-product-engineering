@@ -130,6 +130,10 @@ The following constraints must remain visible in design, code review and test ev
 | DEC-08 | Canonical event schema registry and missing publisher responsibilities | Architecture + Integration owners | High | Versioned schemas, owner/consumer matrix and compatibility rules |
 | DEC-09 | Route-wide API contract conformance scope | API owner + QA | High | Endpoint inventory and passing contract tests |
 | DEC-10 | Database login-role transition and legacy superuser remediation | DBA + Security + Product owner | Critical | Approved reversible plan and restricted-role test evidence |
+| DEC-11 | Audit evidence verification boundary for PostgreSQL service/API reads (D019-DEC-01) | Audit owner + Architecture + Security | High | Explicit choice of verification boundary, failure behavior and approval evidence in D-019 owner decision register |
+| DEC-12 | Uniqueness/normalization semantics for report source requirement IDs (D019-DEC-02) | Reporting owner + Product | High | Approved duplicate handling, ordering/canonicalization and compatibility rules |
+| DEC-13 | generatedAt ownership, validation and stable API error contract (D019-DEC-03) | Reporting owner + API owner | High | Approved timestamp semantics, validation boundary, error mapping and transactional guarantees |
+| DEC-14 | Reporting source lineage and freshness policy (D019-DEC-04) | Reporting owner + Data/Architecture | Critical | Approved source identity/resolution, freshness thresholds, stale-data behavior and audit/UI disclosure |
 
 ## 7. F-001 decision traceability and acceptance checklist
 
@@ -168,3 +172,18 @@ This register does not create or amend repository-wide authoritative ADRs, alter
 This architecture/technical decision inventory remains a navigational register; source ADRs remain authoritative. Material cross-functional governance decisions must also be indexed in the new [Governance Decision Register](GOVERNANCE-DECISION-REGISTER-TEMPLATE.csv), with linked decision minutes/evidence, challenge/dissent and audit-export manifest as applicable. Do not duplicate or silently rewrite ADR content: link the source ADR ID and version, record the governance decision ID, and create an explicit supersession relationship when a decision changes.
 
 The proposed [decision record and audit workflow](diagrams/governance-decision-record-and-audit-flow.mmd) adds quorum/authority verification, challenge and dissent, immutable version history, implementation evidence and controlled audit export. It does not approve any source ADR, forum terms, quorum, voting threshold or decision. Existing source decisions and their scope remain unchanged.
+
+## 11. D-019 PostgreSQL contract decisions — 20-Dec-2026
+
+Four unresolved PostgreSQL contract questions have been isolated in [D-019 PostgreSQL Owner Decision Register](D-019-POSTGRES-OWNER-DECISION-REGISTER.md):
+
+| Governance queue | D-019 decision | Status | Control |
+|---|---|---|---|
+| DEC-11 | D019-DEC-01 — audit verification boundary | OPEN — owner unassigned | Store-level tamper test may proceed as technical test design; service/API read behavior remains undecided. |
+| DEC-12 | D019-DEC-02 — duplicate report source IDs | OPEN — owner unassigned | Characterize current behavior only; do not impose uniqueness or normalization. |
+| DEC-13 | D019-DEC-03 — generatedAt validation/error contract | OPEN — owner unassigned | Characterize database/transaction behavior only; do not invent external API error semantics. |
+| DEC-14 | D019-DEC-04 — reporting lineage/freshness | OPEN — owner unassigned | Lineage/freshness acceptance tests and implementation remain blocked pending policy approval. |
+
+These queue entries are cross-references, not approvals. The detailed decision worksheet is the controlled location for recording the selected option, rationale, accountable owner, effective date and approval reference. No owner, option or due date is inferred here.
+
+D-019 remains **PENDING**; L3-15 remains **OPEN_DESIGN_GAP**; Business UAT remains **HOLD — NOT AUTHORIZED**.
