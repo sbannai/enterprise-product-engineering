@@ -609,3 +609,12 @@ No canonical domain taxonomy, requirement-to-domain mapping or Design Authority 
 | Candidate pattern acceptance oracle catalogue | `REQUIREMENT-PATTERN-ACCEPTANCE-ORACLE-CATALOGUE.csv` | 228 rows; proposed design oracles only; not approved and not executed |
 
 The original 228-row traceability matrix remains unchanged in identity and population. Companion crosswalks do not imply exact requirement-specific coverage, test execution or acceptance.
+
+
+## Level 3 owner decision register — 20-Dec-2026
+
+| Asset | Path | Status |
+|---|---|---|
+| Consolidated Level 3 owner decision register | `LEVEL-3-OWNER-DECISION-REGISTER.csv` | 20 decision gates across taxonomy, requirements, business rules, authorization, API/events, data, security, audit, recovery, NFR, UX/accessibility, acceptance and sign-off; all PENDING |
+
+The register identifies accountable roles only. It does not appoint individuals, approve policy/targets, accept risk or record decisions.
