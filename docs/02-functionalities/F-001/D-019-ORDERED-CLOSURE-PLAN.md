@@ -16,10 +16,11 @@
 - `D-019-OWNER-RESPONSE-SUBMISSION-AND-REVIEW-PROCEDURE.md`
 - `D-019-DOCUMENTATION-CONSISTENCY-AUDIT.md`
 - `D-019-POSTGRES-TEST-CASE-SOURCE-LEVEL-AUDIT.md`
+- `D-019-POSTGRES-TEST-CASE-TO-SUITE-MAPPING.md` (updated with authorized test-source implementation)
 
 ## 1. Purpose and governing boundary
 
-This plan orders the remaining D-019 work so that existing test coverage is reused, low-contract-risk evidence is separated from unresolved policy choices, and no test implementation silently creates business semantics.
+This plan orders the remaining D-019 work so that existing test coverage is reused, low-contract-risk evidence is separated from unresolved policy choices, and no test implementation silently creates business semantics. Test-source implementation for PG-D019-01/02/03/05/06/07 was subsequently authorized and committed on `test/d019-postgres-cases-01-07` at `05265a5778f9eb9fa7bbd82fe72bdcfe6d32034b`; the suite has not been executed.
 
 This is a documentation and sequencing artifact. It does not authorize application/test code changes, migrations, database writes, test execution, production activity, owner decisions, or Business UAT. Any code/test change requires separate explicit authorization and the repository's normal review process. Use only the existing approved local/integration PostgreSQL test bed; do not provision chargeable cloud resources.
 
@@ -45,8 +46,8 @@ This is a documentation and sequencing artifact. It does not authorize applicati
 | 6 | Reporting characterization | PG-D019-08 duplicate source IDs; PG-D019-09 invalid `generatedAt`. Record actual behavior and transaction side effects without asserting a normative policy. | Explicit characterization-only scope and approved test-bed access. | Reproducible observations, database/runtime details, transaction outcome and retained output; no normative pass/fail rule inferred. | **NOT AUTHORIZED TO EXECUTE** — no code/test execution authority granted. |
 | 7 | Owner decision closure | Circulate `D-019-OWNER-DECISION-QUESTIONNAIRE.md`; resolve D019-DEC-01 through DEC-04 with named accountable owners, selected option, rationale, scope, effective date and approval evidence. | Owners formally identified and questionnaire routed to the accountable decision authorities. | Completed questionnaire responses, authority verification and decision-register entries with traceable approval references, processed under `D-019-OWNER-RESPONSE-SUBMISSION-AND-REVIEW-PROCEDURE.md`. | **BLOCKED** — questionnaire committed; all four decisions remain OPEN and owners UNASSIGNED pending owner response. |
 | 8 | Reporting lineage/freshness acceptance design | PG-D019-10: derive source resolution, lineage completeness, snapshot/version and freshness or stale-data outcomes from approved reporting policy. | D019-DEC-04 approved; exact report types and source authority defined. | Measurable positive, negative, boundary and recovery oracle with source/version/time semantics. | **BLOCKED** — no approved lineage/freshness policy. |
-| 9 | Test implementation and review | Implement only owner-approved test cases; preserve existing assertions; make no application/schema changes unless separately authorized by an approved defect decision. | Work packages 0–8 applicable gates satisfied; explicit code/test authorization; implementation plan and reviewer identified. | Reviewed diff, exact commit SHA, CI/check evidence and no unapproved semantic expansion. | **NOT AUTHORIZED**. |
-| 10 | Controlled execution and evidence capture | Run the approved suite against the existing approved local/integration PostgreSQL test bed only. | Merged/reviewed code at exact SHA; environment and migration preconditions verified; explicit execution authorization. | SHA-specific command, runtime, DB/migration state, complete results, retained logs and cleanup record. | **NOT RUN**. |
+| 9 | Test implementation and review | Implemented PG-D019-01/02/03/05/06/07 in the existing live test file; PG-D019-04 retained without duplication. No application/schema changes. | Explicit test-implementation authorization. | Test-source commit `05265a5778f9eb9fa7bbd82fe72bdcfe6d32034b` on `test/d019-postgres-cases-01-07`; fetched-back content verified. PR/review and CI evidence remain outstanding. | **IMPLEMENTED — REVIEW PENDING**. |
+| 10 | Controlled execution and evidence capture | Run the approved suite against the existing approved local/integration PostgreSQL test bed only. | Reviewed code at exact SHA; environment and migration preconditions verified; separate explicit execution authorization. | SHA-specific command, runtime, DB/migration state, complete results, retained logs and cleanup record. | **NOT RUN — EXECUTION NOT AUTHORIZED BY THE IMPLEMENTATION APPROVAL**. |
 | 11 | Requirement-level closure and independent review | Update each applicable requirement's oracle, evidence, owner approval and remediation closure; independently review the exact evidence SHA. | All prior applicable work packages complete; named reviewers and approvers. | Requirement-level closure records and independent signoff references; no unresolved critical gaps. | **NOT STARTED**. |
 
 ## 4. Owner decision dependency register
@@ -64,13 +65,13 @@ The exception idempotency contract and authorization policy semantics are not re
 
 | Case | Classification | Next controlled action |
 |---|---|---|
-| PG-D019-01 | New coverage candidate | Design PostgreSQL explicit DENY precedence and ALLOW positive control after authorization semantics are confirmed. |
-| PG-D019-02 | New coverage candidate | Design seeded two-tenant policy isolation and default-deny checks after tenant/role semantics are confirmed. |
-| PG-D019-03 | Partial extension | Design direct store verifier tamper-negative test; hold service/API behavior pending DEC-01. |
+| PG-D019-01 | Implemented in test source; not run | Review PostgreSQL explicit DENY precedence and ALLOW positive control; requirement semantics still need owner confirmation. |
+| PG-D019-02 | Implemented in test source; not run | Review two-tenant policy isolation and default-deny checks; requirement semantics still need owner confirmation. |
+| PG-D019-03 | Implemented in test source; not run | Review direct store verifier tamper-negative test; hold service/API behavior pending DEC-01. |
 | PG-D019-04 | Existing source coverage | Reuse append-only assertions; do not duplicate; execution evidence remains outstanding. |
-| PG-D019-05 | Partial extension | Design changed-fingerprint replay only after idempotency applicability and conflict semantics are approved. |
-| PG-D019-06 | New coverage candidate | Design same key across two tenants after tenant-scoped idempotency applicability is confirmed. |
-| PG-D019-07 | New coverage candidate | Design reciprocal seeded reporting isolation after access semantics are confirmed. |
+| PG-D019-05 | Implemented in test source; not run | Review changed-fingerprint replay; idempotency applicability and conflict semantics remain owner-confirmation dependencies. |
+| PG-D019-06 | Implemented in test source; not run | Review same key across two tenants; tenant-scoped idempotency applicability remains an owner-confirmation dependency. |
+| PG-D019-07 | Implemented in test source; not run | Review reciprocal seeded reporting isolation; access semantics remain subject to owner confirmation. |
 | PG-D019-08 | Characterization | Observe duplicate source-ID behavior; no rejection/normalization assertion until DEC-02. |
 | PG-D019-09 | Characterization | Observe invalid timestamp and rollback behavior; no stable external error assertion until DEC-03. |
 | PG-D019-10 | Blocked | Wait for DEC-04; then derive measurable lineage/freshness oracles. |
@@ -83,7 +84,7 @@ D-019 may be proposed for closure only when all applicable conditions below are 
 - Each applicable requirement has a distinct approved acceptance oracle; no generic XX-pattern is treated as a substitute for business semantics.
 - All four remediation records have completed corrections or documented owner-approved N/A dispositions.
 - For D019-R01 and D019-R03, each of the 74 listed requirement references has an owner-confirmed applicability or N/A disposition and a traceable approval reference.
-- Existing coverage is reused where adequate; missing PostgreSQL tests are implemented only under explicit authorization.
+- Existing coverage is reused where adequate; six PostgreSQL test cases are now implemented in test source under explicit authorization, with review and execution still outstanding.
 - DEC-01 through DEC-04 are resolved where applicable, with approval evidence; authorization and exception semantics are also confirmed by their respective owners.
 - Required tests pass at an exact reviewed SHA in the approved existing test bed, with full run and cleanup evidence.
 - Independent review and owner signoff are recorded; no unresolved critical blocker is hidden by aggregate counts.
@@ -102,10 +103,11 @@ D-019 may be proposed for closure only when all applicable conditions below are 
 - L3-15: **OPEN_DESIGN_GAP**.
 - D019-DEC-01 through DEC-04: **OPEN**; accountable owners **UNASSIGNED**.
 - Remediation owners: **UNASSIGNED**.
-- Code/test change authority: **NOT AUTHORIZED**.
-- Test execution: **NOT RUN**.
+- Test-source implementation: **AUTHORIZED AND COMMITTED** for PG-D019-01/02/03/05/06/07 at `05265a5778f9eb9fa7bbd82fe72bdcfe6d32034b` on `test/d019-postgres-cases-01-07`.
+- Application/schema changes: **NOT AUTHORIZED / NONE MADE**.
+- Test execution: **NOT RUN — separate execution authorization and review remain outstanding**.
 - Remediation approval: **NOT APPROVED**.
 - Business UAT: **HOLD — NOT AUTHORIZED**.
 - Level 4 remains deferred until after UAT.
 
-No application code, test source, migration or database was changed by this plan. No test was run. This plan does not assign owners, approve options, authorize implementation or execution, or change UAT status.
+No application code, migration or database was changed by this plan. The separately authorized test-source changes are recorded above; no test was run. This plan does not assign owners, approve options, authorize execution, or change UAT status.
