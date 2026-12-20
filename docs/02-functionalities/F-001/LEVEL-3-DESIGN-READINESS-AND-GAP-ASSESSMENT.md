@@ -133,3 +133,8 @@ Created two 228-row companion artefacts from the existing 228-row F-001 matrix w
 - `REQUIREMENT-PATTERN-ACCEPTANCE-ORACLE-CATALOGUE.csv` records candidate pattern-level positive/negative/boundary/failure/recovery oracles for each requirement. Each row is explicitly unapproved and NOT RUN; requirement-specific semantics remain open.
 
 These artefacts improve navigability and expose the distinction between shared pattern design and requirement-specific acceptance. They do not close L3-02 or L3-15: the controlled baseline itself describes repeated shared engineering patterns and does not supply 228 distinct domain-specific acceptance specifications. The v34-to-228 crosswalk separately records 45 candidate customer-workspace requirements as additive drafts rather than exact matches to the approved 228 baseline; those candidates are not promoted here.
+
+
+## Consolidated owner decision gates — 20-Dec-2026
+
+Created `LEVEL-3-OWNER-DECISION-REGISTER.csv` with 20 explicit decision gates spanning all 18 Level 3 criteria. Each entry records the decision required, proposed design position/options, accountable role, priority, source artifacts, impact if unresolved and required evidence. All 20 remain PENDING. The register is a governance work queue, not an approval record; no named individual is assigned and no policy, threshold, risk or sign-off is invented.
