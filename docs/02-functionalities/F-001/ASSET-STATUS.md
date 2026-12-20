@@ -634,3 +634,12 @@ The taxonomy diagram is also available as editable vector artwork at `diagrams/f
 ## Taxonomy decision recorded — 20-Dec-2026
 
 D-001 / F-001-TAXONOMY-DECISION-001: APPROVED WITH QUALIFICATION. The two-axis relationship is accepted. The six business-domain labels are provisional organizational classifications, not yet a ratified canonical taxonomy. The 228-row crosswalk remains unassigned on the business-domain axis. No change to requirement IDs, chapter boundaries, BRD/SRS references, XX01–XX06, capability services or contract identifiers. The approval does not constitute Level 3 sign-off or Business UAT authorization.
+
+
+## Requirement-level traceability source audit — 20-Dec-2026
+
+- Added `REQUIREMENT-LEVEL-SOURCE-LOCATOR-AUDIT.md` documenting the 228 generated requirement module inventory and evidence limits.
+- Added exact `eper/requirements/{REQ-ID}/index.ts` locators to all 228 rows in the end-to-end traceability matrix, pattern design crosswalk and acceptance-oracle catalogue.
+- Every locator is classified `GENERATED STUB ONLY`; these modules do not establish approved business semantics, exact HLD/LLD or DATA/API/EVENT bindings, approved UX/security mappings, measurable requirement-specific acceptance or implementation proof.
+- Chapter 463 source precedence is recorded as Option A, but exact requirement-level source and contract bindings remain open.
+- L3-02 remains OPEN — DESIGN GAP. No tests, database operations, migrations, deployments or UAT were performed or authorized by this audit.
