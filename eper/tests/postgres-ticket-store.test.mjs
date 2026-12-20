@@ -513,6 +513,8 @@ test("P1 classification persists rationale and trusted confirmation metadata ato
   assert.equal(result.p1ConfirmedAt, "2026-10-31T16:00:00.000Z");
   assert.deepEqual(calls.find(x => /UPDATE eper_support_tickets/.test(x.sql)).values,
     ["tenant-a", "ticket-1", "p1_confirmed", rationale, "actor-a"]);
+  const updateSql = calls.find(x => /UPDATE eper_support_tickets/.test(x.sql)).sql;
+  assert.equal((updateSql.match(/\$3::varchar/g) || []).length, 3);
   assert.equal(auditEvents.length, 1);
   assert.equal(auditEvents[0].action, "ticket.severity_classified");
   assert.equal(auditEvents[0].payload.previousSeverity, "p1_candidate");

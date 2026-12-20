@@ -262,9 +262,9 @@ export class PostgresTicketStore {
       const result = await client.query<Record<string, unknown>>(
         `UPDATE eper_support_tickets
          SET severity = $3,
-             p1_rationale = CASE WHEN $3 = 'p1_confirmed' THEN $4 ELSE NULL END,
-             p1_confirmed_by = CASE WHEN $3 = 'p1_confirmed' THEN $5 ELSE NULL END,
-             p1_confirmed_at = CASE WHEN $3 = 'p1_confirmed' THEN now() ELSE NULL END,
+             p1_rationale = CASE WHEN $3::varchar = 'p1_confirmed' THEN $4 ELSE NULL END,
+             p1_confirmed_by = CASE WHEN $3::varchar = 'p1_confirmed' THEN $5 ELSE NULL END,
+             p1_confirmed_at = CASE WHEN $3::varchar = 'p1_confirmed' THEN now() ELSE NULL END,
              updated_at = now()
          WHERE tenant_id = $1 AND id = $2
          RETURNING *`,
