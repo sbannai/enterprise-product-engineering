@@ -191,3 +191,8 @@ The F-001 UI must distinguish queued, accepted, executing, waiting on provider, 
 The ten workflow screens WF-UI-01–WF-UI-10 are now indexed in `UX-UI-SCREEN-ROLE-STATE-TRACEABILITY.csv` alongside the four routing workspace screens. The matrix makes role, journey, action, exception-state, responsive and accessibility expectations explicit and records where dedicated screen assets or requirement-level bindings are not evidenced.
 
 This is a screen-level design inventory only. It does not establish high-fidelity completion, complete responsive screen assets, native Figma/equivalent sources, exported PDF/PNG files, visual/accessibility review or sign-off. The existing three orchestration SVGs remain conceptual wireframes pending review.
+
+
+## Screen-specific design source expansion — 20-Dec-2026
+
+The screen package now includes dedicated editable SVG sources for WF-UI-01–WF-UI-10, in addition to the four routing screens. Each source contains desktop/tablet/mobile artboards. See `F-001-SCREEN-STATE-AND-RESPONSIVE-DESIGN-SPECIFICATION.md` for screen-level states, safe-action rules and responsive behavior. These sources remain conceptual and NOT REVIEWED; they do not imply implementation, accessibility conformance or owner approval.
