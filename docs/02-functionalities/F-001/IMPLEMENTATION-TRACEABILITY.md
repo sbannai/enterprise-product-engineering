@@ -75,3 +75,12 @@ The HTTP server generates a correlation ID for execution context. The local rout
 ## 7. Explicit non-actions
 
 This review changed no application code, database, migration, provider configuration, deployment or cloud resource. No tests were run. No production provider was called. Business UAT remains **HOLD — NOT AUTHORIZED**.
+
+
+## Taxonomy reconciliation work package update — 20-Dec-2026
+
+A controlled proposal has been added at `TAXONOMY-RECONCILIATION-AND-DESIGN-AUTHORITY-DECISION.md`. It recommends treating the six working business-domain groupings and XX01–XX06 as separate, orthogonal dimensions: business-domain organization versus executable requirement/service pattern. The registry evidence supports the execution-pattern bindings; it does not supply business-domain assignment for the 228 requirements.
+
+`TAXONOMY-REQUIREMENT-CROSSWALK.csv` carries all 228 requirement identities and registry pattern/service/data/API/event bindings, with domain assignment explicitly `UNASSIGNED` pending Design Authority disposition. `diagrams/f001-two-axis-taxonomy.mmd` is the editable conceptual diagram. This avoids inventing a many-to-many mapping while making the missing classification visible.
+
+**Disposition:** proposal prepared; approval not recorded. L3-01 remains BLOCKED — OWNER DECISION. No registry, requirement baseline, application code, tests, database, migrations or deployment were changed.
