@@ -473,3 +473,21 @@ The governed approval journey, authority model and proposed scenarios are specif
 - Desktop uses a review queue plus detail panel; tablet stacks queue and detail; mobile uses a single-column review with persistent scope and decision summary.
 - Read-only auditor journey exposes scoped, redacted decision history and evidence references.
 - All screens require keyboard, screen-reader, contrast, responsive and authorization review. These are design requirements, not completed browser evidence.
+
+
+## Governance compliance operations UX — 20-Dec-2026
+
+Add a role-scoped compliance operations workspace linked to the governance operating playbook and obligation/effectiveness registers.
+
+- **Obligation intake:** source title/issuer/version/effective date, authoritative reference, jurisdiction/entity/customer/contract scope and intake owner. Show source freshness and superseded versions.
+- **Applicability review:** separate NOT ASSESSED, INTERPRETATION PENDING, APPLICABLE and NOT APPLICABLE. Require rationale, reviewer identity, authority source and timestamp before recording a conclusion. Never prepopulate jurisdiction or statute assumptions.
+- **Traceability view:** obligation → control objective → EPER requirement/control → evidence. Surface unmapped obligations, orphan controls, partial coverage and conflicting interpretations.
+- **Control ownership:** distinguish accountable owner, operator, independent tester and evidence custodian; display unassigned roles and segregation conflicts.
+- **Effectiveness review:** show declared population/period, sample method/size, test procedure, result, evidence SHA/version/environment, independent conclusion, finding and retest. Keep design, implementation and operating effectiveness as separate dimensions.
+- **Review calendar and escalation:** show next review, overdue status, source-change trigger, expired evidence and exception expiry. Escalation actions require authorized role and immutable decision record.
+- **Exception handling:** display linked gap and risk, compensating controls, approver authority, scope, start/expiry and renewal status. Never display an approved exception as a PASS or compliant state.
+- **Auditor journey:** read-only, scope-filtered history with evidence provenance and redacted content; no edit or approval affordance unless separately authorized.
+- **Responsive behavior:** desktop uses register, detail and traceability panes; tablet uses stacked list/detail; mobile is read-only for evidence review and does not expose high-impact approval or disposition actions without full-context authorization.
+- **Accessibility/security:** keyboard-first review, screen-reader labels, clear status text beyond color, accessible tables, tenant/application isolation, least privilege and redaction.
+
+These are UX requirements only. Native editable screen sources, desktop/tablet/mobile screen designs, interaction/exception-state assets, SVG/PDF/high-resolution PNG exports, visual/accessibility review, browser evidence and design-owner sign-off remain pending.
