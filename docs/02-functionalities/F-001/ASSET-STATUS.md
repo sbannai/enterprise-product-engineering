@@ -668,3 +668,13 @@ D-001 / F-001-TAXONOMY-DECISION-001: APPROVED WITH QUALIFICATION. The two-axis r
 - All 14 screen rows remain `NOT REVIEWED`; manual/automated execution evidence, visual inspection, defect dispositions and independent reviewer sign-off are absent.
 - D-016 and D-018 remain PENDING; D-017 design-asset and D-020 sign-off dependencies remain open.
 - No browser, assistive technology, scanner, contrast tool, responsive test or visual review was run. No application or design assets were changed.
+
+
+## Requirement-level acceptance oracle completeness review — 20-Dec-2026
+
+- Added `REQUIREMENT-LEVEL-ACCEPTANCE-ORACLE-COMPLETENESS-REVIEW.md` after auditing the 228-row acceptance catalogue, 228-row design crosswalk, 228-row end-to-end matrix, test strategy and owner decision register.
+- The 228-row candidate catalogue contains six distinct pattern-level oracle texts, repeated 38 times each across XX01–XX06. All 228 rows remain requirement-specific OPEN, NOT APPROVED and NOT RUN.
+- The design crosswalk marks requirement-specific business rules and approved UI journeys NOT MAPPED for 228/228; requirement-specific acceptance oracles are pattern-level candidates only and all rows remain NOT REVIEWED.
+- The end-to-end matrix records generated-stub-only source modules, no promoted requirement-specific DATA/API/EVENT locators, unverified test execution, unapproved business acceptance criteria, UAT not authorized/executed and traceability not frozen.
+- The testing strategy inventories 38 acceptance-wave source files; individual case-to-REQ coverage and actual execution are not established by file presence.
+- D-002 authoritative requirement semantics and D-019 requirement-specific oracle approval remain PENDING. No requirements or pattern assignments changed; no tests were run. Business UAT remains HOLD — NOT AUTHORIZED.
