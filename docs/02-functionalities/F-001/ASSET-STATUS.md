@@ -2,21 +2,21 @@
 
 | Asset / evidence | Status at this check-in | Notes |
 |---|---|---|
-| Functional specification | Included — draft | Architecture baseline; canonical taxonomy confirmation remains open |
+| Functional specification | Included — draft | Two-axis taxonomy relationship approved with qualification; six business-domain labels remain provisional |
 | Editable workflow source | Included | Mermaid source |
-| Editable architecture diagram | Included | SVG source; its six working business-domain labels must be reconciled with mainline XX01–XX06 execution patterns |
+| Editable architecture diagram | Included | SVG source; depicts separate business-domain and XX01–XX06 execution-pattern axes; business-domain taxonomy remains provisional pending ratification |
 | Generated infographic PNG | Pending | Binary export not committed |
 | Screen-level UI/UX source | Included — conceptual | Role-based journey, screen inventory and responsive desktop/tablet/mobile SVG wireframes are present; design-owner review pending |
 | UI/UX exports (SVG/PDF/PNG) | Partial | SVG wireframes present; rendered PNG/PDF exports pending |
 | Validation catalogue | Included | 12 scenario definitions in specification; execution evidence pending |
 | Acceptance evidence | Pending | No F-001 acceptance claimed |
 | Implementation traceability | Added — source mapped | See `IMPLEMENTATION-TRACEABILITY.md`; repository source inspection only, no tests or live runtime validation |
-| Canonical requirement links | Pending | Reconcile against controlled 228-requirement registry and obtain owner-approved taxonomy decision |
+| Canonical requirement links | Partial — execution-pattern axis controlled | D-001 approved two-axis separation with qualification; all 228 business-domain assignments remain unassigned pending approved definitions, boundaries, ownership and mapping rules |
 | API / persistence evidence | Partial — source mapped | Registry, router, local/UAT routes and XX01–XX06 service implementations mapped; applied migrations, runtime configuration and customer-facing execution-history API remain unverified |
 
 ## Key reconciliation finding
 
-The F-001 draft's six working business-domain groupings are not the same identifiers or labels as the six execution patterns in mainline's requirement registry (XX01–XX06: authoritative records, authorization, business validation, audit evidence, exception handling and governed reporting). Treat these as separate classification dimensions until the design authority approves their relationship. Do not silently equate or rename them.
+The F-001 draft's six working business-domain groupings are not the same identifiers or labels as the six execution patterns in mainline's requirement registry (XX01–XX06: authoritative records, authorization, business validation, audit evidence, exception handling and governed reporting). The Design Authority approved the two-axis separation on 20-Dec-2026, with qualification: the six business-domain labels remain provisional until their definitions, boundaries, ownership and assignment rules are reviewed and approved. XX01–XX06 remain the controlled technical execution patterns and router dispatch axis. All 228 business-domain assignments remain unassigned. Do not silently equate, rename or map the axes.
 
 ## Completion rule
 
@@ -629,3 +629,8 @@ The register identifies accountable roles only. It does not appoint individuals,
 The matrix identifies the six current SVG wireframes and explicitly records the remaining screen-level assets as not evidenced. It does not mark the UX/UI package complete.
 
 The taxonomy diagram is also available as editable vector artwork at `diagrams/f001-two-axis-taxonomy.svg`; visual render and review evidence have not yet been recorded.
+
+
+## Taxonomy decision recorded — 20-Dec-2026
+
+D-001 / F-001-TAXONOMY-DECISION-001: APPROVED WITH QUALIFICATION. The two-axis relationship is accepted. The six business-domain labels are provisional organizational classifications, not yet a ratified canonical taxonomy. The 228-row crosswalk remains unassigned on the business-domain axis. No change to requirement IDs, chapter boundaries, BRD/SRS references, XX01–XX06, capability services or contract identifiers. The approval does not constitute Level 3 sign-off or Business UAT authorization.
