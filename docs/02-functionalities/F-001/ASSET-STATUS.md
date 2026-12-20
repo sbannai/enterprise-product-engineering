@@ -795,3 +795,14 @@ D-001 / F-001-TAXONOMY-DECISION-001: APPROVED WITH QUALIFICATION. The two-axis r
 
 - Added `REQUIREMENT-OWNER-SOURCE-DISCOVERY-AND-BINDING-INTAKE-486-500.csv`: 90 rows, 44 columns, covering REQ-48601 through REQ-50006. The worksheet retains source-authority fields and adds owner confirmation for source existence, exact artifact/location/version/approval and requirement-specific semantic, contract, UX, oracle and evidence bindings.
 - All new fields are PENDING — REQUIREMENTS OWNER INPUT. The search disposition remains bounded; no source was declared nonexistent and no requirement semantics/oracle was inferred. L3-02 OPEN; D-002/D-019 PENDING; UAT HOLD — NOT AUTHORIZED.
+
+
+## Screen-specific responsive design source package — 20-Dec-2026
+
+- Added 14 dedicated screen-level editable SVG sources under `wireframes/screens/`: RT-UI-01–RT-UI-04 and WF-UI-01–WF-UI-10.
+- Each SVG contains three responsive artboards: desktop (1440px), tablet (900px) and mobile (390px). These are design baselines for this package, not owner-approved enterprise breakpoints.
+- Updated `UX-UI-SCREEN-ROLE-STATE-TRACEABILITY.csv` so all 14 rows point to their screen-specific SVG source.
+- Added `F-001-SCREEN-STATE-AND-RESPONSIVE-DESIGN-SPECIFICATION.md` with per-screen roles, journey, state behavior, responsive treatment and accessibility checks.
+- Sources are conceptual and editable SVG. They are not native Figma/equivalent source, deployed UI, requirement-level acceptance evidence or accessibility conformance.
+- All 14 design-review statuses remain NOT REVIEWED. Requirement bindings, state-level visual review, approved export profile and Design Authority approval remain pending.
+- PNG/PDF review exports were generated in the working design package; they have not been committed to this repository in this increment.
