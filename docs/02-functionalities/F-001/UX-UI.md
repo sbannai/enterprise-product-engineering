@@ -491,3 +491,17 @@ Add a role-scoped compliance operations workspace linked to the governance opera
 - **Accessibility/security:** keyboard-first review, screen-reader labels, clear status text beyond color, accessible tables, tenant/application isolation, least privilege and redaction.
 
 These are UX requirements only. Native editable screen sources, desktop/tablet/mobile screen designs, interaction/exception-state assets, SVG/PDF/high-resolution PNG exports, visual/accessibility review, browser evidence and design-owner sign-off remain pending.
+
+
+## Risk appetite, accountability and delegated authority UX — 20-Dec-2026
+
+- **Risk appetite workspace:** versioned domain/scope statements, metric definitions, tolerance and warning/stop thresholds, measurement window, source freshness, owner, approving authority and effective period. Display NOT APPROVED until exact-version decision evidence exists.
+- **Risk register view:** inherent/residual assessment, treatment, linked controls/gates, appetite comparison, owner, review date, trigger and escalation. Do not invent numeric risk scores or imply calibrated severity.
+- **Owner directory:** distinguish accountable role, named principal, deputy, operator, approver, independent reviewer and evidence custodian. Show UNASSIGNED where appointment evidence is missing.
+- **Delegation management:** display authority source, permitted/prohibited decisions, tenant/application/environment scope, limits, start/expiry, revocation and conflict checks. Expired or uncertain delegation blocks approval; do not expose broad inherited authority.
+- **Exception authority:** show linked gap/risk/control/gate, rationale, compensating controls, approver authority, maker-checker, start/expiry and renewal decision. An exception remains visibly distinct from PASS.
+- **Governance calendar:** show approved review cadence, event triggers, overdue status, decision records, actions, owners, dependencies, blockers and escalation. Scheduling a meeting is not completion evidence.
+- **Responsive journeys:** desktop supports matrix and audit history; tablet supports scoped review queues; mobile supports read/acknowledge/escalate. High-impact approvals require full scope/context and explicit current delegated authority.
+- **Accessibility and audit:** keyboard-operable tables, explicit status text, accessible conflict explanations, immutable decision history, scope filtering and redaction.
+
+Requirements only. Editable design sources, full desktop/tablet/mobile screen assets, exception states, SVG/PDF/PNG exports, visual/accessibility review, browser evidence and design-owner sign-off remain pending.
