@@ -209,3 +209,10 @@ No application code, migration, database, runtime, deployment or cloud resource 
 ## L3-15 through L3-18 closure and handoff synchronization — 20-Dec-2026
 
 Added `LEVEL-3-15-18-CLOSURE-AND-HANDOFF-REGISTER.md` as the consolidated criterion-by-criterion evidence and handoff record. It enumerates the current evidence, owner/authority dependencies, exit evidence and dependency order for L3-15 acceptance design, L3-16 cross-artifact consistency, L3-17 decision traceability and L3-18 independent review/sign-off. It also records explicit non-actions and synchronized statuses. This consolidation does not close any criterion: L3-15/16/17 remain OPEN — DESIGN GAP and L3-18 remains NOT STARTED / BLOCKED. No owner, reviewer, decision, test result or Design Authority approval was inferred. Business UAT remains HOLD — NOT AUTHORIZED; Level 4 remains deferred.
+
+## D-019 exact-SHA CI evidence update — 20-Dec-2026
+
+The earlier D-019 status text above predates completion of the corrected test-branch CI run and should be read as a historical snapshot. GitHub Actions run [50648829227](https://github.com/sbannai/enterprise-product-engineering/actions/runs/50648829227), on corrected test commit `b73ca103821d22a839419d42ba4578c999af6a62`, executed the live PostgreSQL capability integration suite with `EPER_CAPABILITY_LIVE_TESTS=1`: 13 passed, 0 failed, 0 skipped. PG-D019-01/02/03/05/06/07 each passed. The test-source diff was statically reviewed against current `main` store/schema source; no blocking defect was identified, and no application or migration file changed.
+
+This updates the evidence status only. It does not close D-019 or L3-15, approve requirement-level semantics, satisfy independent review, or grant Business UAT authorization. DEC-01–DEC-04 remain open and unassigned; PR #538 remains open/draft/unmerged; L3-18 remains NOT STARTED / BLOCKED. Business UAT remains HOLD — NOT AUTHORIZED.
+
