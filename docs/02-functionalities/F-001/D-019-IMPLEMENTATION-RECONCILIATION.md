@@ -63,11 +63,33 @@ Reviewed `eper/packages/capabilities/postgres-services.ts` (blob `4f48053845f8af
 | D019-R03 | Add same-key replay, conflict and concurrent duplicate assertions. | No immediate change indicated by static source review. | PostgreSQL integration tests for concurrent same-key requests, cross-tenant same-key requests and conflicting fingerprints. |
 | D019-R04 | Seed two tenants; test reciprocal isolation, duplicate source IDs and invalid timestamps. | PostgreSQL validation parity gap: uniqueness and explicit timestamp validation absent in inspected code. No lineage/freshness implementation justified yet. | Confirm approved reporting contract; integration tests; owner decision on source resolution and staleness threshold. |
 
-## 4. Constraints and status
+## 4. PostgreSQL schema and integration-test coverage review
 
-- PostgreSQL review is static source inspection only; runtime behavior, schema constraints and transaction/concurrency behavior are not established by this review.
+Reviewed migrations `001_capability_persistence.sql` (blob `064285e90457443d2386ba42c865fe5c2b72a8a7`), `002_rls_force_audit_append_only.sql` (blob `00ddb5cf04c5dd541fc15532cfdb3132e765e20d`) and `003_agent_workflows.sql` (blob `ec818d5512a4d9bb252aa080bbf7b8de5f4d8755`). Reviewed `eper/tests/postgres-capability-live.integration.test.mjs` (blob `9c4b9ab4e4de5fa08620406b014f730622df7d37`) and `persistent-authorization-policy.test.mjs` (blob `a45f6153ede014644ac209815dc390b2c8baa724`). Static inspection only; no tests were executed in this review.
+
+### Schema controls
+
+- Migration 001 defines tenant-leading primary/unique keys for authoritative records, policies, audit evidence, exceptions and reports. Exception idempotency is uniquely constrained by `(tenant_id, idempotency_key)`.
+- Migration 001 enables tenant RLS on these tables using `current_setting('eper.tenant_id', true)` for both USING and WITH CHECK.
+- Migration 002 forces RLS and installs a trigger rejecting audit UPDATE/DELETE with SQLSTATE `42501`.
+- `source_requirement_ids` is constrained to a non-empty JSON array, but the database does not enforce element type, non-empty strings, uniqueness, referential existence or freshness. `generated_at` is NOT NULL / timestamptz at storage level, but the application path does not explicitly validate the input before insertion.
+
+### Test coverage found
+
+| Area | Existing source-level coverage | Gap remaining |
+|---|---|---|
+| R01 authorization | `persistent-authorization-policy.test.mjs` covers JSON-file explicit DENY precedence and tenant scope. | No PostgreSQL live test for addPolicy/decide, conflicting ALLOW+DENY, or tenant policy isolation. |
+| R02 audit | `postgres-capability-live.integration.test.mjs` checks hash verification after timestamp/JSONB round-trip and database rejection of UPDATE/DELETE. | No controlled payload-tamper test proving `verify()` returns false for altered evidence; no facade/read verification test. Database append-only control prevents ordinary UPDATE/DELETE but does not itself prove hash verification on reads. |
+| R03 exceptions | Live test launches two concurrent identical creates and asserts one exception, one audit row and one outbox row. | No same-key/different-request conflict test and no explicit cross-tenant reuse test. |
+| R04 reporting | Migration and store source show tenant/report predicates and source ID array persistence. | No PostgreSQL reporting integration test found in reviewed test inventory; no reciprocal tenant fixtures, duplicate source-ID test, invalid timestamp test or approved lineage/freshness oracle. |
+
+The live integration test is gated by `DATABASE_URL` and `EPER_CAPABILITY_LIVE_TESTS=1`. Its presence is not execution evidence for this review. The test role is deliberately non-owner and `NOBYPASSRLS`, which is appropriate for its RLS assertions. Its cleanup uses admin deletes after the app pool closes; this is test-only cleanup behavior.
+
+## 5. Constraints and status
+
+- PostgreSQL schema and integration-test review is static inspection only; the existing live integration test was not executed here.
 - No BRD/SRS requirement-specific applicability or owner approval is inferred.
 - No code or test files were modified.
-- No tests were executed.
+- No tests were executed; existing test source is not represented as a passing run.
 - D-019 remains **PENDING**; L3-15 remains **OPEN_DESIGN_GAP**.
 - Business UAT remains **HOLD — NOT AUTHORIZED**.
