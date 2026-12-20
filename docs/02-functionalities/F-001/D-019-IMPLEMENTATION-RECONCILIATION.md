@@ -93,3 +93,19 @@ The live integration test is gated by `DATABASE_URL` and `EPER_CAPABILITY_LIVE_T
 - No tests were executed; existing test source is not represented as a passing run.
 - D-019 remains **PENDING**; L3-15 remains **OPEN_DESIGN_GAP**.
 - Business UAT remains **HOLD — NOT AUTHORIZED**.
+
+## 6. Owner-decision governance linkage — 20-Dec-2026
+
+The four unresolved contract questions are now tracked in `D-019-POSTGRES-OWNER-DECISION-REGISTER.md` and indexed in `ARCHITECTURE-DECISIONS-TECHNICAL-GOVERNANCE-REGISTER.md` as DEC-11 through DEC-14.
+
+| D-019 decision | Question | Current disposition |
+|---|---|---|
+| D019-DEC-01 | Audit verification boundary | Direct store tamper verification can be tested; service/API read verification remains an owner decision. |
+| D019-DEC-02 | Duplicate source requirement IDs | Characterize current behavior only; uniqueness/normalization is not approved. |
+| D019-DEC-03 | generatedAt validation and error contract | Characterize persistence and rollback only; public API semantics are not approved. |
+| D019-DEC-04 | Reporting lineage and freshness | Blocked pending an approved source/lineage/freshness policy. |
+
+No accountable owner or selected option is recorded. The governance register is an index and does not supersede the detailed decision worksheet. These entries do not authorize implementation or tests that depend on unapproved business semantics.
+
+**Status remains unchanged:** D-019 **PENDING**; L3-15 **OPEN_DESIGN_GAP**; Business UAT **HOLD — NOT AUTHORIZED**.
+
