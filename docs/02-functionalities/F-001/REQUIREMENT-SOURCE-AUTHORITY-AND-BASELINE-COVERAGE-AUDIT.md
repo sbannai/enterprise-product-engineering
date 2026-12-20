@@ -143,3 +143,11 @@ The ledger does not close L3-02 or D-002. It is a control surface for Requiremen
 - The consolidated BRD repeats generic technical-pattern statements; SRS Batch 010 remains WORKING DRAFT — REQUIREMENTS BASELINE PENDING APPROVAL with generic acceptance criteria.
 - Updated the 228-row ledger to preserve consolidated source locators and record the bounded search disposition; added CHAPTERS-491-500-DETAILED-BRD-SEARCH-AND-REQUIREMENT-BINDING-REVIEW.md and qualified the source reconciliation.
 - No dedicated source was declared nonexistent, no source approval or requirement-specific oracle was inferred. D-002 remains PENDING; L3-02 remains OPEN — DESIGN GAP. No tests or UAT were executed.
+
+
+## 11. Consolidated 228-requirement source-authority disposition — 20-Dec-2026
+
+- Added `REQUIREMENT-SOURCE-AUTHORITY-AND-APPROVAL-DISPOSITION-228.md` as the concise chapter-range roll-up of the row-level source ledger.
+- Reconciled total: 228 unique controlled requirements across Chapters 463–500. Chapters 463–470: 48 within B01 source-baseline approval scope only. Chapters 471–485: 90 with dedicated Volume XIII chapter BRDs located but no equivalent approval and no explicit six-row requirement binding/oracles. Chapters 486–500: 90 with consolidated BRD/SRS rows only in the Library searches performed; no dedicated chapter BRDs located in those bounded searches.
+- All 228 remain without an approved requirement-specific measurable oracle in the reviewed source-authority record. Exact approved HLD→LLD pairs and requirement-specific DATA/API/EVENT schemas or authorized N/A dispositions remain open.
+- D-002 remains PENDING; L3-02 remains OPEN — DESIGN GAP. The roll-up creates no requirement semantics, approval, acceptance, test execution or UAT authorization.
