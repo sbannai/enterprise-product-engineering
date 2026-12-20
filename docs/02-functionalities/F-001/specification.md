@@ -388,3 +388,12 @@ The agreed target is to complete F-001 through **Level 3 — implementation-read
 Level 3 requires consistent business rules, approved taxonomy/decision disposition, role and permission rules, API/data/event contracts, security and operational design, role-based responsive UX/UI, editable assets/exports, requirement-level acceptance oracles, cross-artifact review and exact-scope design sign-off. A file or test source existing is not proof of design completeness or execution.
 
 Level 4 is explicitly deferred until after Level 3 and separate UAT entry authorization. It includes implementation verification, executed tests, operational evidence, independent acceptance and Business UAT. No current documentation status authorizes UAT, deployment or release.
+
+
+## Taxonomy reconciliation proposal — 20-Dec-2026
+
+The six working business-domain groupings in Section 2 are a **business-domain classification axis**. The controlled requirement registry defines a separate **execution-pattern axis**: XX01 authoritative-records, XX02 authorization, XX03 business-validation, XX04 audit-evidence, XX05 exception-handling and XX06 governed-reporting. The router dispatches using the requirement's XX pattern; the domain labels are not router dispatch keys.
+
+The proposed relationship is orthogonal and potentially many-to-many. No one-to-one mapping or requirement-to-domain assignment is assumed. The 228-row `TAXONOMY-REQUIREMENT-CROSSWALK.csv` preserves the controlled registry binding and explicitly marks domain assignment pending. The proposal and decision choices are in `TAXONOMY-RECONCILIATION-AND-DESIGN-AUTHORITY-DECISION.md`; the editable two-axis diagram is `diagrams/f001-two-axis-taxonomy.mmd`.
+
+**Status: PROPOSED — DESIGN AUTHORITY DECISION REQUIRED.** The six business-domain labels remain working labels, not approved canonical names. L3-01 remains blocked until the decision is recorded. No requirement ID, chapter, pattern, service or contract identifier is changed.
