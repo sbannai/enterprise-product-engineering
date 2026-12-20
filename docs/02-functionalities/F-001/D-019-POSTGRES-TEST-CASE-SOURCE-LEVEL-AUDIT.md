@@ -114,8 +114,10 @@ A separate, explicitly authorized test-source implementation was committed on `t
 - Changed file: `eper/tests/postgres-capability-live.integration.test.mjs`.
 - The corrected file was fetched back from GitHub and content-verified.
 - PR: [#538](https://github.com/sbannai/enterprise-product-engineering/pull/538), still open and draft at the time of this addendum.
-- CI workflows for the corrected SHA were queued or in progress; no completed D-019 live PostgreSQL test result was established by this review.
-- No local test execution was performed as part of this addendum. The separate test-execution authorization gate remains in force.
-- No application code, migration, database, or cloud-resource changes were made.
+- The corrected SHA's GitHub Actions workflows subsequently completed successfully. In EPER CI run `50648829227`, job `build-and-test` executed `node --test tests/postgres-capability-live.integration.test.mjs` with `DATABASE_URL` configured and `EPER_CAPABILITY_LIVE_TESTS=1`.
+- The live capability suite reported 13 tests passed, 0 failed, 0 skipped. Explicitly passing D-019 subtests were PG-D019-01, PG-D019-02, PG-D019-03, PG-D019-05, PG-D019-06 and PG-D019-07. Existing append-only/tenant-RLS and rollback assertions also passed in that suite.
+- This is automated CI execution evidence for the exact corrected SHA, not a local test run, owner acceptance, or authorization to conduct additional/manual test execution. The run's job log and summary are the retained evidence references; CI run URL: https://github.com/sbannai/enterprise-product-engineering/actions/runs/50648829227.
+- The PR diff was statically reviewed against the current `main` store and migration source: it changes only the live integration test file; the fixture-scoped PG-D019-02 assertion matches the store's tenant-scoped snapshot contract; the PG-D019-05/06 cases align with the tenant-plus-idempotency-key uniqueness contract; and PG-D019-07 aligns with the tenant/report/publication key and tenant-filtered query. No application or migration changes are present. This is a technical review note, not an independent reviewer approval or business acceptance.
+- PR #538 remains open and draft; no review submission, merge, application code, migration, database or cloud-resource change was made.
 
-This addendum records a test-source correction only. It does not amend the original source-baseline findings, establish runtime success, approve requirement-level semantics, close D-019, or change Business UAT status.
+This addendum records the test-source correction, exact-SHA automated CI evidence and a static diff review. It does not amend the original source-baseline findings, approve requirement-level semantics, close D-019, or change Business UAT status.
