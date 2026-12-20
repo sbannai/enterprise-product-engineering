@@ -306,3 +306,15 @@ The governance design now includes controlled templates for:
 - [Risk appetite, authority and exception workflow](diagrams/risk-appetite-authority-and-exception-governance.mmd), editable Mermaid source.
 
 These operationalize the framework but do not approve any appetite statement, numerical threshold, named appointment, deputy, delegation, exception authority or cadence. The register placeholder rows are explicitly unassigned/not approved. Risk scoring remains qualitative until the approved method exists. Existing G1–G14 and release/UAT gates remain authoritative and unchanged. No risk is accepted and no gate is promoted by this documentation update.
+
+
+## 14. Formal governance decision records, challenge and audit trail — 20-Dec-2026
+
+Added controlled templates and an editable lifecycle workflow:
+- [Governance decision register](GOVERNANCE-DECISION-REGISTER-TEMPLATE.csv) for versioned decisions, scope, options, rationale, authority, conditions, evidence, expiry and implementation/closure links.
+- [Decision minutes and evidence register](GOVERNANCE-DECISION-MINUTES-AND-EVIDENCE-REGISTER-TEMPLATE.csv) for attendance, quorum, conflicts, votes/concurrence, actions, approved minutes and evidence custody.
+- [Decision challenge and dissent register](GOVERNANCE-DECISION-CHALLENGE-AND-DISSENT-REGISTER-TEMPLATE.csv) for evidence-backed challenge, response, disposition, independent review and escalation.
+- [Decision audit-export manifest](GOVERNANCE-DECISION-AUDIT-EXPORT-MANIFEST-TEMPLATE.csv) for authorized, scope-limited, integrity-checked and redacted audit exports.
+- [Decision record and audit workflow](diagrams/governance-decision-record-and-audit-flow.mmd) for proposal, authority, decision, implementation, review and export.
+
+These templates complement the existing architecture decision inventory; they do not replace source ADRs or make decisions. No quorum, voting threshold, authority, named appointment, decision, meeting or audit export is approved by adding the templates. Historical records must be preserved and superseded rather than silently overwritten. GOV-051–GOV-056 are proposed controls and remain OPEN.
