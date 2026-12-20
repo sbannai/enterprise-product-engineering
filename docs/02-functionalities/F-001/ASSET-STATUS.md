@@ -658,3 +658,13 @@ D-001 / F-001-TAXONOMY-DECISION-001: APPROVED WITH QUALIFICATION. The two-axis r
 - Render validation, visual/accessibility review, design-owner approval: not evidenced.
 - These counts are repository file inventory only; they do not establish successful rendering, completeness, editability in a native design tool, visual quality or approval.
 - L3-13 remains OPEN — DESIGN GAP. D-017 remains PENDING; D-018 and D-020 review/sign-off dependencies remain PENDING. No assets were generated or modified; no renderer or design tool was run.
+
+
+## Accessibility and responsive visual review readiness — 20-Dec-2026
+
+- Added `ACCESSIBILITY-AND-RESPONSIVE-VISUAL-REVIEW.md` with a 14-screen review plan, screen-specific accessibility evidence expectations, review protocol, evidence-record fields and closure sequence.
+- Existing requirements include semantic structure, accessible names/labels, keyboard and screen-reader support, visible focus, non-color status, contrast, zoom/reflow, responsive behavior, practical touch targets and reduced-motion consideration.
+- WCAG 2.2 AA remains a proposed target pending D-016 approval; no conformance claim is made.
+- All 14 screen rows remain `NOT REVIEWED`; manual/automated execution evidence, visual inspection, defect dispositions and independent reviewer sign-off are absent.
+- D-016 and D-018 remain PENDING; D-017 design-asset and D-020 sign-off dependencies remain open.
+- No browser, assistive technology, scanner, contrast tool, responsive test or visual review was run. No application or design assets were changed.
