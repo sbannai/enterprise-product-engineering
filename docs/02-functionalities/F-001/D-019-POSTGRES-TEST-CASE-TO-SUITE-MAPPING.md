@@ -82,3 +82,29 @@ Of the ten proposed cases:
 - **1** is blocked pending owner decision (PG-D019-10).
 
 Counts overlap only in the sense that PG-D019-03 and PG-D019-05 extend existing implementation/test paths; the ten case rows above are the authoritative classification. No tests were run for this review.
+
+## 7. Crosswalk to the four D-019 remediation records
+
+The 148 requirement-level source-pattern references in the intake matrix are consolidated into the ten PostgreSQL test-design cases below. This is a test-design mapping, not a one-to-one assertion that every listed requirement requires every case. Applicability and exact acceptance semantics remain requirement-owner decisions.
+
+| Remediation | Pattern | PostgreSQL cases | Proposed coverage relationship | Owner-decision dependency |
+|---|---|---|---|---|
+| D019-R01 | XX02 authorization | PG-D019-01, PG-D019-02 | Explicit DENY precedence/ALLOW positive control; tenant scope and default deny | Requirement-specific authorization semantics and tenant/role scope still require owner confirmation. No PostgreSQL authorization live test was found. |
+| D019-R02 | XX04 audit evidence | PG-D019-03, PG-D019-04 | Store-level local-copy tamper-negative test; reuse existing append-only UPDATE/DELETE source assertions | D019-DEC-01 blocks service/API read-verification acceptance only. Direct store-level verifier test design can proceed without deciding the service boundary. |
+| D019-R03 | XX05 exception handling | PG-D019-05, PG-D019-06 | Changed-fingerprint replay rejection; same key independently usable by two tenants | Exact idempotency applicability and conflict behavior require requirement-owner confirmation. No D019 PostgreSQL owner decision currently records the exception contract. |
+| D019-R04 | XX06 governed reporting | PG-D019-07, PG-D019-08, PG-D019-09, PG-D019-10 | Reciprocal tenant isolation; duplicate source-ID characterization; invalid generatedAt characterization; lineage/freshness | D019-DEC-02, DEC-03 and DEC-04 block acceptance semantics for uniqueness, timestamp/API errors, and lineage/freshness respectively. |
+
+### 7.1 Reuse, additions and blocked acceptance
+
+- **Reuse, do not duplicate:** PG-D019-04. The live integration source already contains append-only UPDATE/DELETE assertions. Preserve them and obtain exact-SHA execution evidence when execution is separately authorized.
+- **New PostgreSQL coverage candidates:** PG-D019-01, PG-D019-02, PG-D019-06 and PG-D019-07.
+- **Partial extensions:** PG-D019-03 and PG-D019-05. Existing implementation/test paths exist, but the negative cases described in this mapping are missing.
+- **Characterization only:** PG-D019-08 and PG-D019-09. Record observed behavior without converting it into a normative pass/fail rule before the relevant owner decisions.
+- **Blocked pending owner policy:** PG-D019-10. Do not define lineage or freshness acceptance thresholds from implementation behavior.
+- **Separate contract boundary:** D019-DEC-01 affects service/API verification behavior; it does not erase the direct store-level tamper-verification test opportunity.
+
+### 7.2 Cross-artifact reconciliation result
+
+All four remediation records now have explicit PostgreSQL case references and decision dependencies in this mapping. The case references are grouped by technical pattern; the 37 requirement IDs per remediation remain individually listed in the remediation register and cross-referenced from the 228-row intake matrix.
+
+This reconciliation does not close any remediation. Owners remain unassigned, code changes remain unauthorized, tests remain NOT RUN, and approvals remain NOT APPROVED. No application or test source was changed and no test was executed by this documentation update.
