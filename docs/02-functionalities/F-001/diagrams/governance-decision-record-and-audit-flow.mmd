@@ -1,0 +1,27 @@
+flowchart TD
+    A[Decision trigger or governance review] --> B[Create versioned decision proposal]
+    B --> C[Bind scope, owner, risks, requirements and evidence]
+    C --> D[Declare conflicts and independent challenge]
+    D --> E[Record options, rationale, consequences and dissent]
+    E --> F{Authority and quorum verified?}
+    F -->|No| G[Defer, reject or escalate; no approval]
+    G --> B
+    F -->|Yes| H[Record explicit decision and conditions]
+    H --> I[Capture minutes, vote/concurrence and authority evidence]
+    I --> J[Immutable versioned decision record]
+    J --> K{Implementation required?}
+    K -->|No| L[Schedule review or expiry]
+    K -->|Yes| M[Link reviewed implementation change]
+    M --> N[Verify exact commit, scope and evidence]
+    N --> O{Acceptance evidence sufficient?}
+    O -->|No| P[Keep open; remediate or escalate]
+    P --> M
+    O -->|Yes| Q[Independent closure review]
+    Q --> L
+    L --> R{New evidence, challenge, expiry or supersession?}
+    R -->|Yes| S[Create new version or successor decision]
+    S --> B
+    R -->|No| L
+    J --> T[Controlled audit export request]
+    T --> U[Authorize scope, redact and integrity-check]
+    U --> V[Record manifest, checksum, custodian and access log]
