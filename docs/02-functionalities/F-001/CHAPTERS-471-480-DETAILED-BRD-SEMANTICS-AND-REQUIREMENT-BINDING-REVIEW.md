@@ -58,3 +58,11 @@ Therefore the correct state is not “no domain semantics exist.” The correct 
 The 60 rows in `REQUIREMENT-SOURCE-AUTHORITY-LEDGER-228.csv` now identify their dedicated Volume XIII chapter source, chapter-level section ranges, acceptance/checklist locators, and the distinction between chapter-level content and requirement-level binding.
 
 **L3-02 remains OPEN — DESIGN GAP. D-002 remains PENDING.** The next source-design activity is to create a proposed six-row requirement-to-chapter-section crosswalk for each chapter, preserving unresolved/ambiguous mappings as gaps for Requirements Owner review. Do not invent a mapping from the XX01–XX06 pattern labels. No requirement approval, test execution, implementation proof, UAT or business acceptance is created by this review.
+
+
+## 6. Requirements Owner intake prepared — 20-Dec-2026
+
+- Added `REQUIREMENT-OWNER-SOURCE-BINDING-INTAKE-471-485.csv`, a 90-row, 41-column intake worksheet for REQ-47101 through REQ-48506.
+- Each row preserves the existing requirement, BRD/SRS IDs, technical pattern, source authority, source document/version/locator and existing review status from the source-authority ledger. It adds explicit fields for owner-confirmed source version and exact section, business rule, actors/authority, trigger/preconditions, data invariants, workflow/exception behavior, API/event/data contract or reasoned N/A, security/privacy/audit, UX journey, measurable positive/negative/boundary oracle, evidence, disposition, reviewer/date and approval reference.
+- All added owner fields are intentionally marked PENDING — REQUIREMENTS OWNER INPUT. No proposed six-row mapping was fabricated from the technical pattern or chapter title.
+- This worksheet is an intake instrument, not an approved baseline or acceptance matrix. D-002 and D-019 remain pending; L3-02 remains OPEN — DESIGN GAP.
