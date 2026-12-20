@@ -102,3 +102,20 @@ The existing test mapping should be read with these qualifications:
 - Business UAT: **HOLD — NOT AUTHORIZED**.
 
 No test was run. No source code or migration was changed. This audit does not approve an acceptance contract or authorize implementation.
+
+
+## 8. Addendum — subsequent test-source implementation review (20-Dec-2026)
+
+The source baseline in Section 2 remains a historical, read-only snapshot of `main` at the exact blob SHAs listed there. It is not an audit of the subsequently changed test branch.
+
+A separate, explicitly authorized test-source implementation was committed on `test/d019-postgres-cases-01-07`. The initial implementation commit was `05265a5778f9eb9fa7bbd82fe72bdcfe6d32034b`. A subsequent static review identified that the PG-D019-02 tenant-A snapshot assertion counted all policies in tenant A, including policies created by PG-D019-01. The assertion was narrowed to the specific principal/action/resource tuple so the case tests only its own fixture.
+
+- Corrected test-source commit: `b73ca103821d22a839419d42ba4578c999af6a62`.
+- Changed file: `eper/tests/postgres-capability-live.integration.test.mjs`.
+- The corrected file was fetched back from GitHub and content-verified.
+- PR: [#538](https://github.com/sbannai/enterprise-product-engineering/pull/538), still open and draft at the time of this addendum.
+- CI workflows for the corrected SHA were queued or in progress; no completed D-019 live PostgreSQL test result was established by this review.
+- No local test execution was performed as part of this addendum. The separate test-execution authorization gate remains in force.
+- No application code, migration, database, or cloud-resource changes were made.
+
+This addendum records a test-source correction only. It does not amend the original source-baseline findings, establish runtime success, approve requirement-level semantics, close D-019, or change Business UAT status.
