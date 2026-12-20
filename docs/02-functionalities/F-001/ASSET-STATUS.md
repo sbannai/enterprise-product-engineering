@@ -564,3 +564,17 @@ Documentation only. No named person or deputy was appointed; no delegation, risk
 | UX/UI | UX-UI.md | Markdown design specification | Requirements added; screen assets/review pending |
 
 Documentation only. No meeting, quorum, decision, approval, dissent resolution, audit export, implementation or closure occurred. No tests, database/application changes, deployment or cloud resources were performed. F-001 remains incomplete; Business UAT remains HOLD — NOT AUTHORIZED.
+
+## Governance policy lifecycle and change control — 20-Dec-2026
+
+| Asset | Path | Format | Status |
+|---|---|---|---|
+| Policy lifecycle design | GOVERNANCE-POLICY-LIFECYCLE-AND-CHANGE-CONTROL.md | Markdown | Proposed Level 3 design; owner approval pending |
+| Policy catalogue | GOVERNANCE-POLICY-CATALOGUE-AND-LIFECYCLE-TEMPLATE.csv | CSV | Blank template; no policy approved |
+| Review/approval/acknowledgement register | GOVERNANCE-POLICY-REVIEW-APPROVAL-AND-ACKNOWLEDGEMENT-REGISTER-TEMPLATE.csv | CSV | Blank template; no review or acknowledgement asserted |
+| Policy traceability | GOVERNANCE-POLICY-REQUIREMENT-CONTROL-TRACEABILITY-TEMPLATE.csv | CSV | Blank template; no mappings populated |
+| Policy lifecycle workflow | diagrams/governance-policy-lifecycle-and-change-flow.mmd | Editable Mermaid | Source added; render/export review pending |
+| Governance controls | GOVERNANCE-RISK-COMPLIANCE-CONTROLS.csv | CSV | GOV-057–GOV-062 added; all OPEN |
+| Specification / UX | specification.md; UX-UI.md | Markdown | Requirements/design updated; visual assets and review pending |
+
+Documentation/design only. No policy approval, publication, acknowledgement, enforcement, implementation, test execution or legal applicability determination. F-001 remains incomplete; Business UAT remains HOLD — NOT AUTHORIZED.
