@@ -12,9 +12,9 @@ The 228-row registry establishes a stable requirement identity/BRD ID/SRS ID/pat
 
 A controlled baseline approval is explicitly evidenced for **48 requirements in Chapters 463–470 only** under `B01-BASELINE-APPROVAL-001` (11-Oct-2026). That decision expressly excludes requirement-specific acceptance criteria, test oracles/cases, exact HLD–LLD bindings, DATA/API/EVENT dispositions where not evidenced, and Business UAT.
 
-The reviewed repository evidence does not establish an equivalent source-version approval and per-requirement source-locator package for the remaining **180 requirements in Chapters 471–500**. This is an evidence limitation of the reviewed package, not a claim that no source material exists elsewhere.
+Subsequent Library reconciliation located BRD/SRS artifacts and exact requirement-register rows for **60 requirements in Chapters 471–480**. Those rows are source-available but not approved: the BRD repeats six generic template statements, Batch 010 of the consolidated SRS is explicitly working draft pending approval, and its system requirement/acceptance text is generic. No equivalent approval decision was located for these chapters. The remaining **120 requirements in Chapters 481–500** still require source-artifact and approval reconciliation. This is an evidence-position finding, not a claim that no other source material exists elsewhere.
 
-**D-002 remains PENDING. L3-02 remains OPEN — DESIGN GAP.**
+**D-002 remains PENDING. L3-02 remains OPEN — DESIGN GAP.** The 60-row source-location finding does not constitute approval; the remaining 120 rows in Chapters 481–500 still require source reconciliation.
 
 ## 2. Evidence inventory and authority
 
@@ -29,6 +29,9 @@ The reviewed repository evidence does not establish an equivalent source-version
 | `FINAL_228_REQUIREMENT_EXECUTION_REGISTER.json` and `FINAL_228_REQUIREMENT_IMPLEMENTATION_RECONCILIATION.md` | 228 implementation/executable verification records | Historical implementation/test evidence claims in those artifacts, with business UAT/release/production/final acceptance still pending | Explicitly not substitutes for authoritative BRD/SRS acceptance criteria or final acceptance; not a source authority approval |
 | `EPER_V34_TO_228_REQUIREMENTS_CROSSWALK.md` | 45 v34 customer/admin workspace candidates plus later commercial candidates | Preserves additive candidate requirements and states zero exact full-coverage matches to the 228 baseline | Candidate v1.6.0 scope remains draft; not an approved 228 requirement source |
 | `EPER_BRD_v2.md` / `EPER_SRS_v2.md` | 31-Oct-2026 | New project-wide supplemental BRD/SRS statements and cross-cutting controls | BRD v2 says controlled draft for owner review; SRS v2 says controlled draft and requirement-level oracles subject to owner review; neither supersedes the approved 48-row B01 decision or approves 228 source semantics |
+| `EM-BRD-001_Master_BRD_Consolidated_v1.0.docx` and `EM-BRD-001_Consolidated_BRD_Chapters_463-500_v1.0.docx` | Consolidated BRD v1.0; formal approval for 471–480 not evidenced | Exact BRD register rows located for 60 requirements in Chapters 471–480 | Six generic statements repeat across each chapter; source availability does not establish chapter-specific semantics or approval |
+| `EM-SRS-001_FINAL_Consolidated_Software_Requirements_Baseline_v1.0.docx` | Consolidated container v1.0; Batch 010 explicitly WORKING DRAFT — REQUIREMENTS BASELINE PENDING APPROVAL | Exact SRS/parent BRD rows located for 60 requirements in Chapters 471–480 | Generic system requirement and generic acceptance text; not approved requirement-specific oracles |
+| `EM-OPS-RECOVERY-08_Chapters_471_478_Evidence_Reconciliation.docx` | Recovery/evidence reconciliation | Corroborates 48 BRD/SRS mappings in Chapters 471–478 and records downstream evidence as pending | Does not approve source baseline, semantics, HLD/LLD, DATA/API/EVENT, implementation, tests, UAT or acceptance; does not cover 479–480 |
 | `REQUIREMENT-LEVEL-SOURCE-LOCATOR-AUDIT.md` | 228 generated source modules | Exact repository path for each generated requirement module | Modules are explicitly generated stubs only; no business semantics or source-document approval |
 
 ## 3. Confirmed source coverage by population
