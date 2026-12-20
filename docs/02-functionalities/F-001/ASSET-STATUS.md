@@ -618,3 +618,12 @@ The original 228-row traceability matrix remains unchanged in identity and popul
 | Consolidated Level 3 owner decision register | `LEVEL-3-OWNER-DECISION-REGISTER.csv` | 20 decision gates across taxonomy, requirements, business rules, authorization, API/events, data, security, audit, recovery, NFR, UX/accessibility, acceptance and sign-off; all PENDING |
 
 The register identifies accountable roles only. It does not appoint individuals, approve policy/targets, accept risk or record decisions.
+
+
+## UX/UI screen traceability — 20-Dec-2026
+
+| Asset | Path | Status |
+|---|---|---|
+| Routing and workflow screen/role/state matrix | `UX-UI-SCREEN-ROLE-STATE-TRACEABILITY.csv` | 14 screens indexed; requirement bindings and design review open |
+
+The matrix identifies the six current SVG wireframes and explicitly records the remaining screen-level assets as not evidenced. It does not mark the UX/UI package complete.
