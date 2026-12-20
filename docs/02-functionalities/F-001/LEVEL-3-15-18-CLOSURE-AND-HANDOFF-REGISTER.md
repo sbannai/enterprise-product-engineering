@@ -172,3 +172,14 @@ This register does not:
 The documentation and evidence currently available have been consolidated into a criterion-by-criterion handoff. This is the maximum defensible documentation closure without the missing source-owner decisions, ratified authority, independent reviews and execution evidence.
 
 **L3-15 through L3-18 are not complete.** The next valid completion events are the owner/authority actions and independent evidence listed above—not another status-only rewrite.
+
+
+## 10. Addendum — exact-SHA D-019 automated CI evidence (20-Dec-2026)
+
+The D-019 test branch PR #538 completed an automated GitHub Actions run against exact head commit `b73ca103821d22a839419d42ba4578c999af6a62`. The live PostgreSQL integration suite reported **13 passed, 0 failed, 0 skipped**. The D-019 cases PG-D019-01, PG-D019-02, PG-D019-03, PG-D019-05, PG-D019-06 and PG-D019-07 were included; existing RLS, append-only and rollback assertions in the suite also passed. The run executed `node --test tests/postgres-capability-live.integration.test.mjs` with the live-test flag and configured database URL.
+
+A static review of the PR diff against the inspected main-branch store/migration baseline found no blocking defect in the test-only change. This is not an independent reviewer approval. PR #538 remains draft, open and unmerged. No review submission or merge was performed.
+
+**Evidence boundary:** this is automated CI execution evidence for the PostgreSQL suite only. It does not mean the 228 wave-source tests ran, does not close the requirement-specific acceptance-oracle gaps, and does not establish owner acceptance, independent review, D-019 completion or L3-15 closure. PG-D019-08/09 remain characterization-only; PG-D019-10 remains blocked. DEC-11–DEC-14 remain open and unassigned.
+
+**Disposition unchanged:** L3-15 OPEN — DESIGN GAP; L3-16 OPEN — DESIGN GAP; L3-17 OPEN — DESIGN GAP; L3-18 NOT STARTED / BLOCKED. Business UAT remains **HOLD — NOT AUTHORIZED**. Level 4 remains deferred.
