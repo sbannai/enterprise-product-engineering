@@ -184,3 +184,10 @@ The F-001 UI must distinguish queued, accepted, executing, waiting on provider, 
 - Recovery operators need scoped restore preview, selected recovery point, integrity results, approval chain, fencing status, reconciliation counts, unresolved provider outcomes and sign-off checklist.
 - Clearly separate restored internal processing from separately authorized external provider dispatch. Keep external side effects disabled until explicit readiness and approval.
 - Provide accessible, responsive incident timelines, restore progress, exception/quarantine queues and post-recovery evidence views. Never expose another tenant/application's recovery status.
+
+
+## Screen inventory traceability update — 20-Dec-2026
+
+The ten workflow screens WF-UI-01–WF-UI-10 are now indexed in `UX-UI-SCREEN-ROLE-STATE-TRACEABILITY.csv` alongside the four routing workspace screens. The matrix makes role, journey, action, exception-state, responsive and accessibility expectations explicit and records where dedicated screen assets or requirement-level bindings are not evidenced.
+
+This is a screen-level design inventory only. It does not establish high-fidelity completion, complete responsive screen assets, native Figma/equivalent sources, exported PDF/PNG files, visual/accessibility review or sign-off. The existing three orchestration SVGs remain conceptual wireframes pending review.
