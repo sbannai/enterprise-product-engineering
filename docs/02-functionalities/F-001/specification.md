@@ -11,7 +11,7 @@ Establish a common, governed execution architecture through which EPER applicati
 
 ## 2. Capability families
 
-The working architecture groups platform responsibilities into six families. These labels must be reconciled with the controlled EPER capability registry before being treated as approved canonical names.
+The working architecture groups platform responsibilities into six provisional business domains. The Design Authority approved on 20-Dec-2026 that these business-domain groupings are a separate classification axis from the controlled XX01–XX06 technical execution patterns. This approval does not ratify the six domain labels as canonical. Their definitions, boundaries, ownership and requirement-assignment rules remain subject to separate review and approval. The router dispatches by XX01–XX06 only; business-domain labels are organizational metadata and must not be used as routing or authorization keys.
 
 | ID | Working family | Scope |
 |---|---|---|
@@ -22,7 +22,7 @@ The working architecture groups platform responsibilities into six families. The
 | CF-05 | Engagement, CRM & AI | Leads, contacts, campaigns, AI drafts, governed actions |
 | CF-06 | Integrations, Assets, Support & Analytics | Providers, storage, notifications, conferencing, tickets, reporting |
 
-These are domain boundaries, not six independently deployed applications.
+These are provisional business-domain groupings, not six independently deployed applications. They are not the six XX01–XX06 execution patterns and are not approved as final canonical domain boundaries.
 
 ## 3. Actors and trust boundaries
 
@@ -133,7 +133,7 @@ PostgreSQL is the approved target persistence engine for local development and i
 ## 11. Acceptance criteria
 
 F-001 may be accepted only when:
-1. Canonical six-family taxonomy and ownership are approved against the controlled registry.
+1. The two-axis separation is approved; the six business-domain definitions, boundaries, ownership and requirement-assignment rules are separately ratified against authoritative sources.
 2. Router contract, operation registry, context model, and error model are documented and reviewed.
 3. Tenant isolation, authorization, idempotency, persistence, audit, and recovery tests pass with retained evidence.
 4. API and data contracts are versioned and traceable.
@@ -143,8 +143,8 @@ F-001 may be accepted only when:
 
 ## 12. Open items
 
-- Confirm the six canonical family names against the approved architecture registry.
-- Link the authoritative 228-requirement registry entries and requirement-to-capability mappings.
+- Ratify the six provisional business-domain names, definitions, inclusion/exclusion boundaries and accountable ownership; the two-axis separation itself is approved (D-001).
+- Link the authoritative 228-requirement registry entries and execution-pattern/service mappings; keep business-domain assignments unassigned until approved mapping rules and source-backed review exist.
 - Link actual implementation modules and API contracts after repository traceability review.
 - Replace illustrative UI/UX scope with reviewed screen-level designs.
 - Attach automated test run identifiers and immutable evidence references.
