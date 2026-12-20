@@ -158,3 +158,12 @@ Audit export is a separately authorized read operation. Its manifest records req
 Where implementation is required, link the implementation PR/change ID and exact commit, impacted components, test/verification evidence, environment, reviewer and acceptance result. Decision approval does not prove implementation; implementation does not prove operation; CI does not prove business acceptance. Close only when required conditions and independent evidence are satisfied. Otherwise keep the decision OPEN / IMPLEMENTATION_PENDING and preserve the relevant gate restriction.
 
 All templates and workflow assets in this package are proposals. No governance meeting, quorum, approval, dissent resolution, audit export, implementation or decision closure is claimed.
+
+
+## 17. Policy lifecycle operating guidance
+
+Use the [policy lifecycle design](GOVERNANCE-POLICY-LIFECYCLE-AND-CHANGE-CONTROL.md) and its [catalogue](GOVERNANCE-POLICY-CATALOGUE-AND-LIFECYCLE-TEMPLATE.csv), [review/approval/acknowledgement register](GOVERNANCE-POLICY-REVIEW-APPROVAL-AND-ACKNOWLEDGEMENT-REGISTER-TEMPLATE.csv) and [requirement/control traceability template](GOVERNANCE-POLICY-REQUIREMENT-CONTROL-TRACEABILITY-TEMPLATE.csv). The policy catalogue records stable identity, class, owner, authority source, scope, version, status, effective/review dates, source obligations and publication evidence. The traceability register connects qualified obligations to requirements, controls, procedures and verification evidence.
+
+Do not duplicate architecture ADRs, workflow-definition versioning, configuration governance or decision records. Link the authoritative record and version. A policy approval binds the exact candidate digest and scope; publication is a separate guarded transition. Acknowledgement confirms receipt only. Exceptions use the existing exception authority process and do not amend policy or create PASS. Review cadence and acknowledgement deadlines require explicit owner approval; none are set by this package.
+
+The lifecycle workflow is editable Mermaid at [governance-policy-lifecycle-and-change-flow.mmd](diagrams/governance-policy-lifecycle-and-change-flow.mmd). All assets remain proposed templates/design. No policy review, approval, publication, acknowledgement, legal determination or enforcement is claimed.
