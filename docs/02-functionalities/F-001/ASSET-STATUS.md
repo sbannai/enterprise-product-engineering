@@ -627,3 +627,5 @@ The register identifies accountable roles only. It does not appoint individuals,
 | Routing and workflow screen/role/state matrix | `UX-UI-SCREEN-ROLE-STATE-TRACEABILITY.csv` | 14 screens indexed; requirement bindings and design review open |
 
 The matrix identifies the six current SVG wireframes and explicitly records the remaining screen-level assets as not evidenced. It does not mark the UX/UI package complete.
+
+The taxonomy diagram is also available as editable vector artwork at `diagrams/f001-two-axis-taxonomy.svg`; visual render and review evidence have not yet been recorded.
