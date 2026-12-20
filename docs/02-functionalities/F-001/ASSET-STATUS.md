@@ -723,3 +723,11 @@ D-001 / F-001-TAXONOMY-DECISION-001: APPROVED WITH QUALIFICATION. The two-axis r
 - Chapters 463–470: 48 rows carry the B01-BASELINE-APPROVAL-001 scope, named BRD/SRS source versions and generic register locators; the ledger explicitly keeps domain-specific semantics, measurable oracles, exact HLD/LLD pairs and requirement-specific DATA/API/EVENT dispositions unapproved.
 - Chapters 471–500: 180 rows explicitly state source authority not verified in the reviewed package; exact BRD/SRS source, version, locator and approval must be supplied/confirmed before promotion.
 - This ledger is a reconciliation/control artifact, not a new source approval or business decision. L3-02 remains OPEN — DESIGN GAP; D-002 remains PENDING.
+
+
+## Requirement source authority reconciliation — 20-Dec-2026
+
+- Added `REQUIREMENT-SOURCE-AUTHORITY-LEDGER-228.csv` with a corrected source-availability split: 48 requirements in Chapters 463–470 under the B01-approved scope; 60 source-available but unapproved requirements in Chapters 471–480; and 120 requirements in Chapters 481–500 still unverified in the reviewed source package.
+- Added `CHAPTERS-471-480-SOURCE-ARTIFACT-AND-APPROVAL-RECONCILIATION.md`. BRD register rows are present, but the six generic statements repeat across chapters. Consolidated SRS Batch 010 remains explicitly working draft pending requirements-baseline approval and uses generic acceptance text.
+- `EM-OPS-RECOVERY-08` corroborates 48 BRD/SRS mappings for Chapters 471–478 and records downstream evidence pending; it does not establish approval, verification or certification.
+- L3-02 remains OPEN — DESIGN GAP; D-002 remains PENDING. No requirement-specific semantics, oracle, HLD/LLD pair, DATA/API/EVENT disposition, implementation proof, test execution, UAT or acceptance was approved by this update.
