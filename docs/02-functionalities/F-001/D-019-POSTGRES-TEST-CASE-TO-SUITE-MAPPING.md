@@ -65,7 +65,7 @@ This test covers the JSON-file policy persistence path, including tenant scope a
 3. **Characterization before acceptance:** PG-D019-08 and PG-D019-09. Capture observed behavior without silently defining business semantics.
 4. **Wait for owner decision:** PG-D019-10 and the service/read verification question in PG-D019-03.
 
-Test-source implementation was explicitly authorized and committed on `test/d019-postgres-cases-01-07` (commit `b73ca103821d22a839419d42ba4578c999af6a62`). PG-D019-04 was reused without duplication. PG-D019-08/09 remain characterization-only and PG-D019-10 remains blocked. This commit is not a test run or acceptance approval. Any execution must use the existing approved local/integration PostgreSQL test bed under separate explicit authorization; do not provision chargeable resources.
+Test-source implementation was explicitly authorized and committed on `test/d019-postgres-cases-01-07` (commit `b73ca103821d22a839419d42ba4578c999af6a62`). PG-D019-04 was reused without duplication. PG-D019-08/09 remain characterization-only and PG-D019-10 remains blocked. The exact corrected SHA was subsequently exercised by automated GitHub Actions CI run `50648829227`: the live PostgreSQL capability suite reported 13 passed, 0 failed, 0 skipped, including passing PG-D019-01/02/03/05/06/07 subtests. This is CI execution evidence only; it does not constitute owner acceptance or authorize additional/manual execution. Do not provision chargeable resources.
 
 ## 5. Closure controls
 
