@@ -3,22 +3,26 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import pg from "pg";
 import { PostgresTicketStore } from "../dist/packages/ticketing/postgres-ticket-store.js";
+import { validateTicketingIntegrationDatabase } from "./ticketing-integration-db-guard.mjs";
 
 const { Pool } = pg;
-const connectionString = process.env.DATABASE_URL
-  ?? process.env.EPER_TICKETING_DATABASE_URL
-  ?? process.env.EPER_AUDIT_DATABASE_URL
-  ?? process.env.EPER_PAYMENT_DATABASE_URL;
+const databaseConfig = process.env.EPER_TICKETING_TEST_DATABASE_URL
+  ? validateTicketingIntegrationDatabase(process.env)
+  : null;
 
 test("live PostgreSQL ticket creation idempotency: concurrency, conflict, tenant scope, and one audit", {
-  skip: !connectionString,
+  skip: !databaseConfig ? "Set the dedicated Ticketing test database URL and explicit mutation opt-in" : false,
 }, async (t) => {
-  const pool = new Pool({ connectionString, max: 8 });
+  const pool = new Pool({
+    connectionString: databaseConfig.connectionString,
+    max: 8,
+    connectionTimeoutMillis: 5000,
+  });
   const tenant = "ticket-idem-" + randomUUID();
   const app = "app-" + randomUUID();
   const actor = "actor-" + randomUUID();
   const correlationId = "corr-" + randomUUID();
-  const auditTable = "eper_ticketing_idempotency_test_audit";
+  const auditTable = "eper_ticketing_idempotency_test_audit_" + randomUUID().replaceAll("-", "");
 
   const auditWriter = async (event, client) => {
     await client.query(
@@ -37,7 +41,19 @@ test("live PostgreSQL ticket creation idempotency: concurrency, conflict, tenant
   };
   const key = "ticket-idem-key-" + randomUUID();
 
+  let databaseIdentityVerified = false;
+
   try {
+    const databaseIdentity = await pool.query(
+      "SELECT current_database() AS database_name",
+    );
+    assert.equal(
+      databaseIdentity.rows[0]?.database_name,
+      databaseConfig.databaseName,
+      "Connected PostgreSQL database identity does not match the explicitly approved test database",
+    );
+    databaseIdentityVerified = true;
+
     await pool.query(`
       CREATE TABLE IF NOT EXISTS ${auditTable} (
         tenant_id varchar(128) NOT NULL,
@@ -212,9 +228,251 @@ test("live PostgreSQL ticket creation idempotency: concurrency, conflict, tenant
       assert.equal(persisted.rows[0].assigned_to, null);
     });
 
+
+    await t.test("confirmed distinct P1 defect enters the counter only after evidence, disposition, and assignment", async () => {
+      const ticket = await store.create(identity, {
+        ...input,
+        type: "defect",
+        evidenceReference: "evidence://ticketing/p1-lifecycle-" + randomUUID(),
+        title: "Confirmed P1 lifecycle " + randomUUID(),
+      });
+
+      assert.equal(await store.countDistinctConfirmedP1(tenant), 0);
+
+      const confirmed = await store.classifySeverity(
+        identity,
+        ticket.id,
+        "p1_confirmed",
+        "Production impact confirmed with reproducible evidence.",
+      );
+      assert.equal(confirmed?.severity, "p1_confirmed");
+      assert.equal(await store.countDistinctConfirmedP1(tenant), 0);
+
+      await store.setDuplicateDisposition(
+        identity,
+        ticket.id,
+        "distinct",
+        null,
+        "Reviewed evidence confirms this is a distinct defect.",
+      );
+      assert.equal(await store.countDistinctConfirmedP1(tenant), 0);
+
+      const assigned = await store.assign(identity, ticket.id, "p1-support-agent");
+      assert.equal(assigned?.assignedTo, "p1-support-agent");
+      assert.equal(await store.countDistinctConfirmedP1(tenant), 1);
+
+      const persisted = await pool.query(
+        `SELECT severity, evidence_reference, duplicate_disposition, assigned_to,
+                p1_confirmed_by, p1_confirmed_at
+           FROM eper_support_tickets WHERE tenant_id=$1 AND id=$2`,
+        [tenant, ticket.id],
+      );
+      assert.equal(persisted.rows[0].severity, "p1_confirmed");
+      assert.ok(persisted.rows[0].evidence_reference);
+      assert.equal(persisted.rows[0].duplicate_disposition, "distinct");
+      assert.equal(persisted.rows[0].assigned_to, "p1-support-agent");
+      assert.equal(persisted.rows[0].p1_confirmed_by, actor);
+      assert.ok(persisted.rows[0].p1_confirmed_at);
+    });
+
+    await t.test("duplicate confirmed P1 defect is excluded from the distinct P1 counter", async () => {
+      const baselineCount = await store.countDistinctConfirmedP1(tenant);
+      const canonical = await store.create(identity, {
+        ...input,
+        type: "defect",
+        evidenceReference: "evidence://ticketing/p1-canonical-" + randomUUID(),
+        title: "Canonical P1 defect " + randomUUID(),
+      });
+      const duplicate = await store.create(identity, {
+        ...input,
+        type: "defect",
+        evidenceReference: "evidence://ticketing/p1-duplicate-" + randomUUID(),
+        title: "Duplicate P1 defect " + randomUUID(),
+      });
+
+      for (const ticket of [canonical, duplicate]) {
+        await store.classifySeverity(
+          identity,
+          ticket.id,
+          "p1_confirmed",
+          "Confirmed production defect with supporting evidence.",
+        );
+        await store.assign(identity, ticket.id, "p1-support-agent");
+      }
+
+      await store.setDuplicateDisposition(
+        identity,
+        canonical.id,
+        "distinct",
+        null,
+        "Canonical record retained as the distinct defect.",
+      );
+      assert.equal(await store.countDistinctConfirmedP1(tenant), baselineCount + 1);
+
+      await store.setDuplicateDisposition(
+        identity,
+        duplicate.id,
+        "duplicate",
+        canonical.id,
+        "Same underlying defect as the canonical ticket.",
+      );
+
+      assert.equal(await store.countDistinctConfirmedP1(tenant), baselineCount + 1);
+
+      const persisted = await pool.query(
+        `SELECT duplicate_disposition, canonical_ticket_id
+           FROM eper_support_tickets WHERE tenant_id=$1 AND id=$2`,
+        [tenant, duplicate.id],
+      );
+      assert.equal(persisted.rows[0].duplicate_disposition, "duplicate");
+      assert.equal(persisted.rows[0].canonical_ticket_id, canonical.id);
+    });
+
+    await t.test("P1 confirmation requires evidence and duplicate canonical must share application scope", async () => {
+      const noEvidence = await store.create(identity, {
+        ...input,
+        type: "defect",
+        title: "P1 evidence rejection " + randomUUID(),
+      });
+
+      await assert.rejects(
+        store.classifySeverity(
+          identity,
+          noEvidence.id,
+          "p1_confirmed",
+          "Rationale is sufficiently detailed for this test.",
+        ),
+        error => error instanceof Error && error.message === "ticket_p1_evidence_required",
+      );
+
+      const foreignApplicationIdentity = {
+        ...identity,
+        applicationId: app + "-other",
+      };
+      const foreignApplicationCanonical = await store.create(
+        foreignApplicationIdentity,
+        {
+          ...input,
+          type: "defect",
+          evidenceReference: "evidence://ticketing/foreign-app-" + randomUUID(),
+          title: "Foreign application canonical " + randomUUID(),
+        },
+      );
+      const target = await store.create(identity, {
+        ...input,
+        type: "defect",
+        evidenceReference: "evidence://ticketing/target-" + randomUUID(),
+        title: "Duplicate scope target " + randomUUID(),
+      });
+
+      await assert.rejects(
+        store.setDuplicateDisposition(
+          identity,
+          target.id,
+          "duplicate",
+          foreignApplicationCanonical.id,
+          "This must not accept a canonical ticket from another application.",
+        ),
+        error => error instanceof Error && error.message === "ticket_duplicate_canonical_invalid",
+      );
+
+      const persisted = await pool.query(
+        "SELECT duplicate_disposition, canonical_ticket_id FROM eper_support_tickets WHERE tenant_id=$1 AND id=$2",
+        [tenant, target.id],
+      );
+      assert.equal(persisted.rows[0].duplicate_disposition, "needs_review");
+      assert.equal(persisted.rows[0].canonical_ticket_id, null);
+    });
+
+    await t.test("reply visibility separates customer-visible and internal notes and enforces tenant scope", async () => {
+      const ticket = await store.create(identity, {
+        ...input,
+        title: "Reply visibility " + randomUUID(),
+      });
+
+      const customerReply = await store.addReply(
+        identity,
+        ticket.id,
+        "Customer-visible update for the ticket.",
+        "customer",
+        "customer_visible",
+      );
+      const internalReply = await store.addReply(
+        identity,
+        ticket.id,
+        "Internal support investigation note.",
+        "support",
+        "internal",
+      );
+
+      assert.ok(customerReply);
+      assert.ok(internalReply);
+
+      await assert.rejects(
+        store.addReply(
+          identity,
+          ticket.id,
+          "Customer cannot create an internal note.",
+          "customer",
+          "internal",
+        ),
+        error => error instanceof Error && error.message === "customer_internal_note_forbidden",
+      );
+
+      const customerThread = await store.listReplies(identity, ticket.id, "customer");
+      const adminThread = await store.listReplies(identity, ticket.id, "admin");
+      const foreignThread = await store.listReplies(
+        { ...identity, tenantId: tenant + "-other" },
+        ticket.id,
+        "admin",
+      );
+
+      assert.equal(customerThread?.length, 1);
+      assert.equal(customerThread?.[0].visibility, "customer_visible");
+      assert.equal(adminThread?.length, 2);
+      assert.deepEqual(
+        adminThread?.map(reply => reply.visibility).sort(),
+        ["customer_visible", "internal"],
+      );
+      assert.equal(foreignThread, null);
+    });
+
   } finally {
-    await pool.query("DELETE FROM eper_support_tickets WHERE tenant_id = ANY($1::varchar[])", [[tenant, tenant + "-other"]]).catch(() => {});
-    await pool.query(`DELETE FROM ${auditTable} WHERE tenant_id = ANY($1::varchar[])`, [[tenant, tenant + "-other"]]).catch(() => {});
-    await pool.end();
+    const cleanupErrors = [];
+
+    if (databaseIdentityVerified) {
+      const cleanupOperations = [
+        () => pool.query(
+          "DELETE FROM eper_support_tickets WHERE tenant_id = ANY($1::varchar[])",
+          [[tenant, tenant + "-other"]],
+        ),
+        () => pool.query(
+          `DELETE FROM ${auditTable} WHERE tenant_id = ANY($1::varchar[])`,
+          [[tenant, tenant + "-other"]],
+        ),
+        () => pool.query(`DROP TABLE IF EXISTS ${auditTable}`),
+      ];
+
+      for (const cleanup of cleanupOperations) {
+        try {
+          await cleanup();
+        } catch (error) {
+          cleanupErrors.push(error);
+        }
+      }
+    }
+
+    try {
+      await pool.end();
+    } catch (error) {
+      cleanupErrors.push(error);
+    }
+
+    if (cleanupErrors.length > 0) {
+      throw new AggregateError(
+        cleanupErrors,
+        "Ticketing integration fixture cleanup failed",
+      );
+    }
   }
 });
