@@ -113,3 +113,14 @@ No Level 4 result is implied by Level 3 documentation completion.
 **Business UAT:** HOLD — NOT AUTHORIZED.
 
 This assessment is a working baseline. Reassess each criterion as evidence is added; do not use an overall percentage until the criteria have been weighted and owner-approved.
+
+## WP-01 evidence update — 20-Dec-2026
+
+Read-only review of `eper/packages/requirements/registry.ts` at the stated mainline baseline confirms the six XX01–XX06 pattern/service/contract bindings. The 228-row F-001 traceability matrix spans chapters 463–500 and records these pattern bindings, while leaving exact approved design locators, requirement-specific contracts, role journeys, screen locators, security controls and measurable acceptance oracles open. The registry does not provide a business-domain assignment for each requirement.
+
+Created:
+- `TAXONOMY-RECONCILIATION-AND-DESIGN-AUTHORITY-DECISION.md` — recommended two-axis model and explicit decision choices.
+- `TAXONOMY-REQUIREMENT-CROSSWALK.csv` — 228 rows; registry bindings preserved; domain assignment left unassigned pending decision.
+- `diagrams/f001-two-axis-taxonomy.mmd` — editable conceptual diagram.
+
+WP-01 has a documented recommendation and traceable crosswalk, but its exit evidence requires an explicit Design Authority decision. **L3-01 remains BLOCKED — OWNER DECISION; no Level 3 completion is claimed.**
