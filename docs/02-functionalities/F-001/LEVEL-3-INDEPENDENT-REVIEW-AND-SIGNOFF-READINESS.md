@@ -135,3 +135,12 @@ The L3-18 sign-off gate remains blocked. In addition to the general conditions i
 ## L3-15 through L3-18 closure handoff synchronization — 20-Dec-2026
 
 The consolidated `LEVEL-3-15-18-CLOSURE-AND-HANDOFF-REGISTER.md` now provides criterion-specific evidence inventories, exit conditions and dependency order. It does not replace independent review or the exact-SHA Design Authority decision. L3-15, L3-16 and L3-17 remain OPEN — DESIGN GAP; L3-18 remains NOT STARTED / BLOCKED. Named authorized reviewers, ratified decision rights, owner dispositions and exact-SHA sign-off remain absent. No test execution or risk acceptance is claimed. Business UAT remains HOLD — NOT AUTHORIZED.
+
+
+## Exact-SHA CI evidence clarification — 20-Dec-2026
+
+The earlier D-019 evidence addendum above predates the completed automated CI run and is superseded only as to the execution-evidence description. PR #538, exact head `b73ca103821d22a839419d42ba4578c999af6a62`, ran `node --test tests/postgres-capability-live.integration.test.mjs` in GitHub Actions with the live-test flag and configured database URL. Result: **13 passed, 0 failed, 0 skipped**. PG-D019-01, PG-D019-02, PG-D019-03, PG-D019-05, PG-D019-06 and PG-D019-07 were exercised; existing RLS, append-only and rollback assertions also passed. This is automated CI evidence, not local/manual execution and not independent reviewer approval.
+
+A static review of the test-only PR diff against the inspected main-branch store/migration baseline found no blocking defect. PR #538 remains draft, open and unmerged; no review submission or merge was performed. PG-D019-08/09 remain characterization-only and PG-D019-10 remains blocked. The 228 wave-source tests remain unexecuted. DEC-11–DEC-14 remain open and unassigned; requirement-owner acceptance remains outstanding.
+
+**Sign-off disposition unchanged:** L3-18 remains NOT STARTED / BLOCKED. This CI result does not close L3-15, establish independent review, approve design, authorize PR merge or permit Business UAT. Business UAT remains **HOLD — NOT AUTHORIZED**; Level 4 remains deferred.
