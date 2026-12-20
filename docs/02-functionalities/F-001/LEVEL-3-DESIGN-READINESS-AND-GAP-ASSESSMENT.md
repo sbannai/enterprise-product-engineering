@@ -163,3 +163,44 @@ Created `LEVEL-3-OWNER-DECISION-REGISTER.csv` with 20 explicit decision gates sp
 Created `UX-UI-SCREEN-ROLE-STATE-TRACEABILITY.csv` with 14 screen entries: four routing workspace screens and ten workflow orchestration screens. The matrix captures primary roles, journey entry, actions/information, required states, desktop/tablet/mobile behavior, accessibility acceptance checks, current editable asset evidence and requirement traceability status.
 
 The inventory confirms that only six conceptual SVG wireframes are currently present: routing and workflow orchestration desktop/tablet/mobile. Dedicated assets for the remaining screens, native editable Figma/equivalent source, complete responsive state variants, SVG/PDF/high-resolution PNG export manifest, visual review, accessibility review and owner approval remain open. L3-12, L3-13 and L3-14 remain OPEN — DESIGN GAP / review pending.
+
+## Readiness synchronization addendum — D-019 / L3-15 through L3-18 — 20-Dec-2026
+
+This addendum synchronizes the master readiness assessment with the latest D-019 PostgreSQL evidence and the L3-16/L3-17/L3-18 review updates. It supplements the criterion summaries above; it does not promote any criterion to DESIGN COMPLETE or change the overall disposition.
+
+### L3-15 — acceptance design and PostgreSQL evidence
+
+- The 228-row D-019 intake matrix remains an owner-input baseline, not 228 approved requirement-specific oracles. The 38 wave files and their 228 REQ-labelled declarations remain source inventory, not execution evidence or business acceptance.
+- `D-019-POSTGRES-TEST-CASE-TO-SUITE-MAPPING.md` maps ten proposed cases PG-D019-01 through PG-D019-10 to existing test sources and identifies coverage gaps. This mapping is test design only; no tests were run in the documentation updates.
+- `D-019-POSTGRES-OWNER-DECISION-REGISTER.md` records four open, unassigned decisions: audit integrity verification boundary; duplicate source requirement ID handling; `generatedAt` validation/timestamp ownership/error contract; and reporting lineage/freshness.
+- The corresponding governance queue identifiers are DEC-11 through DEC-14 in `ARCHITECTURE-DECISIONS-TECHNICAL-GOVERNANCE-REGISTER.md`. These entries are cross-references, not approved decisions.
+- D-019 remains **PENDING** and L3-15 remains **OPEN — DESIGN GAP**. Closure still requires source-backed owner-approved requirement semantics and oracle/applicability dispositions across all 228 requirements, approved disposition of the four PostgreSQL decisions, reviewed test mapping and exact-SHA execution evidence where required.
+
+### L3-16 — cross-artifact consistency
+
+The cross-artifact review now includes a targeted D-019 addendum. CA-05 has an additional audit-verification boundary requiring DEC-11. CA-10/CA-11 have additional reporting/acceptance boundaries requiring DEC-12, DEC-13 and DEC-14. The review links the PostgreSQL owner-decision register, ten-case mapping, implementation reconciliation and synchronized trackers. These are additional open interfaces/decisions, not proof of a newly discovered direct contradiction. L3-16 remains **OPEN — DESIGN GAP** pending authorized owner dispositions, propagation to affected contracts/acceptance artifacts and independent domain review.
+
+### L3-17 — decision and approval traceability
+
+The decision inventory remains 20 entries: D-001 **APPROVED WITH QUALIFICATION** and D-002–D-020 **PENDING** (19). The decision/approval traceability review now explicitly identifies DEC-11–DEC-14, their unresolved subjects, required approval evidence and authority boundary. Their owner fields remain unassigned. Proposed role labels do not establish named appointments, delegation, active forums or independent reviewers. The governance decision-rights matrix remains a proposal for ratification. L3-17 remains **OPEN — DESIGN GAP**.
+
+### L3-18 — independent review and sign-off readiness
+
+The independent-review readiness record has been updated with the same D-019 evidence and closure conditions. L3-18 remains **NOT STARTED / BLOCKED**: no independent reviewer was appointed or performed a review, no exact-SHA Design Authority sign-off exists, and the updated documents do not substitute for those actions. The package is not ready for final sign-off.
+
+### Synchronized status snapshot
+
+| Item | Current status | Evidence boundary |
+|---|---|---|
+| D-019 | PENDING | Ten proposed PostgreSQL cases mapped; no execution claimed; four owner decisions open/unassigned |
+| DEC-11–DEC-14 | OPEN / OWNER UNASSIGNED | No option, policy value, owner or approval inferred |
+| L3-15 | OPEN — DESIGN GAP | 228 requirement-level oracle/applicability dispositions incomplete; PostgreSQL mapping is not acceptance evidence |
+| L3-16 | OPEN — DESIGN GAP | D-019 audit/reporting seams added; independent review and owner dispositions pending |
+| L3-17 | OPEN — DESIGN GAP | D-001 approved with qualification; D-002–D-020 pending; governance authority not ratified |
+| L3-18 | NOT STARTED / BLOCKED | Independent review and exact-SHA sign-off absent |
+| Business UAT | HOLD — NOT AUTHORIZED | No UAT entry authorization implied |
+| Level 4 | DEFERRED | Remains post-Level-3 and separately authorized, consistent with the agreed phase boundary |
+
+### Non-actions and authority limits
+
+No application code, migration, database, runtime, deployment or cloud resource was changed. No PostgreSQL test, broader test suite, lint, accessibility review or independent review was executed as part of this synchronization. No decision owner, reviewer, forum or delegation was appointed; no policy or risk was approved; no PR merge or Business UAT was authorized. The overall F-001 disposition remains **NOT LEVEL 3 COMPLETE — GAP CLOSURE IN PROGRESS**.
