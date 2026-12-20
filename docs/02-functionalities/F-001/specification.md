@@ -364,3 +364,10 @@ The package makes source intake, qualified applicability review, obligation-to-c
 Added the [risk appetite and tolerance decision register](RISK-APPETITE-AND-TOLERANCE-DECISION-REGISTER-TEMPLATE.csv), [owner/delegation register](GOVERNANCE-OWNER-AND-DELEGATION-REGISTER-TEMPLATE.csv), [exception authority and risk acceptance register](EXCEPTION-AUTHORITY-AND-RISK-ACCEPTANCE-REGISTER-TEMPLATE.csv), [governance review/action tracker](GOVERNANCE-REVIEW-AND-ACTION-TRACKER-TEMPLATE.csv), and editable [risk appetite/authority workflow](diagrams/risk-appetite-authority-and-exception-governance.mmd). The governance operating playbook and authority specification define how these records are to be populated, approved, reviewed and expired. GOV-045–GOV-050 extend the control catalogue; all six controls remain OPEN.
 
 No appetite values, named owner appointments, delegated authority, exception authority or review cadence are approved. Templates are placeholders, not live governance records. The package does not change the 228-requirement baseline, G1–G14, release criteria or UAT status.
+
+
+## Governance decision management and auditability — 20-Dec-2026
+
+Added the [governance decision register](GOVERNANCE-DECISION-REGISTER-TEMPLATE.csv), [decision minutes/evidence register](GOVERNANCE-DECISION-MINUTES-AND-EVIDENCE-REGISTER-TEMPLATE.csv), [challenge/dissent register](GOVERNANCE-DECISION-CHALLENGE-AND-DISSENT-REGISTER-TEMPLATE.csv), [audit-export manifest](GOVERNANCE-DECISION-AUDIT-EXPORT-MANIFEST-TEMPLATE.csv) and editable [decision record/audit workflow](diagrams/governance-decision-record-and-audit-flow.mmd). The governance playbook and authority design specify the lifecycle, and the architecture decision inventory now links to the enterprise governance decision log without superseding source ADRs. GOV-051–GOV-056 extend the control catalogue; all six remain OPEN.
+
+No meeting, quorum, approval, decision, challenge disposition, audit export or implementation closure is asserted. Authority, forum terms and voting rules remain pending explicit owner approval.
