@@ -12,7 +12,7 @@ The 228-row registry establishes a stable requirement identity/BRD ID/SRS ID/pat
 
 A controlled baseline approval is explicitly evidenced for **48 requirements in Chapters 463–470 only** under `B01-BASELINE-APPROVAL-001` (11-Oct-2026). That decision expressly excludes requirement-specific acceptance criteria, test oracles/cases, exact HLD–LLD bindings, DATA/API/EVENT dispositions where not evidenced, and Business UAT.
 
-Subsequent Library reconciliation located BRD/SRS artifacts and exact requirement-register rows for **60 requirements in Chapters 471–480**. Those rows are source-available but not approved: the BRD repeats six generic template statements, Batch 010 of the consolidated SRS is explicitly working draft pending approval, and its system requirement/acceptance text is generic. No equivalent approval decision was located for these chapters. The remaining **120 requirements in Chapters 481–500** still require source-artifact and approval reconciliation. This is an evidence-position finding, not a claim that no other source material exists elsewhere.
+Subsequent Library reconciliation located BRD/SRS artifacts and exact requirement-register rows for **60 requirements in Chapters 471–480**. Those rows are source-available but not approved: the BRD repeats six generic template statements, Batch 010 of the consolidated SRS is explicitly working draft pending approval, and its system requirement/acceptance text is generic. No equivalent approval decision was located for these chapters. The remaining **60 requirements in Chapters 491–500** still require source-artifact and approval reconciliation. This is an evidence-position finding, not a claim that no other source material exists elsewhere.
 
 **D-002 remains PENDING. L3-02 remains OPEN — DESIGN GAP.** The 60-row source-location finding does not constitute approval; the remaining 120 rows in Chapters 481–500 still require source reconciliation.
 
@@ -113,9 +113,9 @@ A completed source locator does not close the semantic/design layer. A test or i
 Created `REQUIREMENT-SOURCE-AUTHORITY-LEDGER-228.csv` with one row per requirement and 25 fields covering identity, technical pattern, source authority, BRD/SRS document/version/locator, approval scope, semantic/oracle status, HLD/LLD pair, DATA/API/EVENT disposition, conflict status and generated source-module disposition.
 
 - 48 rows (Chapters 463–470) carry the named B01 controlled source versions and generic register locators. The ledger explicitly states that domain-specific semantics/oracles, exact HLD/LLD pairs and requirement-specific contracts remain unapproved.
-- 60 rows (Chapters 471–480) now record located BRD/SRS artifacts and exact requirement-register rows, while explicitly preserving the absence of approval and the generic-template limitation.
-- 120 rows (Chapters 481–500) remain `SOURCE_AUTHORITY_NOT_VERIFIED_IN_REVIEWED_PACKAGE` pending further Library source reconciliation; no missing source document is inferred and no source approval is fabricated.
-- See `CHAPTERS-471-480-SOURCE-ARTIFACT-AND-APPROVAL-RECONCILIATION.md` for the source inventory, scope and limits.
+- 120 rows (Chapters 471–490) now record located BRD/SRS artifacts and exact requirement-register rows, while explicitly preserving the absence of approval and the generic-template limitation.
+- 60 rows (Chapters 491–500) remain `SOURCE_AUTHORITY_NOT_VERIFIED_IN_REVIEWED_PACKAGE` pending further Library source reconciliation; no missing source document is inferred and no source approval is fabricated.
+- See `CHAPTERS-471-480-SOURCE-ARTIFACT-AND-APPROVAL-RECONCILIATION.md` and `CHAPTERS-481-490-SOURCE-ARTIFACT-AND-APPROVAL-RECONCILIATION.md` for source inventory, scope and limits.
 - The 228 rows retain the IDs, BRD/SRS mappings, patterns, services and source module locators from the existing end-to-end traceability matrix.
 
 The ledger does not close L3-02 or D-002. It is a control surface for Requirements Owner evidence intake and subsequent independent verification.
