@@ -1,0 +1,115 @@
+# F-001 — Level 3 Design Readiness and Gap Assessment
+
+**Assessment date:** 20-Dec-2026  
+**Assessment branch:** `docs/eper-functionalities-46`  
+**Assessment scope:** F-001 only — workflow orchestration foundation, six execution patterns, routing and cross-cutting platform controls  
+**Target:** Level 3 — implementation-ready specification and design  
+**Current disposition:** **NOT LEVEL 3 COMPLETE — GAP CLOSURE IN PROGRESS**  
+**Level 4 boundary:** Implementation verification, executed tests, operational validation, business acceptance and UAT are deferred to the separately authorized post-Level-3 phase.
+
+## 1. Agreed completion strategy
+
+F-001 will be brought to Level 3 before Business UAT. Level 3 means a competent implementation team can implement the approved design without inventing material business rules, data ownership, authorization behavior, API/event semantics, error handling, responsive UI behavior or acceptance criteria.
+
+Level 3 does **not** mean that the feature is implemented, deployed, tested in a live environment, operationally effective or accepted by the business. Those belong to Level 4. Documentation must clearly mark unknowns, owner decisions and deferred runtime evidence rather than fabricate closure.
+
+### Level 3 exit rule
+
+A criterion can be marked **DESIGN COMPLETE** only when:
+1. The authoritative source and exact version are identified.
+2. The design is internally consistent across specification, UX, API, data, events, security and operations.
+3. Required decisions and unresolved questions are either explicitly approved or recorded as bounded blockers with an accountable decision role and required evidence.
+4. Positive, negative, boundary, failure and recovery behavior is specified.
+5. Requirement-to-design-to-acceptance traceability is complete for the applicable scope.
+6. Editable source artifacts and required exports are present and reviewed.
+7. An independent design review and design-authority disposition are recorded.
+
+A blank template, file existence, proposed control, test source file, CI badge or unreviewed diagram is not closure evidence. If an owner decision is required and not made, retain **BLOCKED — OWNER DECISION**. If content is missing, use **OPEN — DESIGN GAP**. If the design is present but has not been reviewed, use **READY FOR REVIEW**.
+
+## 2. Initial repository inventory
+
+The F-001 package currently contains:
+- Functional specification, UX/UI specification, implementation traceability, end-to-end requirements traceability and test strategy.
+- 11 editable workflow Mermaid files.
+- 36 files in the diagrams directory, including Mermaid and SVG assets.
+- 6 SVG wireframes: routing and workflow orchestration desktop/tablet/mobile variants.
+- Cross-cutting design packages for identity, tenant isolation, RBAC, security, privacy, audit, data, database roles, migration governance, API, events, integration, configuration, observability, resilience, backup/restore, performance, deployment, exception/recovery and governance.
+
+This is an inventory of repository artifacts, **not a completeness or review finding**. File presence does not establish semantic coverage, correctness, rendering, responsive quality, accessibility, design approval or implementation.
+
+## 3. Initial gap assessment
+
+| ID | Level 3 domain | Initial assessment | Evidence / gap to close |
+|---|---|---|---|
+| L3-01 | Scope and canonical taxonomy | BLOCKED — OWNER DECISION | Six working business-domain labels in F-001 draft differ from registry execution patterns XX01–XX06. Design authority must decide how the two dimensions relate; do not conflate them. |
+| L3-02 | Requirement baseline and traceability | OPEN — DESIGN GAP | Reconcile each applicable requirement against approved HLD/LLD, exact data/API/event contract, role journey, screen, security control, implementation boundary and measurable acceptance oracle. |
+| L3-03 | Business rules and lifecycle | READY FOR REVIEW | Lifecycle/approval/SLA/exception and workflow version packages exist; cross-document conflict, missing rule and decision review required. |
+| L3-04 | Role and permission model | READY FOR REVIEW | RBAC, identity, authorization and delegated administration assets exist; verify complete role/action/resource/scope matrix and deny paths. |
+| L3-05 | API contracts | READY FOR REVIEW | API/integration contracts and error catalogue exist; reconcile all route schemas, auth, idempotency, pagination, concurrency, error envelopes and version policy. |
+| L3-06 | Data model and persistence | OPEN — DESIGN GAP | Entity and physical model exist; reconcile every entity/field, tenant/application scope, ownership, constraints, indexes, retention, audit and transaction boundary. |
+| L3-07 | Events and asynchronous behavior | READY FOR REVIEW | Event contracts and delivery controls exist; reconcile publisher/consumer ownership, schema compatibility, ordering, retries, deduplication, replay and dead-letter behavior. |
+| L3-08 | Security and privacy | READY FOR REVIEW | Threat, identity, database privilege and privacy packages exist; ensure threats map to requirements, controls, UI/API/data enforcement and explicit security decisions. |
+| L3-09 | Audit and evidence | READY FOR REVIEW | Audit integrity, custody and evidence packages exist; verify event coverage, actor/context, tamper evidence, retrieval authorization, retention and failure behavior. |
+| L3-10 | Exception, recovery and compensation | READY FOR REVIEW | Failure/recovery and workflow exception packages exist; reconcile retry safety, unknown external outcomes, idempotency, compensation and human intervention. |
+| L3-11 | NFR and operational design | READY FOR REVIEW | Performance, resilience, observability, DR and deployment designs exist; owner-approved targets, assumptions, capacity inputs, alert behavior and recovery objectives remain to be confirmed. |
+| L3-12 | UX/UI journeys and screens | OPEN — DESIGN GAP | UX specification and six SVG wireframes exist; comprehensive role-based screen inventory, journey coverage, content, validation, loading/empty/error/denied/offline states and responsive behavior need review. |
+| L3-13 | Native editable design and exports | OPEN — DESIGN GAP | Mermaid and SVG sources exist; verify editable source for every screen/diagram and render required SVG/PDF/high-resolution PNG exports. Native design-source requirement and export completeness are not yet evidenced. |
+| L3-14 | Accessibility and visual review | OPEN — DESIGN GAP | Keyboard, screen-reader, contrast, focus, zoom and responsive requirements need concrete screen-level acceptance checks and review evidence. |
+| L3-15 | Acceptance criteria and scenario coverage | OPEN — DESIGN GAP | Test strategy and scenario definitions exist; map each requirement to measurable positive, negative, boundary, permission, concurrency, failure and recovery oracles. Execution remains deferred. |
+| L3-16 | Cross-artifact consistency | OPEN — DESIGN GAP | Run a controlled consistency review across specification, diagrams, API, data, events, UX, controls, NFR, test scenarios and traceability. |
+| L3-17 | Decision and approval traceability | OPEN — DESIGN GAP | Link unresolved decisions to exact owner/authority decision records; do not infer approval from documentation. |
+| L3-18 | Level 3 review and sign-off | NOT STARTED | Independent architecture, security, data, API, UX/accessibility and product review; design-authority disposition required. |
+
+The initial status is deliberately conservative. "READY FOR REVIEW" means relevant design artifacts were located, not that the design is complete or approved.
+
+## 4. Work packages and sequence
+
+| Work package | Scope | Exit evidence |
+|---|---|---|
+| WP-01 — Taxonomy and baseline | Reconcile XX01–XX06 execution patterns with six working domain groupings; confirm controlled requirement baseline and scope | Explicit design-authority decision; canonical diagram and terminology; no baseline drift |
+| WP-02 — Requirement traceability | Complete requirement-to-design, contract, UI, security and acceptance mappings | No unexplained missing/ambiguous mappings; owner disposition for exceptions |
+| WP-03 — Business and authorization | Resolve lifecycle, decision rights, role/action/resource/tenant boundaries and maker-checker rules | Reviewed rule catalogue, permission matrix and deny/exception scenarios |
+| WP-04 — API/data/event contracts | Normalize schemas, versioning, error semantics, idempotency, transactions, event contracts and ownership | Contract index and reconciled API/data/event artifacts |
+| WP-05 — Security/data/assurance | Threat-to-control mapping, privacy/data lifecycle, audit evidence and security boundaries | Reviewable threat/control traceability and data ownership/retention decisions |
+| WP-06 — Reliability and operations | NFRs, capacity assumptions, observability, incident handling, DR, backup/restore and deployment gates | Measurable target proposals with explicit owner decisions; operational runbook design |
+| WP-07 — UX/UI package | Role journeys, screen inventory, responsive variants, interaction/exception states, editable source and exports | Screen-to-requirement matrix, source assets, rendered exports and visual/accessibility review |
+| WP-08 — Acceptance design | Requirement-level acceptance oracles, scenario coverage, test data and evidence capture definitions | Traceable acceptance matrix; authored tests distinguished from execution |
+| WP-09 — Integrated review | Cross-artifact consistency, unresolved decision closure and independent design review | Review findings resolved or explicitly accepted/deferred by authority; Level 3 disposition |
+
+Sequence may be adjusted for dependencies, but WP-01 taxonomy reconciliation must precede claims of complete requirement-to-capability traceability. WP-07 must not be marked complete on wireframe presence alone.
+
+## 5. Definition of Level 3 complete
+
+F-001 can be marked **LEVEL 3 DESIGN COMPLETE** only when all applicable L3 criteria are DESIGN COMPLETE or have a formally approved, scoped disposition that does not conceal a material implementation ambiguity. All required owner decisions are recorded with authority and evidence. All screen/diagram sources and exports are inventoried. The independent review has no unresolved critical/high design blockers. Design-authority sign-off identifies the exact documentation commit and scope.
+
+A deferred decision that changes behavior, data, security, authorization, compliance or acceptance is not a harmless documentation note; it blocks the affected design scope until resolved.
+
+## 6. Level 4 explicitly deferred
+
+After Level 3 sign-off and separate UAT entry authorization, Level 4 will cover:
+- Implementation against the approved design and exact baseline.
+- Build, unit, contract, integration, database-security, end-to-end and negative tests.
+- Migration and persistence verification on the approved test bed.
+- Security, privacy, accessibility, performance, resilience and recovery validation.
+- Operational runbooks, monitoring, backup/restore and incident evidence.
+- Exact commit/environment test reports, defect remediation and independent evidence review.
+- Business UAT, acceptance and release decisions under their separate authorities.
+
+No Level 4 result is implied by Level 3 documentation completion.
+
+## 7. Safety and governance constraints
+
+- No chargeable AWS resources or second deployment.
+- No production database changes, migrations, provider activation or external side effects as part of this documentation phase.
+- No PR merge without explicit authorization.
+- Business UAT remains **HOLD — NOT AUTHORIZED** until every entry gate has objective evidence and explicit approval.
+- Existing requirement IDs and 228-requirement / 38-chapter baseline remain unchanged unless the design authority approves a controlled baseline change.
+- Unknowns stay visible; never manufacture owner names, targets, legal applicability, approval, test outcomes or acceptance.
+
+## 8. Current disposition
+
+**Level 3:** In progress; not complete.  
+**Level 4:** Deferred until after Level 3 and separate UAT authorization.  
+**Business UAT:** HOLD — NOT AUTHORIZED.
+
+This assessment is a working baseline. Reassess each criterion as evidence is added; do not use an overall percentage until the criteria have been weighted and owner-approved.
