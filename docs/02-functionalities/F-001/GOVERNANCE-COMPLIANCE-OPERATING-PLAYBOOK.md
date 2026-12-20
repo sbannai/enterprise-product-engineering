@@ -127,3 +127,34 @@ No cadence is imposed by this template. The governance owner must approve freque
 - OPEN, TREATING, ACCEPTED, ESCALATED, CLOSED: risk lifecycle; ACCEPTED requires bounded authorized residual-risk decision and is not equivalent to CLOSED.
 
 All registers are templates until populated and approved. No appetite, owner appointment, delegation, exception authority or review cadence is approved by adding these files.
+
+
+## 12. Governance decision lifecycle and authoritative records
+
+Use the [governance decision register](GOVERNANCE-DECISION-REGISTER-TEMPLATE.csv) as the index for material governance decisions. Every decision has a stable ID and version, exact scope, trigger, problem statement, alternatives, analysis, selected outcome, rationale, assumptions, constraints, consequences, reversibility, impacted requirements/risks/controls, accountable owner, approver and authority source, required quorum, conflict checks, evidence, effective date, review/expiry, implementation link and closure evidence.
+
+A proposal is not an approval. The decision must remain PROPOSED or PENDING until the authorized authority records an explicit outcome for the exact version and scope. Record REJECTED, DEFERRED, WITHDRAWN, APPROVED_WITH_CONDITIONS, APPROVED, REVOKED, EXPIRED and SUPERSEDED as distinct states. Approval conditions must be machine-checkable or explicitly tracked with owner and due date. No implementation may rely on an approval whose scope, version, authority or validity cannot be verified.
+
+## 13. Formal minutes, quorum and evidence
+
+Use the minutes/evidence register for formal governance sessions. Record planned and actual times in UTC, chair, recorder, attendees, quorum rule and result, agenda, pre-read evidence, conflicts and dispositions, questions, options, decision wording, conditions, action owners/due dates, votes or concurrence, dissent references, authority evidence, minutes version and checksum, attachments manifest, custodian, classification and approval of minutes.
+
+Attendance alone is not quorum. A meeting or email thread is not a decision unless the exact decision, scope, authorized decision-maker, required concurrence and timestamp are captured. Draft minutes remain DRAFT until reviewed and approved under the forum's approved terms of reference. Do not invent quorum thresholds or voting rules; the authority owner must approve them.
+
+## 14. Challenge, dissent and independent review
+
+Provide a documented channel for challenge and dissent before and after a decision. Capture submitter and role, independence/conflict status, concern, evidence, affected requirements/risks, alternative, severity, response owner and due date, response, disposition rationale, independent reviewer, escalation and resolution decision. Preserve dissent verbatim where appropriate and protect sensitive information through access controls; never silently delete or rewrite a challenge.
+
+An unresolved material challenge blocks approval or implementation where the governing authority/policy requires. A challenge cannot itself approve, veto or amend a decision unless the submitter has that separately documented authority. Closure requires a reasoned disposition and linked evidence; unresolved or overdue challenges remain visible.
+
+## 15. Decision history, supersession and audit export
+
+Preserve every decision version and transition. Corrections create a new version with a reason and prior-version link; changed scope, rationale or conditions require re-review. A successor decision explicitly names the superseded ID; do not overwrite historical approval. Revocation and expiry stop future reliance and trigger impact assessment for dependent controls, actions and gates.
+
+Audit export is a separately authorized read operation. Its manifest records requester/authority, scope and time window, selection criteria, included decisions/minutes/challenges/evidence, counts, integrity algorithm/checksum, generation identity/time, independent review, redaction and secrets/privacy checks, classification, recipient, delivery reference, retention/expiry and access log. Exports must be least-privilege and purpose-limited. Do not expose secrets, unnecessary personal/customer data or cross-tenant material. No export is complete until integrity and scope verification are recorded.
+
+## 16. Decision closure and review
+
+Where implementation is required, link the implementation PR/change ID and exact commit, impacted components, test/verification evidence, environment, reviewer and acceptance result. Decision approval does not prove implementation; implementation does not prove operation; CI does not prove business acceptance. Close only when required conditions and independent evidence are satisfied. Otherwise keep the decision OPEN / IMPLEMENTATION_PENDING and preserve the relevant gate restriction.
+
+All templates and workflow assets in this package are proposals. No governance meeting, quorum, approval, dissent resolution, audit export, implementation or decision closure is claimed.
