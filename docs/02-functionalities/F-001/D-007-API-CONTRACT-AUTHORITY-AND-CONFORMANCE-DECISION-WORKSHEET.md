@@ -1,0 +1,238 @@
+# F-001 — D-007 API Contract Authority and Conformance Decision Worksheet
+
+**Decision:** D-007  
+**Status:** Prepared for API Owner / Architecture Owner disposition — PENDING  
+**Scope:** Level 3 API authority, route-family inventory, identity modes, schema/versioning, errors, idempotency, concurrency, async operations, correlation and contract conformance.  
+**Evidence boundary:** This worksheet organizes decisions and evidence requirements from existing source-reconciled API artifacts. It does not approve a public API, promise route behavior not present in source, change implementation or claim conformance testing.
+
+## 1. Decision objective
+
+Approve the governance and conformance profile for each EPER API family. The existing architecture is layered, not a universal contract. Every route family must declare its transport, identity/authorization, domain schema, durable-operation, event/provider and audit obligations as applicable.
+
+A route appearing in source, an OpenAPI document, a TypeScript interface or a proposed workflow command catalogue does not by itself establish deployment, enablement, compatibility, runtime conformance or external interoperability.
+
+## 2. Source baseline facts to preserve
+
+The existing API design and error catalogue identify:
+- an OpenAPI 3.1.0 read-only Requirement Registry API;
+- shared JSON response helpers with legacy and opt-in versioned-envelope behavior;
+- registry read routes and local/UAT capability execution routes in source;
+- route families whose authentication modes differ;
+- partial route-family schema and response conformance;
+- offset pagination in the registry API;
+- no idempotency key, payload fingerprint, operation-status resource, timeout, cancellation or retry contract in the inspected capability execution handlers;
+- a possible mismatch between HTTP request ID and execution-context correlation;
+- proposed workflow command/event contracts that are not proof of those HTTP contracts;
+- typed provider/event interfaces that do not establish live provider or broker connectivity.
+
+The exact source baseline and reviewed commit must be recorded by the API Owner before any conformance assertion. The observations above are not a route-by-route live runtime test.
+
+## 3. D-007 decision areas
+
+| ID | Decision area | Required owner disposition | Safe interim position |
+|---|---|---|---|
+| API-DEC-01 | API ownership | Name accountable API owner per route family, schema owner, security reviewer, consumer owner and change approver. | Existing role labels do not appoint named individuals. |
+| API-DEC-02 | Route inventory | Approve in-scope route list, method/path, exposure class, feature gate, lifecycle state and environment availability. | Source presence is not deployment or public availability. |
+| API-DEC-03 | Contract layers | Approve which transport, identity, domain, operation, event/provider and audit layers apply to each route. | Do not infer universal contract coverage. |
+| API-DEC-04 | Identity mode | For each route, select browser session, machine identity, scoped bearer or other approved mode; specify issuer/audience, scope and revocation. | Do not treat shared-token routes as equivalent to tenant-aware customer identity. |
+| API-DEC-05 | Trusted context | Define trusted resolution of tenant, application, actor and service identity; forbid caller-controlled authority fields. | Never trust request-body or unsigned-header identity claims. |
+| API-DEC-06 | Authorization contract | Bind permission, entitlement, resource scope, approval and denial behavior to each route. | D-006 remains the policy dependency; no route is authorized by persona label alone. |
+| API-DEC-07 | Request schemas | Approve JSON/media type, required fields, unknown-field behavior, size limits, validation, content encoding and schema version. | Existing 1 MiB JSON body limit is a source observation, not a universal route rule. |
+| API-DEC-08 | Response schemas | Approve success/error schemas, bodyless statuses, content negotiation and field stability per route. | Legacy and versioned envelopes coexist; do not promise one mandatory shape. |
+| API-DEC-09 | Versioning | Select URL/media/schema version strategy, compatibility guarantees, deprecation notice period, sunset authority and consumer migration. | An `apiVersion` response field alone is not an approved versioning policy. |
+| API-DEC-10 | Error model | Approve stable machine codes, HTTP mappings, safe messages, validation details, retryability, disclosure and correlation behavior. | Do not expose SQL, stack traces, credentials, provider payloads or cross-tenant existence. |
+| API-DEC-11 | Pagination and filtering | Approve stable ordering, page-size maximum, cursor/offset semantics, continuation, total-count disclosure and filter limits per collection. | Registry offset pagination is route-specific, not a universal standard. |
+| API-DEC-12 | Idempotency | For every mutation, approve key syntax, scope, retention, payload fingerprint, same-key replay and conflicting-payload behavior. | Do not tell clients a POST is safe to retry unless that route implements the contract. |
+| API-DEC-13 | Concurrency | Approve ETag/If-Match or expected-version semantics, conflict response, retry guidance and mutation atomicity. | Workflow expected-version proposals do not prove HTTP handler support. |
+| API-DEC-14 | Async operation | Decide which operations are synchronous or durable asynchronous; define acceptance receipt, operation ID, status resource, terminal states and completion events. | Accepted is not completed; do not invent a status route. |
+| API-DEC-15 | Timeout/cancellation | Approve request deadlines, worker deadlines, cancellation authority, cancellation race semantics and outcome-unknown handling. | No standard cancellation endpoint is established by current source inventory. |
+| API-DEC-16 | Correlation/causation | Define canonical request, trace, correlation, causation, command, operation, event and provider identifiers and propagation. | Correlation is trace metadata, never authorization. |
+| API-DEC-17 | Events and webhooks | Decide route-to-event mapping, schemas, signatures, replay protection, consumer acknowledgement and delivery contract. | D-008/D-011 remain event-governance dependencies; no broker/webhook estate assumed. |
+| API-DEC-18 | Provider integrations | Approve provider binding, credential boundary, payload references, timeout/retry classification and external side-effect controls. | Synthetic adapters/interfaces do not establish live connectivity. |
+| API-DEC-19 | Audit/evidence | Approve audit events, actor attribution, retention, export access and traceability to exact request/operation. | D-013 remains audit-custody dependency. |
+| API-DEC-20 | Conformance profile | Approve schema validation, positive/negative tests, compatibility tests, security tests, exact-head evidence and waiver process. | Documentation review is not API conformance testing. |
+
+## 4. Route-family contract inventory template
+
+Complete one row for every route, not just every service. Include internal and machine routes where they form part of the F-001 execution path.
+
+| Field | Required record |
+|---|---|
+| Route ID / family | PENDING |
+| Method and path | PENDING |
+| Owner and consumer(s) | PENDING |
+| Exposure and environment | PENDING |
+| Feature gate / enablement authority | PENDING |
+| Identity mode and trusted context source | PENDING |
+| Tenant/application/actor scope | PENDING |
+| Permission, entitlement and approval gates | PENDING |
+| Request schema and content type | PENDING |
+| Response schema and negotiation | PENDING |
+| API/schema version and compatibility policy | PENDING |
+| Error catalogue and HTTP mapping | PENDING |
+| Pagination/filtering | PENDING / N/A with rationale |
+| Idempotency and payload binding | PENDING / N/A with rationale |
+| Concurrency and expected-version | PENDING / N/A with rationale |
+| Async receipt/status/cancellation | PENDING / N/A with rationale |
+| Correlation/causation propagation | PENDING |
+| Event/provider contracts | PENDING / N/A with rationale |
+| Audit/evidence references | PENDING |
+| Contract tests and exact-head evidence | PENDING |
+| Approval record / effective version | PENDING |
+
+## 5. Proposed common contract profile
+
+The following is a proposal for review; each item requires route-family applicability and owner ratification.
+
+### 5.1 Transport and schemas
+- Explicitly document method, path, content type, accepted media types, maximum request size and unknown-field handling.
+- Publish request and response schemas, including success, validation, authentication, authorization, conflict, dependency and unexpected-failure responses.
+- Use stable opaque identifiers and RFC 3339 timestamps with explicit UTC/offset semantics.
+- Define pagination with bounded page size and deterministic ordering; cursors should be opaque if cursor pagination is selected.
+- Treat schema additions, removals, optionality and enum expansion under an explicit compatibility policy.
+
+### 5.2 Authentication and authorization
+- Resolve actor/tenant/application from trusted authenticated server context.
+- Distinguish browser customer session from machine/service identity and scoped bearer-token modes.
+- Apply permission, entitlement, resource scope and approval gates independently.
+- Reject or safely ignore caller-supplied identity/role/scope claims.
+- Fail closed when a required identity or authorization dependency is unavailable.
+- Define revalidation at long-running operation transitions and revocation-sensitive mutation boundaries.
+
+### 5.3 Errors
+Every error should have:
+- stable machine-readable code;
+- safe, bounded human-readable message;
+- HTTP status mapping;
+- field-level validation detail where appropriate;
+- retryability classification and any retry-after guidance;
+- request/correlation reference;
+- explicit indication of whether a durable operation was accepted, if applicable.
+
+Do not leak SQL, stack traces, secret material, raw provider response bodies, sensitive payloads or out-of-scope resource existence.
+
+### 5.4 Idempotency and concurrency
+For each mutation, specify:
+- whether an idempotency key is required;
+- key format, tenant/application/actor/operation scope and retention;
+- canonical request fingerprint and treatment of same key with different payload;
+- duplicate response semantics and durable result replay;
+- expected version / ETag / If-Match and conflict behavior;
+- atomic boundary between command acceptance, state change, audit and outbox;
+- safe client retry guidance.
+
+Do not assume an idempotency implementation in a provider worker automatically makes the HTTP route idempotent.
+
+### 5.5 Asynchronous operations
+Where work is asynchronous, define:
+- durable acceptance boundary and receipt;
+- stable command/operation identifier;
+- status/read resource and access rules;
+- lifecycle states and terminal outcomes;
+- correlation/causation propagation;
+- timeout, cancellation and late-completion semantics;
+- reconciliation behavior for unknown external outcomes.
+
+No status or cancellation endpoint should be published until approved and implemented.
+
+## 6. Versioning and compatibility decision questions
+
+1. Is the major version carried in the URL, media type, schema identifier or a documented combination?
+2. Are legacy and versioned response shapes supported simultaneously? For how long, and who can retire legacy behavior?
+3. Which changes are additive, conditionally compatible or breaking for JSON fields, enums, headers, errors and event schemas?
+4. What is the consumer notification and migration window?
+5. How are unknown fields, unknown enum values and newer response versions handled by clients?
+6. How are OpenAPI documents, SDKs and event schemas released and pinned to an exact commit?
+7. Who approves an emergency compatibility exception and how is its expiry tracked?
+
+## 7. Correlation and durable-operation trace
+
+The target trace should be capable of linking, where applicable:
+
+1. inbound request and authenticated principal reference;
+2. resolved tenant/application and authorization decision reference;
+3. command identity and idempotency record;
+4. durable operation ID and aggregate version;
+5. capability/provider operation reference;
+6. event ID, causation/correlation and delivery attempt;
+7. consumer deduplication/receipt reference;
+8. audit/evidence record and terminal outcome.
+
+Identifiers must be propagated by trusted components. Correlation IDs must not grant access, establish identity or substitute for authorization. Sensitive payloads and credentials must not be copied into traces.
+
+## 8. Proposed conformance evidence profile — not executed
+
+| Evidence ID | Required evidence | Status |
+|---|---|---|
+| API-EV-01 | Approved route inventory and named owner per route | PENDING |
+| API-EV-02 | OpenAPI/JSON Schema or equivalent contract for each applicable route | PENDING |
+| API-EV-03 | Contract lint and schema validation on exact release head | PENDING |
+| API-EV-04 | Positive and negative authentication/authorization tests | PENDING |
+| API-EV-05 | Tenant/application isolation and non-disclosure tests | PENDING |
+| API-EV-06 | Error code/status/content-negotiation tests | PENDING |
+| API-EV-07 | Idempotency duplicate/conflict and retention tests | PENDING |
+| API-EV-08 | Concurrency/version conflict tests | PENDING |
+| API-EV-09 | Async acceptance/status/cancellation tests where applicable | PENDING |
+| API-EV-10 | Correlation and audit propagation tests | PENDING |
+| API-EV-11 | Compatibility tests against supported consumers | PENDING |
+| API-EV-12 | Provider/webhook contract tests where applicable | PENDING |
+| API-EV-13 | Exact commit SHA, workflow run and non-skipped check evidence | PENDING |
+| API-EV-14 | Independent API/Architecture/Security/Integration review | PENDING |
+
+A missing route or non-applicable feature requires an explicit owner-approved N/A disposition; it must not be silently omitted. Test evidence must identify exact commit, command/workflow, environment, result and relevant logs. Source inspection and document authoring are not execution evidence.
+
+## 9. Proposed acceptance scenarios — not executed
+
+| ID | Scenario | Expected result |
+|---|---|---|
+| API-D007-01 | Client submits caller-controlled tenant/actor/role authority fields | Fields cannot override trusted server context. |
+| API-D007-02 | Route has no approved identity mode | Route remains unavailable/not publishable. |
+| API-D007-03 | Required identity or authorization dependency is unavailable | Protected operation fails closed. |
+| API-D007-04 | Client sends unsupported media type | Route returns documented safe error. |
+| API-D007-05 | Request body exceeds route's approved size limit | Bounded request-size error; no partial side effect. |
+| API-D007-06 | Request violates schema or contains prohibited unknown fields | Deterministic validation response. |
+| API-D007-07 | Client requests unsupported API version | Documented version-negotiation error. |
+| API-D007-08 | Additive schema change reaches older supported client | Compatibility behavior matches approved policy. |
+| API-D007-09 | Same idempotency key and same payload are repeated | One logical operation; documented duplicate result. |
+| API-D007-10 | Same idempotency key is reused with a different payload | Deterministic conflict; no second side effect. |
+| API-D007-11 | Mutation uses stale expected version | Version conflict; no lost update. |
+| API-D007-12 | Async command is accepted but not completed | Receipt clearly distinguishes accepted from completed. |
+| API-D007-13 | Client loses connection after acceptance | Client can safely discover durable outcome without duplicate side effect. |
+| API-D007-14 | Cancellation races with completion | Approved terminal/race semantics are preserved and audited. |
+| API-D007-15 | Request and worker/event trace identifiers cross async boundary | One auditable correlation/causation chain is retained. |
+| API-D007-16 | Error contains internal provider/SQL details | Response redacts internal details and exposes safe code only. |
+| API-D007-17 | Client accesses another tenant's operation ID | Denial does not disclose cross-tenant existence. |
+| API-D007-18 | Provider adapter is synthetic or not configured | No claim or dispatch of live external connectivity. |
+
+These are proposed design scenarios, not executed tests or requirement-specific approved acceptance oracles.
+
+## 10. Owner disposition
+
+| Decision | Accountable role in existing register | Disposition | Evidence |
+|---|---|---|---|
+| D-007 — API contract authority and conformance | API Owner / Architecture Owner | PENDING | PENDING |
+
+Role labels are copied from the existing decision register; they do not appoint named individuals. Record route-owner assignments, rationale, approver, timestamp and exact evidence before changing D-007 status.
+
+## 11. Dependencies and non-actions
+
+Dependencies include D-006 canonical RBAC/entitlement boundary, D-008 event transport/schema governance, D-009 tenant/application scope, D-011 event applicability, D-013 audit custody, D-014 recovery authority and D-019 requirement-specific acceptance oracles.
+
+This worksheet does not:
+- declare all existing routes conformant or externally available;
+- approve new public endpoints, status routes, cancellation routes or client retry promises;
+- approve a universal API version, error, pagination or idempotency policy;
+- change code, schemas, generated clients, database, migrations, credentials or infrastructure;
+- run contract, integration, security or compatibility tests;
+- activate provider integrations, webhooks or external messaging;
+- close D-007 or L3-05, authorize Business UAT or advance Level 4.
+
+## 12. Related artifacts
+
+- `API-CONTRACT-INTEGRATION-INTEROPERABILITY-DESIGN.md`
+- `API-CONTRACT-ERROR-CATALOGUE.md`
+- `WORKFLOW-ORCHESTRATION-RUNTIME-COMMANDS-AND-EVENT-CONTRACTS.md`
+- `EVENT-CONTRACTS-INTEGRATION-DESIGN.md`
+- `API-AND-INTEGRATION-CONTRACT-DESIGN-REVIEW.md`
+- `LEVEL-3-OWNER-DECISION-REGISTER.csv`
+- `LEVEL-3-DESIGN-GAP-AND-EVIDENCE-TRACKER.csv`
