@@ -13,28 +13,33 @@ import {
   PostgresGovernedReportingStore,
 } from "../dist/packages/capabilities/postgres-stores.js";
 
-const { Pool } = pg;
-const connectionString = process.env.DATABASE_URL;
+import { validateCapabilityLiveDatabase } from "./capability-live-db-guard.mjs";
 
-test("live PostgreSQL capability conformance: RLS, append-only audit, rollback", { skip: !connectionString || process.env.EPER_CAPABILITY_LIVE_TESTS !== "1" }, async t => {
+const { Pool } = pg;
+const liveDatabaseConfigured = Boolean(process.env.EPER_CAPABILITY_TEST_DATABASE_URL);
+const mutationOptIn = process.env.EPER_CAPABILITY_TEST_ALLOW_MUTATIONS === "1";
+
+test("live PostgreSQL capability conformance: RLS, append-only audit, rollback", {
+  skip: !liveDatabaseConfigured && !mutationOptIn,
+}, async t => {
+  const { connectionString, databaseName } = validateCapabilityLiveDatabase();
   const admin = new Pool({ connectionString, max: 2 });
-  const role = "eper_capability_test_app";
+  const role = `eper_capability_test_${randomUUID().replaceAll("-", "")}`;
   const tenantA = `cap-a-${randomUUID()}`;
   const tenantB = `cap-b-${randomUUID()}`;
   let app;
+  let roleCreated = false;
+  const temporaryObjects = [];
+  const cleanupErrors = [];
 
   try {
-    // Test role must not own tables, be superuser, or bypass RLS.
-    await admin.query(`
-      DO $role$
-      BEGIN
-        IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = '${role}') THEN
-          CREATE ROLE ${role} NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS;
-        END IF;
-      END
-      $role$;
-    `);
-    await admin.query(`ALTER ROLE ${role} NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS`);
+    const identity = await admin.query("SELECT current_database() AS database_name");
+    assert.equal(identity.rows[0]?.database_name, databaseName,
+      "connected PostgreSQL database must match the dedicated test URL");
+
+    // Use a per-run role so the test never changes a shared role's attributes.
+    await admin.query(`CREATE ROLE ${role} NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS`);
+    roleCreated = true;
     await admin.query(`GRANT USAGE ON SCHEMA public TO ${role}`);
     await admin.query(`GRANT SELECT, INSERT, UPDATE, DELETE ON authoritative_records, authorization_policies, audit_evidence, workflow_exceptions, governed_reports, transactional_outbox TO ${role}`);
 
@@ -235,6 +240,7 @@ test("live PostgreSQL capability conformance: RLS, append-only audit, rollback",
         END
         $inject$;
       `);
+      temporaryObjects.push({ table: "transactional_outbox", triggerName, functionName });
       await admin.query(`CREATE TRIGGER ${triggerName} BEFORE INSERT ON transactional_outbox FOR EACH ROW EXECUTE FUNCTION ${functionName}()`);
       try {
         await assert.rejects(exceptions.create({
@@ -271,6 +277,7 @@ test("live PostgreSQL capability conformance: RLS, append-only audit, rollback",
         END
         $inject$;
       `);
+      temporaryObjects.push({ table: "audit_evidence", triggerName, functionName });
       await admin.query(`CREATE TRIGGER ${triggerName} BEFORE INSERT ON audit_evidence FOR EACH ROW EXECUTE FUNCTION ${functionName}()`);
       try {
         await assert.rejects(exceptions.create({
@@ -308,14 +315,50 @@ test("live PostgreSQL capability conformance: RLS, append-only audit, rollback",
       assert.equal(check.rowCount, 0);
     });
   } finally {
-    if (app) await app.end();
-    // Clean test data through the owner/admin connection after app connections close.
-    await admin.query("DELETE FROM transactional_outbox WHERE tenant_id = ANY($1::text[])", [[tenantA, tenantB]]).catch(() => {});
-    await admin.query("DELETE FROM audit_evidence WHERE tenant_id = ANY($1::text[])", [[tenantA, tenantB]]).catch(() => {});
-    await admin.query("DELETE FROM governed_reports WHERE tenant_id = ANY($1::text[])", [[tenantA, tenantB]]).catch(() => {});
-    await admin.query("DELETE FROM workflow_exceptions WHERE tenant_id = ANY($1::text[])", [[tenantA, tenantB]]).catch(() => {});
-    await admin.query("DELETE FROM authorization_policies WHERE tenant_id = ANY($1::text[])", [[tenantA, tenantB]]).catch(() => {});
-    await admin.query("DELETE FROM authoritative_records WHERE tenant_id = ANY($1::text[])", [[tenantA, tenantB]]).catch(() => {});
-    await admin.end();
+    const attemptCleanup = async (label, operation) => {
+      try {
+        await operation();
+      } catch (error) {
+        cleanupErrors.push(new Error(`D-019 cleanup failed: ${label}`, { cause: error }));
+      }
+    };
+
+    if (app) await attemptCleanup("close application pool", () => app.end());
+
+    // Remove test-only trigger objects even when a trigger-creation assertion failed.
+    for (const item of temporaryObjects) {
+      await attemptCleanup(`drop trigger ${item.triggerName}`, () =>
+        admin.query(`DROP TRIGGER IF EXISTS ${item.triggerName} ON ${item.table}`));
+      await attemptCleanup(`drop function ${item.functionName}`, () =>
+        admin.query(`DROP FUNCTION IF EXISTS ${item.functionName}()`));
+    }
+
+    // Fixture cleanup is tenant-scoped and every failure is surfaced.
+    const fixtureTenants = [[tenantA, tenantB]];
+    for (const [label, sql] of [
+      ["transactional outbox", "DELETE FROM transactional_outbox WHERE tenant_id = ANY($1::text[])"],
+      ["audit evidence", "DELETE FROM audit_evidence WHERE tenant_id = ANY($1::text[])"],
+      ["governed reports", "DELETE FROM governed_reports WHERE tenant_id = ANY($1::text[])"],
+      ["workflow exceptions", "DELETE FROM workflow_exceptions WHERE tenant_id = ANY($1::text[])"],
+      ["authorization policies", "DELETE FROM authorization_policies WHERE tenant_id = ANY($1::text[])"],
+      ["authoritative records", "DELETE FROM authoritative_records WHERE tenant_id = ANY($1::text[])"],
+    ]) {
+      await attemptCleanup(`delete ${label} fixtures`, () => admin.query(sql, fixtureTenants));
+    }
+
+    if (roleCreated) {
+      await attemptCleanup("revoke test role privileges", () => admin.query(`
+        REVOKE ALL PRIVILEGES ON TABLE authoritative_records, authorization_policies, audit_evidence,
+          workflow_exceptions, governed_reports, transactional_outbox FROM ${role}
+      `));
+      await attemptCleanup("revoke test role schema privilege", () =>
+        admin.query(`REVOKE ALL PRIVILEGES ON SCHEMA public FROM ${role}`));
+      await attemptCleanup("drop per-run test role", () => admin.query(`DROP ROLE IF EXISTS ${role}`));
+    }
+
+    await attemptCleanup("close admin pool", () => admin.end());
+    if (cleanupErrors.length) {
+      throw new AggregateError(cleanupErrors, "D-019 PostgreSQL integration cleanup failed");
+    }
   }
 });
