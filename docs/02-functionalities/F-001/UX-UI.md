@@ -532,3 +532,10 @@ Requirements only. Native editable design sources, responsive high-fidelity scre
 - **Responsive/accessibility:** desktop comparison and impact panes; tablet review queues; mobile reading and acknowledgement with secure identity; keyboard/screen-reader support and non-color status cues.
 
 Requirements only. Native editable design source, high-fidelity desktop/tablet/mobile screens, all lifecycle/exception states, SVG/PDF/PNG exports, visual/accessibility review, browser evidence and design-owner sign-off remain pending.
+
+
+## Screen-level role/state traceability — 20-Dec-2026
+
+The consolidated 14-screen matrix is maintained in `UX-UI-SCREEN-ROLE-STATE-TRACEABILITY.csv`. It covers the four routing workspace screens (RT-UI-01–04) and ten workflow orchestration screens (WF-UI-01–10), with primary roles, journeys, actions, exception states, responsive behavior, accessibility checks, existing asset references and explicit requirement-mapping/review status.
+
+The matrix is a design inventory, not evidence that all screens have high-fidelity editable assets or have been reviewed. Only the six existing SVG wireframes are currently inventoried (routing desktop/tablet/mobile and workflow orchestration desktop/tablet/mobile). Dedicated screen assets for the remaining inventory, native Figma/equivalent source, complete state variants, PDF/PNG exports, visual review, keyboard/screen-reader review and Design Owner approval remain open.
