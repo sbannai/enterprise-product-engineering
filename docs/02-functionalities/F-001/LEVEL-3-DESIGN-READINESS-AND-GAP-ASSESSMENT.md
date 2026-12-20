@@ -30,6 +30,14 @@ A blank template, file existence, proposed control, test source file, CI badge o
 
 D-001 / F-001-TAXONOMY-DECISION-001 is **APPROVED WITH QUALIFICATION**. The two classification axes are separate. The execution router continues to dispatch only by XX01–XX06. The six business-domain labels remain provisional organizational metadata until definitions, boundaries, ownership and assignment rules are separately reviewed and approved. No business-domain assignment is approved for any of the 228 requirements. The 228 IDs, 38 chapters, BRD/SRS references and execution contracts remain unchanged. This resolves the taxonomy relationship decision only; it does not close requirement-specific traceability, design review or Level 3 sign-off.
 
+## Requirement-level source locator audit — 20-Dec-2026
+
+The mainline source tree contains 228 requirement package modules, one per controlled requirement ID across Chapters 463–500. Exact module paths are now recorded in the end-to-end traceability matrix, pattern design crosswalk and acceptance-oracle catalogue. Sample inspection of REQ-46301–REQ-46306 confirms these are generated identity/pattern/boundary stubs; they explicitly require approved contracts to be bound before execution. They are not requirement-specific business specifications or proof of implemented behavior.
+
+Chapter 463 source reconciliation provides a concrete example of the remaining gap: Option A source precedence identifies Volume XIII Chapter 463 — Enterprise Procurement & Source-to-Pay as canonical, but exact approved requirement-level domain-rule locators, HLD/LLD bindings and DATA/API/EVENT applicability approvals remain unestablished. Existing candidate acceptance cases are draft, not approved and not executed.
+
+**L3-02 remains OPEN — DESIGN GAP.** The improvement is exact source-package navigation for 228/228 rows, not semantic or design closure. See `REQUIREMENT-LEVEL-SOURCE-LOCATOR-AUDIT.md` for the evidence classification and closure sequence.
+
 ## 2. Initial repository inventory
 
 The F-001 package currently contains:
@@ -46,7 +54,7 @@ This is an inventory of repository artifacts, **not a completeness or review fin
 | ID | Level 3 domain | Initial assessment | Evidence / gap to close |
 |---|---|---|---|
 | L3-01 | Scope and canonical taxonomy | APPROVED WITH QUALIFICATION — BUSINESS-DOMAIN AXIS PROVISIONAL | Design Authority approved two-axis separation on 20-Dec-2026. XX01–XX06 remain controlled execution patterns; six business-domain labels remain provisional pending approved definitions, boundaries, ownership and assignment rules. All 228 domain assignments remain unassigned. |
-| L3-02 | Requirement baseline and traceability | OPEN — DESIGN GAP | Reconcile each applicable requirement against approved HLD/LLD, exact data/API/event contract, role journey, screen, security control, implementation boundary and measurable acceptance oracle. |
+| L3-02 | Requirement baseline and traceability | OPEN — DESIGN GAP | Exact generated source-module locators are now mapped for all 228 requirements. The modules are generated stubs only; approved requirement semantics, exact BRD/SRS source sections, HLD/LLD bindings, requirement-specific DATA/API/EVENT applicability, UX/security links and measurable oracles remain open. See `REQUIREMENT-LEVEL-SOURCE-LOCATOR-AUDIT.md`. |
 | L3-03 | Business rules and lifecycle | READY FOR REVIEW | Lifecycle/approval/SLA/exception and workflow version packages exist; cross-document conflict, missing rule and decision review required. |
 | L3-04 | Role and permission model | READY FOR REVIEW | RBAC, identity, authorization and delegated administration assets exist; verify complete role/action/resource/scope matrix and deny paths. |
 | L3-05 | API contracts | READY FOR REVIEW | API/integration contracts and error catalogue exist; reconcile all route schemas, auth, idempotency, pagination, concurrency, error envelopes and version policy. |
@@ -61,7 +69,7 @@ This is an inventory of repository artifacts, **not a completeness or review fin
 | L3-14 | Accessibility and visual review | OPEN — DESIGN GAP | Keyboard, screen-reader, contrast, focus, zoom and responsive requirements need concrete screen-level acceptance checks and review evidence. |
 | L3-15 | Acceptance criteria and scenario coverage | OPEN — DESIGN GAP | Test strategy and scenario definitions exist; map each requirement to measurable positive, negative, boundary, permission, concurrency, failure and recovery oracles. Execution remains deferred. |
 | L3-16 | Cross-artifact consistency | OPEN — DESIGN GAP | Run a controlled consistency review across specification, diagrams, API, data, events, UX, controls, NFR, test scenarios and traceability. |
-| L3-17 | Decision and approval traceability | OPEN — DESIGN GAP | Link unresolved decisions to exact owner/authority decision records; do not infer approval from documentation. |
+| L3-17 | Decision and approval traceability | OPEN — DESIGN GAP | D-001 is recorded as approved with qualification; the remaining owner decision gates and authority evidence must be linked and reconciled. Do not infer approval from documentation. |
 | L3-18 | Level 3 review and sign-off | NOT STARTED | Independent architecture, security, data, API, UX/accessibility and product review; design-authority disposition required. |
 
 The initial status is deliberately conservative. "READY FOR REVIEW" means relevant design artifacts were located, not that the design is complete or approved.
