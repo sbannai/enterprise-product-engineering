@@ -19,7 +19,7 @@ The current mainline requirement registry does **not** use those labels as its s
 | XX05 | exception-handling | ExceptionHandlingService | workflow-exception / recovery-command / exception-lifecycle |
 | XX06 | governed-reporting | GovernedReportingService | derived-reporting / report-query / report-refresh |
 
-**Disposition:** These are two different classification dimensions unless the design authority confirms otherwise. Do not silently rename or equate the six business-domain groupings with the six executable requirement patterns. The F-001 specification, infographic, UI labels and controlled capability registry need an explicit owner-approved reconciliation decision. Until then, label the business groupings as conceptual/working and the XX01–XX06 mappings as observed mainline execution patterns.
+**Disposition:** Design Authority decision D-001 (20-Dec-2026) approved the two-axis separation with qualification. The six business-domain labels remain provisional organizational groupings pending separate ratification of definitions, boundaries, ownership and assignment rules. XX01–XX06 remain the controlled technical execution patterns and router dispatch keys. Do not silently rename, equate or map the two axes. The 228 business-domain assignments remain unassigned.
 
 ## 2. Router and registry source mapping
 
@@ -53,8 +53,8 @@ The HTTP server generates a correlation ID for execution context. The local rout
 
 ## 5. Required design corrections / decisions
 
-1. Obtain design-authority confirmation of the relationship between the six business-domain groupings in the draft infographic and the six XX01–XX06 requirement patterns in mainline.
-2. If both are required, rename and depict them as separate layers (domain grouping vs executable capability pattern) and show their many-to-many mapping only when registry evidence supports it.
+1. Implement the recorded D-001 qualified two-axis disposition consistently across documentation and design assets; separately ratify the six provisional business-domain definitions, boundaries, ownership and assignment rules.
+2. Depict business-domain groupings and XX01–XX06 as separate layers. Do not assign requirements to business domains without approved source-backed mapping rules.
 3. Correct the mobile wireframe so the sixth label is not truncated semantically; it must retain the full approved label including Analytics, or use an approved compact label with the full name available accessibly.
 4. Keep the routing overview, family detail, operation detail and trace screens explicitly marked as conceptual until their supporting read APIs and data contracts are verified.
 5. Add API response schemas, error-code catalogue, role/permission matrix and data-source references to the UI specification before design sign-off.
@@ -64,7 +64,7 @@ The HTTP server generates a correlation ID for execution context. The local rout
 
 | Gate | Status | Closure evidence |
 |---|---|---|
-| Canonical six-family taxonomy reconciliation | OPEN | Design-authority decision linked to controlled registry |
+| Two-axis taxonomy relationship | APPROVED WITH QUALIFICATION | D-001 decision recorded; business-domain definitions/boundaries/ownership and 228 assignments remain provisional/pending |
 | XX01–XX06 service/contract mapping | Source-mapped | Reviewed mapping against approved requirement registry |
 | Registry API availability/configuration | OPEN | Exact environment configuration and authenticated read test |
 | Execution API security and entitlement behavior | Source-mapped | Exact-head route tests and configuration evidence for each route |
@@ -79,8 +79,13 @@ This review changed no application code, database, migration, provider configura
 
 ## Taxonomy reconciliation work package update — 20-Dec-2026
 
-A controlled proposal has been added at `TAXONOMY-RECONCILIATION-AND-DESIGN-AUTHORITY-DECISION.md`. It recommends treating the six working business-domain groupings and XX01–XX06 as separate, orthogonal dimensions: business-domain organization versus executable requirement/service pattern. The registry evidence supports the execution-pattern bindings; it does not supply business-domain assignment for the 228 requirements.
+A controlled decision is recorded at `TAXONOMY-RECONCILIATION-AND-DESIGN-AUTHORITY-DECISION.md`. D-001 was approved with qualification on 20-Dec-2026: the six working business-domain groupings and XX01–XX06 are separate dimensions. The six domain labels remain provisional pending separate ratification; the registry supports execution-pattern bindings but does not supply business-domain assignment for the 228 requirements.
 
 `TAXONOMY-REQUIREMENT-CROSSWALK.csv` carries all 228 requirement identities and registry pattern/service/data/API/event bindings, with domain assignment explicitly `UNASSIGNED` pending Design Authority disposition. `diagrams/f001-two-axis-taxonomy.mmd` is the editable conceptual diagram. This avoids inventing a many-to-many mapping while making the missing classification visible.
 
-**Disposition:** proposal prepared; approval not recorded. L3-01 remains BLOCKED — OWNER DECISION. No registry, requirement baseline, application code, tests, database, migrations or deployment were changed.
+**Disposition:** two-axis relationship APPROVED WITH QUALIFICATION; six domain labels and 228 requirement-domain assignments remain pending separate ratification. L3-01's relationship decision is resolved; L3-02 remains OPEN for requirement-specific semantics and design bindings. No registry, requirement baseline, application code, tests, database, migrations or deployment were changed.
+
+
+## Requirement source locator audit — 20-Dec-2026
+
+The mainline tree contains 228 generated requirement modules, one per controlled REQ ID. Exact paths are now bound in the F-001 end-to-end traceability matrix, pattern design crosswalk and acceptance-oracle catalogue. All 228 are explicitly labelled **GENERATED STUB ONLY**; the modules establish identity/pattern/boundary metadata, not approved requirement semantics, contracts, UX, controls or implementation completion. See `REQUIREMENT-LEVEL-SOURCE-LOCATOR-AUDIT.md`. L3-02 remains open.
