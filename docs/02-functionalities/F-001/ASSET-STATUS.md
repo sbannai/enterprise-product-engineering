@@ -704,3 +704,14 @@ D-001 / F-001-TAXONOMY-DECISION-001: APPROVED WITH QUALIFICATION. The two-axis r
 - The package is not ready for final sign-off: material requirement, data, UX/asset, accessibility, acceptance, cross-artifact and governance gaps remain; D-002–D-020 are pending.
 - No named independent reviewer appointment, independent findings/dispositions or exact-SHA Design Authority sign-off is evidenced. D-020 remains pending.
 - L3-18 remains BLOCKED — NOT READY FOR INDEPENDENT SIGN-OFF. No reviewers were appointed, no decisions approved, no code/runtime/tests/deployment changed, and no Business UAT authorization was granted.
+
+
+## Requirement source authority and baseline coverage audit — 20-Dec-2026
+
+- Added `REQUIREMENT-SOURCE-AUTHORITY-AND-BASELINE-COVERAGE-AUDIT.md`.
+- Reconciled registry mappings with the controlled B01 source approval and source reconciliation records.
+- Confirmed distinction: 228/228 BRD/SRS identifiers are present in the registry; B01-BASELINE-APPROVAL-001 explicitly approves the named BRD/SRS versions for 48 requirements in Chapters 463–470 only.
+- The 48 rows have generic BRD/SRS register locators, but the approval explicitly excludes requirement-specific acceptance oracles, exact HLD/LLD pairs, DATA/API/EVENT dispositions where not evidenced and UAT.
+- No equivalent source-version approval and locator package for the remaining 180 requirements was established in the reviewed repository evidence. This is not a claim that no source exists elsewhere.
+- The project-wide BRD v2/SRS v2 files are drafts and are not promoted as approved baseline.
+- L3-02 remains OPEN — DESIGN GAP; D-002 remains PENDING. No requirement IDs, source approvals or semantics were changed.
