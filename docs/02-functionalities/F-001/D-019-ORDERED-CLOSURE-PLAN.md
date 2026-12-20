@@ -105,7 +105,7 @@ D-019 may be proposed for closure only when all applicable conditions below are 
 - Remediation owners: **UNASSIGNED**.
 - Test-source implementation: **AUTHORIZED AND COMMITTED** for PG-D019-01/02/03/05/06/07 at `b73ca103821d22a839419d42ba4578c999af6a62` on `test/d019-postgres-cases-01-07`.
 - Application/schema changes: **NOT AUTHORIZED / NONE MADE**.
-- Test execution: **NOT RUN — separate execution authorization and review remain outstanding**.
+- Test execution: **AUTOMATED CI EVIDENCE RECORDED** — corrected SHA `b73ca103821d22a839419d42ba4578c999af6a62`; run `50648829227`; live PostgreSQL suite 13 passed / 0 failed / 0 skipped. No local/manual execution performed. Owner acceptance and independent reviewer approval remain outstanding.
 - Remediation approval: **NOT APPROVED**.
 - Business UAT: **HOLD — NOT AUTHORIZED**.
 - Level 4 remains deferred until after UAT.
