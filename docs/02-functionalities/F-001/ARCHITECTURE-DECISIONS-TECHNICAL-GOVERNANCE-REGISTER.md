@@ -161,3 +161,10 @@ The following constraints must remain visible in design, code review and test ev
 This register does not create or amend repository-wide authoritative ADRs, alter schemas, change permissions, select a deployment platform, provision resources, activate providers, run migrations, execute tests, authorize deployment, freeze G9, or authorize Business UAT.
 
 **Disposition:** Decision inventory documented. Existing approvals remain scoped to their source records. Open decisions remain open until explicit owner evidence is recorded. **Business UAT: HOLD — NOT AUTHORIZED.**
+
+
+## 10. Enterprise governance decision lifecycle linkage — 20-Dec-2026
+
+This architecture/technical decision inventory remains a navigational register; source ADRs remain authoritative. Material cross-functional governance decisions must also be indexed in the new [Governance Decision Register](GOVERNANCE-DECISION-REGISTER-TEMPLATE.csv), with linked decision minutes/evidence, challenge/dissent and audit-export manifest as applicable. Do not duplicate or silently rewrite ADR content: link the source ADR ID and version, record the governance decision ID, and create an explicit supersession relationship when a decision changes.
+
+The proposed [decision record and audit workflow](diagrams/governance-decision-record-and-audit-flow.mmd) adds quorum/authority verification, challenge and dissent, immutable version history, implementation evidence and controlled audit export. It does not approve any source ADR, forum terms, quorum, voting threshold or decision. Existing source decisions and their scope remain unchanged.
