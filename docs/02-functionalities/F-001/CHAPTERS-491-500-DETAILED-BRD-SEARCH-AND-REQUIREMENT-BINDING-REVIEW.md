@@ -56,3 +56,11 @@ For all 60 requirements (REQ-49101–REQ-50006):
 - No code, database, migration, deployment or cloud resource changed; no tests or UAT were executed.
 
 **Conclusion:** Consolidated BRD/SRS register rows are located for all 60 requirements, but no dedicated Volume XIII chapter BRD for Chapters 491–500 was located in the Library searches performed. The consolidated source is generic and unapproved. L3-02 remains **OPEN — DESIGN GAP** and D-002 remains **PENDING**. Business UAT remains **HOLD — NOT AUTHORIZED**.
+
+
+## 7. Requirements Owner source-discovery intake prepared — 20-Dec-2026
+
+- Added `REQUIREMENT-OWNER-SOURCE-DISCOVERY-AND-BINDING-INTAKE-486-500.csv`, covering all 90 controlled requirements REQ-48601 through REQ-50006.
+- The 44-column worksheet retains all 25 source-authority ledger fields and adds 19 owner-input fields. It explicitly asks the Requirements Owner to confirm whether a dedicated BRD exists, supply its exact artifact name and repository/library location, confirm version/status and approval reference/scope, then bind each requirement to an exact section, rule, actor, trigger, data invariant, workflow/exception, API/event/data contract or N/A, security/privacy/audit constraints, UX journey, measurable oracle and evidence.
+- All added fields are PENDING — REQUIREMENTS OWNER INPUT. The bounded Library search result is preserved; no source is declared nonexistent and no semantic mapping is inferred.
+- L3-02 remains OPEN — DESIGN GAP; D-002 and D-019 remain PENDING. Business UAT remains HOLD — NOT AUTHORIZED.
