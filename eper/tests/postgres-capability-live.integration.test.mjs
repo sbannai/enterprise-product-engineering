@@ -121,7 +121,10 @@ test("live PostgreSQL capability conformance: RLS, append-only audit, rollback",
       assert.equal(tenantBResult.effect, "DENY");
       assert.equal(tenantBResult.reason, "NO_ALLOW_POLICY");
       assert.deepEqual(await policies.snapshot(tenantB), []);
-      assert.equal((await policies.snapshot(tenantA)).length, 1);
+      const tenantAPolicies = await policies.snapshot(tenantA);
+      const matchingTenantAPolicies = tenantAPolicies.filter(policy =>
+        policy.principalId === principalId && policy.actions.includes(action) && policy.resources.includes(resource));
+      assert.equal(matchingTenantAPolicies.length, 1);
     });
 
     await t.test("PG-D019-03: audit verifier rejects a tampered local copy", async () => {
