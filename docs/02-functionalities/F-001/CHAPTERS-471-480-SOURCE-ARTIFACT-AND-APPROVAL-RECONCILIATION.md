@@ -10,7 +10,9 @@
 
 The review located BRD and SRS source artifacts and exact requirement-register rows for all 60 requirements in Chapters 471–480. This corrects the earlier ledger wording that source authority was not verified for these 60 rows. It does **not** establish an approved baseline for these chapters.
 
-The source artifacts have material limitations:
+The consolidated BRD/SRS register has material limitations, but separate Volume XIII detailed chapter BRDs also exist for each chapter in this range. Those detailed sources contain domain-specific scope, workflows, roles, object models, integrations, chapter-level acceptance criteria and validation checklists. Chapters 471–479 are marked In Development; Chapter 480's inspected cover page does not display an explicit status. See `CHAPTERS-471-480-DETAILED-BRD-SEMANTICS-AND-REQUIREMENT-BINDING-REVIEW.md`.
+
+The consolidated register artifacts have material limitations:
 
 - The consolidated BRD lists six repeated generic requirement statements for each chapter, rather than chapter-specific business semantics.
 - The consolidated SRS states that Batch 010 (Chapters 451–500) is **WORKING DRAFT — REQUIREMENTS BASELINE PENDING APPROVAL**. Its §4 repeats a generic system-requirement statement and generic acceptance criteria rather than measurable requirement-specific behavior.
@@ -49,7 +51,7 @@ The 60 rows in `REQUIREMENT-SOURCE-AUTHORITY-LEDGER-228.csv` now record:
 - generic-template semantics and acceptance text as unresolved, not approved;
 - HLD/LLD, DATA/API/EVENT, implementation, execution and acceptance as still open.
 
-The remaining 120 requirements in Chapters 481–500 still require source-artifact and approval reconciliation in subsequent batches.
+Chapters 471–480 detailed chapter semantics are now located, but exact six-row requirement-to-section bindings and approval remain open. The remaining 120 requirements in Chapters 481–500 have consolidated BRD/SRS register locators; detailed Volume XIII source availability must be reviewed separately.
 
 ## 6. Controlled disposition
 
