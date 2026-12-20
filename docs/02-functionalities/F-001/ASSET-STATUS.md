@@ -588,3 +588,14 @@ Documentation/design only. No policy approval, publication, acknowledgement, enf
 | Level 3 gap/evidence tracker | LEVEL-3-DESIGN-GAP-AND-EVIDENCE-TRACKER.csv | 18 criteria registered; initial status recorded; owners/reviews pending |
 
 Repository inventory identified 11 workflow source files, 36 diagram-directory files and 6 SVG wireframes. Counts establish only that files are present. They do not establish completeness, semantic correctness, render success, accessibility, responsive quality or review approval. The gap tracker governs closure. Level 4 execution and Business UAT remain deferred and separately gated.
+
+
+## Taxonomy reconciliation assets — 20-Dec-2026
+
+| Asset | Path | Status |
+|---|---|---|
+| Taxonomy reconciliation / Design Authority decision | `TAXONOMY-RECONCILIATION-AND-DESIGN-AUTHORITY-DECISION.md` | Proposed two-axis model; authority decision pending |
+| Requirement taxonomy crosswalk | `TAXONOMY-REQUIREMENT-CROSSWALK.csv` | 228 registry rows; business-domain assignment explicitly pending |
+| Two-axis taxonomy diagram | `diagrams/f001-two-axis-taxonomy.mmd` | Editable Mermaid source; render/export/review pending |
+
+No canonical domain taxonomy, requirement-to-domain mapping or Design Authority approval is asserted.
