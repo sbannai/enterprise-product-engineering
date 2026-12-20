@@ -283,3 +283,14 @@ Cadence is proposed, not an approved calendar or evidence of meetings held.
 ## 15. Non-actions and authority boundary
 
 This increment is documentation-only. No policy was approved, risk accepted, exception granted, compliance attestation made, approver role assigned, requirement baseline changed, audit record created in the application, test run, database changed, deployment performed, external action dispatched or cloud resource provisioned. Business UAT and production release remain separate gates requiring explicit owner authorization.
+
+
+## 12. Compliance operating records and effectiveness review — 20-Dec-2026
+
+The framework above now has two controlled register templates and an operating playbook:
+- [Compliance obligation register template](COMPLIANCE-OBLIGATION-REGISTER-TEMPLATE.csv) records authoritative source/version, jurisdiction and entity scope, qualified applicability rationale, obligation/control ownership, requirement/control mapping, evidence, retention reference, review cadence and status. Its initial row is explicitly a placeholder, not an actual legal obligation.
+- [Control effectiveness review register template](CONTROL-EFFECTIVENESS-REVIEW-REGISTER-TEMPLATE.csv) separates design effectiveness, implementation verification and operating effectiveness; it captures population, sampling, test procedure/result, exact evidence identity, environment, independent reviewer, findings and retest.
+- [Governance and compliance operating playbook](GOVERNANCE-COMPLIANCE-OPERATING-PLAYBOOK.md) defines intake through applicability, mapping, ownership, evidence, assessment, exception, review and closure.
+- [Editable compliance operating-cycle workflow](diagrams/governance-compliance-operating-cycle.mmd) depicts the evidence and escalation loop.
+
+These are blank operating templates and proposed procedures, not populated registers or completed assessments. Do not infer jurisdiction, statute, standard, legal applicability, named owner, review cadence or certification. A qualified owner must approve scope and source interpretation. NOT_ASSESSED remains the default until that decision is recorded. OPERATING_EFFECTIVENESS_VERIFIED requires period/population evidence and independent review. Exceptions retain the underlying gap and never become PASS. No legal opinion, control test, evidence collection, certification or gate promotion is asserted.
