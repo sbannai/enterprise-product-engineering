@@ -104,3 +104,29 @@ The current branch/PR can continue to carry documentation updates, but no merge 
 L3-18 remains **NOT STARTED / BLOCKED**. This audit is a readiness assessment, not the independent review itself. The package is not eligible for Level 3 completion or final design sign-off on the evidence currently recorded.
 
 No reviewer was appointed, no pending decision was approved, no risk accepted, no artifact certified, no source code/database/deployment/cloud resource changed, and no test or runtime validation executed. PR merge remains unauthorized. Business UAT remains **HOLD — NOT AUTHORIZED**.
+
+## Evidence reconciliation addendum — D-019 PostgreSQL work — 20-Dec-2026
+
+This addendum updates the D-019-specific evidence references and closure conditions above. It does not change the overall disposition or constitute an independent review.
+
+### D-019 evidence now available
+
+- `D-019-POSTGRES-TEST-CASE-TO-SUITE-MAPPING.md` maps ten proposed PostgreSQL test cases (PG-D019-01 through PG-D019-10) to existing test sources and records where live PostgreSQL coverage is absent. It is a design/mapping artifact only; no execution is claimed.
+- `D-019-POSTGRES-OWNER-DECISION-REGISTER.md` records four unresolved, unassigned owner decisions: audit integrity verification boundary; duplicate source requirement ID handling; `generatedAt` validation/timestamp ownership/error contract; and reporting lineage/freshness policy.
+- `D-019-IMPLEMENTATION-RECONCILIATION.md` records source-level findings and their implementation/test implications. Source inspection is not runtime or test evidence.
+- `ARCHITECTURE-DECISIONS-TECHNICAL-GOVERNANCE-REGISTER.md` records the corresponding DEC-11 through DEC-14 queue entries. These cross-references do not replace the owner decisions or establish approval.
+- `LEVEL-3-DESIGN-GAP-AND-EVIDENCE-TRACKER.csv`, `LEVEL-3-OWNER-DECISION-REGISTER.csv` and `ASSET-STATUS.md` have been synchronized to identify the same evidence and outstanding conditions.
+
+### Required independent-review treatment
+
+1. D-019 remains **PENDING** and L3-15 remains **OPEN_DESIGN_GAP**. The ten PostgreSQL cases are proposed coverage, not approved requirement-level oracles and not executed results.
+2. DEC-11–DEC-14 remain **OPEN / OWNER UNASSIGNED**. No decision option, owner, policy value or exception may be inferred. The authorized owners must record explicit decisions or bounded deferrals with rationale and evidence before affected acceptance criteria can be frozen.
+3. The independent reviewer must inspect the four decisions against the authoritative requirement semantics and exact API/data/UI contracts, then verify that approved dispositions are reflected in the requirement-level oracle matrix and test suite.
+4. Any test execution claimed later must identify exact commit SHA, environment/database target, command, run identifier, pass/fail/skip result, relevant logs and cleanup. A mapped test source or skipped environment-gated test is not a pass.
+5. Reporting lineage/freshness and generatedAt behavior must not be treated as accepted contract semantics until the relevant owner decisions are recorded. Audit verification scope and duplicate source-ID behavior likewise remain unsettled.
+
+### Updated sign-off gate
+
+The L3-18 sign-off gate remains blocked. In addition to the general conditions in Sections 3–7, D-019 requires (a) authoritative source-backed decisions for DEC-11–DEC-14 or explicit approved deferrals, (b) requirement-specific oracle/applicability dispositions across all 228 requirements, (c) reviewed mapping and coverage for PG-D019-01 through PG-D019-10, and (d) exact-SHA execution evidence where execution is required. No application code, migration, database or runtime was changed by this documentation reconciliation. No tests were run in this update.
+
+**Unchanged controls:** L3-18 NOT STARTED / BLOCKED; PR merge not authorized by this readiness record; Business UAT **HOLD — NOT AUTHORIZED**; Level 4 remains deferred until after UAT as previously directed.
