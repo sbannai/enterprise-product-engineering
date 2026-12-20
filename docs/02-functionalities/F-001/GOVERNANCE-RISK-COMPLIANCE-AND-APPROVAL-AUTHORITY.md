@@ -318,3 +318,10 @@ Added controlled templates and an editable lifecycle workflow:
 - [Decision record and audit workflow](diagrams/governance-decision-record-and-audit-flow.mmd) for proposal, authority, decision, implementation, review and export.
 
 These templates complement the existing architecture decision inventory; they do not replace source ADRs or make decisions. No quorum, voting threshold, authority, named appointment, decision, meeting or audit export is approved by adding the templates. Historical records must be preserved and superseded rather than silently overwritten. GOV-051–GOV-056 are proposed controls and remain OPEN.
+
+
+## 15. Governance policy lifecycle and controlled change — 20-Dec-2026
+
+The [policy lifecycle and change-control design](GOVERNANCE-POLICY-LIFECYCLE-AND-CHANGE-CONTROL.md) defines policy classes, immutable versions, guarded transitions, authority, impact assessment, publication, acknowledgement, exception linkage, review, withdrawal and retirement. Supporting templates provide a policy catalogue, review/approval/acknowledgement evidence and policy-to-requirement/control traceability. The editable [policy lifecycle workflow](diagrams/governance-policy-lifecycle-and-change-flow.mmd) records the proposed process.
+
+GOV-057–GOV-062 extend the control catalogue and remain OPEN. This is a proposed design, not an approved policy system. No policy is approved, published, acknowledged or enforced; no legal applicability, owner appointment, quorum or review cadence is inferred. Existing ADR, workflow-version, configuration-change, decision and exception lifecycles remain distinct and are linked rather than replaced.
