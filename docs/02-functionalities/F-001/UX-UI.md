@@ -519,3 +519,16 @@ Requirements only. Editable design sources, full desktop/tablet/mobile screen as
 - **Responsive/accessibility:** desktop supports decision comparison and evidence panes; tablet uses review queue/detail; mobile is read/acknowledge/escalate only unless full context and explicit authority are available. Keyboard access, screen-reader labels and status text are mandatory.
 
 Requirements only. Native editable design sources, responsive high-fidelity screens, challenge/approval/expiry/export exception states, SVG/PDF/PNG exports, visual/accessibility review, browser evidence and design-owner sign-off remain pending.
+
+## Governance policy lifecycle UX — 20-Dec-2026
+
+- **Policy catalogue:** searchable/filterable stable ID, class, owner, status, version, scope, effective date, review due, source and linked controls.
+- **Policy authoring:** structured metadata and content editor; source references; version compare; impact assessment; traceability gaps; immutable candidate preview and digest.
+- **Review workspace:** role-specific review queues, comments, findings, conflict declarations, independent challenge and change requests.
+- **Approval:** exact version/digest/scope confirmation, authority/delegation validation, required concurrence and conditions; missing/expired authority blocks.
+- **Publication:** scheduled effective date, immutable published view, audience selection, delivery evidence and accessible historical versions.
+- **Acknowledgement:** policy-specific required/not-required state, target population, delivery, receipt, deadline and approved escalation; distinguish receipt from training/compliance.
+- **Lifecycle:** supersession, withdrawal, expiry, review overdue, exception reference and retirement; show dependent controls and affected workflow/configuration links.
+- **Responsive/accessibility:** desktop comparison and impact panes; tablet review queues; mobile reading and acknowledgement with secure identity; keyboard/screen-reader support and non-color status cues.
+
+Requirements only. Native editable design source, high-fidelity desktop/tablet/mobile screens, all lifecycle/exception states, SVG/PDF/PNG exports, visual/accessibility review, browser evidence and design-owner sign-off remain pending.
