@@ -2,21 +2,32 @@
 
 **Review date:** 20-Dec-2026  
 **Branch reviewed:** `docs/eper-functionalities-46`  
-**Scope:** Capability service facade plus in-memory and JSON-file implementations for authorization, audit evidence, exception handling and governed reporting. PostgreSQL adapters are not assessed in this pass.  
+**Scope:** Capability service facade plus in-memory, JSON-file and PostgreSQL implementations for authorization, audit evidence, exception handling and governed reporting.  
 **Execution:** Static source review only. No tests run and no source code changed.
 
 ## 1. Executive result
 
-The four remediation items are not four confirmed application-code defects. The reviewed implementation already contains several of the behaviors that the generated acceptance tests fail to exercise. The current gap is primarily **test setup and oracle coverage**, with a separate **business-contract decision gap** for reporting freshness/lineage semantics.
+The four remediation items are not four confirmed application-code defects. Several behaviors exist across the reviewed persistence implementations, but the PostgreSQL service facade exposes a narrower audit contract and PostgreSQL reporting validation is weaker than the in-memory/JSON-file validation. The remaining work is a mix of **test setup/oracle coverage**, **service-contract exposure**, **concurrency proof**, and **business-contract decisions** for reporting lineage/freshness.
 
 | Remediation | Implementation evidence | Classification | Conclusion |
 |---|---|---|---|
-| D019-R01 — authorization deny precedence | `AuthorizationService.addPolicy()` registers policies. `execute()` delegates to the policy store. `InMemoryAuthorizationService.decide()` searches matching DENY before ALLOW and returns reason `EXPLICIT_DENY_POLICY`; no match returns `NO_ALLOW_POLICY`. JSON-file policy store is wired into the service factory. | Test-only setup/oracle gap in inspected files. | Do not change application logic on current evidence. Correct tests to register explicit matching ALLOW and DENY policies and assert explicit reason, then test default deny separately. |
-| D019-R02 — audit integrity/tamper | In-memory and JSON-file audit stores compute SHA-256 over canonical evidence material and expose `verify(entry)`. JSON-file reads validate stored hashes and reject invalid persistence data. | Test/API exposure gap; no confirmed hash implementation defect. | Tests can exercise the store contract directly. The `AuditEvidenceService` facade currently exposes append/get/list operations but not a public verify operation. Decide whether verification is intentionally a store-level concern or should be exposed through a governed service operation; do not add a public API without contract approval. |
-| D019-R03 — exception idempotency | `InMemoryExceptionStore.create()` scopes idempotency by tenant, fingerprints the request, returns the existing exception for same-key/same-request replay, and throws `IDEMPOTENCY_KEY_REUSED_WITH_DIFFERENT_REQUEST` for same-key/different-request. JSON-file store rebuilds the in-memory store from persisted exceptions, preserving these semantics. | Test-only oracle gap in reviewed implementation. | Add same-key replay and conflicting replay tests. Separately verify PostgreSQL adapter semantics before claiming parity across persistence modes. |
-| D019-R04 — reporting isolation/lineage/freshness | In-memory and JSON-file reporting queries filter by both tenantId and reportId. Publish validates sourceRequirementIds presence/uniqueness and generatedAt parseability. | Isolation is implemented in reviewed adapters; freshness/lineage quality is a contract/design gap. | Seed two tenants and assert reciprocal isolation. Do not describe field validation as lineage correctness or freshness enforcement: no source resolution, staleness threshold or freshness policy is visible in these implementations. Obtain owner decisions before adding such behavior. |
+| D019-R01 — authorization deny precedence | `AuthorizationService.addPolicy()` registers policies. `execute()` delegates to the policy store. `InMemoryAuthorizationService.decide()` searches matching DENY before ALLOW and returns reason `EXPLICIT_DENY_POLICY`; no match returns `NO_ALLOW_POLICY`. JSON-file policy store is wired into the service factory. | Test setup/oracle gap; PostgreSQL parity is present in source. | PostgreSQL store registers policies and checks matching DENY before ALLOW. Service operation is `addPolicy` then `decide`; test setup must use these operations and assert explicit reason. |
+| D019-R02 — audit integrity/tamper | In-memory and JSON-file audit stores compute SHA-256 over canonical evidence material and expose `verify(entry)`. JSON-file reads validate stored hashes and reject invalid persistence data. | PostgreSQL store has `verify(entry)` with canonical hash recomputation, but the PostgreSQL capability facade has no verify operation. `get`/`listByRequirement` return stored hashes without verifying them on read. | Test store-level tamper detection; decide whether read-time verification or service/API exposure is required. Do not expand the public API without contract approval. |
+| D019-R03 — exception idempotency | `InMemoryExceptionStore.create()` scopes idempotency by tenant, fingerprints the request, returns the existing exception for same-key/same-request replay, and throws `IDEMPOTENCY_KEY_REUSED_WITH_DIFFERENT_REQUEST` for same-key/different-request. JSON-file store rebuilds the in-memory store from persisted exceptions, preserving these semantics. | PostgreSQL implements tenant-scoped key lookup, request fingerprint comparison, replay return, conflicting replay rejection, and an `ON CONFLICT` fallback. Source review does not prove concurrent replay behavior under the configured transaction isolation; integration tests are required. | Add same-key replay, conflict and concurrent duplicate tests; preserve transaction evidence. |
+| D019-R04 — reporting isolation/lineage/freshness | In-memory and JSON-file reporting queries filter by both tenantId and reportId. Publish validates sourceRequirementIds presence/uniqueness and generatedAt parseability. | PostgreSQL query filters by tenantId and reportId. Publish requires non-empty string source IDs, but unlike the in-memory/JSON-file paths the inspected PostgreSQL code does not enforce uniqueness or explicitly validate generatedAt before persistence. No source resolution or freshness threshold is implemented. | Add reciprocal tenant fixtures; test duplicate source IDs and invalid timestamps; obtain approved lineage/freshness policy before implementing semantics. Obtain owner decisions before adding such behavior. |
 
 ## 2. Exact source evidence
+
+### 2.0 PostgreSQL service-facade and persistence review
+
+Reviewed `eper/packages/capabilities/postgres-services.ts` (blob `4f48053845f8af704ee35a2631961e0ea300ee80`) and `eper/packages/capabilities/postgres-stores.ts` (blob `df7c7b515a59df38db6f0583f2a6c77af35f776c`). Static source review only; no PostgreSQL integration tests were executed.
+
+- **XX02 authorization:** facade supports `addPolicy` and `decide` as separate operations. Store queries policies within tenant scope, matches principal/action/resource and computes `DENY` when any matching deny exists, before considering allow. Explicit deny precedence is present in source.
+- **XX04 audit:** store computes a version-1 canonical JSON SHA-256 hash and exposes `verify(entry)`. Facade supports append/get/listByRequirement but no verify operation. Read paths return stored hash without calling verify; this is a potential verification/exposure gap, not proof of tampering vulnerability. Decide whether integrity verification is required at read/service boundary.
+- **XX05 exceptions:** create scopes lookup by `(tenant_id,idempotency_key)`, fingerprints request fields, returns matching replay, rejects changed fingerprint, and has an `ON CONFLICT` fallback for concurrent insertion. Source review cannot establish race behavior without integration tests. Confirm fingerprint fields and timestamp normalization against the approved idempotency contract.
+- **XX06 reporting:** SQL query constrains both tenant_id and report_id. Publish checks that sourceRequirementIds is a non-empty array of non-empty strings, but does not check uniqueness or explicitly parse/validate generatedAt in this adapter. It records supplied source IDs; it does not resolve them to source records or enforce freshness.
+
+
 
 ### 2.1 Authorization
 
@@ -47,14 +58,14 @@ The four remediation items are not four confirmed application-code defects. The 
 
 | ID | Test correction | Application change now? | Additional gate |
 |---|---|---|---|
-| D019-R01 | Register policies with addPolicy; assert explicit deny reason. | No confirmed change. | Verify PostgreSQL policy-store parity. |
-| D019-R02 | Test store.verify() after controlled mutation; add reciprocal tenant fixtures. | Not yet. | Decide service-level verify contract and authorized exposure. |
-| D019-R03 | Add same-key replay and conflicting replay assertions. | No confirmed change in reviewed in-memory/JSON adapters. | Verify PostgreSQL idempotency and transaction/concurrency semantics. |
-| D019-R04 | Seed two tenants and test reciprocal query isolation. | No isolation change indicated in reviewed adapters. | Owner-approved lineage/freshness definitions; verify PostgreSQL adapter. |
+| D019-R01 | Register policies with addPolicy; assert explicit deny reason. | No change indicated by source review. | Execute PostgreSQL integration tests with ALLOW-only, DENY-only, conflicting ALLOW+DENY and default-deny cases. |
+| D019-R02 | Test store.verify() after controlled mutation; add reciprocal tenant fixtures. | No hash-algorithm change indicated; service/read verification contract remains open. | Decide whether facade exposes verify or reads verify stored evidence; test tamper detection and tenant scope. |
+| D019-R03 | Add same-key replay, conflict and concurrent duplicate assertions. | No immediate change indicated by static source review. | PostgreSQL integration tests for concurrent same-key requests, cross-tenant same-key requests and conflicting fingerprints. |
+| D019-R04 | Seed two tenants; test reciprocal isolation, duplicate source IDs and invalid timestamps. | PostgreSQL validation parity gap: uniqueness and explicit timestamp validation absent in inspected code. No lineage/freshness implementation justified yet. | Confirm approved reporting contract; integration tests; owner decision on source resolution and staleness threshold. |
 
 ## 4. Constraints and status
 
-- This is not a complete persistence-adapter conformance review; PostgreSQL implementation remains out of scope for this pass.
+- PostgreSQL review is static source inspection only; runtime behavior, schema constraints and transaction/concurrency behavior are not established by this review.
 - No BRD/SRS requirement-specific applicability or owner approval is inferred.
 - No code or test files were modified.
 - No tests were executed.
