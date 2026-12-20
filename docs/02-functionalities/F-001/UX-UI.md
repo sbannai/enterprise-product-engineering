@@ -505,3 +505,17 @@ These are UX requirements only. Native editable screen sources, desktop/tablet/m
 - **Accessibility and audit:** keyboard-operable tables, explicit status text, accessible conflict explanations, immutable decision history, scope filtering and redaction.
 
 Requirements only. Editable design sources, full desktop/tablet/mobile screen assets, exception states, SVG/PDF/PNG exports, visual/accessibility review, browser evidence and design-owner sign-off remain pending.
+
+
+## Governance decision management and auditability UX — 20-Dec-2026
+
+- **Decision workspace:** versioned proposal and register with scope, trigger, problem, options, analysis, rationale, assumptions, consequences, reversibility, linked requirements/risks/controls, owner, authority, quorum, conditions, effective date and expiry/review.
+- **Approval surface:** show exact decision version and scope, authority source, required concurrence, conflict declarations, maker-checker status and approval conditions. Missing/expired authority or quorum is a blocking state.
+- **Minutes and evidence:** show agenda, pre-read, attendance, quorum, conflicts, questions, options, exact decision wording, votes/concurrence, actions, owners/due dates, approved minutes version/checksum and attachment custody.
+- **Challenge and dissent:** allow authorized submission of evidence-backed challenge; preserve submitter, concern, alternative, response owner, due date, disposition, independent review and escalation. Do not hide unresolved dissent.
+- **Decision history:** display immutable version transitions, corrections, expiry, revocation and supersession links; never overwrite a previously approved record.
+- **Implementation and closure:** link PR/change, exact commit, environment, tests/evidence, conditions, independent reviewer and closure result. Distinguish approved, implementation pending, verified and closed.
+- **Audit export:** purpose/authority, tenant and time scope, selection, redaction preview, secrets/privacy checks, checksum, recipient, delivery and access history. Cross-scope export is denied by default.
+- **Responsive/accessibility:** desktop supports decision comparison and evidence panes; tablet uses review queue/detail; mobile is read/acknowledge/escalate only unless full context and explicit authority are available. Keyboard access, screen-reader labels and status text are mandatory.
+
+Requirements only. Native editable design sources, responsive high-fidelity screens, challenge/approval/expiry/export exception states, SVG/PDF/PNG exports, visual/accessibility review, browser evidence and design-owner sign-off remain pending.
