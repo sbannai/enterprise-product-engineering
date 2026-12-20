@@ -715,3 +715,11 @@ D-001 / F-001-TAXONOMY-DECISION-001: APPROVED WITH QUALIFICATION. The two-axis r
 - No equivalent source-version approval and locator package for the remaining 180 requirements was established in the reviewed repository evidence. This is not a claim that no source exists elsewhere.
 - The project-wide BRD v2/SRS v2 files are drafts and are not promoted as approved baseline.
 - L3-02 remains OPEN — DESIGN GAP; D-002 remains PENDING. No requirement IDs, source approvals or semantics were changed.
+
+
+## 228-row requirement source authority ledger — 20-Dec-2026
+
+- Created `REQUIREMENT-SOURCE-AUTHORITY-LEDGER-228.csv` with 228 unique requirement rows and 25 controlled fields.
+- Chapters 463–470: 48 rows carry the B01-BASELINE-APPROVAL-001 scope, named BRD/SRS source versions and generic register locators; the ledger explicitly keeps domain-specific semantics, measurable oracles, exact HLD/LLD pairs and requirement-specific DATA/API/EVENT dispositions unapproved.
+- Chapters 471–500: 180 rows explicitly state source authority not verified in the reviewed package; exact BRD/SRS source, version, locator and approval must be supplied/confirmed before promotion.
+- This ledger is a reconciliation/control artifact, not a new source approval or business decision. L3-02 remains OPEN — DESIGN GAP; D-002 remains PENDING.
