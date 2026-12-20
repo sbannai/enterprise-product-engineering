@@ -12,6 +12,7 @@
 - `D-019-POSTGRES-INTEGRATION-TEST-GAP-SPECIFICATION.md`
 - `D-019-OWNER-DECISION-QUESTIONNAIRE.md`
 - `D-019-AUTHORIZATION-AND-IDEMPOTENCY-OWNER-CONFIRMATION-QUESTIONNAIRE.md`
+- `D-019-AUTHORIZATION-IDEMPOTENCY-OWNER-RESPONSE-TRACKER.csv`
 
 ## 1. Purpose and governing boundary
 
@@ -54,7 +55,7 @@ This is a documentation and sequencing artifact. It does not authorize applicati
 | D019-DEC-03 | `generatedAt` ownership, accepted representation, timezone/future-time rules and stable API error behavior. | PG-D019-09 acceptance assertion and any API/service change. | Characterize database/transaction behavior only. |
 | D019-DEC-04 | Source resolution, lineage completeness, snapshot/version and freshness/stale-publication policy. | PG-D019-10 and reporting acceptance design. | No lineage/freshness pass/fail assertions; source inventory only. |
 
-The exception idempotency contract and authorization policy semantics are not represented by these four PostgreSQL owner decisions. They require requirement-specific owner confirmation using `D-019-AUTHORIZATION-AND-IDEMPOTENCY-OWNER-CONFIRMATION-QUESTIONNAIRE.md` before acceptance assertions are imposed.
+The exception idempotency contract and authorization policy semantics are not represented by these four PostgreSQL owner decisions. They require requirement-specific owner confirmation using `D-019-AUTHORIZATION-AND-IDEMPOTENCY-OWNER-CONFIRMATION-QUESTIONNAIRE.md`. Track each of the 37 XX02 and 37 XX05 requirement references independently in `D-019-AUTHORIZATION-IDEMPOTENCY-OWNER-RESPONSE-TRACKER.csv`; do not infer a blanket disposition from a response covering only some requirements. The tracker starts with all 74 rows OPEN / NOT_RECEIVED.
 
 ## 5. Consolidated test-case disposition
 
@@ -78,6 +79,7 @@ D-019 may be proposed for closure only when all applicable conditions below are 
 - All 228 requirements retain their source-case traceability, and all 148 source-pattern references have an owner-confirmed applicability or N/A disposition.
 - Each applicable requirement has a distinct approved acceptance oracle; no generic XX-pattern is treated as a substitute for business semantics.
 - All four remediation records have completed corrections or documented owner-approved N/A dispositions.
+- For D019-R01 and D019-R03, each of the 74 listed requirement references has an owner-confirmed applicability or N/A disposition and a traceable approval reference.
 - Existing coverage is reused where adequate; missing PostgreSQL tests are implemented only under explicit authorization.
 - DEC-01 through DEC-04 are resolved where applicable, with approval evidence; authorization and exception semantics are also confirmed by their respective owners.
 - Required tests pass at an exact reviewed SHA in the approved existing test bed, with full run and cleanup evidence.
