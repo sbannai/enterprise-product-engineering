@@ -73,3 +73,10 @@ For all 60 rows in Chapters 481–490:
 - Added `REQUIREMENT-OWNER-SOURCE-BINDING-INTAKE-471-485.csv` covering all 90 controlled requirements in Chapters 471–485, the range with dedicated Volume XIII chapter BRDs located.
 - The worksheet retains the source ledger fields and adds owner-controlled exact-section binding, semantic rule, actor/authority, data/workflow/contracts, security/privacy/audit, UX, measurable oracle, evidence, disposition and approval fields. All new fields are PENDING — REQUIREMENTS OWNER INPUT.
 - This does not claim any requirement-to-section mapping or approval. The 486–490 portion remains a bounded search gap; 491–500 remains a bounded search gap. D-002/D-019 pending; L3-02 open.
+
+
+## 8. Owner source-discovery intake for Chapters 486–500 — 20-Dec-2026
+
+- Added `REQUIREMENT-OWNER-SOURCE-DISCOVERY-AND-BINDING-INTAKE-486-500.csv` for 90 controlled requirements in Chapters 486–500.
+- The worksheet requests explicit owner confirmation of detailed-source existence/location/version/approval before any requirement-section binding. It then captures semantics, actors, data/workflow, contracts or N/A, security/privacy/audit, UX, measurable oracle, evidence and approval.
+- All new fields are PENDING — REQUIREMENTS OWNER INPUT. This does not convert bounded Library searches into a claim of nonexistence. No source, mapping or oracle was approved.
