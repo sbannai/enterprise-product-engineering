@@ -26,6 +26,10 @@ A criterion can be marked **DESIGN COMPLETE** only when:
 
 A blank template, file existence, proposed control, test source file, CI badge or unreviewed diagram is not closure evidence. If an owner decision is required and not made, retain **BLOCKED — OWNER DECISION**. If content is missing, use **OPEN — DESIGN GAP**. If the design is present but has not been reviewed, use **READY FOR REVIEW**.
 
+## 2. Recorded taxonomy decision — 20-Dec-2026
+
+D-001 / F-001-TAXONOMY-DECISION-001 is **APPROVED WITH QUALIFICATION**. The two classification axes are separate. The execution router continues to dispatch only by XX01–XX06. The six business-domain labels remain provisional organizational metadata until definitions, boundaries, ownership and assignment rules are separately reviewed and approved. No business-domain assignment is approved for any of the 228 requirements. The 228 IDs, 38 chapters, BRD/SRS references and execution contracts remain unchanged. This resolves the taxonomy relationship decision only; it does not close requirement-specific traceability, design review or Level 3 sign-off.
+
 ## 2. Initial repository inventory
 
 The F-001 package currently contains:
@@ -41,7 +45,7 @@ This is an inventory of repository artifacts, **not a completeness or review fin
 
 | ID | Level 3 domain | Initial assessment | Evidence / gap to close |
 |---|---|---|---|
-| L3-01 | Scope and canonical taxonomy | BLOCKED — OWNER DECISION | Six working business-domain labels in F-001 draft differ from registry execution patterns XX01–XX06. Design authority must decide how the two dimensions relate; do not conflate them. |
+| L3-01 | Scope and canonical taxonomy | APPROVED WITH QUALIFICATION — BUSINESS-DOMAIN AXIS PROVISIONAL | Design Authority approved two-axis separation on 20-Dec-2026. XX01–XX06 remain controlled execution patterns; six business-domain labels remain provisional pending approved definitions, boundaries, ownership and assignment rules. All 228 domain assignments remain unassigned. |
 | L3-02 | Requirement baseline and traceability | OPEN — DESIGN GAP | Reconcile each applicable requirement against approved HLD/LLD, exact data/API/event contract, role journey, screen, security control, implementation boundary and measurable acceptance oracle. |
 | L3-03 | Business rules and lifecycle | READY FOR REVIEW | Lifecycle/approval/SLA/exception and workflow version packages exist; cross-document conflict, missing rule and decision review required. |
 | L3-04 | Role and permission model | READY FOR REVIEW | RBAC, identity, authorization and delegated administration assets exist; verify complete role/action/resource/scope matrix and deny paths. |
