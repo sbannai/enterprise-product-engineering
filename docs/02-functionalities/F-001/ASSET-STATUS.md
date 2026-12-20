@@ -531,3 +531,19 @@ No tests, migrations, application code, provider actions, deployments or cloud r
 | UX/UI requirements | UX-UI.md | Markdown design specification | Compliance workspace requirements added; responsive screen assets/review pending |
 
 No legal applicability assessment, policy approval, named-owner assignment, control test, evidence collection, certification, application/database change, deployment or cloud provisioning was performed. F-001 remains incomplete; Business UAT remains HOLD — NOT AUTHORIZED.
+
+
+## Risk appetite, accountability and delegation package — 20-Dec-2026
+
+| Asset | Path | Format | Status |
+|---|---|---|---|
+| Risk appetite/tolerance decision register | RISK-APPETITE-AND-TOLERANCE-DECISION-REGISTER-TEMPLATE.csv | CSV | Placeholder only; no appetite approved |
+| Owner/delegation register | GOVERNANCE-OWNER-AND-DELEGATION-REGISTER-TEMPLATE.csv | CSV | Unassigned placeholder; no appointments/delegations |
+| Exception authority/risk acceptance register | EXCEPTION-AUTHORITY-AND-RISK-ACCEPTANCE-REGISTER-TEMPLATE.csv | CSV | Placeholder only; no exception or risk accepted |
+| Governance review/action tracker | GOVERNANCE-REVIEW-AND-ACTION-TRACKER-TEMPLATE.csv | CSV | Placeholder only; no review cadence or action completion asserted |
+| Risk appetite/authority workflow | diagrams/risk-appetite-authority-and-exception-governance.mmd | Editable Mermaid | Source added; render/export review pending |
+| Governance operating playbook | GOVERNANCE-COMPLIANCE-OPERATING-PLAYBOOK.md | Markdown | Extended; owner ratification pending |
+| Governance control catalogue | GOVERNANCE-RISK-COMPLIANCE-CONTROLS.csv | CSV | GOV-045–GOV-050 added; six controls OPEN |
+| Governance UX/UI | UX-UI.md | Markdown design specification | Requirements added; responsive design assets/review pending |
+
+Documentation only. No named person or deputy was appointed; no delegation, risk appetite, threshold, exception, residual risk or review cadence was approved. No tests, application/database changes, deployment or cloud resources were performed. F-001 remains incomplete and Business UAT remains HOLD — NOT AUTHORIZED.
