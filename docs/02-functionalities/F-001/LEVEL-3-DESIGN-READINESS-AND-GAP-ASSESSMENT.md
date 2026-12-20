@@ -124,3 +124,12 @@ Created:
 - `diagrams/f001-two-axis-taxonomy.mmd` — editable conceptual diagram.
 
 WP-01 has a documented recommendation and traceable crosswalk, but its exit evidence requires an explicit Design Authority decision. **L3-01 remains BLOCKED — OWNER DECISION; no Level 3 completion is claimed.**
+
+
+## WP-02 / WP-08 pattern-level traceability and acceptance design update — 20-Dec-2026
+
+Created two 228-row companion artefacts from the existing 228-row F-001 matrix without changing its baseline:
+- `REQUIREMENT-PATTERN-DESIGN-TRACEABILITY-CROSSWALK.csv` links each requirement's controlled XX pattern to relevant pattern-level F-001 business-rule, data, API, event, security/audit, UX and test-design packages. It explicitly marks requirement-specific business rules, approved UI journeys/screens, requirement-specific acceptance oracles and review as open.
+- `REQUIREMENT-PATTERN-ACCEPTANCE-ORACLE-CATALOGUE.csv` records candidate pattern-level positive/negative/boundary/failure/recovery oracles for each requirement. Each row is explicitly unapproved and NOT RUN; requirement-specific semantics remain open.
+
+These artefacts improve navigability and expose the distinction between shared pattern design and requirement-specific acceptance. They do not close L3-02 or L3-15: the controlled baseline itself describes repeated shared engineering patterns and does not supply 228 distinct domain-specific acceptance specifications. The v34-to-228 crosswalk separately records 45 candidate customer-workspace requirements as additive drafts rather than exact matches to the approved 228 baseline; those candidates are not promoted here.
