@@ -686,3 +686,11 @@ D-001 / F-001-TAXONOMY-DECISION-001: APPROVED WITH QUALIFICATION. The two-axis r
 - Findings are classified as ALIGNED, BOUNDARY TO PRESERVE, OPEN INTERFACE/DECISION or EVIDENCE GAP.
 - No direct contradiction is asserted where the distinct models may be valid; material ownership, mapping and contract gaps remain open.
 - L3-16 remains OPEN — DESIGN GAP pending accountable owner dispositions and independent domain review. No code/schema/runtime/test changes or approvals were made.
+
+
+## Decision and approval traceability review — 20-Dec-2026
+
+- Added `DECISION-AND-APPROVAL-TRACEABILITY-REVIEW.md`, auditing D-001 through D-020 against the F-001 owner decision register and governance/approval framework.
+- Correct status: D-001 is APPROVED WITH QUALIFICATION; D-002–D-020 remain PENDING (19).
+- The governance decision-rights matrix is proposed for ratification. Role labels do not prove named appointments or delegated authority; pending decision minutes/dispositions, named reviewers and effective dates are not evidenced.
+- L3-17 remains OPEN — DESIGN GAP. No decision, appointment, policy, approval or UAT authorization was created.
