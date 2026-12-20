@@ -294,3 +294,15 @@ The framework above now has two controlled register templates and an operating p
 - [Editable compliance operating-cycle workflow](diagrams/governance-compliance-operating-cycle.mmd) depicts the evidence and escalation loop.
 
 These are blank operating templates and proposed procedures, not populated registers or completed assessments. Do not infer jurisdiction, statute, standard, legal applicability, named owner, review cadence or certification. A qualified owner must approve scope and source interpretation. NOT_ASSESSED remains the default until that decision is recorded. OPERATING_EFFECTIVENESS_VERIFIED requires period/population evidence and independent review. Exceptions retain the underlying gap and never become PASS. No legal opinion, control test, evidence collection, certification or gate promotion is asserted.
+
+
+## 13. Operational risk appetite, named accountability and delegation — 20-Dec-2026
+
+The governance design now includes controlled templates for:
+- [Risk appetite and tolerance decisions](RISK-APPETITE-AND-TOLERANCE-DECISION-REGISTER-TEMPLATE.csv), including scope, metric, thresholds, measurement window, owner, approving authority and effective/review dates.
+- [Governance owner and delegation assignments](GOVERNANCE-OWNER-AND-DELEGATION-REGISTER-TEMPLATE.csv), distinguishing accountable principal, deputy, delegate, authority source, permitted/prohibited decisions, scope, limits, expiry and revocation.
+- [Exception authority and risk acceptance](EXCEPTION-AUTHORITY-AND-RISK-ACCEPTANCE-REGISTER-TEMPLATE.csv), binding decisions to risk/control/gate, compensating controls, maker-checker, authority evidence and expiry.
+- [Governance review and action tracking](GOVERNANCE-REVIEW-AND-ACTION-TRACKER-TEMPLATE.csv), recording planned/actual reviews, decisions, owners, due dates, blockers, escalation and next review.
+- [Risk appetite, authority and exception workflow](diagrams/risk-appetite-authority-and-exception-governance.mmd), editable Mermaid source.
+
+These operationalize the framework but do not approve any appetite statement, numerical threshold, named appointment, deputy, delegation, exception authority or cadence. The register placeholder rows are explicitly unassigned/not approved. Risk scoring remains qualitative until the approved method exists. Existing G1–G14 and release/UAT gates remain authoritative and unchanged. No risk is accepted and no gate is promoted by this documentation update.
