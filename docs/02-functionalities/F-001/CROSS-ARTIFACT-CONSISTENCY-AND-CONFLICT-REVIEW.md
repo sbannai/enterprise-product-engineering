@@ -101,3 +101,40 @@ All above decisions remain PENDING except D-001, which is APPROVED WITH QUALIFIC
 L3-16 remains **OPEN — DESIGN GAP**. The reviewed documents are broadly aligned on several safety principles, but 12 material seams remain as owner decisions, interface definitions or evidence gaps. No blanket consistency certification is claimed; no direct contradiction is asserted where the models may legitimately be distinct.
 
 This was a documentation-only review. No source code, schema, database, permission, API, event, UX asset, deployment or cloud resource changed. No test, lint, runtime validation or independent approval was performed. PR merge and Business UAT remain unauthorized; Business UAT remains **HOLD — NOT AUTHORIZED**.
+
+## D-019 PostgreSQL cross-artifact reconciliation addendum — 20-Dec-2026
+
+This addendum incorporates the D-019 PostgreSQL source reconciliation and synchronized tracker/owner-register updates. It is a targeted documentation delta, not a fresh independent review of all twelve seams.
+
+### CA-05 — audit ledger and capability audit evidence (additional decision boundary)
+
+The D-019 source reconciliation identifies a further distinction that must remain explicit: the PostgreSQL store exposes an entry-level hash verification operation, while the service facade's observed get/list paths do not invoke that verifier. Existing live-test source covers hash persistence/round-trip and append-only database protections, but the reviewed evidence does not establish tamper detection of a retrieved local copy or a service/API read-verification contract. **DEC-11** therefore requires the authorized owner to decide whether integrity verification is a store-level primitive only or is required at a service/API read boundary, including failure semantics and evidence. No verification boundary is approved by this addendum.
+
+### CA-10 / CA-11 — reporting contract and acceptance coverage (additional decision boundary)
+
+The PostgreSQL reporting reconciliation found that the observed publish path checks a non-empty source-ID array and non-empty string members, while uniqueness, explicit `generatedAt` validation, source lineage and freshness behavior are not established as application-level contracts in the reviewed sources. The database column's non-null timestamp constraint does not by itself define timestamp ownership, validity, freshness or API error semantics.
+
+- **DEC-12:** authorized owner decision required for duplicate source requirement ID handling (reject, normalize or preserve); no option selected.
+- **DEC-13:** authorized owner decision required for `generatedAt` validation, timestamp ownership and stable API error contract; no policy or error value inferred.
+- **DEC-14:** authorized owner decision required for reporting source identity/lineage, freshness/staleness and publication behavior; no thresholds or source authority inferred.
+- Ten proposed PostgreSQL cases PG-D019-01 through PG-D019-10 are mapped in `D-019-POSTGRES-TEST-CASE-TO-SUITE-MAPPING.md`. Mapping is not test execution or requirement-level acceptance approval. The existing suite has no evidenced PostgreSQL reporting integration test in the reviewed inventory; authorization and the identified audit/idempotency/reporting edge cases also require explicit coverage review.
+
+### Synchronized governance and tracker references
+
+The following records now carry the corresponding D-019 status and evidence references:
+- `D-019-POSTGRES-OWNER-DECISION-REGISTER.md` — four unresolved and unassigned owner decisions.
+- `D-019-POSTGRES-TEST-CASE-TO-SUITE-MAPPING.md` — ten proposed test-to-suite mappings.
+- `D-019-IMPLEMENTATION-RECONCILIATION.md` — source-level implementation and test findings.
+- `ARCHITECTURE-DECISIONS-TECHNICAL-GOVERNANCE-REGISTER.md` — DEC-11 through DEC-14.
+- `LEVEL-3-DESIGN-GAP-AND-EVIDENCE-TRACKER.csv` — L3-15 evidence and closure conditions.
+- `LEVEL-3-OWNER-DECISION-REGISTER.csv` and `ASSET-STATUS.md` — D-019 pending status and closure evidence.
+- `LEVEL-3-INDEPENDENT-REVIEW-AND-SIGNOFF-READINESS.md` — L3-18 sign-off blocker and exact-SHA evidence requirements.
+
+### Updated targeted seam disposition
+
+| Seam | Additional status | Closure evidence required |
+|---|---|---|
+| CA-05 audit integrity | OPEN INTERFACE / DECISION — DEC-11 | Owner-approved verification boundary, failure semantics, service/API contract if applicable, and exact-SHA positive/tamper/append-only test evidence. |
+| CA-10/CA-11 reporting and acceptance | OPEN INTERFACE / DECISION — DEC-12/13/14 | Owner-approved duplicate-ID, timestamp and lineage/freshness semantics; exact API/data/UI contract bindings; requirement-specific oracle dispositions; mapped and executed tests where required. |
+
+**No change to overall disposition:** L3-16 remains **OPEN — DESIGN GAP**; D-019 remains **PENDING**; DEC-11–DEC-14 remain **OPEN / OWNER UNASSIGNED**. No tests or lint were run in this documentation update, and no application code, migration, database, runtime or deployment was changed. Business UAT remains **HOLD — NOT AUTHORIZED**.
