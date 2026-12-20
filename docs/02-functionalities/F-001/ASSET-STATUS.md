@@ -599,3 +599,13 @@ Repository inventory identified 11 workflow source files, 36 diagram-directory f
 | Two-axis taxonomy diagram | `diagrams/f001-two-axis-taxonomy.mmd` | Editable Mermaid source; render/export/review pending |
 
 No canonical domain taxonomy, requirement-to-domain mapping or Design Authority approval is asserted.
+
+
+## Requirement-level pattern traceability and acceptance design — 20-Dec-2026
+
+| Asset | Path | Status |
+|---|---|---|
+| Pattern-to-design traceability crosswalk | `REQUIREMENT-PATTERN-DESIGN-TRACEABILITY-CROSSWALK.csv` | 228 rows; pattern-level design references mapped; requirement-specific mappings and review open |
+| Candidate pattern acceptance oracle catalogue | `REQUIREMENT-PATTERN-ACCEPTANCE-ORACLE-CATALOGUE.csv` | 228 rows; proposed design oracles only; not approved and not executed |
+
+The original 228-row traceability matrix remains unchanged in identity and population. Companion crosswalks do not imply exact requirement-specific coverage, test execution or acceptance.
