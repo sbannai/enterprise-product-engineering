@@ -350,3 +350,10 @@ The orchestration design introduces no new approval thresholds, SLA targets, cal
 Human-reserved decisions are governed by the dedicated design package `HUMAN-IN-THE-LOOP-GOVERNANCE-APPROVAL-AND-INTERVENTION.md`, the proposed control catalogue `HUMAN-IN-THE-LOOP-CONTROLS.csv` and editable workflow `diagrams/human-in-the-loop-approval-governance-flow.mmd`.
 
 The extension requires explicit decision authority, maker/checker separation where configured, quorum and delegation validation, immutable subject/scope binding, execution-time revalidation, fail-closed behavior and append-only decision evidence. AI/automation may recommend or prepare but cannot approve its own proposed action. All 15 HITL scenarios are proposed and NOT RUN; no implementation or acceptance is claimed.
+
+
+## Governance compliance operating cycle — 20-Dec-2026
+
+The governance framework is now accompanied by the proposed [compliance operating playbook](GOVERNANCE-COMPLIANCE-OPERATING-PLAYBOOK.md), [obligation register template](COMPLIANCE-OBLIGATION-REGISTER-TEMPLATE.csv), [control effectiveness review register template](CONTROL-EFFECTIVENESS-REVIEW-REGISTER-TEMPLATE.csv), and editable [compliance operating-cycle workflow](diagrams/governance-compliance-operating-cycle.mmd). The existing [governance/risk/compliance authority design](GOVERNANCE-RISK-COMPLIANCE-AND-APPROVAL-AUTHORITY.md) and [GOV control catalogue](GOVERNANCE-RISK-COMPLIANCE-CONTROLS.csv) are extended with GOV-037–GOV-044.
+
+The package makes source intake, qualified applicability review, obligation-to-control-to-requirement mapping, named ownership, evidence population/sampling, independent effectiveness review, event-driven reassessment and overdue escalation operationally traceable. Templates contain placeholder rows only; no jurisdiction or legal obligation is presumed. Eight controls are proposed and remain OPEN. No compliance conclusion, legal opinion, control test, certification or UAT/release authorization is asserted.
