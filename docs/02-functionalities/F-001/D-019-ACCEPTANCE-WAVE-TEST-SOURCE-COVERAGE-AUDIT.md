@@ -54,3 +54,16 @@ Wave 01 itself includes an explicit code comment warning that policy data in the
 - `eper/tests/requirement-acceptance-wave-38.test.mjs` — later six-case sample.
 - `eper/packages/capabilities/services.ts` — authorization service API and execution behavior.
 - `D-019-228-REQUIREMENT-ORACLE-INTAKE-MATRIX.csv` — all 228 source case labels.
+
+## 7. Follow-on source review — Waves 02–37
+
+Follow-on static source reviews were recorded in:
+- `D-019-WAVE-02-30-PATTERN-AND-ORACLE-GAP-REVIEW.md` — Waves 02–30, 174 declarations.
+- `D-019-WAVE-31-37-SOURCE-REVIEW.md` — Waves 31–37, 42 declarations.
+
+The Wave 31–37 review confirms the recurring XX02 setup issue (policy objects are supplied in the payload without `addPolicy` registration), absence of audit tamper assertions, absence of exception idempotency replay assertions, and weak reporting tenant-isolation oracles without a seeded second-tenant record. These are source observations, not test results.
+
+**Coverage of static source review now recorded:** Waves 01–38 are inventoried; detailed samples and recurring-pattern reviews cover Waves 01–38. The 228 declarations remain source inventory only. This does not mean all 228 test bodies have been individually assessed against approved requirement semantics.
+
+**Status unchanged:** D-019 PENDING; L3-15 OPEN_DESIGN_GAP; tests NOT RUN; business UAT HOLD — NOT AUTHORIZED.
+
