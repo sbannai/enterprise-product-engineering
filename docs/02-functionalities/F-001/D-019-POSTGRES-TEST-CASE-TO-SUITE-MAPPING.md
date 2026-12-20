@@ -3,7 +3,9 @@
 **Review date:** 20-Dec-2026  
 **Branch:** `docs/eper-functionalities-46`  
 **Related specification:** `D-019-POSTGRES-INTEGRATION-TEST-GAP-SPECIFICATION.md`  
-**Related register:** `D-019-TEST-REMEDIATION-REGISTER.csv`
+**Related register:** `D-019-TEST-REMEDIATION-REGISTER.csv`  
+**Test implementation branch:** `test/d019-postgres-cases-01-07`  
+**Test implementation commit:** `05265a5778f9eb9fa7bbd82fe72bdcfe6d32034b`
 
 ## 1. Purpose and review boundary
 
@@ -11,19 +13,19 @@ The subsequent static source-level reconciliation is recorded in `D-019-POSTGRES
 
 This mapping reconciles the ten proposed PG-D019 cases against the existing PostgreSQL live integration test and the reviewed policy test. It prevents duplicate test work and distinguishes existing source coverage from actual execution evidence.
 
-This is a static source-to-specification mapping. No tests were executed, no application code or migrations were changed, and no acceptance requirement was approved by this review.
+This mapping now records a separately authorized test-source implementation. The test implementation changes only `eper/tests/postgres-capability-live.integration.test.mjs`; no application code or migrations were changed. The implementation has been fetched back and content-verified at commit `05265a5778f9eb9fa7bbd82fe72bdcfe6d32034b`. Tests have **not** been executed, and no requirement-level acceptance contract has been approved.
 
 ## 2. Mapping summary
 
 | Proposed case | Existing suite evidence | Classification | Next action |
 |---|---|---|---|
-| PG-D019-01 — PostgreSQL explicit DENY precedence | No PostgreSQL policy-store test found. `persistent-authorization-policy.test.mjs` covers JSON-file persistence, not PostgreSQL. | NEW — implementable test | Add PostgreSQL store integration coverage for matching ALLOW + DENY, then ALLOW-only positive control. |
-| PG-D019-02 — PostgreSQL tenant scope/default deny | No PostgreSQL authorization tenant-isolation/default-deny assertion found. | NEW — implementable test | Add two-tenant PostgreSQL policy fixture and reciprocal/default-deny assertions. |
-| PG-D019-03 — audit local-copy tamper detection | Existing live suite verifies valid hash round-trip. It does not alter a retrieved local copy and assert `verify()` returns false. Store verifier exists; facade does not expose it. | PARTIAL — test plus API boundary decision | Add direct store-level tamper-negative test. Separately obtain owner/contract decision on verification at service/read boundary. |
+| PG-D019-01 — PostgreSQL explicit DENY precedence | Added to live PostgreSQL suite on `test/d019-postgres-cases-01-07`: ALLOW-only, matching ALLOW+DENY, and no-match default DENY. | IMPLEMENTED IN TEST SOURCE — NOT RUN | Review diff and execute only after separate execution authorization; owner confirmation remains required for requirement acceptance. |
+| PG-D019-02 — PostgreSQL tenant scope/default deny | Added tenant A allow / tenant B default-deny decision and reciprocal policy snapshot assertions. | IMPLEMENTED IN TEST SOURCE — NOT RUN | Review diff and execute only after separate execution authorization; owner confirmation remains required. |
+| PG-D019-03 — audit local-copy tamper detection | Added direct verifier assertions for modified payload and malformed hash; existing valid round-trip remains. | IMPLEMENTED IN TEST SOURCE — NOT RUN; API boundary OPEN | Review and execute under authorization; separately obtain owner/contract decision on service/read verification boundary. |
 | PG-D019-04 — audit append-only regression | Existing live suite attempts UPDATE and DELETE using application role and verifies the evidence remains/hash round-trips. | COVERED IN SOURCE — execution evidence still required | Retain existing test; capture exact-SHA run evidence and confirm expected SQLSTATE assertions remain intact. |
-| PG-D019-05 — conflicting idempotency replay | Existing live suite covers concurrent identical creates and single exception/audit/outbox effects. It does not replay same tenant/key with a changed fingerprint. | PARTIAL — new negative case | Add same-key, changed-fingerprint rejection test; assert original row and side effects remain singular. |
-| PG-D019-06 — cross-tenant idempotency-key independence | Schema unique constraint is tenant-scoped, but no explicit same-key-across-two-tenants live assertion found. | NEW — implementable test | Seed two tenants and use identical key string in both; assert independent success and isolation. |
-| PG-D019-07 — reciprocal reporting tenant isolation | No PostgreSQL reporting integration test found in reviewed test inventory. | NEW — implementable test | Add two-tenant/same-reportId test and reciprocal visibility assertions. |
+| PG-D019-05 — conflicting idempotency replay | Added same-tenant/key changed-message replay; asserts conflict, original exception preserved, and one audit/outbox effect. | IMPLEMENTED IN TEST SOURCE — NOT RUN | Review and execute under authorization; requirement applicability and business definition of same request remain owner-confirmation dependencies. |
+| PG-D019-06 — cross-tenant idempotency-key independence | Added concurrent creation using the same key string in two tenants, with tenant-specific records and reads. | IMPLEMENTED IN TEST SOURCE — NOT RUN | Review and execute under authorization; owner confirmation remains required for requirement acceptance. |
+| PG-D019-07 — reciprocal reporting tenant isolation | Added same report/publication identifiers for two tenants and asserts each query returns only its tenant's marker. | IMPLEMENTED IN TEST SOURCE — NOT RUN | Review and execute under authorization; report access semantics remain subject to owner confirmation. |
 | PG-D019-08 — duplicate source IDs | No reporting live test found; store validation does not enforce uniqueness. | CHARACTERIZATION / OWNER DECISION | First record current behavior. Do not assert rejection until reporting owner approves uniqueness semantics. |
 | PG-D019-09 — invalid generatedAt | No reporting live test found; schema requires non-null timestamptz, while application validation does not explicitly validate timestamp format. | CHARACTERIZATION / CONTRACT MAPPING | Characterize transaction outcome and error class. Stable API error expectation requires approved contract. |
 | PG-D019-10 — lineage/freshness | No source-resolution or freshness oracle found in reviewed implementation/spec evidence. | BLOCKED — OWNER DECISION | Do not create pass/fail assertions until source identity, resolution, freshness and stale-data policy are approved. |
@@ -63,7 +65,7 @@ This test covers the JSON-file policy persistence path, including tenant scope a
 3. **Characterization before acceptance:** PG-D019-08 and PG-D019-09. Capture observed behavior without silently defining business semantics.
 4. **Wait for owner decision:** PG-D019-10 and the service/read verification question in PG-D019-03.
 
-Any test code change must be separately authorized and committed through the repository's normal review process. Run only against the existing approved local/integration PostgreSQL test bed; do not provision chargeable resources.
+Test-source implementation was explicitly authorized and committed on `test/d019-postgres-cases-01-07` (commit `05265a5778f9eb9fa7bbd82fe72bdcfe6d32034b`). PG-D019-04 was reused without duplication. PG-D019-08/09 remain characterization-only and PG-D019-10 remains blocked. This commit is not a test run or acceptance approval. Any execution must use the existing approved local/integration PostgreSQL test bed under separate explicit authorization; do not provision chargeable resources.
 
 ## 5. Closure controls
 
@@ -99,8 +101,8 @@ The 148 requirement-level source-pattern references in the intake matrix are con
 ### 7.1 Reuse, additions and blocked acceptance
 
 - **Reuse, do not duplicate:** PG-D019-04. The live integration source already contains append-only UPDATE/DELETE assertions. Preserve them and obtain exact-SHA execution evidence when execution is separately authorized.
-- **New PostgreSQL coverage candidates:** PG-D019-01, PG-D019-02, PG-D019-06 and PG-D019-07.
-- **Partial extensions:** PG-D019-03 and PG-D019-05. Existing implementation/test paths exist, but the negative cases described in this mapping are missing.
+- **Implemented in test source, not run:** PG-D019-01, PG-D019-02, PG-D019-03, PG-D019-05, PG-D019-06 and PG-D019-07, in commit `05265a5778f9eb9fa7bbd82fe72bdcfe6d32034b` on `test/d019-postgres-cases-01-07`.
+- **Existing coverage reused:** PG-D019-04; no duplicate assertions added.
 - **Characterization only:** PG-D019-08 and PG-D019-09. Record observed behavior without converting it into a normative pass/fail rule before the relevant owner decisions.
 - **Blocked pending owner policy:** PG-D019-10. Do not define lineage or freshness acceptance thresholds from implementation behavior.
 - **Separate contract boundary:** D019-DEC-01 affects service/API verification behavior; it does not erase the direct store-level tamper-verification test opportunity.
@@ -109,4 +111,4 @@ The 148 requirement-level source-pattern references in the intake matrix are con
 
 All four remediation records now have explicit PostgreSQL case references and decision dependencies in this mapping. The case references are grouped by technical pattern; the 37 requirement IDs per remediation remain individually listed in the remediation register and cross-referenced from the 228-row intake matrix.
 
-This reconciliation does not close any remediation. Owners remain unassigned, code changes remain unauthorized, tests remain NOT RUN, and approvals remain NOT APPROVED. No application or test source was changed and no test was executed by this documentation update.
+This reconciliation does not close any remediation. Owners remain unassigned; no application source or migration changed. Test source for six cases is committed but unexecuted; approvals remain NOT APPROVED. The test implementation branch is separate from the documentation branch and has not been merged into `main`.
