@@ -806,3 +806,15 @@ D-001 / F-001-TAXONOMY-DECISION-001: APPROVED WITH QUALIFICATION. The two-axis r
 - Sources are conceptual and editable SVG. They are not native Figma/equivalent source, deployed UI, requirement-level acceptance evidence or accessibility conformance.
 - All 14 design-review statuses remain NOT REVIEWED. Requirement bindings, state-level visual review, approved export profile and Design Authority approval remain pending.
 - PNG/PDF review exports were generated in the working design package; they have not been committed to this repository in this increment.
+
+## D-019 PostgreSQL capability evidence reconciliation — 20-Dec-2026
+
+- Added `D-019-POSTGRES-TEST-CASE-TO-SUITE-MAPPING.md`, mapping ten proposed PostgreSQL cases (PG-D019-01 through PG-D019-10) to existing test sources and identifying cases that have no current live PostgreSQL coverage. Mapping is a test-design artifact, not execution evidence.
+- Added `D-019-POSTGRES-OWNER-DECISION-REGISTER.md`. Four owner decisions remain open and unassigned: (1) audit integrity verification boundary; (2) duplicate source requirement ID handling; (3) `generatedAt` validation/timestamp ownership/error contract; and (4) reporting lineage/freshness policy.
+- Updated `ARCHITECTURE-DECISIONS-TECHNICAL-GOVERNANCE-REGISTER.md` with DEC-11 through DEC-14, linked to the detailed D-019 owner register. No option or owner is recorded as approved or assigned.
+- Updated `D-019-IMPLEMENTATION-RECONCILIATION.md` with the four decision dependencies and their implementation/test implications.
+- PostgreSQL test execution: **NOT RUN in this documentation update**. Existing test-source presence is not evidence of a passing execution. No application code, migration, database or runtime was changed.
+- D-019 status: **PENDING / OPEN_DESIGN_GAP** until requirement-level acceptance oracles, owner decisions, exact contract bindings and execution evidence are resolved and reviewed.
+- L3-15 status: **OPEN_DESIGN_GAP**; this reconciliation strengthens evidence mapping but does not close the Level 3 item.
+- Business UAT: **HOLD — NOT AUTHORIZED**. No UAT entry gate or acceptance approval is implied by these documentation commits.
+
