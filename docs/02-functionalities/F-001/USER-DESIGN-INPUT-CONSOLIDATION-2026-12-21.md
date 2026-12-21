@@ -376,3 +376,10 @@ The user clarified that for cancellation at the end of a billing cycle, Video Re
 ### Refund eligibility for a newly purchased Video Recording Tariff — 21-Dec-2026
 
 The user confirmed that if a Customer purchases the Video Recording Tariff again after a prior cancellation/refund, the new purchase carries its **own refund eligibility schedule** as part of the tariff. The prior tariff purchase's refund history does not consume or prevent the new purchase's tariff refund eligibility. Each purchase/term must therefore be separately identifiable for billing and refund accounting, while the tenure bands continue to use the original Customer account creation date as previously confirmed. Activation/deactivation dates do not reset Customer tenure; the new purchase has its own eligible tariff charges and refund record. Work-activity charges remain non-refundable. Detailed treatment of overlapping purchases, partial periods, credits and duplicate claims must be specified in the tariff/billing rules without allowing the same payment to be refunded twice.
+
+
+### Automatic renewal of the Video Recording Tariff — 21-Dec-2026
+
+The user clarified that the **Video Recording Tariff automatically renews at the end of each billing cycle**, unlike the Customer's account tariff. This is a distinct renewal rule for the Video Recording Tariff and must not be inferred from or coupled to the account-tariff renewal behavior.
+
+Cancellation remains available under the previously agreed choices: immediate cancellation or cancellation effective at the end of the current billing cycle. The renewal design must therefore define how a Customer's cancellation instruction prevents the next automatic renewal, the cut-off for stopping a renewal, payment failure/retry behavior, notices and audit evidence. Those operational details are not yet specified. No assumption is made about automatic renewal of the account tariff.
