@@ -1,0 +1,207 @@
+# F-001 — User Design-Input Consolidation
+
+**Recorded:** 21-Dec-2026  
+**Branch:** `docs/eper-functionalities-46`  
+**Status:** User design direction captured; formal domain-owner approval and independent review remain pending where required.  
+**Scope:** Application authority and roles; audit evidence and disciplinary process; Customer–Application–Client hierarchy; asset storage; meeting-provider choice; subscription exit, archival and closure.  
+**Authority boundary:** This record captures the user's answers in the design discussion. It does not claim that Security, Data, Audit, Legal, Product or Architecture owners have separately approved the decisions. It does not authorize implementation, migration, cloud provisioning, data deletion, production retention changes or UAT.
+
+## 1. How to read this record
+
+- **User direction:** A position explicitly stated or selected by the user during the discussion.
+- **Needs owner/policy confirmation:** The design direction is captured, but operational, legal, security or technical details still need the appropriate owner to approve them.
+- **Not decided:** No choice was made; do not fill the gap by assumption.
+
+This record is a consolidation of the discussion, not a claim that all Level 3 decision gates are closed.
+
+## 2. Authority and user-role model
+
+### 2.1 Four levels
+
+| Level | Role | User direction |
+|---|---|---|
+| 1 | Super Admin | Product-level authority. Defines the master collection of limits and the powers that can be granted to Application Admins. |
+| 2 | Application Admin | Highest authority within its application, within the powers granted by Super Admin. Configures the application, creates user types/roles and defines their permissions. |
+| 3 | Manager | Manages day-to-day application operations and users within the permissions configured by Application Admin. |
+| 4 | General User | Uses business functions and cannot create or change application rules. |
+
+The Super Admin's master collection is a set of limits/capabilities, not a requirement for Super Admin to create every application role. If a needed permission is absent, Application Admin may add an application-specific permission. It remains limited by the maximum authority/security boundaries granted by Super Admin and does not automatically become available to other applications.
+
+An Application Admin cannot increase their own authority. They must request additional authority from Super Admin, who decides whether to grant it.
+
+### 2.2 Role and user administration
+
+- Application Admin defines the application roles and each role's permissions.
+- Application Admin defines Manager roles and their permissions.
+- Managers cannot create Manager accounts; requests for additional Managers go to Application Admin.
+- Managers can create General User accounts using existing roles and permissions already configured by Application Admin.
+- Managers can assign and remove existing roles on individual General User accounts. This does not give Managers permission to create, delete or change application-level role definitions.
+- Managers can deactivate General Users. They cannot deactivate the Application Admin or other Managers.
+- If a Manager needs a permission that is not present in a role, the Manager requests it from Application Admin. Application Admin decides whether to update the role.
+- When Application Admin changes a role's permissions, the change applies automatically to all existing and future users assigned to that role.
+- When a user's role assignment changes, the old role's permissions are removed and the new role's permissions are applied.
+- One user may hold multiple roles in the same application under one login. There is no primary/secondary role hierarchy and no role-switching requirement.
+- The user's effective permissions are the combined permissions of the assigned roles.
+- When more than one assigned role permits an action, the audit record must identify all roles and permissions that authorised that action. The purpose is to explain the basis for authorisation, not merely list the employee's roles.
+
+**Still needs a precise policy decision:** the discussion did not settle the general conflict rule for a permission allowed by one role and explicitly denied by another. Do not infer allow-wins or deny-wins from the multiple-role decision. Record the policy as an open D-006 item.
+
+## 3. Audit records and evidence
+
+### 3.1 Immutability
+
+The user's direction is that no one, including Super Admin, may edit or delete an existing audit entry. If information needs correction, create a separate correction entry linked to the original. Preserve the original entry and record who made the correction, when and why.
+
+Deleting a user, role or application must not rewrite historical audit records. Historical records are retained under an approved retention policy.
+
+### 3.2 Access and investigation
+
+- Application Admin has full application audit access.
+- Managers access audit records through the application menu so they can investigate activity across the application, including activity outside their own department.
+- The Application Admin configures the audit-menu/access controls. The detailed permission model must preserve the user's stated need for Managers to investigate application-wide activity.
+- Audit-log reads, searches, exports and verification attempts must themselves be recorded.
+
+### 3.3 Export and external verification
+
+- Managers may export audit records in Excel and PDF.
+- Exported evidence must be protected against undetected modification. Ordinary file-format restrictions alone are not sufficient; integrity must be verifiable.
+- Every export receives a unique reference and digital integrity verification information, such as a cryptographic digest and/or digital signature.
+- The exported evidence must be verifiable by an external recipient without an EPER login.
+- The external verifier may view the complete contents of the specific report being verified, including relevant employee details. Verification must not expose unrelated EPER records.
+- The Manager shares the report and a separate verification code with the external auditor.
+- EPER records every verification attempt, successful or unsuccessful, including report reference, time, identity where provided/verified, organisation where provided, result and available failure reason.
+- Application Admin defines the maximum external-link validity period. The Manager selects the validity period when sharing, within that maximum.
+- Early revocation normally requires Application Admin approval. If Application Admin is unavailable, a Manager may revoke access immediately as an emergency action, with a mandatory reason. EPER notifies Application Admin and requires a subsequent review.
+- If Application Admin disagrees with an emergency revocation, the original access remains revoked. Any renewed access requires a new sharing request, new reference/link/code and new audit record. The old access is not silently restored.
+
+### 3.4 Retention and evidence custody
+
+- Super Admin defines a minimum retention baseline; Application Admin may choose a longer period.
+- Audit entries may need long-term retention or individual archival because an employee action may later be scrutinised.
+- Retention, legal-hold, archive custody, backup, restore and final-disposition details still require Data/Audit/Legal owner approval. The discussion does not override applicable law or an authorised legal hold.
+
+## 4. Investigation and disciplinary process
+
+- During an investigation, the Application Manager decides whether the employee is notified. Confidentiality of an investigation may require no notification at that stage.
+- If disciplinary action is taken, the employee must be notified. Notification may be verbal or written according to company rules, and the notification must be recorded.
+- Application Admin defines which Managers are authorised to initiate disciplinary action.
+- Super Admin provides a standard collection of disciplinary action types. Application Admin may add application-specific/company-specific types and controls which Managers may use them.
+- An employee must be given an opportunity to respond in writing or verbally.
+- A verbal response must be recorded with cross-verification: a Manager associated with the matter and a Manager from a different department. The witness to the recording must also be identified in the record.
+- Application Admin selects the independent Manager from a different department; the Manager handling the matter does not select or replace that independent Manager.
+- If the employee declines to respond, record the refusal, date/time and participating Manager/witness details. The employee may submit a later response. Refusal alone is not an admission of wrongdoing.
+- Application Admin defines the employee response period according to company rules.
+- Application Admin defines the appeal process, submission deadline and authorised reviewers.
+- An appeal must be reviewed by someone who did not participate in the original investigation or decision.
+- If Application Admin was involved in the original decision, the organisation must define and record an alternative independent reviewer. The discussion set a 10-day period after the appeal is raised for Application Admin to appoint the reviewer.
+- If the 10-day appointment deadline is missed, EPER marks the appeal overdue, notifies Application Admin and the organisation's designated authority, and keeps the appeal pending until a reviewer is appointed. The system must not decide the appeal automatically.
+
+**Still needs owner/policy confirmation:** disciplinary due-process requirements, permitted disclosure, response/appeal timelines beyond the 10-day reviewer-appointment rule, external legal requirements, and the exact authority of each Manager must be aligned with the organisation's policies and applicable law.
+
+## 5. Customer–Application–Client hierarchy
+
+The user confirmed this structure:
+
+- One Customer can have multiple Applications.
+- Each Application can have multiple Clients.
+- Each Client has one central identity across applications, but separate application membership/account records, permissions and asset folders for each subscribed Application.
+- A Client may subscribe to multiple Applications.
+- Client data and assets must remain separated between Applications.
+
+Conceptually:
+
+```text
+Customer
+├── Application A
+│   ├── Client 1 (application account + assets)
+│   ├── Client 2 (application account + assets)
+│   └── Client 3 (application account + assets)
+└── Application B
+    ├── Client 1 (separate application account + assets)
+    └── Client 4 (application account + assets)
+```
+
+The shared Client identity does not mean shared application permissions, business records or asset folders.
+
+## 6. Documents, videos and storage
+
+The user described two storage arrangements:
+
+1. **Customer-provided storage:** The Customer uses its own storage for its assets and provides the access needed for the application.
+2. **EPER-provided/general storage:** EPER maintains a general storage arrangement, organised by Application and then by each Client's account folder. Application-specific assets remain within the relevant Application; Client-specific assets remain in that Client's folder.
+
+The exact supported storage providers, credential-handling model, access scopes, encryption, backup, deletion propagation, provider outage behavior and cost/ownership model were not selected in this discussion. Do not assume AWS S3, Azure, Google Drive or Dropbox support has been approved merely because those providers were mentioned in the earlier issue description.
+
+## 7. Video meeting integrations
+
+- The Client chooses whether to use Google Meet, Zoom or Microsoft Teams.
+- If no meeting platform is selected, the Client receives no product-specific meeting integration.
+- If the Client wants integration, the Client supplies the selected application/account access and credentials so meetings can be conducted through that Client's account.
+- The chosen provider/account is Client-controlled rather than automatically imposed by EPER.
+
+Credential storage, OAuth versus password-based access, delegated consent, meeting creation permissions, revocation, provider-specific API capability and security review remain open technical decisions. EPER must not request or store raw credentials until the approved secure integration design is defined.
+
+## 8. Unsubscription, archive, reactivation and purge
+
+### 8.1 Temporary unsubscription from one Application
+
+- Deactivate the Client's access to that Application.
+- Keep other Application subscriptions active and unaffected.
+- Retain the unsubscribed Application's data and assets for one year in flat-file archive form.
+- During that one-year period, the Client may reactivate and have the archived account/assets restored.
+- At the end of one year without reactivation, prepare a complete backup for handover to the Customer/Client as appropriate.
+- Notify the recipient that the backup is ready and provide a final 15-day collection period.
+- If the backup is collected, record handover and purge the EPER-held data/assets.
+- If it is not collected within the final 15 days, purge and record the uncollected handover and disposition.
+
+### 8.2 Permanent exit
+
+Permanent closure is different from temporary unsubscription:
+
+- Deactivate the relevant Application or Client access.
+- Prepare the complete data backup.
+- Hand the backup to the appropriate Customer/Client and obtain acknowledgement.
+- After successful handover, immediately purge the corresponding EPER-held application/client data and assets.
+- If the backup is not collected, provide the final 15-day collection period, then purge and record the outcome.
+
+The purge scope must be exact: application-level closure affects that Application's data; client-level closure affects that Client's data within the relevant Application. Other Applications and Clients must not be affected.
+
+## 9. Permanent closure authority and holds
+
+- **Application-level closure:** Application Admin requests permanent closure from Super Admin.
+- **Client-level closure:** Client requests permanent closure from Application Admin.
+- Application Admin may place a Client closure request on hold for outstanding payments, disputes, pending business transactions or other recorded matters.
+- Client is informed of the hold and reason unless confidentiality or legal restrictions prevent disclosure. Any restriction on disclosure must be recorded.
+- A hold must be reviewed by Application Admin every 30 days. The review outcome and reason to continue or release the hold are recorded.
+- If a 30-day review is missed, EPER marks the hold overdue, notifies Application Admin and the organisation's designated authority, and keeps the request on hold. No automatic purge occurs while the hold remains active.
+
+## 10. Open details — do not infer
+
+The discussion did not settle:
+- Allow/deny conflict precedence when multiple roles are assigned.
+- Exact permission conflict and sensitive-action policy.
+- Exact external storage providers and provider-specific integration scope.
+- Credential/OAuth and token lifecycle for storage and meeting providers.
+- File formats, encryption, key custody and restore proof for the one-year flat-file archive.
+- The exact backup package format, delivery channel, encryption, acknowledgement method and proof of successful handover.
+- The exact purge scope across replicas, caches, backups, exports and third-party processors.
+- How statutory retention, legal holds and investigation holds interact with the requested one-year purge.
+- Detailed retention periods for audit evidence by category and jurisdiction.
+- Whether the 10-day appeal reviewer appointment period is calendar days or business days.
+- Disciplinary and appeal rules required by each organisation's policy and applicable law.
+
+## 11. Decision-register mapping and next work
+
+This user input informs, but does not itself close, the following existing F-001 decision gates:
+
+| Decision | Relevance of this discussion | Status remains |
+|---|---|---|
+| D-004 — Approval and separation of duties | Manager authority, disciplinary initiation, independent response recording and appeal separation | PENDING |
+| D-006 — Canonical RBAC and entitlement boundary | Four-level hierarchy, application-defined roles, multi-role assignments, permission changes and audit access | PENDING |
+| D-007 — API contract authority and conformance | External storage and meeting-provider integration contracts | PENDING |
+| D-009 — Capability data scope | Customer/Application/Client ownership, per-application Client membership and asset isolation | PENDING |
+| D-013 — Audit coverage and evidence custody | Immutable audit evidence, access/export, verification, retention, archive and purge | PENDING |
+| D-014 — Recovery authority and compensation | Archive restoration/reactivation and closure recovery boundaries | PENDING |
+| D-010 — Reporting ownership and lineage | Audit-report exports and verification metadata, where treated as governed reports | PENDING |
+
+No existing decision is marked approved or closed by this consolidation. The appropriate Product, Security, Data, Audit, Legal, Integration and Operations owners must review the relevant sections and record their own dispositions. No code, database, migration, cloud resource, retention operation, data purge or UAT action is authorized by this document.
