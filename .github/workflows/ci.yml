@@ -63,6 +63,8 @@ jobs:
         run: npm run typecheck
       - name: Build
         run: npm run build
+      - name: Provider operation worker dispatch outcome regressions
+        run: node --test tests/provider-operation-worker.test.mjs
       - name: Scanner child IPC and bounded process supervision regressions
         run: node --test tests/customer-asset-scan-child-protocol.test.mjs tests/customer-asset-scan-child-supervisor.test.mjs tests/customer-asset-scan-child-runtime.test.mjs tests/customer-asset-scan-child-stdio.test.mjs tests/customer-asset-scan-child-process.integration.test.mjs tests/customer-asset-scan-child-launcher.test.mjs tests/customer-asset-scan-child-composition-contract.test.mjs
       - name: Scanner child identity and scan-only authorization regressions
