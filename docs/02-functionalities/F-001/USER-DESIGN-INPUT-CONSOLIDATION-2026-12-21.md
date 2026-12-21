@@ -446,3 +446,8 @@ The user selected **Option A**. Retain historical meeting records associated wit
 ### Access to recording links — dual EPER and Customer-storage authorization — 21-Dec-2026
 
 The user selected **Option C**. EPER and Customer storage permissions both govern access to recording links. The Application Admin controls which Application roles/users are permitted to access recordings through EPER. The Customer's storage permissions provide the final access check at the recording location. Access is permitted only when both controls allow it; an EPER permission must not bypass Customer storage authorization, and a storage link alone does not grant an EPER user permission. The recording remains in Customer-controlled storage; EPER retains the meeting record and link/reference rather than duplicating or moving the recording. Define permission synchronization/revocation behaviour, link security and expiry, access auditing, and handling of permission changes in detailed specification.
+
+
+### Immediate denial when EPER recording permission is revoked — 21-Dec-2026
+
+The user selected **Option A**. If the Application Admin removes or revokes a user's permission to access a recording through EPER, EPER must immediately block that user's access, even if Customer storage permissions would otherwise allow access. Recording access requires both EPER authorization and Customer storage authorization to remain valid. Neither permission can override a denial by the other. Define the enforcement point, cache/session invalidation, revocation propagation and audit evidence in detailed specification.
