@@ -250,3 +250,7 @@ The Customer chooses from the storage-provider options made available by EPER an
 ### Storage-provider connection scope — 21-Dec-2026
 
 The user selected a flexible scope: the Customer may connect one provider at Customer-account level for use by its Applications, or configure different providers for individual Applications. This choice does not merge application data or asset access; Application and Client boundaries remain independently enforced. Connection inheritance/override, credential sharing and revocation semantics remain technical/security owner decisions. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#storage-provider-selection-scope--user-decision-21-dec-2026). No provider connection or credential operation is authorized.
+
+### Storage connection failure behavior — 21-Dec-2026
+
+The user selected **C**: on expiry, revocation or unavailability of a storage connection, notify the Customer and stop affected storage operations; do not silently switch to EPER-provided storage or another provider; preserve existing data in its current location without moving or deleting it; resume only after the connection is restored and validated. Applications with separate, unaffected connections may continue operating. Retry behavior, notification channels, health validation, queued-operation handling and recovery audit events remain technical/security owner decisions. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#storage-connection-failure-behavior--user-decision-21-dec-2026).
