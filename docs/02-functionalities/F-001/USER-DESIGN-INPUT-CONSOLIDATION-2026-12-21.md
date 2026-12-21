@@ -466,3 +466,8 @@ The user selected **Option B**. A Customer may explicitly authorize an external 
 ### Automatic expiry of external recording access — 21-Dec-2026
 
 The user selected **Option A**. External-recipient access to a recording must expire automatically after a duration specified by the Customer when granting access. The authorization must not remain open-ended. The Customer may revoke access before expiry; expiry and revocation both terminate the external recipient's access. Define permitted minimum/maximum duration, whether reauthorization is possible, expiry-time semantics, notification behaviour and audit evidence in detailed specification.
+
+
+### No advance reminder to external recipient before recording-access expiry — 21-Dec-2026
+
+The user selected **Option B**. EPER does not send an advance reminder to the external recipient before their recording access expires. Access ends automatically at the Customer-defined expiry time. This does not prevent EPER from notifying the Customer or recording the expiry event where required by the agreed workflow; Customer-facing notification requirements remain separate and are not decided by this choice.
