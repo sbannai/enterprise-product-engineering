@@ -383,3 +383,8 @@ The Video Recording Tariff is activated and charged only when the Customer reque
 ### Capability cancellation stops recording tariff renewal; account tariff remains active — 21-Dec-2026
 
 The user confirmed that cancellation of conferencing and recording must prevent the next automatic Video Recording Tariff renewal while leaving the Customer's main account tariff active and unchanged. The cancellation scope is the conferencing/recording capability and its distinct tariff only. Effective timing follows the selected immediate or end-of-current-billing-cycle option and the agreed tariff refund rules. Other account services remain unaffected. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#cancellation-stops-video-recording-tariff-renewal-without-affecting-account-tariff--21-dec-2026).
+
+
+### Paid reactivation of conferencing and recording — 21-Dec-2026
+
+The user clarified that following cancellation, conferencing and recording may be activated again only when the Customer pays the applicable Video Recording Tariff. Reactivation is not free or automatic and does not require creation of a new Customer account. Each reactivation is a new paid tariff purchase/term with its own refund eligibility schedule, while tenure-band selection continues to use the original Customer account creation date. Define tariff amount, billing-cycle alignment, activation effective time and payment confirmation in the tariff/billing contract. Work-activity charges remain separately chargeable and non-refundable. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#paid-reactivation-of-conferencing-and-recording--21-dec-2026).
