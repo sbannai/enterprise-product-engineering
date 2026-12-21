@@ -8,37 +8,46 @@ import {
 import {
   PostgresAuthoritativeRecordStore,
   PostgresAuditEvidenceStore,
+  PostgresAuthorizationPolicyStore,
   PostgresExceptionStore,
+  PostgresGovernedReportingStore,
 } from "../dist/packages/capabilities/postgres-stores.js";
 
-const { Pool } = pg;
-const connectionString = process.env.DATABASE_URL;
+import { validateCapabilityLiveDatabase } from "./capability-live-db-guard.mjs";
 
-test("live PostgreSQL capability conformance: RLS, append-only audit, rollback", { skip: !connectionString || process.env.EPER_CAPABILITY_LIVE_TESTS !== "1" }, async t => {
+const { Pool } = pg;
+const liveDatabaseConfigured = Boolean(process.env.EPER_CAPABILITY_TEST_DATABASE_URL);
+const mutationOptIn = process.env.EPER_CAPABILITY_TEST_ALLOW_MUTATIONS === "1";
+
+test("live PostgreSQL capability conformance: RLS, append-only audit, rollback", {
+  skip: !liveDatabaseConfigured && !mutationOptIn,
+}, async t => {
+  const { connectionString, databaseName } = validateCapabilityLiveDatabase();
   const admin = new Pool({ connectionString, max: 2 });
-  const role = "eper_capability_test_app";
+  const role = `eper_capability_test_${randomUUID().replaceAll("-", "")}`;
   const tenantA = `cap-a-${randomUUID()}`;
   const tenantB = `cap-b-${randomUUID()}`;
   let app;
+  let roleCreated = false;
+  const temporaryObjects = [];
+  const cleanupErrors = [];
 
   try {
-    // Test role must not own tables, be superuser, or bypass RLS.
-    await admin.query(`
-      DO $role$
-      BEGIN
-        IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = '${role}') THEN
-          CREATE ROLE ${role} NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS;
-        END IF;
-      END
-      $role$;
-    `);
-    await admin.query(`ALTER ROLE ${role} NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS`);
+    const identity = await admin.query("SELECT current_database() AS database_name");
+    assert.equal(identity.rows[0]?.database_name, databaseName,
+      "connected PostgreSQL database must match the dedicated test URL");
+
+    // Use a per-run role so the test never changes a shared role's attributes.
+    await admin.query(`CREATE ROLE ${role} NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS`);
+    roleCreated = true;
     await admin.query(`GRANT USAGE ON SCHEMA public TO ${role}`);
     await admin.query(`GRANT SELECT, INSERT, UPDATE, DELETE ON authoritative_records, authorization_policies, audit_evidence, workflow_exceptions, governed_reports, transactional_outbox TO ${role}`);
 
     app = new Pool({ connectionString, max: 3, options: `-c role=${role}` });
     const records = new PostgresAuthoritativeRecordStore(app);
     const audit = new PostgresAuditEvidenceStore(app);
+    const policies = new PostgresAuthorizationPolicyStore(app);
+    const reports = new PostgresGovernedReportingStore(app);
     const recordId = `rec-${randomUUID()}`;
     const evidenceId = `audit-${randomUUID()}`;
 
@@ -95,6 +104,94 @@ test("live PostgreSQL capability conformance: RLS, append-only audit, rollback",
       assert.equal(await audit.get(tenantB, evidenceId), undefined);
     });
 
+    await t.test("PG-D019-01: PostgreSQL policy decisions apply explicit DENY precedence and default deny", async () => {
+      const action = `read-${randomUUID()}`, resource = `report-${randomUUID()}`, principalId = `principal-${randomUUID()}`;
+      await policies.addPolicy({ tenantId: tenantA, principalId, actions: [action], resources: [resource], effect: "ALLOW" });
+      const allowOnly = await policies.decide({ tenantId: tenantA, principalId, action, resource });
+      assert.equal(allowOnly.effect, "ALLOW");
+      await policies.addPolicy({ tenantId: tenantA, principalId, actions: [action], resources: [resource], effect: "DENY" });
+      const denyOverridesAllow = await policies.decide({ tenantId: tenantA, principalId, action, resource });
+      assert.equal(denyOverridesAllow.effect, "DENY");
+      assert.equal(denyOverridesAllow.reason, "EXPLICIT_DENY_POLICY");
+      const noMatch = await policies.decide({ tenantId: tenantA, principalId, action: `${action}-unmatched`, resource });
+      assert.equal(noMatch.effect, "DENY");
+      assert.equal(noMatch.reason, "NO_ALLOW_POLICY");
+    });
+
+    await t.test("PG-D019-02: PostgreSQL authorization policies remain tenant-scoped", async () => {
+      const action = `tenant-action-${randomUUID()}`, resource = `tenant-resource-${randomUUID()}`, principalId = `principal-${randomUUID()}`;
+      await policies.addPolicy({ tenantId: tenantA, principalId, actions: [action], resources: [resource], effect: "ALLOW" });
+      assert.equal((await policies.decide({ tenantId: tenantA, principalId, action, resource })).effect, "ALLOW");
+      const tenantBResult = await policies.decide({ tenantId: tenantB, principalId, action, resource });
+      assert.equal(tenantBResult.effect, "DENY");
+      assert.equal(tenantBResult.reason, "NO_ALLOW_POLICY");
+      assert.deepEqual(await policies.snapshot(tenantB), []);
+      const tenantAPolicies = await policies.snapshot(tenantA);
+      const matchingTenantAPolicies = tenantAPolicies.filter(policy =>
+        policy.principalId === principalId && policy.actions.includes(action) && policy.resources.includes(resource));
+      assert.equal(matchingTenantAPolicies.length, 1);
+    });
+
+    await t.test("PG-D019-03: audit verifier rejects a tampered local copy", async () => {
+      const entry = await audit.append({
+        id: `audit-tamper-${randomUUID()}`, tenantId: tenantA, requirementId: "LIVE-POSTGRES-TEST",
+        action: "CONFORMANCE", principalId: "ci-test", correlationId: randomUUID(),
+        occurredAt: new Date().toISOString(), payload: { protected: true },
+      });
+      assert.equal(audit.verify(entry), true);
+      assert.equal(audit.verify({ ...entry, payload: { ...entry.payload, protected: false } }), false);
+      assert.equal(audit.verify({ ...entry, integrityHash: "0".repeat(64) }), false);
+    });
+
+    await t.test("PG-D019-05: changed request fingerprint is rejected without replacing the original exception", async () => {
+      const exceptions = new PostgresExceptionStore(app);
+      const id = `exception-conflict-${randomUUID()}`;
+      const input = { id, tenantId: tenantA, requirementId: "LIVE-POSTGRES-TEST", code: "IDEMPOTENCY",
+        message: "original request", idempotencyKey: `idem-conflict-${randomUUID()}`, createdAt: new Date().toISOString() };
+      const original = await exceptions.create(input, "corr-live-idempotency", "ci-test");
+      await assert.rejects(exceptions.create({ ...input, message: "changed request" }, "corr-live-idempotency", "ci-test"),
+        /IDEMPOTENCY_KEY_REUSED_WITH_DIFFERENT_REQUEST/);
+      const persisted = await exceptions.get(tenantA, id);
+      assert.ok(persisted);
+      assert.equal(persisted.message, original.message);
+      const counts = await withTenantTransaction(app, tenantA, async ({ client }) => {
+        const auditRows = await client.query("SELECT count(*)::int AS count FROM audit_evidence WHERE tenant_id=$1 AND action='EXCEPTION_CREATED' AND payload @> $2::jsonb",
+          [tenantA, JSON.stringify({ exceptionId: id })]);
+        const outboxRows = await client.query("SELECT count(*)::int AS count FROM transactional_outbox WHERE tenant_id=$1 AND aggregate_id=$2 AND event_type='EXCEPTION_CREATED'", [tenantA, id]);
+        return { audit: auditRows.rows[0].count, outbox: outboxRows.rows[0].count };
+      });
+      assert.deepEqual(counts, { audit: 1, outbox: 1 });
+    });
+
+    await t.test("PG-D019-06: the same idempotency key is independently usable across tenants", async () => {
+      const exceptions = new PostgresExceptionStore(app), key = `idem-cross-tenant-${randomUUID()}`, createdAt = new Date().toISOString();
+      const [a, b] = await Promise.all([
+        exceptions.create({ id: `exception-a-${randomUUID()}`, tenantId: tenantA, requirementId: "LIVE-POSTGRES-TEST",
+          code: "TENANT-A", message: "tenant A request", idempotencyKey: key, createdAt }, "corr-live-tenant-a", "ci-test"),
+        exceptions.create({ id: `exception-b-${randomUUID()}`, tenantId: tenantB, requirementId: "LIVE-POSTGRES-TEST",
+          code: "TENANT-B", message: "tenant B request", idempotencyKey: key, createdAt }, "corr-live-tenant-b", "ci-test"),
+      ]);
+      assert.notEqual(a.id, b.id);
+      assert.equal(a.tenantId, tenantA);
+      assert.equal(b.tenantId, tenantB);
+      assert.equal((await exceptions.get(tenantA, a.id))?.id, a.id);
+      assert.equal((await exceptions.get(tenantB, b.id))?.id, b.id);
+    });
+
+    await t.test("PG-D019-07: governed report queries return only the requesting tenant publication", async () => {
+      const reportId = `report-${randomUUID()}`, publicationId = `publication-${randomUUID()}`, generatedAt = new Date().toISOString();
+      await reports.publish({ tenantId: tenantA, reportId, values: { marker: "tenant-a" },
+        sourceRequirementIds: ["LIVE-POSTGRES-TEST"], generatedAt }, publicationId, "ci-test", "corr-live-report-a");
+      await reports.publish({ tenantId: tenantB, reportId, values: { marker: "tenant-b" },
+        sourceRequirementIds: ["LIVE-POSTGRES-TEST"], generatedAt }, publicationId, "ci-test", "corr-live-report-b");
+      const fromA = await reports.query({ tenantId: tenantA, reportId });
+      const fromB = await reports.query({ tenantId: tenantB, reportId });
+      assert.equal(fromA.length, 1);
+      assert.equal(fromA[0].values.marker, "tenant-a");
+      assert.equal(fromB.length, 1);
+      assert.equal(fromB[0].values.marker, "tenant-b");
+    });
+
     await t.test("concurrent exception creates replay one committed result per tenant/idempotency key", async () => {
       const exceptions = new PostgresExceptionStore(app);
       const id = `exception-${randomUUID()}`;
@@ -143,6 +240,7 @@ test("live PostgreSQL capability conformance: RLS, append-only audit, rollback",
         END
         $inject$;
       `);
+      temporaryObjects.push({ table: "transactional_outbox", triggerName, functionName });
       await admin.query(`CREATE TRIGGER ${triggerName} BEFORE INSERT ON transactional_outbox FOR EACH ROW EXECUTE FUNCTION ${functionName}()`);
       try {
         await assert.rejects(exceptions.create({
@@ -179,6 +277,7 @@ test("live PostgreSQL capability conformance: RLS, append-only audit, rollback",
         END
         $inject$;
       `);
+      temporaryObjects.push({ table: "audit_evidence", triggerName, functionName });
       await admin.query(`CREATE TRIGGER ${triggerName} BEFORE INSERT ON audit_evidence FOR EACH ROW EXECUTE FUNCTION ${functionName}()`);
       try {
         await assert.rejects(exceptions.create({
@@ -216,11 +315,52 @@ test("live PostgreSQL capability conformance: RLS, append-only audit, rollback",
       assert.equal(check.rowCount, 0);
     });
   } finally {
-    if (app) await app.end();
-    // Clean test data through the owner/admin connection after app connections close.
-    await admin.query("DELETE FROM transactional_outbox WHERE tenant_id = ANY($1::text[])", [[tenantA, tenantB]]).catch(() => {});
-    await admin.query("DELETE FROM audit_evidence WHERE tenant_id = ANY($1::text[])", [[tenantA, tenantB]]).catch(() => {});
-    await admin.query("DELETE FROM authoritative_records WHERE tenant_id = ANY($1::text[])", [[tenantA, tenantB]]).catch(() => {});
-    await admin.end();
+    const attemptCleanup = async (label, operation) => {
+      try {
+        await operation();
+      } catch (error) {
+        cleanupErrors.push(new Error(`D-019 cleanup failed: ${label}`, { cause: error }));
+      }
+    };
+
+    if (app) await attemptCleanup("close application pool", () => app.end());
+
+    // Remove test-only trigger objects even when a trigger-creation assertion failed.
+    for (const item of temporaryObjects) {
+      await attemptCleanup(`drop trigger ${item.triggerName}`, () =>
+        admin.query(`DROP TRIGGER IF EXISTS ${item.triggerName} ON ${item.table}`));
+      await attemptCleanup(`drop function ${item.functionName}`, () =>
+        admin.query(`DROP FUNCTION IF EXISTS ${item.functionName}()`));
+    }
+
+    // Fixture cleanup is tenant-scoped and every failure is surfaced.
+    // Audit evidence is intentionally retained: the database enforces append-only
+    // semantics with a BEFORE UPDATE OR DELETE trigger. Each run uses unique
+    // tenant/evidence IDs in this dedicated test database.
+    const fixtureTenants = [[tenantA, tenantB]];
+    for (const [label, sql] of [
+      ["transactional outbox", "DELETE FROM transactional_outbox WHERE tenant_id = ANY($1::text[])"],
+      ["governed reports", "DELETE FROM governed_reports WHERE tenant_id = ANY($1::text[])"],
+      ["workflow exceptions", "DELETE FROM workflow_exceptions WHERE tenant_id = ANY($1::text[])"],
+      ["authorization policies", "DELETE FROM authorization_policies WHERE tenant_id = ANY($1::text[])"],
+      ["authoritative records", "DELETE FROM authoritative_records WHERE tenant_id = ANY($1::text[])"],
+    ]) {
+      await attemptCleanup(`delete ${label} fixtures`, () => admin.query(sql, fixtureTenants));
+    }
+
+    if (roleCreated) {
+      await attemptCleanup("revoke test role privileges", () => admin.query(`
+        REVOKE ALL PRIVILEGES ON TABLE authoritative_records, authorization_policies, audit_evidence,
+          workflow_exceptions, governed_reports, transactional_outbox FROM ${role}
+      `));
+      await attemptCleanup("revoke test role schema privilege", () =>
+        admin.query(`REVOKE ALL PRIVILEGES ON SCHEMA public FROM ${role}`));
+      await attemptCleanup("drop per-run test role", () => admin.query(`DROP ROLE IF EXISTS ${role}`));
+    }
+
+    await attemptCleanup("close admin pool", () => admin.end());
+    if (cleanupErrors.length) {
+      throw new AggregateError(cleanupErrors, "D-019 PostgreSQL integration cleanup failed");
+    }
   }
 });
