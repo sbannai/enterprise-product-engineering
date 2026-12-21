@@ -243,7 +243,7 @@ export class ProviderOperationWorker {
       if (await persistOutcome("SUCCEEDED", undefined, dispatched.providerReference)) {
         result.succeeded += 1;
       }
-    } catch {
+    } catch (error) {
       if (controller.signal.aborted && leaseLost) { result.leaseLost += 1; return; }
       if (controller.signal.aborted) return;
       await drainRenewal();
