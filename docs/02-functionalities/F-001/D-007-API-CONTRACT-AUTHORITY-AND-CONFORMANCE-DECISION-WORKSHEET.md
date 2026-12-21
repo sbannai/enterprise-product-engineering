@@ -336,3 +336,8 @@ Discussed activity categories: initial setup; provider integration and validatio
 The user clarified that, of the two recording-related financial components, **only the Video Recording Tariff is refundable**. Separately chargeable work-activity charges are **non-refundable**. The refund schedule applies only to the Video Recording Tariff and must not be applied to setup, integration, configuration, recording operations, storage integration, support or other agreed work charges.
 
 Keep tariff and work-activity charges as distinct billing components. The tariff refund base and treatment of taxes, credits, partial billing periods and invoice reconciliation remain open owner decisions. No prices or billing implementation are approved by this clarification. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#refundability-boundary-between-the-two-recording-related-components--21-dec-2026).
+
+
+### End-of-billing-period cancellation refund eligibility — 21-Dec-2026
+
+The user clarified that cancellation effective at the end of the current billing period is also eligible for a refund of the Video Recording Tariff. Work-activity charges remain non-refundable. The immediate-cancellation tenure schedule must not be assumed to apply to end-of-billing-period cancellation: its amount/formula, refund base, effective date and unused-period treatment remain undecided. No refund amount or pro-rata rule is approved by this clarification. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#refund-eligibility-for-cancellation-at-the-end-of-the-billing-period--21-dec-2026).
