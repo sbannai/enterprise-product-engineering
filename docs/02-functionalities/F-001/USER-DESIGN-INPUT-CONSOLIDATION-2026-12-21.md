@@ -262,3 +262,7 @@ For video meetings, meeting content such as recordings must remain under the Cus
 ### Video-call provider subscription responsibility — user decision, 21-Dec-2026
 
 **User-selected option A:** The Customer pays the video-call provider (for example, Google Meet, Zoom or Microsoft Teams) directly through the Customer's own provider account. The Customer is responsible for the provider subscription, charges and account relationship. EPER's integration uses the Customer-authorized provider account; EPER does not bundle or assume responsibility for the provider subscription charge under this decision. Any separate EPER tariff for EPER-provided recording capability remains distinct from the third-party provider subscription. Provider-specific plan requirements, API limitations and authorization scopes require technical/commercial validation.
+
+### Video-meeting initiation authority — user decision, 21-Dec-2026
+
+**User-selected option A:** Any Application user may initiate a video meeting when their assigned role permissions authorize the relevant action. Meeting initiation follows the existing Application role-based access model; it is not restricted by default to Managers or Application Admins. The specific permission granularity (schedule, start, invite, manage and end meetings), default role grants and audit events must be defined in the Application's role/permission configuration and reviewed by the authorized Application Admin.
