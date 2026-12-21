@@ -240,3 +240,7 @@ The exact mechanics for inheriting a Customer-level connection, overriding it at
 ### Interrupted upload handling — user decision, 21-Dec-2026
 
 **User-selected option C:** When a storage connection fails during an upload, retain the upload as an incomplete operation; do not mark it successful. Resume only after the connection is restored and validated, then verify upload integrity before marking completion. Retries must be idempotent so repeated attempts do not create duplicate files. Preserve operation status and failure/recovery history for audit. The retention period for incomplete upload data, resumability protocol, checksum algorithm, idempotency-key scope, conflict handling and cleanup policy require technical/security owner definition.
+
+### Expiry and cleanup of incomplete uploads — user decision, 21-Dec-2026
+
+**User-selected option C:** Retain incomplete uploads for a configurable period. Notify the Customer before expiry and allow retry during the retention window. After expiry, delete only the expired temporary/incomplete upload data and record the cleanup outcome. Completed files must never be deleted by this incomplete-upload cleanup process. The default/configurable retention bounds, notice timing and channels, exception/hold handling, cleanup retry behavior, and audit evidence fields require technical, security and data-retention owner definition.
