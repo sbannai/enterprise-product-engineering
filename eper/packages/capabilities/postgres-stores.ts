@@ -333,6 +333,12 @@ export class PostgresExceptionStore {
       owner: input.owner ?? null, createdAt: input.createdAt,
     });
     return withTenantTransaction(this.pool, input.tenantId, async ({ client, tenantId }) => {
+      // Serialize first-writer creation for this tenant/idempotency key.
+      await client.query(
+        "SELECT pg_advisory_xact_lock(hashtextextended($1, 0))",
+        [`eper:workflow-exception-idempotency:${tenantId}:${input.idempotencyKey}`],
+      );
+
       const existing = await client.query(
         "SELECT * FROM workflow_exceptions WHERE tenant_id=$1 AND idempotency_key=$2 FOR UPDATE",
         [tenantId, input.idempotencyKey],

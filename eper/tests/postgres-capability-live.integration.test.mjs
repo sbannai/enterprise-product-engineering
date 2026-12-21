@@ -334,10 +334,12 @@ test("live PostgreSQL capability conformance: RLS, append-only audit, rollback",
     }
 
     // Fixture cleanup is tenant-scoped and every failure is surfaced.
+    // Audit evidence is intentionally retained: the database enforces append-only
+    // semantics with a BEFORE UPDATE OR DELETE trigger. Each run uses unique
+    // tenant/evidence IDs in this dedicated test database.
     const fixtureTenants = [[tenantA, tenantB]];
     for (const [label, sql] of [
       ["transactional outbox", "DELETE FROM transactional_outbox WHERE tenant_id = ANY($1::text[])"],
-      ["audit evidence", "DELETE FROM audit_evidence WHERE tenant_id = ANY($1::text[])"],
       ["governed reports", "DELETE FROM governed_reports WHERE tenant_id = ANY($1::text[])"],
       ["workflow exceptions", "DELETE FROM workflow_exceptions WHERE tenant_id = ANY($1::text[])"],
       ["authorization policies", "DELETE FROM authorization_policies WHERE tenant_id = ANY($1::text[])"],
