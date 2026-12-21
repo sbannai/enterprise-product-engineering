@@ -436,3 +436,8 @@ The user selected **Option B**. When the old conferencing provider is stopped, e
 ### Invitations already sent during conferencing-provider replacement — 21-Dec-2026
 
 The user selected **Option A**. Invitations already sent to participants with the old provider's meeting link remain unchanged. EPER does not automatically amend, recall or resend those invitations. The Customer is responsible for communicating updated meeting details and sending replacement invitations where needed. Existing meeting records remain retained and marked unavailable until the Customer updates them for the replacement provider, as separately decided.
+
+
+### Historical meeting records after conferencing-provider replacement — 21-Dec-2026
+
+The user selected **Option A**. Retain historical meeting records associated with the old conferencing provider when the Customer switches providers. Provider replacement must not delete historical meeting records. This is distinct from the Customer-owned recordings and other meeting assets, which remain under Customer control and must not be moved or deleted without explicit Customer authorization. Retention duration, access permissions, export and audit requirements remain to be specified.
