@@ -205,3 +205,19 @@ This user input informs, but does not itself close, the following existing F-001
 | D-010 — Reporting ownership and lineage | Audit-report exports and verification metadata, where treated as governed reports | PENDING |
 
 No existing decision is marked approved or closed by this consolidation. The appropriate Product, Security, Data, Audit, Legal, Integration and Operations owners must review the relevant sections and record their own dispositions. No code, database, migration, cloud resource, retention operation, data purge or UAT action is authorized by this document.
+
+
+## 7.1 Clarification — Customer-selected external storage provider
+
+**User clarification recorded:** Customers choose from the storage-provider options made available by EPER and connect their selected provider using their own credentials/authorization. EPER must not silently choose a provider on the Customer's behalf.
+
+Design implications:
+- EPER maintains a governed catalogue of supported storage-provider options.
+- The Customer selects from that catalogue and authorizes the connection to the Customer's own storage account.
+- The integration must use a secure delegated-authorization/credential-handling design; credentials, tokens and secrets must not be exposed to ordinary application users or placed in logs.
+- Provider connection, scope, ownership, revocation, rotation, expiry, failure and audit behavior must be defined.
+- Storage access must preserve Customer, Application and Client boundaries and the agreed per-Application/per-Client folder separation.
+- EPER-provided storage remains a distinct alternative, not an implicit fallback or migration destination.
+- Provider availability and capabilities may differ; the supported catalogue and provider-specific limitations must be visible before the Customer selects a provider.
+
+**Still pending:** the initial provider catalogue, whether a provider may be selected per Customer or per Application, delegated OAuth/API scopes, secret custody, token lifecycle, folder provisioning, provider outage behavior, backup/restore, cost allocation and data-location constraints. This clarification does not approve any particular provider or authorize credential collection or integration implementation.
