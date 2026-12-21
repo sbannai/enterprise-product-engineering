@@ -456,3 +456,8 @@ The user selected **Option A**. If the Application Admin removes or revokes a us
 ### Sharing recording links — recipient must pass both authorization checks — 21-Dec-2026
 
 The user selected **Option B**. A user who can access a recording may copy and share its link with another person. Sharing the link does not grant access by itself. The recipient must independently be authorized through EPER for the relevant Application and pass the Customer storage permission check. Both checks must allow access; revocation or denial by either control blocks access. A forwarded link must not bypass authentication or authorization. Define recipient identity handling, link format and expiry, external-user eligibility, sharing audit events and abuse protections in detailed specification.
+
+
+### Customer-authorized external recording recipients — 21-Dec-2026
+
+The user selected **Option B**. A Customer may explicitly authorize an external person who is not a registered EPER Application user to access a recording. External access is not granted merely by sharing the link: the recipient must complete secure identity verification, be explicitly authorized by the Customer for the relevant recording or permitted scope, and pass the Customer storage permission check. EPER must enforce and record the Customer's external-recipient authorization and must not allow a forwarded link to bypass it. This is a defined exception to the ordinary registered-Application-user access path; it does not remove the dual-control principle. Specify who within the Customer may authorize external recipients, authorization scope and expiry, identity-verification method, revocation, access auditing and storage-provider constraints.
