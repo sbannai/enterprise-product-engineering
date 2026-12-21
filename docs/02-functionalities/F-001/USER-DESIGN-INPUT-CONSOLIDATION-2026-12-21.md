@@ -327,3 +327,14 @@ This schedule supersedes the earlier standalone entries of 3 months = 75%, 6 mon
 The user clarified that the work activities identified during the immediate-cancellation discussion are **chargeable invariably**. They are not to be treated as complimentary work or automatically absorbed into the video-recording tariff refund. The tenure-based refund schedule remains scoped only to the EPER Video Recording Tariff; charges for the applicable work activities must be treated separately, and cancellation does not by itself waive those charges.
 
 The activity categories discussed were initial setup, provider integration and validation, Application recording-permission configuration, recording operations, storage integration and validation, technical support, and agreed recording-related deliverables. The exact service catalogue, prices/rates, when each charge is triggered, whether any activity is bundled or recurring, evidence of work, invoicing/tax treatment, and how charges already paid are reconciled with a refund remain to be specified by the authorized Product/Finance/Commercial/Legal owners. Do not invent amounts or deduct the same work value twice. This clarification does not approve a price list or billing implementation.
+
+
+### Refundability boundary between the two recording-related components — 21-Dec-2026
+
+The user clarified that, of the two components discussed for the EPER video-recording service, **only the Video Recording Tariff is refundable** under the applicable cancellation/refund policy. Charges for the separately chargeable work activities are **non-refundable**. Cancellation does not make setup, integration, configuration, recording operations, storage integration, support or other agreed work-activity charges refundable.
+
+Accordingly, keep the two financial components distinct:
+1. **Video Recording Tariff:** the only refundable component; the previously recorded immediate-cancellation tenure schedule applies only to this tariff, subject to the remaining calculation/billing details and authorized policy review.
+2. **Work-activity charges:** separately chargeable and non-refundable.
+
+Do not apply the refund percentages to work-activity charges, the overall EPER subscription, other modules/services or third-party provider subscriptions. The exact tariff refund base, treatment of taxes/credits/partial billing periods and invoicing/reconciliation remain to be specified by authorized Product/Finance/Commercial/Legal owners. This clarification does not approve prices or authorize billing implementation.
