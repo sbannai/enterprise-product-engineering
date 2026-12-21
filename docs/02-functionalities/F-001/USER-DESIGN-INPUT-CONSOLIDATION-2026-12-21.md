@@ -345,3 +345,14 @@ Do not apply the refund percentages to work-activity charges, the overall EPER s
 The user clarified that cancellation at the end of the current billing period **is also eligible for a refund of the Video Recording Tariff**. This is distinct from immediate cancellation. The refundability boundary remains unchanged: only the Video Recording Tariff is refundable; separately chargeable work-activity charges remain non-refundable.
 
 The amount/formula for an end-of-billing-period cancellation has not yet been specified. Do not automatically reuse the immediate-cancellation tenure percentages or infer a pro-rata refund. The applicable refund base, effective date, unused-period treatment, tenure relevance and calculation method require explicit user direction and authorized commercial/finance/legal review. No refund amount can be calculated from this clarification alone.
+
+
+### Same refund schedule for end-of-billing-period cancellation — 21-Dec-2026
+
+The user confirmed that the **same tenure-based refund schedule** applies to cancellation effective at the end of the current billing period as applies to immediate cancellation. For both cancellation choices, the Video Recording Tariff refund bands are:
+- 0–3 months: 25%;
+- over 3–6 months: 50%;
+- over 6–9 months: 75%;
+- over 9–12 months: 0%.
+
+Apply the nearest upper tenure limit, measured from original Customer account creation using calendar-month anniversaries under the authoritative timestamp/time-zone policy. Only the Video Recording Tariff is refundable; separately chargeable work-activity charges remain non-refundable. This confirmation establishes that the same schedule applies to both cancellation timings, but does not by itself settle the precise monetary calculation base, taxes/credits, partial billing-period treatment, or refund processing details. Do not invent those rules.
