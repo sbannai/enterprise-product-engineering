@@ -295,3 +295,12 @@ The immediate-cancellation assessment will classify Customer account tenure from
 3. **12 months or more:** from the 12-calendar-month anniversary onward.
 
 Calculate the bands using calendar-month anniversaries in the Customer account's authoritative creation timestamp/time zone policy; do not approximate months as fixed 30-day periods. These bands are assessment context only. They do not establish automatic refund percentages, fees, forfeitures or penalties, and do not replace the approved principle that the refund assessment recognizes the value of work EPER has actually performed/delivered and the amount paid. The evidence-based valuation method and any distinct treatment justified for each band require authorized product, finance, legal and commercial approval before operational use.
+
+### Customer-tenure refund percentages for immediate recording-tariff cancellation — user direction, 21-Dec-2026
+
+The user supplied the following tenure-linked refund percentages for immediate cancellation of the EPER recording tariff:
+- **3 months: 75% refund**
+- **6 months: 50% refund**
+- **9 months: 25% refund**
+
+These are recorded as the user's stated milestone percentages. The calculation base is not yet confirmed (for example, total tariff amount paid versus amount remaining after valuation of work performed/delivered). The treatment before the 3-month point, after the 9-month point, at exact boundary dates, for partial billing periods, and whether the percentages are fixed milestone bands or interpolated values also remains unresolved. Do not infer missing rates or calculation rules. Reconcile this schedule with the previously stated principle that EPER values work performed/delivered before determining an eligible refund; the interaction between the percentage schedule and work valuation requires explicit user confirmation and authorized finance/legal/commercial review before operational use.
