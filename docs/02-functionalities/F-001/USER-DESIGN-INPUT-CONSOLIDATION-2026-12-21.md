@@ -236,3 +236,7 @@ The exact mechanics for inheriting a Customer-level connection, overriding it at
 ### Storage connection failure behavior — user decision, 21-Dec-2026
 
 **User-selected option C:** If a Customer- or Application-level storage connection expires, is revoked or becomes unavailable, EPER must notify the Customer and stop the affected storage operations. EPER must not silently fail over to EPER-provided storage or another provider. Existing data remains in its current provider/location and is not moved or deleted as a result of the connection failure. Operations resume only after the connection is restored and validated. Applications with separate, unaffected connections may continue operating normally. The exact retry policy, notification channels, connection health validation, queued-operation handling and recovery audit events require technical/security owner definition.
+
+### Interrupted upload handling — user decision, 21-Dec-2026
+
+**User-selected option C:** When a storage connection fails during an upload, retain the upload as an incomplete operation; do not mark it successful. Resume only after the connection is restored and validated, then verify upload integrity before marking completion. Retries must be idempotent so repeated attempts do not create duplicate files. Preserve operation status and failure/recovery history for audit. The retention period for incomplete upload data, resumability protocol, checksum algorithm, idempotency-key scope, conflict handling and cleanup policy require technical/security owner definition.
