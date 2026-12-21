@@ -286,3 +286,12 @@ For video meetings, meeting content such as recordings must remain under the Cus
 ### Immediate cancellation refund basis for EPER recording tariff — user clarification, 21-Dec-2026
 
 **User clarification:** For immediate cancellation, any eligible refund is to be determined based on the value of work EPER has already performed/delivered for the Customer. The Customer's account age may be relevant context, but must not by itself create an arbitrary penalty or determine the refund. The refund assessment must recognize the value of work completed and the amount paid, then initiate the refund of the remaining eligible amount under the agreed policy. The valuation method, work/evidence categories, treatment of partially completed work, third-party/non-recoverable costs, taxes, applicable consumer/contract requirements, approval authority and refund-processing timeline remain to be defined by authorized product, finance, legal and commercial owners. Do not invent a percentage, fee, tenure bracket or automatic pro-rata formula. Existing recordings remain in Customer assets and under Customer control after cancellation.
+
+### Customer account-tenure bands for immediate cancellation assessment — user direction, 21-Dec-2026
+
+The immediate-cancellation assessment will classify Customer account tenure from the original Customer account-creation timestamp using these bands:
+1. **Under 3 months:** from account creation until before the 3-calendar-month anniversary.
+2. **3 months to under 12 months:** from the 3-calendar-month anniversary until before the 12-calendar-month anniversary.
+3. **12 months or more:** from the 12-calendar-month anniversary onward.
+
+Calculate the bands using calendar-month anniversaries in the Customer account's authoritative creation timestamp/time zone policy; do not approximate months as fixed 30-day periods. These bands are assessment context only. They do not establish automatic refund percentages, fees, forfeitures or penalties, and do not replace the approved principle that the refund assessment recognizes the value of work EPER has actually performed/delivered and the amount paid. The evidence-based valuation method and any distinct treatment justified for each band require authorized product, finance, legal and commercial approval before operational use.
