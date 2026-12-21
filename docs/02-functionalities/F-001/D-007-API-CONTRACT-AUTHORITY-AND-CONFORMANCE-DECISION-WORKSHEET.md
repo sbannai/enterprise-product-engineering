@@ -371,3 +371,10 @@ The user confirmed that a new Video Recording Tariff purchase after a prior canc
 ### Automatic renewal of Video Recording Tariff — 21-Dec-2026
 
 The user clarified that the **Video Recording Tariff automatically renews at the end of each billing cycle**, unlike the Customer's account tariff. Treat the Video Recording Tariff renewal behavior independently; do not infer or change account-tariff renewal behavior. Cancellation may still be immediate or effective at the end of the current billing cycle. The cancellation cut-off, prevention of the next renewal, payment failure/retry, notice and audit details remain to be specified. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#automatic-renewal-of-the-video-recording-tariff--21-dec-2026).
+
+
+### Renewal notice and collection with account tariff; activation only on Customer request — 21-Dec-2026
+
+The user clarified that EPER must notify the Customer before each automatic Video Recording Tariff renewal, including the applicable amount and billing date. The charge is collected together with the Customer's account-tariff payment, but remains a distinct tariff line/item for entitlement, refund, accounting and reporting; this does not merge the recording tariff with the account tariff or change the recording-only refund scope.
+
+The Video Recording Tariff is activated and charged only when the Customer requests the conferencing and recording capability; it is not a default account charge. After activation, it renews automatically each billing cycle unless cancelled under the agreed policy. Define the exact capability bundle, opt-in evidence, notice lead time/channel, payment failure/retry and cancellation cut-off. Do not activate or charge without explicit Customer request. Third-party meeting-provider subscriptions remain Customer-paid and separate. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#renewal-notice-conditional-activation-and-collection-with-the-account-tariff--21-dec-2026).
