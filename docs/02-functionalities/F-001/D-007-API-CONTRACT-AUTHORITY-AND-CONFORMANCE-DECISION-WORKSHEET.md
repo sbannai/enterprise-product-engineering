@@ -245,3 +245,8 @@ See [`USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md`](./USER-DESIGN-INPUT-CONSOL
 ### Storage-provider selection clarification — 21-Dec-2026
 
 The Customer chooses from the storage-provider options made available by EPER and connects the selected provider using the Customer's own credentials/authorization. EPER must maintain the supported-provider catalogue; it must not choose a provider silently. The secure delegated-authorization/secret-custody model, provider catalogue, selection granularity, scopes, token lifecycle, folder provisioning and failure behavior remain unresolved owner/technical decisions. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#71-clarification--customer-selected-external-storage). This clarification does not approve a provider or authorize credential collection/integration implementation.
+
+
+### Storage-provider connection scope — 21-Dec-2026
+
+The user selected a flexible scope: the Customer may connect one provider at Customer-account level for use by its Applications, or configure different providers for individual Applications. This choice does not merge application data or asset access; Application and Client boundaries remain independently enforced. Connection inheritance/override, credential sharing and revocation semantics remain technical/security owner decisions. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#storage-provider-selection-scope--user-decision-21-dec-2026). No provider connection or credential operation is authorized.
