@@ -406,3 +406,8 @@ The user confirmed that when the Customer cancels the conferencing and recording
 The user clarified that after cancelling conferencing and recording, the Customer may activate the capability again by **paying the applicable Video Recording Tariff**. Reactivation is therefore not free and does not happen automatically. The main Customer account remains active throughout; the Customer does not need to create a new Customer account solely to reactivate the capability.
 
 A reactivation creates a new paid Video Recording Tariff purchase/term with its own refund eligibility schedule, as previously confirmed. The refund tenure band continues to be determined from the original Customer account creation date. The applicable tariff amount, billing-cycle alignment, activation effective time and payment confirmation requirements must be defined in the tariff/billing contract. Work-activity charges remain separately chargeable and non-refundable.
+
+
+### Conferencing and recording are one combined paid capability — 21-Dec-2026
+
+The user confirmed that conferencing and recording are offered as **one combined capability** under the Video Recording Tariff. The Customer cannot purchase, activate, renew, cancel or reactivate conferencing separately from recording, or recording separately from conferencing. A Customer request and payment activate the combined capability; cancellation stops the combined capability's next tariff renewal (or takes effect immediately when that option is selected), without cancelling the main Customer account tariff. The combined capability's refund schedule and non-refundable work-activity charges remain as separately recorded.
