@@ -233,3 +233,7 @@ This worksheet does not:
 - `AUTHORIZATION-AND-RBAC-DESIGN-REVIEW.md`
 - `LEVEL-3-OWNER-DECISION-REGISTER.csv`
 - `LEVEL-3-DESIGN-GAP-AND-EVIDENCE-TRACKER.csv`
+
+## User design input captured — 21-Dec-2026
+
+See [`USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md`](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md) Sections 2 and 3 for the user's proposed four-level authority model, application-defined roles, multi-role assignment, permission-change behavior, audit attribution and audit access/export direction. These are recorded as user design input only. They do not resolve RBAC-DEC-01 through RBAC-DEC-16, do not settle allow/deny conflict precedence, and do not change this worksheet's **PENDING** status. Security/Product owner disposition and exact authorization contract remain required.
