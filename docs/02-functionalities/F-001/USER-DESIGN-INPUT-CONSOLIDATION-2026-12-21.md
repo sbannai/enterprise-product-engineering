@@ -383,3 +383,14 @@ The user confirmed that if a Customer purchases the Video Recording Tariff again
 The user clarified that the **Video Recording Tariff automatically renews at the end of each billing cycle**, unlike the Customer's account tariff. This is a distinct renewal rule for the Video Recording Tariff and must not be inferred from or coupled to the account-tariff renewal behavior.
 
 Cancellation remains available under the previously agreed choices: immediate cancellation or cancellation effective at the end of the current billing cycle. The renewal design must therefore define how a Customer's cancellation instruction prevents the next automatic renewal, the cut-off for stopping a renewal, payment failure/retry behavior, notices and audit evidence. Those operational details are not yet specified. No assumption is made about automatic renewal of the account tariff.
+
+
+### Renewal notice, conditional activation and collection with the account tariff — 21-Dec-2026
+
+The user clarified the following for the Video Recording Tariff:
+- EPER must notify the Customer before each automatic renewal, showing the applicable tariff amount and renewal/billing date.
+- The Video Recording Tariff charge is collected together with the Customer's account-tariff payment. It remains a distinct Video Recording Tariff charge for entitlement, refund, invoice/accounting and reporting purposes; combined collection does not merge the two tariffs or extend the recording refund policy to the account tariff.
+- The Video Recording Tariff is activated/charged only when the Customer requests the conferencing and recording capability. It is not a default charge for every Customer account.
+- Once requested and activated, the Video Recording Tariff follows its own automatic billing-cycle renewal rule, unless cancelled under the agreed cancellation policy.
+
+The precise meaning of the requested capability bundle (conferencing alone, recording alone, or conferencing plus recording), opt-in evidence, renewal-notice lead time/channel, amount disclosure, payment failure/retry and cancellation cut-off remain to be specified. Do not activate or charge the capability without the Customer's explicit request. The Customer's direct subscription charges to third-party meeting providers remain separate and are paid by the Customer to those providers.
