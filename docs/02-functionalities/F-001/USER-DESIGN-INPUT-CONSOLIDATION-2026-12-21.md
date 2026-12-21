@@ -266,3 +266,7 @@ For video meetings, meeting content such as recordings must remain under the Cus
 ### Video-meeting initiation authority — user decision, 21-Dec-2026
 
 **User-selected option A:** Any Application user may initiate a video meeting when their assigned role permissions authorize the relevant action. Meeting initiation follows the existing Application role-based access model; it is not restricted by default to Managers or Application Admins. The specific permission granularity (schedule, start, invite, manage and end meetings), default role grants and audit events must be defined in the Application's role/permission configuration and reviewed by the authorized Application Admin.
+
+### Video-meeting role permissions — user decision, 21-Dec-2026
+
+**User-selected option C:** Application Admin configures which existing Application roles may schedule, initiate/start and manage video meetings. These permissions are governed by the Application's role model and must respect the authority boundaries already established for Application Admins, Managers and General Users. Meeting permissions are assigned to roles, not granted as an implicit provider-wide privilege. The exact permission actions (schedule, start, invite, admit, mute/remove participants, end, manage settings and access recordings), role defaults, delegation and audit events require detailed specification and review.
