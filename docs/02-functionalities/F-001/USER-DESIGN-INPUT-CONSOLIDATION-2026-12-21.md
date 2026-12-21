@@ -356,3 +356,8 @@ The user confirmed that the **same tenure-based refund schedule** applies to can
 - over 9–12 months: 0%.
 
 Apply the nearest upper tenure limit, measured from original Customer account creation using calendar-month anniversaries under the authoritative timestamp/time-zone policy. Only the Video Recording Tariff is refundable; separately chargeable work-activity charges remain non-refundable. This confirmation establishes that the same schedule applies to both cancellation timings, but does not by itself settle the precise monetary calculation base, taxes/credits, partial billing-period treatment, or refund processing details. Do not invent those rules.
+
+
+### Refund after 12 months of Customer account tenure — 21-Dec-2026
+
+The user confirmed that once the Customer account has reached **12 months of tenure or more**, the refund percentage for the Video Recording Tariff is **0%**, for both immediate and end-of-billing-period cancellation. The same tenure schedule therefore has no refundable tariff percentage beyond the 12-month boundary. Separately chargeable work-activity charges remain non-refundable at all tenures.
