@@ -453,3 +453,8 @@ The user clarified that the Customer may change the single selected conferencing
 ### No advance reminder to external recipient before recording-access expiry — 21-Dec-2026
 
 **Owner decision: Option B selected.** EPER does not send an advance reminder to the external recipient before recording access expires. Access ends automatically at the Customer-defined expiry time. This decision concerns reminders to the external recipient only; it does not decide whether the Customer receives notifications or whether the expiry event is audited. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#no-advance-reminder-to-external-recipient-before-recording-access-expiry--21-dec-2026).
+
+
+### External recording authorization limited to one recording — 21-Dec-2026
+
+**Owner decision: Option A selected.** Each external-recipient authorization is scoped to one specific recording only. It does not extend to other recordings from the same meeting, other meetings or future recordings. Each additional recording requires a separate authorization. Secure identity verification, Customer storage authorization, Customer-defined automatic expiry and revocation requirements continue to apply. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#external-recording-authorization-limited-to-one-recording--21-dec-2026).
