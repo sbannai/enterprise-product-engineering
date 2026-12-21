@@ -476,3 +476,8 @@ The user selected **Option B**. EPER does not send an advance reminder to the ex
 ### External recording authorization limited to one recording — 21-Dec-2026
 
 The user selected **Option A**. Each external-recipient authorization applies to one specific recording only. It does not automatically grant access to other recordings from the same meeting, other meetings or future recordings. Separate authorization is required for each additional recording. Existing requirements for secure identity verification, Customer storage authorization, Customer-defined automatic expiry and revocation continue to apply.
+
+
+### External recipient may download an authorized recording — 21-Dec-2026
+
+The user selected **Option A**. An external recipient who has been explicitly authorized for a specific recording may download that recording while the authorization remains valid. Download permission does not extend to any other recording and does not bypass secure identity verification, EPER authorization, Customer storage permissions, Customer-defined expiry or early revocation. Define download delivery method, protection of downloaded copies, watermarking or other controls, and whether Customer policy can disable download in detailed specification. Access expiry/revocation governs future access through EPER; it cannot by itself guarantee deletion or retrieval of a copy already downloaded by the recipient.
