@@ -431,3 +431,8 @@ The user confirmed that troubleshooting a failed replacement-provider validation
 ### Scheduled meetings during conferencing-provider replacement — 21-Dec-2026
 
 The user selected **Option B**. When the old conferencing provider is stopped, existing scheduled meeting records are retained; they are not automatically cancelled or deleted. Meetings that still depend on the old provider are marked unavailable until the Customer updates them for the replacement provider. EPER must not silently rewrite meeting links or migrate provider-specific meeting configuration. The Customer is responsible for updating the affected meetings. Define the exact unavailable status, Customer notification, update workflow, treatment of invitations already sent and audit events during detailed specification.
+
+
+### Invitations already sent during conferencing-provider replacement — 21-Dec-2026
+
+The user selected **Option A**. Invitations already sent to participants with the old provider's meeting link remain unchanged. EPER does not automatically amend, recall or resend those invitations. The Customer is responsible for communicating updated meeting details and sending replacement invitations where needed. Existing meeting records remain retained and marked unavailable until the Customer updates them for the replacement provider, as separately decided.
