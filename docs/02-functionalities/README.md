@@ -139,3 +139,8 @@ Phase 1 structural inventory and package-file coverage: [`QUALITY-AUDIT-46.md`](
 ## F-001 Level 3 closure handoff — 20-Dec-2026
 
 The F-001 Level 3 evidence package includes `F-001/LEVEL-3-15-18-CLOSURE-AND-HANDOFF-REGISTER.md`, a consolidated closure and authority handoff for L3-15 (acceptance design), L3-16 (cross-artifact consistency), L3-17 (decision traceability) and L3-18 (independent review/sign-off). The register links the current evidence, required owner decisions, exit evidence and dependency order. It does not declare these criteria complete: L3-15, L3-16 and L3-17 remain OPEN — DESIGN GAP; L3-18 remains NOT STARTED / BLOCKED. D-001 remains APPROVED WITH QUALIFICATION; D-002–D-020 remain PENDING. Business UAT remains HOLD — NOT AUTHORIZED; Level 4 remains deferred.
+
+
+## F-001 user design-input consolidation — 21-Dec-2026
+
+`F-001/USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md` consolidates the user's discussion input on application roles and authority, audit evidence, investigations and appeals, Customer–Application–Client structure, storage and meeting-provider choices, and subscription/closure lifecycle. It is design input, not final owner approval: D-004, D-006, D-007, D-009, D-010, D-013 and D-014 remain PENDING. It does not authorize implementation, cloud provisioning, data deletion, retention operations or UAT.
