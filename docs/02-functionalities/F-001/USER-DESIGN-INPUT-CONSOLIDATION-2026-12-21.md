@@ -221,3 +221,14 @@ Design implications:
 - Provider availability and capabilities may differ; the supported catalogue and provider-specific limitations must be visible before the Customer selects a provider.
 
 **Still pending:** the initial provider catalogue, whether a provider may be selected per Customer or per Application, delegated OAuth/API scopes, secret custody, token lifecycle, folder provisioning, provider outage behavior, backup/restore, cost allocation and data-location constraints. This clarification does not approve any particular provider or authorize credential collection or integration implementation.
+
+
+### Storage-provider selection scope — user decision, 21-Dec-2026
+
+**User-selected option C:** A Customer may choose either:
+1. One storage provider connection for the Customer account, available for use by its Applications; or
+2. Separate storage-provider connections for individual Applications.
+
+This is a choice of connection scope, not permission to combine application data. Application and Client asset folders, access permissions, authorization checks and audit attribution remain separated according to their respective Customer/Application/Client boundaries. A shared provider connection must not create cross-application data visibility.
+
+The exact mechanics for inheriting a Customer-level connection, overriding it at Application level, managing credentials and revoking a connection while other Applications still use it require technical/security owner review. No provider connection or credential operation is authorized by this design decision.
