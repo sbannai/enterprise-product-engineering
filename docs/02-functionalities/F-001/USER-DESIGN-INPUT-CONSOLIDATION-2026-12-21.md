@@ -304,3 +304,15 @@ The user supplied the following tenure-linked refund percentages for immediate c
 - **9 months: 25% refund**
 
 These are recorded as the user's stated milestone percentages. The calculation base is not yet confirmed (for example, total tariff amount paid versus amount remaining after valuation of work performed/delivered). The treatment before the 3-month point, after the 9-month point, at exact boundary dates, for partial billing periods, and whether the percentages are fixed milestone bands or interpolated values also remains unresolved. Do not infer missing rates or calculation rules. Reconcile this schedule with the previously stated principle that EPER values work performed/delivered before determining an eligible refund; the interaction between the percentage schedule and work valuation requires explicit user confirmation and authorized finance/legal/commercial review before operational use.
+
+### Immediate recording-tariff cancellation refund schedule — user clarification, 21-Dec-2026
+
+**Superseding the earlier milestone-only percentages, the user specified these refund bands for immediate cancellation:**
+- **0 to 3 months:** 25%
+- **Over 3 to 6 months:** 50%
+- **Over 6 to 9 months:** 75%
+- **Over 9 to 12 months:** 0%
+
+**Upper-bound rule:** Always apply the band corresponding to the nearest upper tenure limit. Determine the Customer's elapsed account tenure from the original account-creation timestamp and map it to the next upper boundary (3, 6, 9 or 12 months); do not round down to the previous completed bracket. The exact treatment at boundary instants and the calendar-month/time-zone calculation must be defined consistently in the implementation specification.
+
+This schedule supersedes the earlier standalone entries of 3 months = 75%, 6 months = 50% and 9 months = 25%. The percentage base remains unconfirmed (total eligible tariff amount paid versus an amount adjusted for the value of work delivered). The earlier principle that EPER's delivered work is valued must be reconciled with this explicit percentage schedule; do not invent an additional deduction or combine the two methods without user confirmation. This policy is for immediate cancellation; end-of-billing-period cancellation remains a separate choice.
