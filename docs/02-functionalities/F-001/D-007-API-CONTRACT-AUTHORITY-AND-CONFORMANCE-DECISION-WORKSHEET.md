@@ -468,3 +468,8 @@ The user clarified that the Customer may change the single selected conferencing
 ### Download is included whenever external recording access is granted — 21-Dec-2026
 
 **Owner decision: Option B selected.** Granting an external recipient access to a specific recording includes permission to download it. The Customer cannot separately disable download while permitting that external access. Identity verification, EPER authorization, Customer storage permission, Customer-defined expiry and early revocation remain mandatory. This decision applies to external-recipient access only and does not define download rights for other user categories. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#download-is-included-whenever-external-recording-access-is-granted--21-dec-2026).
+
+
+### No separate download-event tracking for external recording downloads — 21-Dec-2026
+
+**Owner decision:** Separate per-download event tracking is not required. EPER need not create a distinct event for each external recipient download containing recipient, recording, date and time. The external access authorization record and its lifecycle controls remain. This decision does not waive general security, storage-provider or legally required audit logging that applies independently. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#no-separate-download-event-tracking-for-external-recording-downloads--21-dec-2026).
