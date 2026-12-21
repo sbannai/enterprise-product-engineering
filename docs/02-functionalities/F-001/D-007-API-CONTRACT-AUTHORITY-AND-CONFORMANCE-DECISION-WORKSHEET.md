@@ -341,3 +341,8 @@ Keep tariff and work-activity charges as distinct billing components. The tariff
 ### End-of-billing-period cancellation refund eligibility — 21-Dec-2026
 
 The user clarified that cancellation effective at the end of the current billing period is also eligible for a refund of the Video Recording Tariff. Work-activity charges remain non-refundable. The immediate-cancellation tenure schedule must not be assumed to apply to end-of-billing-period cancellation: its amount/formula, refund base, effective date and unused-period treatment remain undecided. No refund amount or pro-rata rule is approved by this clarification. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#refund-eligibility-for-cancellation-at-the-end-of-the-billing-period--21-dec-2026).
+
+
+### Same tenure-based refund schedule for both cancellation timings — 21-Dec-2026
+
+The user confirmed that the immediate-cancellation tenure-based refund schedule also applies to cancellation effective at the end of the current billing period: **0–3 months: 25%; over 3–6 months: 50%; over 6–9 months: 75%; over 9–12 months: 0%**, using the nearest upper tenure limit measured from original Customer account creation. Only the Video Recording Tariff is refundable; work-activity charges remain non-refundable. The monetary calculation base and detailed billing/tax/credit treatment remain open and must not be inferred. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#same-refund-schedule-for-end-of-billing-period-cancellation--21-dec-2026).
