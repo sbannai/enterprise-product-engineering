@@ -346,3 +346,8 @@ The user clarified that cancellation effective at the end of the current billing
 ### Same tenure-based refund schedule for both cancellation timings — 21-Dec-2026
 
 The user confirmed that the immediate-cancellation tenure-based refund schedule also applies to cancellation effective at the end of the current billing period: **0–3 months: 25%; over 3–6 months: 50%; over 6–9 months: 75%; over 9–12 months: 0%**, using the nearest upper tenure limit measured from original Customer account creation. Only the Video Recording Tariff is refundable; work-activity charges remain non-refundable. The monetary calculation base and detailed billing/tax/credit treatment remain open and must not be inferred. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#same-refund-schedule-for-end-of-billing-period-cancellation--21-dec-2026).
+
+
+### Refund after 12 months of Customer account tenure — 21-Dec-2026
+
+The user confirmed **0% Video Recording Tariff refund at 12 months of Customer account tenure or more**, for both immediate and end-of-billing-period cancellation. Work-activity charges remain non-refundable. This confirms the post-12-month band and does not alter the other recorded bands. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#refund-after-12-months-of-customer-account-tenure--21-dec-2026).
