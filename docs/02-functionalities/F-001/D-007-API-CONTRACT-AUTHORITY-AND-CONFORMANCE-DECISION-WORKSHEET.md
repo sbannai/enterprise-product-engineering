@@ -240,3 +240,8 @@ This worksheet does not:
 ## User design input captured — 21-Dec-2026
 
 See [`USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md`](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md) Sections 6 and 7 for the proposed customer-provided versus EPER-provided asset storage arrangements and Client-selected Google Meet, Zoom or Microsoft Teams integration using the Client's own account. Provider list, credential/OAuth model, delegated scopes, API capability, token lifecycle, errors, revocation and conformance remain undecided. This input does not approve any provider integration or credential handling. D-007 remains **PENDING**.
+
+
+### Storage-provider selection clarification — 21-Dec-2026
+
+The Customer chooses from the storage-provider options made available by EPER and connects the selected provider using the Customer's own credentials/authorization. EPER must maintain the supported-provider catalogue; it must not choose a provider silently. The secure delegated-authorization/secret-custody model, provider catalogue, selection granularity, scopes, token lifecycle, folder provisioning and failure behavior remain unresolved owner/technical decisions. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#71-clarification--customer-selected-external-storage). This clarification does not approve a provider or authorize credential collection/integration implementation.
