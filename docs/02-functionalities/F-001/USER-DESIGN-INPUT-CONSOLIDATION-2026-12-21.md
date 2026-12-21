@@ -426,3 +426,8 @@ The user selected **Option B** for conferencing-provider changes: EPER stops the
 ### Customer responsibility for replacement-provider validation failures — 21-Dec-2026
 
 The user confirmed that troubleshooting a failed replacement-provider validation is the Customer's responsibility. EPER must display the validation failure and relevant technical error details and notify the Customer. EPER must not automatically reactivate the old provider, switch to another provider, or make further provider changes without Customer instruction. The replacement remains unavailable until the Customer resolves the issue and requests another validation attempt. EPER should provide actionable diagnostic information rather than leaving the Customer without an explanation. The exact error taxonomy, safe disclosure limits, notification channel and retry workflow remain to be specified.
+
+
+### Scheduled meetings during conferencing-provider replacement — 21-Dec-2026
+
+The user selected **Option B**. When the old conferencing provider is stopped, existing scheduled meeting records are retained; they are not automatically cancelled or deleted. Meetings that still depend on the old provider are marked unavailable until the Customer updates them for the replacement provider. EPER must not silently rewrite meeting links or migrate provider-specific meeting configuration. The Customer is responsible for updating the affected meetings. Define the exact unavailable status, Customer notification, update workflow, treatment of invitations already sent and audit events during detailed specification.
