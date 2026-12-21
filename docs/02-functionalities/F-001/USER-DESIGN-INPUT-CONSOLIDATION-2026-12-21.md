@@ -486,3 +486,8 @@ The user selected **Option A**. An external recipient who has been explicitly au
 ### Download is included whenever external recording access is granted — 21-Dec-2026
 
 The user selected **Option B**. If the Customer grants an external recipient access to a specific recording, download is included; the Customer cannot separately disable download while allowing that external access. The external recipient must still satisfy the existing identity-verification, EPER authorization and Customer storage permission checks, and access remains subject to Customer-defined expiry and early revocation. This decision applies to external-recipient access and does not establish download rights for other user categories.
+
+
+### No separate download-event tracking for external recording downloads — 21-Dec-2026
+
+The user confirmed that separate download-event tracking is not required. EPER does not need to record each external recipient download as a distinct event with recipient, recording, date and time. The external access authorization record and its existing lifecycle controls remain in place. This decision does not remove any general security, storage-provider or legally required audit logging that may apply independently.
