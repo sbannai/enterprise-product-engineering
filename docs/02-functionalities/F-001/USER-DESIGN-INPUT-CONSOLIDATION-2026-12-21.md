@@ -320,3 +320,10 @@ This schedule supersedes the earlier standalone entries of 3 months = 75%, 6 mon
 ### Scope of immediate-cancellation refund schedule — user clarification, 21-Dec-2026
 
 **User clarification:** The tenure-based refund schedule (0–3 months: 25%; over 3–6 months: 50%; over 6–9 months: 75%; over 9–12 months: 0%, using the nearest upper tenure limit) applies **only to the EPER video-recording tariff/capability**. It does not apply to the Customer's base EPER subscription, other EPER modules/services, or third-party video-meeting provider subscriptions (which the Customer pays directly). Do not calculate a refund against the total EPER account invoice or unrelated services. The amount base and how the separately stated value-of-work assessment applies within the video-recording tariff refund remain to be explicitly specified; do not assume a deduction or double-count work value.
+
+
+### Separate charges for video-recording-related work — 21-Dec-2026
+
+The user clarified that the work activities identified during the immediate-cancellation discussion are **chargeable invariably**. They are not to be treated as complimentary work or automatically absorbed into the video-recording tariff refund. The tenure-based refund schedule remains scoped only to the EPER Video Recording Tariff; charges for the applicable work activities must be treated separately, and cancellation does not by itself waive those charges.
+
+The activity categories discussed were initial setup, provider integration and validation, Application recording-permission configuration, recording operations, storage integration and validation, technical support, and agreed recording-related deliverables. The exact service catalogue, prices/rates, when each charge is triggered, whether any activity is bundled or recurring, evidence of work, invoicing/tax treatment, and how charges already paid are reconciled with a refund remain to be specified by the authorized Product/Finance/Commercial/Legal owners. Do not invent amounts or deduct the same work value twice. This clarification does not approve a price list or billing implementation.
