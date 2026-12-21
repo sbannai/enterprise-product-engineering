@@ -394,3 +394,8 @@ The user clarified the following for the Video Recording Tariff:
 - Once requested and activated, the Video Recording Tariff follows its own automatic billing-cycle renewal rule, unless cancelled under the agreed cancellation policy.
 
 The precise meaning of the requested capability bundle (conferencing alone, recording alone, or conferencing plus recording), opt-in evidence, renewal-notice lead time/channel, amount disclosure, payment failure/retry and cancellation cut-off remain to be specified. Do not activate or charge the capability without the Customer's explicit request. The Customer's direct subscription charges to third-party meeting providers remain separate and are paid by the Customer to those providers.
+
+
+### Cancellation stops Video Recording Tariff renewal without affecting account tariff — 21-Dec-2026
+
+The user confirmed that when the Customer cancels the conferencing and recording capability, EPER must stop the next Video Recording Tariff automatic renewal. The Customer's main account tariff remains active and is not cancelled or changed by this action. The cancellation applies to the conferencing/recording capability and its distinct tariff only. The effective time follows the Customer's selected cancellation option (immediate or end of current billing cycle), with the previously agreed refund policy applied to eligible Video Recording Tariff payments. Other account services and subscriptions remain unaffected.
