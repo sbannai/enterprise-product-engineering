@@ -236,3 +236,7 @@ This worksheet does not:
 - `API-AND-INTEGRATION-CONTRACT-DESIGN-REVIEW.md`
 - `LEVEL-3-OWNER-DECISION-REGISTER.csv`
 - `LEVEL-3-DESIGN-GAP-AND-EVIDENCE-TRACKER.csv`
+
+## User design input captured — 21-Dec-2026
+
+See [`USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md`](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md) Sections 6 and 7 for the proposed customer-provided versus EPER-provided asset storage arrangements and Client-selected Google Meet, Zoom or Microsoft Teams integration using the Client's own account. Provider list, credential/OAuth model, delegated scopes, API capability, token lifecycle, errors, revocation and conformance remain undecided. This input does not approve any provider integration or credential handling. D-007 remains **PENDING**.
