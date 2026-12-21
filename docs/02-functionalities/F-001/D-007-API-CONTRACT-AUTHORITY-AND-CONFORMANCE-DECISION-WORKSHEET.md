@@ -361,3 +361,8 @@ The user confirmed that refund-schedule tenure is measured from the **original C
 ### End-of-cycle refund tenure ignores tariff activation/deactivation dates — 21-Dec-2026
 
 The user clarified that Video Recording Tariff activation/deactivation timing does not affect tenure-band selection for an end-of-billing-cycle cancellation. Use the original Customer account creation date, regardless of tariff activation, deactivation or reactivation; do not calculate tenure from tariff-active days or reset the account-tenure clock after inactivity. Refund remains limited to eligible Video Recording Tariff amounts actually paid. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#tenure-treatment-despite-video-recording-tariff-activationdeactivation--21-dec-2026).
+
+
+### New Video Recording Tariff purchase carries its own refund eligibility — 21-Dec-2026
+
+The user confirmed that a new Video Recording Tariff purchase after a prior cancellation/refund carries its **own refund eligibility schedule** as part of the tariff. A prior purchase/refund does not consume the new purchase's eligibility. Each purchase/term and its eligible tariff payments/refund history must be separately identifiable; the tenure band still references the original Customer account creation date, not tariff activation/deactivation. Work-activity charges remain non-refundable. Define overlapping terms, partial periods, credits and duplicate-payment prevention in the tariff/billing contract. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#refund-eligibility-for-a-newly-purchased-video-recording-tariff--21-dec-2026).
