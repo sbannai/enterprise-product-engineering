@@ -222,3 +222,7 @@ No approval is implied by creating this worksheet. D-014 remains PENDING until a
 ## 14. Explicit non-actions
 
 Documentation-only work. No provider was contacted; no retry, reconciliation, replay, quarantine release, compensation, restore or manual recovery action was executed. No database, code, worker, configuration, deployment or cloud resource was changed. No tests were run. Business UAT remains **HOLD — NOT AUTHORIZED**.
+
+## User design input captured — 21-Dec-2026
+
+See [`USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md`](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md) Sections 8 and 9 for the proposed archive restoration on reactivation, one-year temporary-unsubscription archive, permanent-exit backup handover, purge sequence, closure holds and overdue-review handling. This is user design input only; restore authority, archive consistency, purge scope, legal holds and operational recovery controls remain subject to D-014 owner disposition. D-014 remains **PENDING**.
