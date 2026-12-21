@@ -413,3 +413,8 @@ The user clarified that the Customer may change the single selected conferencing
 ### Scheduled meetings during conferencing-provider replacement — 21-Dec-2026
 
 **Owner decision: Option B selected.** Retain existing scheduled meeting records when the old provider is stopped. Do not automatically cancel or delete them. Mark meetings that depend on the old provider as unavailable until the Customer updates them for the replacement provider. EPER must not silently rewrite meeting links or migrate provider-specific configuration; the Customer is responsible for updating affected meetings. Specify the unavailable state, notification, update workflow, handling of invitations already sent and audit events. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#scheduled-meetings-during-conferencing-provider-replacement--21-dec-2026).
+
+
+### Invitations already sent during conferencing-provider replacement — 21-Dec-2026
+
+**Owner decision: Option A selected.** Invitations already sent with the old provider's meeting link remain unchanged. EPER does not automatically amend, recall or resend them. The Customer is responsible for communicating updated meeting details and issuing replacement invitations where needed. Existing meeting records remain retained and marked unavailable until the Customer updates them for the replacement provider. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#invitations-already-sent-during-conferencing-provider-replacement--21-dec-2026).
