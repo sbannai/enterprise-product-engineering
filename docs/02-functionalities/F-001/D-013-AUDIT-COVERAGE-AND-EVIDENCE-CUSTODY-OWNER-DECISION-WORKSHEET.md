@@ -212,3 +212,7 @@ No approval is implied by creating this worksheet. D-013 remains PENDING until a
 ## 13. Explicit non-actions
 
 Documentation-only work. No audit data was queried or changed; no verifier, test, SQL, migration, checkpoint, archive/export, restore, retention, legal hold, purge or deployment was run or configured. No cloud resource was provisioned. Business UAT remains **HOLD — NOT AUTHORIZED**.
+
+## User design input captured — 21-Dec-2026
+
+See [`USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md`](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md) Sections 3 and 4 for the user's direction on immutable audit entries, correction-by-new-entry, audit access and export, digital integrity verification, external verification, access-attempt logging, retention baseline, emergency revocation, investigation confidentiality and disciplinary/appeal evidence. This input informs D13-A through D13-J, especially retrieval/export authority, retention/legal hold, archive and disposition. It does not establish runtime coverage, approved retention schedules, legal authority, independent custody or operational assurance. D-013 remains **PENDING**.
