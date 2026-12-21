@@ -244,3 +244,7 @@ The exact mechanics for inheriting a Customer-level connection, overriding it at
 ### Expiry and cleanup of incomplete uploads — user decision, 21-Dec-2026
 
 **User-selected option C:** Retain incomplete uploads for a configurable period. Notify the Customer before expiry and allow retry during the retention window. After expiry, delete only the expired temporary/incomplete upload data and record the cleanup outcome. Completed files must never be deleted by this incomplete-upload cleanup process. The default/configurable retention bounds, notice timing and channels, exception/hold handling, cleanup retry behavior, and audit evidence fields require technical, security and data-retention owner definition.
+
+### Authority for incomplete-upload retention period — user decision, 21-Dec-2026
+
+**User-selected option C:** Super Admin defines the permitted minimum and maximum retention bounds for incomplete uploads. Application Admin selects the retention period for the Application within those bounds. Customers receive advance notice before incomplete-upload data expires. The exact global bounds, whether policy may vary by provider or data class, notice lead time/channels, and exception/hold authority require authorized policy, security and data-retention owner decisions. Application Admin cannot exceed Super Admin's permitted range.
