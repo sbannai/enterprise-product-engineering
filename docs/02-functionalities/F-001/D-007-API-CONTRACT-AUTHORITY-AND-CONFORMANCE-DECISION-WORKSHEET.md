@@ -258,3 +258,7 @@ The user selected **C**: on expiry, revocation or unavailability of a storage co
 ### Interrupted upload handling — 21-Dec-2026
 
 The user selected **C**: retain uploads interrupted by a storage connection failure as incomplete operations; do not mark them successful. Resume only after the connection is restored and validated, verify integrity before completion, and make retries idempotent to prevent duplicate files. Preserve operation status and failure/recovery history for audit. Incomplete-upload retention, resumability protocol, checksum algorithm, idempotency-key scope, conflict handling and cleanup policy remain technical/security owner decisions. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#interrupted-upload-handling--user-decision-21-dec-2026).
+
+### Expiry and cleanup of incomplete uploads — 21-Dec-2026
+
+The user selected **C**: retain incomplete uploads for a configurable period, notify the Customer before expiry and allow retry during that period. On expiry, delete only the temporary/incomplete upload data and record the cleanup outcome. This cleanup must never delete previously completed files. Retention bounds, notice timing/channels, exception or hold handling, cleanup retries and audit evidence fields remain technical, security and data-retention owner decisions. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#expiry-and-cleanup-of-incomplete-uploads--user-decision-21-dec-2026).
