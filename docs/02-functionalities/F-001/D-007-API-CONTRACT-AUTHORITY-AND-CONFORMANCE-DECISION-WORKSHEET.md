@@ -393,3 +393,8 @@ The user clarified that following cancellation, conferencing and recording may b
 ### Conferencing and recording are one combined paid capability — 21-Dec-2026
 
 The user confirmed that conferencing and recording form **one combined paid capability** under the Video Recording Tariff. They cannot be separately purchased, activated, renewed, cancelled or reactivated. Customer request and payment activate the combined capability; cancellation applies to the combined capability and its tariff only, leaving the main account tariff unaffected. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#conferencing-and-recording-are-one-combined-paid-capability--21-dec-2026).
+
+
+### Conferencing-provider change gated by required Customer assets — 21-Dec-2026
+
+The user clarified that the Customer may change the single selected conferencing provider only after providing the required assets for the replacement provider. EPER must validate the provider-specific assets and access/authorization before switching; a provider name alone is insufficient. Define the exact asset checklist, secure provision/authorization method, validation criteria, transition timing, impact on existing meetings/recordings and audit evidence. Customer-owned recordings/assets must not be moved or deleted during provider switching without explicit Customer authorization. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#conferencing-provider-change-requires-customer-provided-assets-and-authorization--21-dec-2026).
