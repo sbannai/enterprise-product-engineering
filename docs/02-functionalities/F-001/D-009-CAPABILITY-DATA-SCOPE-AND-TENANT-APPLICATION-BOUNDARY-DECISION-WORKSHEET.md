@@ -225,3 +225,7 @@ No schema or scope was selected. No migration, SQL, database query, role, grant,
 D-009 remains **PENDING** until accountable owners approve the entity-by-entity scope matrix and the resulting key/RLS/API/UI/worker/audit/event implications. Any schema change requires a separate reviewed migration impact assessment and explicit authorization. This worksheet does not close L3-06 or establish database isolation evidence.
 
 **Business UAT remains HOLD — NOT AUTHORIZED. Level 4 remains deferred until after UAT.**
+
+## User design input captured — 21-Dec-2026
+
+See [`USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md`](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md) Sections 5, 6 and 8–9 for the proposed Customer → multiple Applications → multiple Clients structure, central Client identity with separate per-application membership/permissions/assets, storage-folder separation, one-year flat-file archive/reactivation, backup handover and closure/purge direction. This is additional owner input for D009-09 and D009-11; it does not approve a universal data scope or authorize schema changes, storage provisioning or deletion. Per-entity scope, identity linkage, asset ownership and isolation decisions remain **PENDING**.
