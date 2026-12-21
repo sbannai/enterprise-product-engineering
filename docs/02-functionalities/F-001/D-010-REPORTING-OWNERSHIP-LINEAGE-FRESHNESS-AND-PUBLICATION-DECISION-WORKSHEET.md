@@ -256,3 +256,7 @@ No KPI, formula, target, report audience, freshness interval, access role, expor
 D-010 remains **PENDING** until accountable owners approve the report catalogue, definition and source authority, requirement/data lineage, metric semantics, freshness/completeness, publication/correction lifecycle, scope/access/export, retention and operational ownership. This worksheet does not close L3-06 or establish report correctness.
 
 **Business UAT remains HOLD — NOT AUTHORIZED. Level 4 remains deferred until after UAT.**
+
+## User design input captured — 21-Dec-2026
+
+See [`USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md`](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md) Section 3.3 for user direction that exported audit reports carry a unique reference and digital integrity verification information, and can be independently verified by an external recipient. This informs report/export provenance and verification design; report ownership, lineage, publication, freshness and retention remain subject to D-010 owner disposition. D-010 remains **PENDING**.
