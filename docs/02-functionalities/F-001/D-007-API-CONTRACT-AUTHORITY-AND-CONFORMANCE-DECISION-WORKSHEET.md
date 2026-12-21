@@ -458,3 +458,8 @@ The user clarified that the Customer may change the single selected conferencing
 ### External recording authorization limited to one recording — 21-Dec-2026
 
 **Owner decision: Option A selected.** Each external-recipient authorization is scoped to one specific recording only. It does not extend to other recordings from the same meeting, other meetings or future recordings. Each additional recording requires a separate authorization. Secure identity verification, Customer storage authorization, Customer-defined automatic expiry and revocation requirements continue to apply. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#external-recording-authorization-limited-to-one-recording--21-dec-2026).
+
+
+### External recipient may download an authorized recording — 21-Dec-2026
+
+**Owner decision: Option A selected.** An external recipient explicitly authorized for one specific recording may download that recording while the authorization remains valid. Download permission does not extend to other recordings or bypass identity verification, EPER authorization, Customer storage permissions, Customer-defined expiry or early revocation. Specify the download delivery mechanism, protection of downloaded copies, watermarking or other controls, and whether Customer policy may disable downloads. Expiry or revocation blocks future EPER-mediated access but cannot by itself guarantee deletion or retrieval of a copy already downloaded by the recipient. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#external-recipient-may-download-an-authorized-recording--21-dec-2026).
