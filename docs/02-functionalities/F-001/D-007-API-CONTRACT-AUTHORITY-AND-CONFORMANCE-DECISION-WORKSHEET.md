@@ -262,3 +262,7 @@ The user selected **C**: retain uploads interrupted by a storage connection fail
 ### Expiry and cleanup of incomplete uploads — 21-Dec-2026
 
 The user selected **C**: retain incomplete uploads for a configurable period, notify the Customer before expiry and allow retry during that period. On expiry, delete only the temporary/incomplete upload data and record the cleanup outcome. This cleanup must never delete previously completed files. Retention bounds, notice timing/channels, exception or hold handling, cleanup retries and audit evidence fields remain technical, security and data-retention owner decisions. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#expiry-and-cleanup-of-incomplete-uploads--user-decision-21-dec-2026).
+
+### Authority for incomplete-upload retention period — 21-Dec-2026
+
+The user selected **C**: Super Admin defines the permitted minimum and maximum retention bounds for incomplete uploads; Application Admin selects the Application's retention period within those bounds; Customers receive advance notice before expiry. Exact bounds, provider/data-class variation, notice lead time/channels and exception/hold authority remain authorized policy, security and data-retention owner decisions. Application Admin must not configure a period outside the Super Admin range. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#authority-for-incomplete-upload-retention-period--user-decision-21-dec-2026).
