@@ -441,3 +441,8 @@ The user selected **Option A**. Invitations already sent to participants with th
 ### Historical meeting records after conferencing-provider replacement — 21-Dec-2026
 
 The user selected **Option A**. Retain historical meeting records associated with the old conferencing provider when the Customer switches providers. Provider replacement must not delete historical meeting records. This is distinct from the Customer-owned recordings and other meeting assets, which remain under Customer control and must not be moved or deleted without explicit Customer authorization. Retention duration, access permissions, export and audit requirements remain to be specified.
+
+
+### Access to recording links — dual EPER and Customer-storage authorization — 21-Dec-2026
+
+The user selected **Option C**. EPER and Customer storage permissions both govern access to recording links. The Application Admin controls which Application roles/users are permitted to access recordings through EPER. The Customer's storage permissions provide the final access check at the recording location. Access is permitted only when both controls allow it; an EPER permission must not bypass Customer storage authorization, and a storage link alone does not grant an EPER user permission. The recording remains in Customer-controlled storage; EPER retains the meeting record and link/reference rather than duplicating or moving the recording. Define permission synchronization/revocation behaviour, link security and expiry, access auditing, and handling of permission changes in detailed specification.
