@@ -443,3 +443,8 @@ The user clarified that the Customer may change the single selected conferencing
 ### Customer-authorized external recording recipients — 21-Dec-2026
 
 **Owner decision: Option B selected.** A Customer may explicitly authorize an external person who is not a registered EPER Application user to access a recording. Sharing a link alone does not grant access. The external recipient must complete secure identity verification, have explicit Customer authorization for the relevant recording or permitted scope, and pass the Customer storage permission check. EPER must enforce and audit the external-recipient authorization; forwarded links must not bypass these controls. This is an exception to the ordinary registered-Application-user access path, not an exception to dual authorization. Specify the Customer role permitted to authorize, scope/expiry, identity-verification method, revocation, audit events and storage-provider constraints. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#customer-authorized-external-recording-recipients--21-dec-2026).
+
+
+### Automatic expiry of external recording access — 21-Dec-2026
+
+**Owner decision: Option A selected.** External-recipient authorization must have a Customer-specified expiry duration and must expire automatically; it cannot be open-ended. The Customer may revoke access earlier. Both expiry and revocation terminate access. Specify permitted duration bounds, reauthorization, expiry-time semantics, notifications and audit events. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#automatic-expiry-of-external-recording-access--21-dec-2026).
