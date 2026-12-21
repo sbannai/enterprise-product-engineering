@@ -284,3 +284,7 @@ The user selected **A**: the Customer pays Google Meet, Zoom, Microsoft Teams or
 ### Video-meeting initiation authority — 21-Dec-2026
 
 The user selected **A**: any Application user may initiate a video meeting when their assigned role permissions authorize the action. Meeting initiation follows the existing Application RBAC model and is not inherently restricted to Managers or Application Admins. Permission granularity for scheduling, starting, inviting participants, managing and ending meetings, default grants and corresponding audit events must be defined in the Application role/permission configuration and reviewed by the authorized Application Admin. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#video-meeting-initiation-authority--user-decision-21-dec-2026).
+
+### Video-meeting role permissions — 21-Dec-2026
+
+The user selected **C**: Application Admin configures which existing Application roles may schedule, initiate/start and manage video meetings. Permissions follow the Application role model and its established authority boundaries; no provider-wide meeting privilege is implied. The exact action-level permissions (schedule, start, invite, admit, mute/remove participants, end, settings and recording access), defaults, delegation and audit events remain detailed specification/review items. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#video-meeting-role-permissions--user-decision-21-dec-2026).
