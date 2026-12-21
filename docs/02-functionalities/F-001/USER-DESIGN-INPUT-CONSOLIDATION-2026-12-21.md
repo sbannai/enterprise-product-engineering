@@ -399,3 +399,10 @@ The precise meaning of the requested capability bundle (conferencing alone, reco
 ### Cancellation stops Video Recording Tariff renewal without affecting account tariff — 21-Dec-2026
 
 The user confirmed that when the Customer cancels the conferencing and recording capability, EPER must stop the next Video Recording Tariff automatic renewal. The Customer's main account tariff remains active and is not cancelled or changed by this action. The cancellation applies to the conferencing/recording capability and its distinct tariff only. The effective time follows the Customer's selected cancellation option (immediate or end of current billing cycle), with the previously agreed refund policy applied to eligible Video Recording Tariff payments. Other account services and subscriptions remain unaffected.
+
+
+### Paid reactivation of conferencing and recording — 21-Dec-2026
+
+The user clarified that after cancelling conferencing and recording, the Customer may activate the capability again by **paying the applicable Video Recording Tariff**. Reactivation is therefore not free and does not happen automatically. The main Customer account remains active throughout; the Customer does not need to create a new Customer account solely to reactivate the capability.
+
+A reactivation creates a new paid Video Recording Tariff purchase/term with its own refund eligibility schedule, as previously confirmed. The refund tenure band continues to be determined from the original Customer account creation date. The applicable tariff amount, billing-cycle alignment, activation effective time and payment confirmation requirements must be defined in the tariff/billing contract. Work-activity charges remain separately chargeable and non-refundable.
