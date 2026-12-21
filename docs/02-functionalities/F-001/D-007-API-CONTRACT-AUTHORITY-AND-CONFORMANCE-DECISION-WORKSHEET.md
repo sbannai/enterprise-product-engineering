@@ -356,3 +356,8 @@ The user confirmed **0% Video Recording Tariff refund at 12 months of Customer a
 ### Tenure reference date for Video Recording Tariff refunds — 21-Dec-2026
 
 The user confirmed that refund-schedule tenure is measured from the **original Customer account creation date**, not the Video Recording Tariff activation date. This applies to both cancellation timings. Calendar-month anniversary and authoritative timestamp/timezone semantics must be specified consistently. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#tenure-reference-date-for-video-recording-tariff-refunds--21-dec-2026).
+
+
+### End-of-cycle refund tenure ignores tariff activation/deactivation dates — 21-Dec-2026
+
+The user clarified that Video Recording Tariff activation/deactivation timing does not affect tenure-band selection for an end-of-billing-cycle cancellation. Use the original Customer account creation date, regardless of tariff activation, deactivation or reactivation; do not calculate tenure from tariff-active days or reset the account-tenure clock after inactivity. Refund remains limited to eligible Video Recording Tariff amounts actually paid. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#tenure-treatment-despite-video-recording-tariff-activationdeactivation--21-dec-2026).
