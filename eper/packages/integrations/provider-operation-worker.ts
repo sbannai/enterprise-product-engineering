@@ -23,6 +23,23 @@ export type ProviderOperationWorkerOptions = {
   renewalDrainTimeoutMs?: number;
 };
 export type ProviderDispatchResult = { providerReference?: string };
+
+/** Dispatch adapters classify only failures whose side-effect outcome they can prove. */
+export class ProviderDispatchOutcomeError extends Error {
+  constructor(
+    readonly disposition: "retryable" | "ambiguous",
+    readonly code: string,
+  ) {
+    if (disposition !== "retryable" && disposition !== "ambiguous") {
+      throw new Error("PROVIDER_DISPATCH_FAILURE_DISPOSITION_INVALID");
+    }
+    if (typeof code !== "string" || !/^[A-Z0-9_]{3,100}$/.test(code)) {
+      throw new Error("PROVIDER_DISPATCH_FAILURE_CODE_INVALID");
+    }
+    super(code);
+    this.name = "ProviderDispatchOutcomeError";
+  }
+}
 export type ProviderOperationWorkerDependencies = {
   repository: Repository;
   payloadStore: PayloadStore;
@@ -171,6 +188,7 @@ export class ProviderOperationWorker {
         const timer = setInterval(heartbeatTick, heartbeatIntervalMs);
         return () => clearInterval(timer);
       })();
+    let dispatchStarted = false;
     try {
       if (controller.signal.aborted) return;
       const authorized = await this.dependencies.authorizeOperation(operation);
@@ -213,6 +231,7 @@ export class ProviderOperationWorker {
         reference: operation.payloadReference, digest: operation.requestDigest,
       });
       if (!canContinue()) { if (leaseLost) result.leaseLost += 1; return; }
+      dispatchStarted = true;
       const dispatched = await this.dependencies.dispatch({
         selection, payload, idempotencyKey: operation.idempotencyKey,
         correlationId: operation.correlationId, signal: controller.signal,
@@ -224,14 +243,22 @@ export class ProviderOperationWorker {
       if (await persistOutcome("SUCCEEDED", undefined, dispatched.providerReference)) {
         result.succeeded += 1;
       }
-    } catch {
+    } catch (error) {
       if (controller.signal.aborted && leaseLost) { result.leaseLost += 1; return; }
       if (controller.signal.aborted) return;
       await drainRenewal();
       if (leaseLost) { result.leaseLost += 1; return; }
       // Never persist provider exception text, request bodies, or credentials.
-      if (await persistOutcome("RETRY", "PROVIDER_OPERATION_DISPATCH_FAILED")) {
-        result.retried += 1;
+      // An unclassified error after dispatch begins may mean the provider
+      // completed the side effect but its response was lost. Park it rather
+      // than risk a duplicate. Retry requires an explicit safe classification.
+      const classified = error instanceof ProviderDispatchOutcomeError ? error : null;
+      if (classified?.disposition === "retryable" || (!dispatchStarted && !classified)) {
+        const code = classified?.code ?? "PROVIDER_OPERATION_PRE_DISPATCH_FAILED";
+        if (await persistOutcome("RETRY", code)) result.retried += 1;
+      } else {
+        const code = classified?.code ?? "PROVIDER_OPERATION_OUTCOME_UNKNOWN";
+        if (await persistOutcome("NEEDS_ATTENTION", code)) result.needsAttention += 1;
       }
     } finally {
       stopHeartbeat();

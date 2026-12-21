@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { ProviderOperationWorker } from "../dist/packages/integrations/provider-operation-worker.js";
+import { ProviderOperationWorker, ProviderDispatchOutcomeError } from "../dist/packages/integrations/provider-operation-worker.js";
 import { ProviderDispatchConfigurationError } from "../dist/packages/integrations/provider-dispatch-configuration-service.js";
 
 const operation = {
@@ -72,16 +72,45 @@ test("provider worker rejects a route resolved for a different tenant or applica
   }
 });
 
-test("provider worker retries with a safe code and never stores adapter exception text", async () => {
+test("provider worker parks an unclassified post-dispatch error as ambiguous and never stores exception text", async () => {
   const { calls, dependencies } = harness({
     async dispatch() { throw new Error("secret-token-and-private-body"); },
   });
   const worker = new ProviderOperationWorker(dependencies, options);
   const result = await worker.runOnce();
-  assert.equal(result.retried, 1);
-  assert.equal(calls.outcomes[0].outcome, "RETRY");
-  assert.equal(calls.outcomes[0].errorCode, "PROVIDER_OPERATION_DISPATCH_FAILED");
+  assert.equal(result.needsAttention, 1);
+  assert.equal(result.retried, 0);
+  assert.equal(calls.outcomes[0].outcome, "NEEDS_ATTENTION");
+  assert.equal(calls.outcomes[0].errorCode, "PROVIDER_OPERATION_OUTCOME_UNKNOWN");
   assert.equal(JSON.stringify(calls.outcomes).includes("secret-token"), false);
+});
+
+test("provider worker retries only an explicitly classified provider failure", async () => {
+  const { calls, dependencies } = harness({
+    async dispatch() {
+      throw new ProviderDispatchOutcomeError("retryable", "PROVIDER_RATE_LIMIT_BEFORE_ACCEPTANCE");
+    },
+  });
+  const worker = new ProviderOperationWorker(dependencies, options);
+  const result = await worker.runOnce();
+  assert.equal(result.retried, 1);
+  assert.equal(result.needsAttention, 0);
+  assert.equal(calls.outcomes[0].outcome, "RETRY");
+  assert.equal(calls.outcomes[0].errorCode, "PROVIDER_RATE_LIMIT_BEFORE_ACCEPTANCE");
+});
+
+test("provider worker parks explicitly ambiguous provider outcomes for reconciliation", async () => {
+  const { calls, dependencies } = harness({
+    async dispatch() {
+      throw new ProviderDispatchOutcomeError("ambiguous", "PROVIDER_RESPONSE_LOST_AFTER_SUBMISSION");
+    },
+  });
+  const worker = new ProviderOperationWorker(dependencies, options);
+  const result = await worker.runOnce();
+  assert.equal(result.needsAttention, 1);
+  assert.equal(result.retried, 0);
+  assert.equal(calls.outcomes[0].outcome, "NEEDS_ATTENTION");
+  assert.equal(calls.outcomes[0].errorCode, "PROVIDER_RESPONSE_LOST_AFTER_SUBMISSION");
 });
 
 test("provider worker parks deterministic configuration blockers without reading payload or dispatching", async () => {
