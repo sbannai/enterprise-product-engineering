@@ -351,3 +351,8 @@ The user confirmed that the immediate-cancellation tenure-based refund schedule 
 ### Refund after 12 months of Customer account tenure — 21-Dec-2026
 
 The user confirmed **0% Video Recording Tariff refund at 12 months of Customer account tenure or more**, for both immediate and end-of-billing-period cancellation. Work-activity charges remain non-refundable. This confirms the post-12-month band and does not alter the other recorded bands. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#refund-after-12-months-of-customer-account-tenure--21-dec-2026).
+
+
+### Tenure reference date for Video Recording Tariff refunds — 21-Dec-2026
+
+The user confirmed that refund-schedule tenure is measured from the **original Customer account creation date**, not the Video Recording Tariff activation date. This applies to both cancellation timings. Calendar-month anniversary and authoritative timestamp/timezone semantics must be specified consistently. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#tenure-reference-date-for-video-recording-tariff-refunds--21-dec-2026).
