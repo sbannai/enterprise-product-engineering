@@ -43,6 +43,8 @@ jobs:
     env:
       DATABASE_URL: postgres://eper:eper_ci_password@localhost:5432/eper_test
       EPER_CAMPAIGN_SCHEDULER_TEST_DATABASE_URL: postgres://eper:eper_ci_password@localhost:5432/eper_test
+      EPER_CAPABILITY_TEST_DATABASE_URL: postgres://eper:eper_ci_password@localhost:5432/eper_capability_test
+      EPER_CAPABILITY_TEST_ALLOW_MUTATIONS: "1"
     defaults:
       run:
         working-directory: eper
@@ -253,11 +255,14 @@ jobs:
       - name: Initialize CI diagnostic evidence
         if: always()
         run: mkdir -p reexec-evidence/ci-logs
-      - name: Live PostgreSQL capability conformance (RLS, audit immutability, rollback)
-        env:
-          EPER_CAPABILITY_LIVE_TESTS: "1"
+      - name: Provision isolated capability conformance database
         run: |
-          set -o pipefail
+          set -euo pipefail
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "CREATE DATABASE eper_capability_test"
+          DATABASE_URL="$EPER_CAPABILITY_TEST_DATABASE_URL" npm run migrate:capabilities
+      - name: Live PostgreSQL capability conformance (RLS, audit immutability, rollback)
+        run: |
+          set -euo pipefail
           node --test tests/postgres-capability-live.integration.test.mjs 2>&1 | tee reexec-evidence/ci-logs/postgres-capability-live.log
       - name: UAT preflight regression tests
         run: |
