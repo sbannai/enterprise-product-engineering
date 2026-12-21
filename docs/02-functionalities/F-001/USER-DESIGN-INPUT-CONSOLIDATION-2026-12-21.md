@@ -232,3 +232,7 @@ Design implications:
 This is a choice of connection scope, not permission to combine application data. Application and Client asset folders, access permissions, authorization checks and audit attribution remain separated according to their respective Customer/Application/Client boundaries. A shared provider connection must not create cross-application data visibility.
 
 The exact mechanics for inheriting a Customer-level connection, overriding it at Application level, managing credentials and revoking a connection while other Applications still use it require technical/security owner review. No provider connection or credential operation is authorized by this design decision.
+
+### Storage connection failure behavior — user decision, 21-Dec-2026
+
+**User-selected option C:** If a Customer- or Application-level storage connection expires, is revoked or becomes unavailable, EPER must notify the Customer and stop the affected storage operations. EPER must not silently fail over to EPER-provided storage or another provider. Existing data remains in its current provider/location and is not moved or deleted as a result of the connection failure. Operations resume only after the connection is restored and validated. Applications with separate, unaffected connections may continue operating normally. The exact retry policy, notification channels, connection health validation, queued-operation handling and recovery audit events require technical/security owner definition.
