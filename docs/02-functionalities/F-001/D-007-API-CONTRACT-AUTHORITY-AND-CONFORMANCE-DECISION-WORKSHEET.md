@@ -433,3 +433,8 @@ The user clarified that the Customer may change the single selected conferencing
 ### Immediate denial when EPER recording permission is revoked — 21-Dec-2026
 
 **Owner decision: Option A selected.** When the Application Admin removes or revokes a user's recording-access permission, EPER immediately blocks that user's access, even if Customer storage permissions would otherwise permit it. Both EPER authorization and Customer storage authorization must remain valid; a denial by either control prevents access. Specify enforcement, cache/session invalidation, revocation propagation and audit evidence. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#immediate-denial-when-eper-recording-permission-is-revoked--21-dec-2026).
+
+
+### Sharing recording links — recipient must pass both authorization checks — 21-Dec-2026
+
+**Owner decision: Option B selected.** A user with recording access may copy and share its link. The link itself does not grant access. Each recipient must independently pass both EPER Application authorization and Customer storage authorization. Both controls must allow access; a denial or revocation by either blocks access. Forwarding a link must not bypass authentication or authorization. Specify recipient identity handling, link format/expiry, external-user eligibility, sharing audit events and abuse protections. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#sharing-recording-links--recipient-must-pass-both-authorization-checks--21-dec-2026).
