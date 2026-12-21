@@ -463,3 +463,8 @@ The user clarified that the Customer may change the single selected conferencing
 ### External recipient may download an authorized recording — 21-Dec-2026
 
 **Owner decision: Option A selected.** An external recipient explicitly authorized for one specific recording may download that recording while the authorization remains valid. Download permission does not extend to other recordings or bypass identity verification, EPER authorization, Customer storage permissions, Customer-defined expiry or early revocation. Specify the download delivery mechanism, protection of downloaded copies, watermarking or other controls, and whether Customer policy may disable downloads. Expiry or revocation blocks future EPER-mediated access but cannot by itself guarantee deletion or retrieval of a copy already downloaded by the recipient. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#external-recipient-may-download-an-authorized-recording--21-dec-2026).
+
+
+### Download is included whenever external recording access is granted — 21-Dec-2026
+
+**Owner decision: Option B selected.** Granting an external recipient access to a specific recording includes permission to download it. The Customer cannot separately disable download while permitting that external access. Identity verification, EPER authorization, Customer storage permission, Customer-defined expiry and early revocation remain mandatory. This decision applies to external-recipient access only and does not define download rights for other user categories. See [user design-input consolidation](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md#download-is-included-whenever-external-recording-access-is-granted--21-dec-2026).
