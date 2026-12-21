@@ -338,3 +338,10 @@ Accordingly, keep the two financial components distinct:
 2. **Work-activity charges:** separately chargeable and non-refundable.
 
 Do not apply the refund percentages to work-activity charges, the overall EPER subscription, other modules/services or third-party provider subscriptions. The exact tariff refund base, treatment of taxes/credits/partial billing periods and invoicing/reconciliation remain to be specified by authorized Product/Finance/Commercial/Legal owners. This clarification does not approve prices or authorize billing implementation.
+
+
+### Refund eligibility for cancellation at the end of the billing period — 21-Dec-2026
+
+The user clarified that cancellation at the end of the current billing period **is also eligible for a refund of the Video Recording Tariff**. This is distinct from immediate cancellation. The refundability boundary remains unchanged: only the Video Recording Tariff is refundable; separately chargeable work-activity charges remain non-refundable.
+
+The amount/formula for an end-of-billing-period cancellation has not yet been specified. Do not automatically reuse the immediate-cancellation tenure percentages or infer a pro-rata refund. The applicable refund base, effective date, unused-period treatment, tenure relevance and calculation method require explicit user direction and authorized commercial/finance/legal review. No refund amount can be calculated from this clarification alone.
