@@ -158,3 +158,7 @@ This document does not resolve any dependency. The existing workflow permission 
 This worksheet decomposes D-004 into explicit owner decisions and reviewable evidence requirements. It does not approve D-004, close L3-03/L3-04, create roles or permissions, or authorize implementation.
 
 **Non-actions:** Documentation only. No application code, role assignment, policy, database, migration, test, deployment, provider integration or cloud resource was changed or executed. Business UAT remains HOLD — NOT AUTHORIZED.
+
+## User design input captured — 21-Dec-2026
+
+See [`USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md`](./USER-DESIGN-INPUT-CONSOLIDATION-2026-12-21.md) Section 4 for user direction on who may initiate disciplinary action, cross-department witnessing of verbal employee responses, independent appeal review and reviewer appointment deadlines. This is input for D-004/Product/Security review only; it does not approve disciplinary policy, legal compliance, maker-checker rules or an organisation's HR authority matrix. D-004 remains **PENDING**.
