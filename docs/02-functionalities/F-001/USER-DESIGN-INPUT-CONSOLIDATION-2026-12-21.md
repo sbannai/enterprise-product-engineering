@@ -270,3 +270,7 @@ For video meetings, meeting content such as recordings must remain under the Cus
 ### Video-meeting role permissions — user decision, 21-Dec-2026
 
 **User-selected option C:** Application Admin configures which existing Application roles may schedule, initiate/start and manage video meetings. These permissions are governed by the Application's role model and must respect the authority boundaries already established for Application Admins, Managers and General Users. Meeting permissions are assigned to roles, not granted as an implicit provider-wide privilege. The exact permission actions (schedule, start, invite, admit, mute/remove participants, end, manage settings and access recordings), role defaults, delegation and audit events require detailed specification and review.
+
+### External video-meeting invitations — user decision, 21-Dec-2026
+
+**User-selected option C:** Application Admin configures, by existing Application role, which users may invite external participants to video meetings, including whether participants outside the Application may join. External-invitation permissions must be explicit and separate from general meeting scheduling/starting permissions. Invitation and relevant participant-join events must be auditable. Exact external-participant categories, domain restrictions, guest identity/verification, waiting-room/admission controls, invitation expiry, participant data handling and audit fields require detailed specification and security/privacy review.
