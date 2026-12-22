@@ -216,6 +216,21 @@ The final role/action/resource catalogue, full permission keys, route-wide enfor
 - Technical Team access for this work does not create workflow-authoring authority or permit creation of a new workflow.
 - Corrections must be attributable and recorded in audit history; the prior version/history must remain traceable.
 - Workflow creation remains with the authorized Workflow Designer role. Technical Team correction access is a separate, limited maintenance responsibility.
-- Whether a Technical Team correction may be published directly or must be submitted to an authorized workflow publisher remains **OPEN for owner decision**. Until decided, do not infer publication authority from correction access.
+- The Technical Team must select the target application, select an existing workflow in that application, make the required correction and submit the corrected version to that application's Application Admin for approval. The Technical Team cannot create a new workflow or approve its own correction. The correction must remain pending and must not become the active approved workflow until the Application Admin decision is recorded.
 
 This is a design decision record only. It does not establish that runtime permissions or correction tooling are implemented or tested.
+
+
+### Technical Team workflow correction approval path — owner-confirmed 22-Dec-2026
+
+1. A Technical Team member selects the application they are authorized to support.
+2. The member selects an existing workflow belonging to that application.
+3. The member diagnoses and corrects that existing workflow. Creating a new workflow is not permitted.
+4. The member records the correction reason and the changed items. The prior workflow version remains traceable.
+5. The member submits the corrected version to the Application Admin of the selected application for approval.
+6. The correction remains pending and must not take effect as the approved active workflow before the Application Admin's approval is recorded.
+7. The Application Admin's decision (approve or reject / return for correction) is recorded in the audit history and linked to the submitted version.
+
+**Boundary:** The Application Admin approval is a required gate for Technical Team corrections. This is separate from the owner-confirmed rule that a workflow creator may approve and publish their own newly created workflow. The exact post-approval activation/publishing mechanism remains subject to the workflow publication contract; no additional technical-team publication right is implied.
+
+This is a documented owner decision; runtime enforcement and tests are not claimed.
