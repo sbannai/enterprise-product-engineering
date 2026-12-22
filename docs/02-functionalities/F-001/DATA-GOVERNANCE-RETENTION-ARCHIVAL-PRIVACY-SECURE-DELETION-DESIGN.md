@@ -253,6 +253,20 @@ Required UI states: loading, empty inventory, unclassified data, policy missing,
 
 No governance dashboard or unified alerting surface is established by the reviewed source.
 
+## Application closure, backup handover and purge — owner direction 22-Dec-2026
+
+For an application closure, the owner-confirmed sequence is:
+
+1. EPER prepares a complete backup of the application's data, including the audit archive and required relationships/evidence.
+2. EPER verifies backup completeness and integrity before handover.
+3. If verification fails, handover stops and purge is prohibited. The original application data remains available while a corrected backup is prepared and verified.
+4. The backup is handed to the Application Admin.
+5. The Application Admin confirms receipt. No other role substitutes for this confirmation under the current owner decision.
+6. Only after successful verification and the Application Admin's receipt confirmation may EPER proceed with application-data and audit-archive purge, subject to resolution of any applicable legal hold or mandatory retention restriction.
+7. The handover, verification, Admin confirmation and purge outcome must be auditable. A separate purge-completion certificate format has not yet been decided.
+
+This is an application-closure disposition, not permission to delete individual audit entries during an application's life. Audit records remain immutable during normal operation; final archive disposition occurs only through the controlled closure process. Backup verification, handover and purge are target requirements; no actual backup, handover or purge is claimed to have occurred.
+
 ## 13. Proposed acceptance scenarios — not executed
 
 1. Every in-scope dataset has a named owner, classification and declared purpose.
@@ -318,7 +332,7 @@ These are proposed acceptance criteria. Source inspection is not test execution,
 
 ## 16. Explicit non-actions and status
 
-No retention policy was changed or approved; no legal hold was created/released; no personal data was exported; no record was archived, anonymized, tombstoned or purged; no key was rotated or destroyed; no database, migration or cloud resource was changed.
+The application-closure backup/handover/purge sequence above records owner direction; it does not claim execution. No legal hold was created/released; no personal data was exported; no record was archived, anonymized, tombstoned or purged; no key was rotated or destroyed; no database, migration or cloud resource was changed.
 
 **Current decision:** Enterprise data governance, retention and privacy lifecycle are NOT FULLY ESTABLISHED. Domain-specific controls exist as listed above. Business UAT remains HOLD — NOT AUTHORIZED.
 
