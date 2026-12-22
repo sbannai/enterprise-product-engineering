@@ -818,3 +818,10 @@ D-001 / F-001-TAXONOMY-DECISION-001: APPROVED WITH QUALIFICATION. The two-axis r
 - L3-15 status: **OPEN_DESIGN_GAP**; this reconciliation strengthens evidence mapping but does not close the Level 3 item.
 - Business UAT: **HOLD — NOT AUTHORIZED**. No UAT entry gate or acceptance approval is implied by these documentation commits.
 
+
+
+## UX/UI screen inventory reconciliation — 22-Dec-2026
+
+The F-001 screen-to-role-to-state traceability matrix now contains 18 indexed entries: RT-UI-01–04, WF-UI-01–12, AUD-UI-01 and APP-UI-01. The existing WF-UI-06 transaction review row was refined to include current workflow/delegation enforcement and read-only reviewer behavior.
+
+New dedicated editable visual sources are still **PENDING** for WF-UI-11, WF-UI-12, AUD-UI-01 and APP-UI-01. Their desktop/tablet/mobile variants, interaction/exception-state designs, SVG/PDF/high-resolution PNG exports and design-owner review are not complete. The four new matrix entries remain NOT REVIEWED; exact REQ mapping remains blocked by D-002. This is an inventory/traceability update only and does not upgrade the UI/UX completion status of F-001 or any functionality.
