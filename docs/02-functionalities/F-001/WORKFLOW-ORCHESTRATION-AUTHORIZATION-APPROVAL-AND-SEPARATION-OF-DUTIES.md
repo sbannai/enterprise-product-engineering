@@ -200,6 +200,30 @@ An operator proposes compensation after an external operation is reconciled. A s
 | AUTH-022 | Compensation approval exists but target operation outcome is unresolved | Execution blocked pending reconciliation |
 | AUTH-023 | Emergency override is attempted without explicit grant | Denied and audited |
 | AUTH-024 | Audit export is attempted without scoped export permission | Denied; no data disclosure |
+| AUTH-025 | Workflow creator approves and publishes their own workflow | Allowed when publication validation and normal authorization succeed; second-person approval is not required |
+| AUTH-026 | Transaction submitter attempts approval | Apply the specific transaction workflow's eligibility rule; do not impose a universal allow or deny |
+| AUTH-027 | Manager or another non-Application-Admin attempts to grant/change/revoke Manager delegation | Denied and audited |
+| AUTH-028 | Application Admin grants permanent delegation | Remains active until revoked or otherwise made invalid by governing policy |
+| AUTH-029 | Temporary delegation reaches configured end time | Expires automatically; subsequent action is denied |
+| AUTH-030 | Application Admin revokes or narrows delegation | Change takes effect immediately; subsequent out-of-scope action is denied |
+| AUTH-031 | Manager acts after opening a task but after expiry/revocation | Denied at action time using current saved authority |
+| AUTH-032 | Transaction amount exceeds Manager's delegated ceiling | Manager action denied; pending work returns to Application Admin assignment queue |
+| AUTH-033 | Manager acts outside delegated workflow or department/business-unit scope | Denied; no scope expansion |
+| AUTH-034 | Manager attempts an action not included in delegation | Denied even if the transaction workflow generally supports that action |
+| AUTH-035 | Manager attempts to subdelegate | Denied |
+| AUTH-036 | Application Admin delegates to self but is not eligible under transaction workflow | Denied |
+| AUTH-037 | Two eligible Managers submit approval concurrently for the same approval step | At most one successful decision is recorded; duplicate attempt receives completed/conflict state |
+| AUTH-038 | Manager attempts to edit transaction business details while reviewing | No edit operation is exposed or accepted |
+| AUTH-039 | Application Admin attempts to edit transaction business details while reviewing | No edit operation is exposed or accepted; return to responsible user for correction |
+| AUTH-040 | Application Admin changes a transaction workflow after a transaction has started | Existing transaction remains pinned to original workflow unless explicitly moved by authorized Admin process |
+| AUTH-041 | Manager attempts to move an existing transaction to another workflow | Denied |
+| AUTH-042 | Application Admin authorizes existing transaction workflow move | Original workflow/approvals remain historical; old approvals do not automatically satisfy new workflow steps |
+| AUTH-043 | Delegation expires/revokes while pending work exists | Work returns to Application Admin assignment queue; no auto-approve/reject/complete |
+| AUTH-044 | Technical Team member attempts to download/edit/delete confidential investigation evidence | Denied; view-only access remains |
+| AUTH-045 | Technical Team member adds investigation finding or resolution note | New auditable record is appended; original evidence remains unchanged |
+| AUTH-046 | Audit record alteration/deletion attempted by Application Admin, Technical Team or EPER Super Admin | Denied; audit immutability remains system-wide |
+| AUTH-047 | Application closure backup verification fails | Handover and purge remain blocked; original data is preserved |
+| AUTH-048 | Backup is verified but Application Admin has not confirmed receipt | Purge remains blocked |
 
 ## 13. Decisions required
 
