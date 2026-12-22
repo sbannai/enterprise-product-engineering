@@ -186,3 +186,24 @@ These scenarios are acceptance criteria only. They have not been executed as par
 ## 10. Explicit non-actions
 
 This documentation increment changes no application code, schema, migration, role assignment, permission grant, provider configuration, deployment or cloud resource. No tests were executed. No live authorization state was changed. Business UAT remains **HOLD — NOT AUTHORIZED**.
+
+## Owner-confirmed access and delegation decisions — 22-Dec-2026
+
+The following owner decisions refine this proposed matrix. They do not claim runtime enforcement or close the remaining RBAC design gates.
+
+- Application Admin is the Super Admin within their own application. This does not make them a product-level EPER Super Admin and does not automatically make them eligible to approve every business transaction.
+- The transaction workflow defines eligible approvers for each transaction. EPER must enforce both workflow eligibility and the current actor's application permission/delegation limits.
+- Only the Application Admin may grant, modify, extend or revoke Manager approval delegation. Managers cannot subdelegate.
+- A Manager's delegated authority is explicitly bounded by transaction workflow, maximum amount, department/business unit, permitted action and duration. Permanent delegation continues until revoked; temporary delegation expires automatically.
+- The Application Admin may delegate to themselves only when eligible under the transaction workflow. Multiple Managers may receive separate, bounded delegations.
+- Approval, rejection, return for correction and reversal are separate permitted actions only where the transaction workflow allows them and the delegation explicitly includes them. The stricter workflow/delegation boundary wins.
+- Delegation changes/revocation take effect immediately and are checked at action time. Pending work outside the new limits returns to the Application Admin assignment queue.
+- Managers and Application Admins cannot edit transaction business details while acting as reviewers. Corrections return to the responsible user.
+- EPER Technical Team members have Manager-level access by default. For confidential investigation evidence, their access is view-only: they cannot download, edit or delete original evidence. They may add findings and resolution notes as new auditable records. Internal assignment/reassignment of investigations is an internal Technical Team management matter, not an application-owner permission decision.
+- Audit records are immutable. No Application Admin, EPER Technical Team member or EPER Super Admin may silently alter or delete them. Corrections are new records. Audit viewing is separately permissioned and scoped.
+- Every audit record identifies the person, system and role, and records the action, target, time, outcome, exact permissions/limits checked and delegation reference where applicable.
+- Application Admin is the first notification recipient for an audit-integrity incident affecting their application; the Technical Team is second. Technical Team controls investigation closure and reopening. Application Admin may request reopening and sees incident status/outcome, not confidential technical evidence.
+- Investigation notification recipients and investigation access are separate. Application Admin manages application recipients/access; notification acknowledgement does not grant access. Access review is due at least every 90 days; overdue status is flagged without silently revoking access.
+- On application closure, backup completeness/integrity must be verified and the Application Admin must confirm receipt before purge. Failed verification blocks handover and purge. A purge-completion certificate format remains undecided.
+
+The final role/action/resource catalogue, full permission keys, route-wide enforcement, deny/override semantics, technical evidence access model and exact-head negative tests remain open.
