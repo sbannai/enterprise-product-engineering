@@ -145,3 +145,16 @@ The screen-to-role-to-state traceability matrix was extended from 14 to 18 rows.
 The existing WF-UI-06 transaction approval screen row was also refined to show read-only business details, workflow-defined approver eligibility, current delegation limits, correction return, reversal only when permitted, and duplicate/concurrent approval handling.
 
 **Status remains OPEN — DESIGN GAP.** All 18 matrix rows remain NOT REVIEWED. The four new rows have no dedicated editable design source or responsive exports yet. Exact requirement IDs remain unassigned because D-002 authoritative requirement semantics and owner bindings are not complete. The six previously inventoried conceptual overview SVGs are not substitutes for dedicated screen designs. PNG/PDF/high-resolution exports, accessibility assessment and design-owner signoff remain outstanding. No screen is marked design-complete by this reconciliation.
+
+
+## Screen-by-screen review decisions — 22-Dec-2026
+
+### RT-UI-01 — Routing overview
+
+**Owner-confirmed access:**
+- Application Admin — view routing information for their own application only.
+- EPER Technical Team — view routing information within its authorized technical scope.
+
+The screen is read-only for both roles. Viewing this screen does not grant authority to change routing rules or execution configuration. EPER Super Admin is not included in the approved access list for this screen.
+
+**Review progress:** Access roles and scope recorded. The visual layout, displayed fields, status freshness, error/empty states, responsive variants and accessibility behavior have not yet been reviewed or approved. The screen remains NOT REVIEWED overall; L3-12 remains OPEN — DESIGN GAP.
