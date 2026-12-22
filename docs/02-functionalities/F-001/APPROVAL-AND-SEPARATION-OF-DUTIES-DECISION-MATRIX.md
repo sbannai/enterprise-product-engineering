@@ -125,6 +125,14 @@ The exact field schema, privacy classification and retention are subject to API,
 | AP-NEG-13 | Approval stage policy version changes silently | Reject mutation; require governed version transition |
 | AP-NEG-14 | Approval command is replayed with same key and digest | Return stable prior result; no duplicate decision |
 | AP-NEG-15 | Same idempotency key reused with different proposal digest | Conflict; no mutation |
+| AP-NEG-16 | Non-Application-Admin attempts to grant or modify Manager delegation | Deny; no delegation record mutation |
+| AP-NEG-17 | Manager acts outside current workflow, amount, department, action or duration boundary | Deny at action time |
+| AP-NEG-18 | Delegation is revoked/expired after task is opened | Deny submission; return pending work to Application Admin assignment queue |
+| AP-NEG-19 | Manager attempts to edit transaction while reviewing | Deny; correction must be made by responsible user |
+| AP-NEG-20 | Application Admin attempts to edit transaction while reviewing | Deny; correction must be made by responsible user |
+| AP-NEG-21 | Two eligible Managers approve same step concurrently | Record no more than one successful approval |
+| AP-NEG-22 | Existing transaction is moved to new workflow by unauthorized actor | Deny; preserve original workflow and approval history |
+| AP-NEG-23 | New workflow is applied to existing transaction | Old approvals remain historical and do not satisfy new workflow steps automatically |
 
 These are proposed scenarios only. They are not executed tests and do not constitute requirement-specific acceptance oracles until D-002/D-019 mapping is approved.
 
