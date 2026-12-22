@@ -19,9 +19,11 @@
 
 ## 2. Inventory reconciliation
 
-The screen-to-role-to-state matrix currently contains **14 indexed screens**:
+The screen-to-role-to-state matrix now contains **18 indexed screens**:
 - Four routing workspace screens (RT-UI-01 through RT-UI-04).
-- Ten workflow orchestration screens (WF-UI-01 through WF-UI-10).
+- Twelve workflow orchestration screens (WF-UI-01 through WF-UI-12).
+- One audit integrity investigation screen (AUD-UI-01).
+- One application closure screen (APP-UI-01).
 
 The inventory records primary roles, journey entry, key information/actions, required states, desktop/tablet/mobile behavior, accessibility checks, asset locator, requirement traceability and design-review status. This is a useful control structure, but the inventory itself marks each screen **NOT REVIEWED** and exact requirement-to-screen binding as pending.
 
@@ -130,3 +132,16 @@ No application code, role assignment, permission, API, database, design tool acc
 ## Screen-specific design source inventory update — 20-Dec-2026
 
 Fourteen dedicated SVG design sources were added under `wireframes/screens/`, each containing desktop/tablet/mobile artboards. The traceability matrix now points to each screen source, and the screen-state design specification records state behavior and responsive treatment. This improves source completeness but does not close the review gates: all 14 screens remain NOT REVIEWED, exact requirement bindings remain pending, and no accessibility testing or Design Authority approval is claimed. PNG/PDF exports generated outside the repository are not repository evidence until committed and linked to exact source revisions.
+
+
+## Screen inventory reconciliation — 22-Dec-2026
+
+The screen-to-role-to-state traceability matrix was extended from 14 to 18 rows. Four new entries were added:
+- **WF-UI-11 — Application Admin delegation management:** grant/change/extend/revoke bounded Manager approval authority; permanent and temporary modes; reason and audit history.
+- **WF-UI-12 — Manager my delegation:** read-only view of the Manager's own active and historical delegation limits; no edit or subdelegation.
+- **AUD-UI-01 — Audit integrity incident and investigation:** separate Application Admin status/outcome visibility from Technical Team confidential-evidence view; original evidence remains read-only; findings/resolution are appended.
+- **APP-UI-01 — Application closure backup handover and purge:** verification must succeed and Application Admin must confirm receipt before purge; failed verification or legal/mandatory-retention restriction blocks purge.
+
+The existing WF-UI-06 transaction approval screen row was also refined to show read-only business details, workflow-defined approver eligibility, current delegation limits, correction return, reversal only when permitted, and duplicate/concurrent approval handling.
+
+**Status remains OPEN — DESIGN GAP.** All 18 matrix rows remain NOT REVIEWED. The four new rows have no dedicated editable design source or responsive exports yet. Exact requirement IDs remain unassigned because D-002 authoritative requirement semantics and owner bindings are not complete. The six previously inventoried conceptual overview SVGs are not substitutes for dedicated screen designs. PNG/PDF/high-resolution exports, accessibility assessment and design-owner signoff remain outstanding. No screen is marked design-complete by this reconciliation.
