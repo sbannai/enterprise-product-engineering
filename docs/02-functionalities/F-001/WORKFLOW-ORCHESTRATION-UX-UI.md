@@ -229,3 +229,40 @@ The screen must:
 - Record submission and Application Admin decision in audit history.
 
 This approval journey is distinct from workflow creation. A workflow creator may approve and publish their own new workflow under the separate owner-confirmed publication rule. This correction journey does not grant Technical Team publication rights.
+
+
+## Owner-confirmed routing authorization detail page — role/permission matrix — 22-Dec-2026
+
+The RT-UI-02 Authorization details page must include a **read-only role-to-permission matrix** for the selected application. The matrix is for inspection and understanding; it is not an access-management editor.
+
+### Screen behavior
+- Show the active application context and clearly state that the matrix is read-only.
+- Show role rows and permission/action columns, with scope and any conditions explained in plain language.
+- Distinguish **Allowed**, **Not allowed**, and **Conditional**. Do not use a blank cell or color alone to communicate a denial or condition.
+- Explain that transaction approval depends on the specific transaction workflow and current eligible approver/delegation rules; do not imply every Application Admin or Manager can approve every transaction.
+- Show that Application Admin permission changes belong in the separate Access Management area.
+- Show the EPER Technical Team's authorized technical support scope separately. Technical Team members may inspect and correct existing workflows through the correction-and-Application-Admin-approval path, but cannot create new workflows, grant application business permissions or approve their own corrections.
+- Do not expose permissions, resources or application existence outside the viewer's authorized scope.
+- Where the authoritative role/permission source is unavailable or unverified, show an explicit unavailable/unverified state rather than fabricated effective grants.
+- Every permission detail must be traceable to its authoritative source, scope and last-verified time when those values are available.
+
+### Initial role summary for the conceptual screen
+
+| Role / actor | View application authorization | Manage application user types and permissions | Create new workflows | Correct existing workflows | Approve Technical Team correction |
+|---|---|---|---|---|---|
+| Application Admin | Own application | Yes, within own application | Only if separately assigned the authorized workflow-designer capability; not implied by admin status | As authorized by workflow policy | Yes, for own application |
+| Manager | Only assigned scope | No, unless explicitly granted a separate permitted function; no general role administration | No, unless separately authorized as Workflow Designer | No default technical correction right | No |
+| General User | Only assigned scope | No | No | No | No |
+| EPER Technical Team | Authorized technical support scope; read-only for application business permissions | No | No | Yes, existing workflow only; submit correction for Application Admin approval | No; cannot approve own correction |
+| EPER Super Admin | Product-level scope, subject to product governance | Product-level authority; not an application business-permission editor by implication | Not implied by product-level status; workflow capability must be explicit | Not implied by product-level status | Not the application-level approval gate unless separately authorized by policy |
+
+This is an owner-directed UX summary, not a claim that all listed effective permissions are already implemented. Exact permission keys, source bindings, application-specific role definitions and route enforcement remain subject to the canonical RBAC catalogue and implementation evidence. The screen must not infer that a role label alone grants an action.
+
+### Responsive and accessibility behavior
+- Desktop: searchable/filterable role matrix with a fixed role column and grouped permission columns.
+- Tablet: grouped permission sections with the role name kept visible.
+- Mobile: one role at a time, with permission groups expanded vertically; no horizontal scrolling.
+- Provide accessible text for allowed/conditional/denied states, keyboard navigation, visible focus, semantic table headers and screen-reader announcements.
+- Provide a clear route to Access Management, but do not expose edit controls on RT-UI-02.
+
+This is a conceptual design decision only. It does not establish runtime authorization, test execution, UI implementation, accessibility conformance or design sign-off.
