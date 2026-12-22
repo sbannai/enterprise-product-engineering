@@ -266,3 +266,16 @@ This is an owner-directed UX summary, not a claim that all listed effective perm
 - Provide a clear route to Access Management, but do not expose edit controls on RT-UI-02.
 
 This is a conceptual design decision only. It does not establish runtime authorization, test execution, UI implementation, accessibility conformance or design sign-off.
+
+
+## RT-UI-04 owner decision — assigned-person identity display — 22-Dec-2026
+
+The Workflow Execution / Execution Trace detail must show the **actual assigned person's name and responsible role** when the viewer's effective permissions allow access to assignment identity.
+
+- If the viewer is not authorized to see the person's identity, show the responsible role only.
+- Enforce application and business-scope boundaries; do not reveal identities from another application or unauthorized scope.
+- Assignment and reassignment history must remain auditable, including actor, target assignment, time and outcome where available.
+- Displaying an assignee's name is informational only; it does not grant the viewer permission to claim, approve, modify or otherwise act on the workflow.
+- The screen must use the authoritative assignment and RBAC sources. If identity or permission data is unavailable or unverified, do not guess; show the role-only or explicit unavailable state.
+
+This is an owner-directed UX decision. It does not claim that assignment identity APIs, UI implementation, route enforcement, tests or design sign-off are complete.
