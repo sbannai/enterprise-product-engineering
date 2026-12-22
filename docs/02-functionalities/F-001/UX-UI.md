@@ -544,3 +544,57 @@ The matrix is a design inventory, not evidence that all screens have high-fideli
 ## Screen-specific responsive design sources — 20-Dec-2026
 
 Added dedicated editable SVG sources for all 14 indexed F-001 screens under `wireframes/screens/`. Each file contains desktop, tablet and mobile artboards and is linked from the screen traceability CSV. Added `F-001-SCREEN-STATE-AND-RESPONSIVE-DESIGN-SPECIFICATION.md` to define screen-specific states and interaction behavior. These are conceptual designs; requirement binding and UX/Design Authority review remain pending. No deployed UI or accessibility conformance is claimed.
+
+## Owner-confirmed delegation, audit and application-closure UX — 22-Dec-2026
+
+These are additional screen and interaction requirements for the F-001 conceptual design package. They must be mapped to stable screen IDs, role journeys and requirement IDs before design completion. They are not evidence of implemented screens or reviewed visual assets.
+
+### Application Admin — delegation management
+
+Provide one application-scoped delegation management workspace. It must show each Manager's active, expired and revoked delegations, including:
+- Manager identity and application scope.
+- Transaction workflows covered.
+- Maximum amount and currency.
+- Department/business-unit boundary.
+- Permitted actions: approve, reject, return for correction and reverse, only where the workflow permits.
+- Permanent/temporary mode, start and expiry.
+- Current status and change/revocation history.
+
+Only the Application Admin may grant, change, extend or revoke a delegation. Every grant/change/extension/revocation requires a reason. The change preview must show old and new limits and the effective time. The Manager receives a notification; the UI must not require acknowledgement for the authority change to take effect.
+
+### Manager — my delegation
+
+Provide a read-only view of the Manager's own delegation limits and status. Show allowed workflows, amount ceiling, department/business-unit scope, permitted actions, permanent/temporary mode, start/end and restrictions. Do not expose another Manager's delegation details or provide controls to change or subdelegate authority.
+
+### Transaction review and decision
+
+The transaction review screen must keep business details read-only for both Manager and Application Admin reviewers. Provide only the actions permitted by the transaction workflow and the current actor's authority: approve, reject, return for correction or reverse where expressly authorized. Require a reason for rejection, return and reversal. If correction is needed, return the transaction to the responsible user; do not provide reviewer edit controls.
+
+At action time, show a clear blocked state when delegation expired/revoked/changed, amount or scope exceeds the current boundary, or workflow eligibility fails. Pending work outside the current delegation returns to the Application Admin assignment queue. If another eligible Manager completes the approval step first, show the completed state and prevent duplicate approval, including concurrent submission conflicts.
+
+When an existing transaction is explicitly moved to another workflow by the Application Admin, show the original workflow and approvals as historical evidence, the new workflow version, the reason and the new approval steps. Do not imply that old approvals automatically satisfy new steps.
+
+### Audit history and integrity incident
+
+Audit views must be read-only and permission-scoped. Each event detail shows person, system, role, action, target, timestamp, outcome, permissions/limits checked and delegation reference where applicable. No edit/delete controls are available to application administrators, technical operators or product administrators. Corrections appear as linked new entries.
+
+For an audit-integrity incident, notify the Application Admin first and the Technical Team second. Show the Application Admin the incident description, affected records, status, findings/outcome and required actions, but not confidential technical evidence. The Technical Team can view confidential evidence but cannot download, edit or delete original evidence; it can add findings and resolution notes as new audit-linked records. Only the Technical Team closes or reopens the investigation. The Application Admin can request reopening.
+
+Keep notification subscriptions separate from investigation access. The Application Admin manages recipients and application-level access. Adding a recipient during an active investigation sends a short current-status notice and future updates, not the full historical notification trail. Removing a recipient stops future notifications but does not automatically revoke investigation access. Show the 90-day access-review due date, reminders and overdue state; do not silently revoke access solely because a review is overdue.
+
+### Application closure — backup handover and purge
+
+Provide a controlled closure journey with:
+1. Backup preparation status and included data/audit archive scope.
+2. Completeness and integrity verification result.
+3. A blocked state when verification fails; no handover or purge action is available.
+4. Handover to the Application Admin.
+5. Explicit Application Admin receipt confirmation.
+6. Purge eligibility only after successful verification and receipt confirmation, with legal-hold/mandatory-retention blockers visible.
+7. Audited purge outcome.
+
+Do not imply that a backup was handed over or data purged merely because a request was submitted. A separate purge-completion certificate design remains undecided.
+
+### Required visual states and responsive variants
+
+For these screens, include desktop, tablet and mobile layouts plus loading, empty, denied, expired, revoked, over-limit, workflow-ineligible, concurrent approval conflict, correction returned, reversal pending, audit verification failed, investigation reopened/closed, backup verification failed, handover awaiting Admin confirmation, purge blocked and purge completed states. Native editable design sources, exported SVG/PDF/high-resolution PNG, accessibility review and design-owner signoff remain outstanding.
