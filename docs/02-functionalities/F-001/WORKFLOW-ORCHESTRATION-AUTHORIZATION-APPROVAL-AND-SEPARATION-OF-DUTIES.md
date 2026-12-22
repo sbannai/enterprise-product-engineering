@@ -11,7 +11,8 @@ The proposed control objectives are:
 - **Deny by default:** absent, ambiguous, unavailable or stale policy produces no protected side effect.
 - **Server-derived authority:** identity, tenant/application scope, role and assignment are derived from trusted authentication and authoritative stores, never trusted from request fields.
 - **Action-time enforcement:** re-evaluate authority when a command executes, including delayed/queued actions.
-- **Separation of duties:** maker/checker and conflict-of-interest rules apply to the full business action, not merely the screen.
+- **Workflow-governed approval:** transaction approvers and any maker/checker restrictions are defined by the applicable transaction workflow; no universal self-approval prohibition is imposed. Workflow creator may approve and publish their own workflow.
+- **Separation of duties:** any additional maker/checker and conflict-of-interest rules must be explicit in the applicable approved policy.
 - **Immutable decisions:** approval decisions bind to the exact proposal, scope, policy and workflow version reviewed.
 - **Auditable delegation:** delegation is explicit, bounded, revocable, purpose-limited and visible.
 - **No privilege by workflow configuration:** a workflow author cannot grant themselves platform or business authority by editing a definition.
@@ -52,14 +53,13 @@ Permission is necessary but not sufficient. The decision also requires the right
 ## 4. Maker/checker and separation of duties
 
 The policy engine evaluates the actual authenticated human/service actors and their prior participation in the same proposal lifecycle. Proposed default rules:
-1. A maker who creates or materially changes a protected proposal cannot approve that same proposal.
-2. A workflow designer/publisher cannot approve a business transaction merely because they authored or published its workflow.
-3. A task assignee cannot self-approve a separate approval gate unless an explicit low-risk policy exception is ratified; default is deny.
-4. A requester, beneficiary, payee or subject of a decision is conflicted from approving that decision unless an independently approved policy explicitly permits it.
-5. A person who performed a protected external action cannot be the sole checker for its compensation/reversal.
-6. A service identity may perform a narrowly authorized mechanical action but cannot count as a human approval.
-7. Changing material proposal fields invalidates approvals bound to the previous digest and requires a new decision cycle.
-8. A policy exception cannot be created or approved solely by the person benefiting from the exception.
+1. The creator of a workflow definition may approve and publish that workflow. A second-person publication approval is not mandatory. Validation and audit requirements still apply.
+2. Each business transaction workflow defines its eligible approvers and approval stages. EPER enforces the configured workflow; this contract does not impose a universal rule that the submitter is always barred or always permitted to approve.
+3. Any additional maker/checker, requester/beneficiary conflict, quorum or high-risk restriction must be explicit in the applicable approved transaction policy. The rules in this section are not blanket defaults overriding the transaction workflow.
+4. A person who performed a protected external action may be restricted from checking its compensation/reversal where the applicable approved policy says so; the global rule remains pending.
+5. A service identity may perform a narrowly authorized mechanical action but cannot count as a human approval.
+6. Changing material proposal fields invalidates approvals bound to the previous digest and requires a new decision cycle.
+7. A policy exception cannot be created or approved solely by the person benefiting from the exception, once that exception policy is approved.
 
 Material fields include business amount, beneficiary/party, destination, account/reference, scope, requested action, evidence set, risk classification and any field identified by the relevant policy. The exact materiality map is owned by the business control owner and versioned with the approval policy.
 
@@ -102,18 +102,22 @@ Rules:
 
 ## 7. Delegation contract
 
-Delegation is a scoped grant, not a transfer of identity or permanent role. A delegation record must bind:
-- delegator and delegate trusted principal IDs;
-- tenant/application and resource/action scope;
-- permitted workflow/task/approval classes;
-- start and expiry timestamps;
-- reason and supporting evidence reference where required;
-- whether sub-delegation is prohibited (proposed default: prohibited);
-- maker/checker and conflict constraints inherited from both parties;
-- granting actor, approval reference and policy version;
-- revocation state, revoker and revocation timestamp.
+Delegation is a scoped grant of approval authority, not a transfer of identity or a permanent role. The owner-confirmed rules are:
+- Only the Application Admin can grant, modify, extend or revoke Manager approval delegation within the application.
+- The Application Admin may delegate to one or more eligible Managers. The Application Admin may also delegate to themselves only when the transaction workflow identifies them as eligible.
+- A Manager cannot subdelegate, expand, change or pass on received authority.
+- Delegation may be permanent (continues until revoked) or temporary (expires automatically at its configured end date/time).
+- The Application Admin sets explicit limits: transaction workflow, maximum amount, department/business unit, permitted actions (approve, reject, return for correction and/or reverse where the workflow allows), and duration.
+- Delegation is application-scoped. It grants no platform-level rights, no general application-administration rights and no transaction-editing rights.
+- The transaction workflow and delegation must both permit the action; the stricter boundary wins.
+- Every grant, modification, extension and revocation requires a reason and is audited with previous/new limits, granting/revoking Admin, Manager, effective time and status. The Manager is notified; acknowledgement is not required for effectiveness.
+- Changes and revocation take effect immediately. EPER rechecks current authority when the action is submitted, including after a task was opened. A stale authorization cannot succeed.
+- If delegation expires, is revoked or is narrowed so pending work is no longer permitted, the task returns to the Application Admin assignment queue. Nothing is automatically approved, rejected or completed.
+- A Manager cannot edit transaction business details while reviewing. The Application Admin also cannot edit transaction details while acting as reviewer; corrections return to the responsible user.
+- Multiple Managers may be eligible for the same approval step, but only one successful approval is recorded. Concurrent duplicate submissions must not create duplicate decisions.
+- An existing transaction retains the workflow version under which it started. Only the Application Admin may authorize moving it to a new workflow. Old approvals remain in history and do not automatically satisfy the new workflow.
 
-A delegate cannot acquire permissions the delegator does not possess. Delegation cannot bypass separation of duties, risk threshold, approval quorum or policy restrictions. Expiry/revocation is checked at action time. Delegation is not retroactive and does not silently invalidate decisions already committed; affected pending decisions require explicit policy review. The system must retain the delegator and acting delegate in the audit record.
+A delegation record must bind the Application Admin, Manager, application, workflow and transaction scope, amount ceiling, department/business-unit scope, permitted actions, permanent/temporary mode, start/end time, reason, previous/new limits on change, status, revocation details and audit reference. Delegation is not retroactive. The audit record identifies both the acting Manager and the Application Admin who granted the authority.
 
 ## 8. Approval decision and proposal binding
 
@@ -160,9 +164,9 @@ The UI may preflight policy for usability but is never authoritative. API/servic
 
 A requester submits a purchase proposal. The approval policy derives required stages from the approved amount/risk band. The requester and any conflicted beneficiary are excluded. Required distinct approvers decide against the same proposal digest. Any material amendment invalidates prior approvals. Execution is a separate command after quorum and action-time authorization.
 
-### Example B — Delegated approver
+### Example B — Application Admin delegates approval authority
 
-An authorized manager grants a delegate approval authority for a defined application and task class until a fixed expiry. The delegate cannot sub-delegate, cannot approve their own proposal, and cannot exceed the manager's authority. The audit record identifies both delegator and acting delegate. Revocation is checked at decision submission.
+The Application Admin grants a Manager permanent or temporary approval authority for named transaction workflows, amount limits, department/business-unit scope and permitted actions. The Manager cannot subdelegate or edit transaction details. EPER checks the current workflow and delegation limits at action time. Expiry, revocation or a narrowed limit blocks an out-of-scope action and returns pending work to the Application Admin assignment queue. The audit record identifies both the Manager who acted and the Application Admin who granted authority.
 
 ### Example C — Compensation
 
@@ -176,7 +180,7 @@ An operator proposes compensation after an external operation is reconciled. A s
 | AUTH-002 | Caller forges tenant/application/role/permission fields | Trusted server context prevails |
 | AUTH-003 | User has permission but wrong application/resource scope | Denied without cross-scope disclosure |
 | AUTH-004 | Policy service returns INDETERMINATE/unavailable | Fail closed; safe exception |
-| AUTH-005 | Maker attempts to approve own material proposal | Denied by separation-of-duties |
+| AUTH-005 | Actor attempts an approval prohibited by the applicable transaction workflow or explicitly approved conflict rule | Denied by that workflow/policy; no quorum increment |
 | AUTH-006 | Designer/publisher attempts business approval solely due to design role | Denied |
 | AUTH-007 | Requester/beneficiary attempts approval | Denied unless separately ratified exception |
 | AUTH-008 | Same human submits duplicate approval via multiple sessions | Counts once |
@@ -199,10 +203,16 @@ An operator proposes compensation after an external operation is reconciled. A s
 
 ## 13. Decisions required
 
-Business control owners, security and product must ratify the permission catalogue and role-to-permission matrix; material-field definitions; maker/checker conflict groups; quorum modes and denominator rules; delegate eligibility and counting; approval expiry/abstention/rejection semantics; policy effective-date behavior for active instances; policy exception/break-glass authority; evidence requirements; and policy-service availability contract.
+Remaining decisions include the canonical permission catalogue and role-to-permission matrix; quorum modes and denominator rules; transaction-specific submitter/conflict rules not already defined by an approved workflow; high-risk additional approval; emergency/break-glass authority; approval expiry/abstention/rejection semantics; policy effective-date behavior for active instances; policy exception authority; evidence requirements; and policy-service availability contract.
 
-No role or permission should be inferred from a job title. No workflow author may self-authorize. Until ratified, conservative deny-by-default behavior applies.
+The owner-confirmed workflow-publication and delegation rules above are recorded design decisions, not proof of runtime implementation. No role or permission should be inferred beyond the stated scope. Deny-by-default applies where the workflow/policy does not grant an action.
 
 ## 14. Non-actions
 
 Documentation/design only. No roles, permissions, assignments, delegations, policies, approvals, authorization services, APIs, database schema, migrations, tests, workers, deployments or cloud resources were changed or executed. Proposed scenarios are not executed evidence. Business UAT remains HOLD — NOT AUTHORIZED.
+
+## Owner-confirmed decisions — 22-Dec-2026
+
+The following rules are owner-confirmed and supersede conflicting generic examples in this document: workflow creators may approve and publish their own workflow; transaction workflow defines eligible transaction approvers; only Application Admin controls Manager approval delegation; Manager authority is explicitly bounded and non-transferable; action-time authorization uses the latest saved workflow and delegation state; pending work outside a current delegation returns to the Application Admin assignment queue; reviewers cannot edit transaction business details; and old approvals do not automatically carry into a newly authorized workflow for an existing transaction.
+
+These rules are documentation decisions only. Proposed acceptance scenarios remain unexecuted, and implementation, integration, security review and Business UAT evidence remain separate gates.
