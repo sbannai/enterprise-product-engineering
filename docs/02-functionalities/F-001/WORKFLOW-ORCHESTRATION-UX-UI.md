@@ -196,3 +196,16 @@ This is a screen-level design inventory only. It does not establish high-fidelit
 ## Screen-specific design source expansion — 20-Dec-2026
 
 The screen package now includes dedicated editable SVG sources for WF-UI-01–WF-UI-10, in addition to the four routing screens. Each source contains desktop/tablet/mobile artboards. See `F-001-SCREEN-STATE-AND-RESPONSIVE-DESIGN-SPECIFICATION.md` for screen-level states, safe-action rules and responsive behavior. These sources remain conceptual and NOT REVIEWED; they do not imply implementation, accessibility conformance or owner approval.
+
+
+## Owner-confirmed Technical Team workflow boundary — 22-Dec-2026
+
+The EPER Technical Team cannot create new workflows. The team may work on existing workflows and correct them when a technical defect or issue requires correction. The UX must distinguish:
+- **Create new workflow:** unavailable to Technical Team.
+- **Inspect and diagnose existing workflow:** permitted within authorized technical scope.
+- **Correct existing workflow:** permitted through a controlled, versioned correction path with reason and audit history.
+- **Publish a correction:** authority is not yet decided; do not show or enable a publish action for Technical Team until the owner confirms who may publish a Technical Team correction.
+
+The Workflow Designer remains the workflow-creation persona. This boundary does not change the owner-confirmed rule that a workflow creator may approve and publish their own workflow. The correction path must preserve prior versions and identify the Technical Team actor, reason, changed items and resulting version.
+
+This is conceptual UX direction, not evidence of implementation or runtime enforcement.
