@@ -204,8 +204,28 @@ The EPER Technical Team cannot create new workflows. The team may work on existi
 - **Create new workflow:** unavailable to Technical Team.
 - **Inspect and diagnose existing workflow:** permitted within authorized technical scope.
 - **Correct existing workflow:** permitted through a controlled, versioned correction path with reason and audit history.
-- **Publish a correction:** authority is not yet decided; do not show or enable a publish action for Technical Team until the owner confirms who may publish a Technical Team correction.
+- **Submit correction for approval:** after correcting an existing workflow, Technical Team selects the owning application and submits the corrected version to that application's Application Admin for approval. The correction remains pending and is not active as the approved workflow until that approval is recorded. Technical Team cannot approve its own correction.
 
 The Workflow Designer remains the workflow-creation persona. This boundary does not change the owner-confirmed rule that a workflow creator may approve and publish their own workflow. The correction path must preserve prior versions and identify the Technical Team actor, reason, changed items and resulting version.
 
 This is conceptual UX direction, not evidence of implementation or runtime enforcement.
+
+
+### Owner-confirmed Technical Team correction journey — 22-Dec-2026
+
+**Journey:** Select authorized application → select existing workflow → inspect current version → correct workflow → enter reason and change summary → submit for Application Admin approval → await decision.
+
+The screen must:
+- Restrict the application selector to applications the Technical Team member is authorized to support.
+- List only existing workflows within the selected application and authorized technical scope.
+- Provide correction access, not a create-new-workflow action.
+- Show the current version and proposed corrected version, with a clear before/after comparison.
+- Require a correction reason and identify changed workflow elements.
+- Preserve the previous version and link the correction submission to it.
+- Route the submission to the Application Admin of the selected application.
+- Show pending, approved, rejected and returned-for-correction states with decision actor, timestamp and comments/reason.
+- Prevent the Technical Team member from approving their own correction.
+- Keep the existing approved workflow active while the correction is pending or rejected. Do not silently replace it.
+- Record submission and Application Admin decision in audit history.
+
+This approval journey is distinct from workflow creation. A workflow creator may approve and publish their own new workflow under the separate owner-confirmed publication rule. This correction journey does not grant Technical Team publication rights.
