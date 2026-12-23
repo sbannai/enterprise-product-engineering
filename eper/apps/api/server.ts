@@ -27,6 +27,7 @@ import { isCustomerProviderConnectionsUiRequest, customerProviderConnectionsUiHt
 import { isCustomerPeripheralManagementUiRequest, customerPeripheralManagementUiHtml } from "./customer-peripheral-management-ui.js";
 import { wireframesUiHtml, isWireframesUiRequest } from "./wireframes-ui.js";
 import { customerPortalPreviewHtml, isCustomerPortalPreviewRequest } from "./customer-portal-preview.js";
+import { renderPublicWebsiteHtml, isPublicWebsiteRequest } from "./website/public-website.js";
 import { adminWorkflowUiHtml, isAdminWorkflowUiRequest } from "./admin-workflow-ui.js";
 import { workflowOutboxAdminUiHtml, isWorkflowOutboxAdminUiRequest } from "./workflow-outbox-admin-ui.js";
 import { adminSupportTicketUiHtml, isAdminSupportTicketUiRequest } from "./admin-support-ticket-ui.js";
@@ -2563,6 +2564,19 @@ export function createAppServer(options: { capabilityPool?: Pool; invoiceAmountS
         "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'",
       });
       response.end(customerRoleManagementUiHtml);
+      return;
+    }
+
+    if (isPublicWebsiteRequest(request)) {
+      response.writeHead(200, {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "public, max-age=300",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'",
+      });
+      response.end(renderPublicWebsiteHtml(new URL(request.url ?? "/", "http://localhost").pathname));
       return;
     }
 
