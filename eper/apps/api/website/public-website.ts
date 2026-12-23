@@ -98,7 +98,7 @@ const nav = [
 
 export function isPublicWebsiteRequest(request: { url?: string }): boolean {
   const pathname = new URL(request.url ?? "/", "http://localhost").pathname;
-  return pathname === "/website" || pathname.startsWith("/website/");
+  return Object.prototype.hasOwnProperty.call(pages, pathname);
 }
 
 export function renderPublicWebsiteHtml(pathname: string): string {
