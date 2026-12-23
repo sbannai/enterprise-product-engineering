@@ -1,0 +1,22 @@
+flowchart TD
+  R[API request / workflow command] --> V[Validate input and scope]
+  V -->|invalid or denied| X[Stable 4xx response; no retry]
+  V -->|valid| TX[Scoped transaction]
+  TX -->|commit| O[Durable outbox event]
+  TX -->|rollback| DBE[Safe 5xx / dependency failure]
+  O --> C[Worker claims event]
+  C --> L[Lease + claim generation]
+  L --> D[Idempotent dispatcher]
+  D -->|success| ACK[Conditional acknowledgement]
+  D -->|transient failure| B[Bounded exponential backoff]
+  B -->|attempts remain| C
+  B -->|budget exhausted| DL[Dead letter]
+  D -->|approval missing| DL
+  L -->|lease expires / worker crash| TAKE[Safe takeover; attempt consumed]
+  TAKE --> C
+  DL --> I[Authorized operator inspection]
+  I -->|cause resolved + reason + key| RP[Audited idempotent replay]
+  RP --> C
+  ACK --> DONE[Delivered]
+  style X stroke-dasharray: 5 5
+  style DBE stroke-dasharray: 5 5

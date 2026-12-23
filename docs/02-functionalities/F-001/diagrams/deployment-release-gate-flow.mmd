@@ -1,0 +1,21 @@
+flowchart TD
+  SRC[Reviewed source commit] --> CI[CI: typecheck build tests migrations]
+  CI --> RC[Release candidate build]
+  RC --> DIG[Immutable artifact ID and digest]
+  DIG --> G{Release gates evidenced?}
+  G -- No --> HOLD[HOLD: no promotion]
+  G -- Yes --> ENV[Owner-approved target and protected environment]
+  ENV --> CFG[Validate environment config and runtime secrets]
+  CFG --> DB[Authorized backup and migration operation]
+  DB --> DEP[Deploy exact immutable artifact]
+  DEP --> PRE[Health, readiness and technical preflight]
+  PRE --> TECH{Technical checks pass?}
+  TECH -- No --> RB[Authorized rollback or recovery decision]
+  TECH -- Yes --> BUAT[Business UAT by authorized testers]
+  BUAT --> ACCEPT{Business acceptance and release GO?}
+  ACCEPT -- No --> HOLD
+  ACCEPT -- Yes --> PROD[Separately authorized production promotion]
+  PROD --> MON[Monitor, retain evidence and operate runbooks]
+  RB --> VERIFY[Verify restored build and data integrity]
+  VERIFY --> HOLD
+  style HOLD stroke-width:2px

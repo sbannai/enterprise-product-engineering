@@ -1,0 +1,30 @@
+flowchart TD
+  A[Select customer] --> B[Select application]
+  B --> C[Authorize application context]
+  C --> D[Load published peripheral catalogue]
+  D --> E[Register peripheral draft]
+  E --> F[Validate schema and adapter compatibility]
+  F --> G{Valid?}
+  G -- No --> H[Show sanitized diagnostics]
+  H --> E
+  G -- Yes --> I[Save immutable configuration version]
+  I --> J[Explicit connection test]
+  J --> K{Test passed and dependency policy clear?}
+  K -- No --> L[Keep draft or blocked state]
+  K -- Yes --> M[Explicit activation approval]
+  M --> N[Resolve exact adapter]
+  N --> O[Connect only after activation]
+  O --> P[Monitor health and lifecycle]
+  P --> Q{Gateway event or heartbeat}
+  Q --> R[Authenticate gateway and bind device]
+  R --> S[Validate schema, sequence and idempotency]
+  S --> T{Accepted?}
+  T -- No --> U[Reject and append audit evidence]
+  T -- Yes --> V[Persist event and hand off to authorized workflow]
+  P --> W[Assign / suspend / disable / retire]
+  W --> X[Revoke invocation and close connection]
+  P --> Y[Vendor compulsory upgrade notice]
+  Y --> Z[Verify evidence and assess affected scope]
+  Z --> AA[Notify admins and plan staged rollout]
+  AA --> AB[Enforce cutoff under approved policy]
+  AB --> P

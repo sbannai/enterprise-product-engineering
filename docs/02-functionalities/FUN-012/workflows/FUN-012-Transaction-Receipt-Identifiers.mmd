@@ -1,0 +1,18 @@
+flowchart TD
+ A([Payment order reserved]) --> B[Database assigns public transaction UUID]
+ B --> C[Keep internal BIGSERIAL key private]
+ C --> D[Payment captured and eligible for receipt]
+ D --> E[Trusted receipt-number policy called]
+ E --> F{Policy available and output valid?}
+ F -- No --> X[Fail closed; no receipt issuance]
+ F -- Yes --> G[Create receipt with public UUID]
+ G --> H[Enforce unique public receipt UUID]
+ H --> I[Enforce tenant receipt-number uniqueness]
+ I --> J[Enforce one receipt per payment order]
+ J --> K[Persist immutable receipt identity and snapshot]
+ K --> L[Return public transaction ID, receipt ID and receipt number]
+ L --> M([Tenant-scoped authorized download])
+ N([Duplicate capture or retry]) --> O[Find existing receipt]
+ O --> P[Return same receipt ID and number]
+ P --> M
+ Q([Cross-tenant or invalid lookup]) --> R[Reject without disclosing receipt]

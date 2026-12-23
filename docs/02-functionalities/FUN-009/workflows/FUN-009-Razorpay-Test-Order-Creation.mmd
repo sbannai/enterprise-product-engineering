@@ -1,0 +1,30 @@
+flowchart TD
+ A([Payer initiates checkout]) --> B[Authenticate and resolve trusted tenant]
+ B --> C[Load invoice from authoritative source]
+ C --> D{Invoice tenant, status, amount and INR valid?}
+ D -- No --> X[Fail closed; no provider request]
+ D -- Yes --> E[Load and validate trusted transaction snapshot]
+ E --> F{Snapshot matches invoice and provenance?}
+ F -- No --> X
+ F -- Yes --> G[Require idempotency key]
+ G --> H[Reserve tenant-scoped order in PostgreSQL]
+ H --> I{Reservation result}
+ I -- Conflict / in progress --> Y[Return conflict or pending state]
+ I -- Existing provider order --> R[Return existing order]
+ I -- New reservation --> J[Call Razorpay Orders API]
+ J --> K{Provider outcome}
+ K -- Definitive rejection --> L[Release reservation as failed]
+ L --> M[Allow controlled retry]
+ K -- Timeout / 5xx / ambiguous --> N[Retain reservation]
+ N --> O[Reconciliation required; prohibit blind retry]
+ K -- Valid order response --> P[Persist provider order ID]
+ P --> Q{Persistence complete?}
+ Q -- No --> O
+ Q -- Yes --> S[Return CREATED order and public key ID]
+ R --> T([Checkout may continue in authorized test flow])
+ S --> T
+ M --> H
+ X --> U([Stop])
+ Y --> U
+ O --> U
+ T --> U

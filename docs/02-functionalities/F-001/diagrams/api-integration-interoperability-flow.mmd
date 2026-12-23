@@ -1,0 +1,19 @@
+flowchart LR
+  CLIENT[Browser or API client] --> EDGE[HTTP API edge]
+  EDGE --> AUTH[Identity and authorization]
+  AUTH --> DOMAIN[Domain and capability service]
+  DOMAIN --> TX[Durable transaction and audit]
+  TX --> OP[Operation queue and idempotency]
+  OP --> WORKER[Leased worker with fencing]
+  WORKER --> PAYLOAD[Scoped encrypted payload store]
+  WORKER --> CONFIG[Provider binding and secret resolver]
+  CONFIG --> ADAPTER[Provider-neutral adapter contract]
+  ADAPTER --> EXT[External provider]
+  TX --> OUTBOX[Transactional outbox]
+  OUTBOX --> EVENT[Versioned event envelope]
+  EVENT --> CONSUMER[Authenticated consumer and deduplication]
+  EDGE -. request ID / correlation .-> TRACE[Audit and trace evidence]
+  DOMAIN -. correlation / causation .-> TRACE
+  WORKER -. operation / provider reference .-> TRACE
+  EVENT -. event ID / schema version .-> TRACE
+  EXT -. safe outcome / external reference .-> WORKER

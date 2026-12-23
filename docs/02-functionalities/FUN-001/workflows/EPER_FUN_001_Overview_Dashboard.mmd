@@ -1,0 +1,19 @@
+flowchart TD
+ A[User opens EPER] --> B[Authenticate session]
+ B --> C[Resolve principal tenant role and entitlements]
+ C --> D{Authorized workspace scope?}
+ D -- No --> E[Show access or no-application state]
+ D -- Yes --> F[Resolve assigned application scope]
+ F --> G[Request overview summary API]
+ G --> H[Bounded read-only source queries]
+ H --> I[Authorize each source and apply tenant/application filters]
+ I --> J[Aggregate value provenance and freshness]
+ J --> K{All sources healthy?}
+ K -- Yes --> L[Render fresh KPI cards activity and attention]
+ K -- Partial --> M[Render healthy cards; mark partial or stale sources]
+ K -- Failure --> N[Render unavailable/error state; no fabricated zero]
+ L --> O[User opens authorized drill-down]
+ M --> O
+ N --> P[Safe retry / owning capability link]
+ O --> Q[Owning API reauthorizes scope]
+ Q --> R[Render authorized detail or deny]

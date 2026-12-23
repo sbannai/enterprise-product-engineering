@@ -1,0 +1,18 @@
+flowchart TD
+  A[Canonical requirement] --> B[Specification and acceptance criteria]
+  B --> C[Test case and negative assertions]
+  C --> D[Run manifest: commit + environment + command]
+  D --> E{Preconditions and gates satisfied?}
+  E -->|No| H[BLOCKED: record missing prerequisite]
+  E -->|Yes| F[Execute approved test scope]
+  F --> G{Result}
+  G -->|Pass| P[Preserve raw output and artifact hashes]
+  G -->|Fail| X[Defect: severity, owner, evidence]
+  G -->|Skip| S[Record skip reason; not a pass]
+  P --> R[Independent evidence review]
+  X --> R
+  S --> R
+  R --> Q{Acceptance authority approves?}
+  Q -->|No| W[Remain pending / remediate]
+  Q -->|Yes| Z[Mark requirement evidence accepted]
+  Z --> U[Separate release and UAT entry-gate review]

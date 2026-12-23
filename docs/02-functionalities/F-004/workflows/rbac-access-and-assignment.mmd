@@ -1,0 +1,24 @@
+flowchart LR
+  A["Trusted identity"] --> B["Verify active tenant membership"]
+  B --> C["Verify application assignment"]
+  C --> D["Resolve scoped role assignment"]
+  D --> E["Resolve required permission"]
+  E --> F["Evaluate resource / policy conditions"]
+  F --> G{"All checks valid now?"}
+  G -- Yes --> H["Allow protected operation"]
+  G -- No --> I["Deny by default"]
+  H --> J["Audit attributable outcome"]
+  I --> J
+  subgraph GRANT["Actor assignment lifecycle"]
+    K["Invite / identify actor"] --> L["Verify identity + membership"]
+    L --> M["Select application + scope"]
+    M --> N["Select role + constraints"]
+    N --> O{"Grantor authorized?"}
+    O -- No --> P["Reject + audit"]
+    O -- Yes --> Q["Persist assignment + audit"]
+    Q --> R["Recheck on every operation"]
+    R --> S["Suspend / revoke / expire"]
+  end
+  T["Delegation: bounded scope + expiry + grantor authority"] -.-> D
+  U["Separation of duties"] -.-> F
+  V["Trusted server identity • tenant/app isolation • fail closed"] -.-> G

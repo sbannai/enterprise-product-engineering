@@ -1,0 +1,25 @@
+flowchart TD
+  A[Draft revision] --> B[Validate definition and dependency closure]
+  B -->|Findings| A
+  B -->|Valid| C[Freeze candidate digest]
+  C --> D[Classify semantic change]
+  D --> E[Independent review and scoped approvals]
+  E -->|Rejected or changed| A
+  E -->|Approved exact digest| F[Publish immutable version]
+  F --> G[New instances may adopt by scope policy]
+  F --> H[Existing instances remain pinned]
+  H --> I{Migration required and authorized?}
+  I -->|No| H
+  I -->|Yes| J[Build migration manifest and impact preview]
+  J --> K[Dry run and validate every mapping]
+  K -->|Blocked or stale| J
+  K -->|Valid| L[Separate migration approval]
+  L -->|Denied| H
+  L -->|Approved| M[Execute bounded fenced batches]
+  M --> N{Per-instance result}
+  N -->|Committed| O[Record new pin and evidence]
+  N -->|Conflict or failure| P[Keep source pin; reconcile]
+  P --> Q[Pause, retry safely, or forward-fix]
+  O --> R[Verify complete report and evidence]
+  Q --> M
+  R --> S[Close migration with owner review]

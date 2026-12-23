@@ -1,0 +1,33 @@
+flowchart TD
+  A([Organizer requests meeting]) --> B[Resolve actor, tenant, application and role]
+  B --> C{Organizer authorized?}
+  C -- No --> D[Reject and audit]
+  D --> Z([End])
+  C -- Yes --> E[Resolve application provider connection]
+  E --> F{Direct connection or explicit sharing grant exists?}
+  F -- No --> G[Block provider use and request authorized setup]
+  G --> Z
+  F -- Yes --> H[Validate managed secret reference and OAuth scopes]
+  H --> I{Connection active and permitted?}
+  I -- No --> J[Fail closed; show reconnect guidance]
+  J --> Z
+  I -- Yes --> K[Validate meeting details and participant policy]
+  K --> L{Request valid?}
+  L -- No --> M[Return validation errors]
+  M --> Z
+  L -- Yes --> N[Persist versioned meeting intent and idempotency key]
+  N --> O[Call provider adapter]
+  O --> P{Provider outcome definitive?}
+  P -- No --> Q[Mark uncertain and reconcile provider state]
+  Q --> R{Existing meeting operation found?}
+  R -- Yes --> S[Adopt verified provider result]
+  R -- No --> T{Safe retry permitted?}
+  T -- Yes --> O
+  T -- No --> U[Escalate; do not blindly replay]
+  P -- Yes --> V[Normalize provider response and persist reference]
+  S --> V
+  V --> W[Return authorized meeting details or participant link]
+  W --> X[Process verified provider events and audit changes]
+  U --> Y[Record unresolved outcome]
+  X --> Z([End])
+  Y --> Z

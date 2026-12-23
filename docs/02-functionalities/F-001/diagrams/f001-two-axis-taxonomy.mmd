@@ -1,0 +1,39 @@
+flowchart TB
+  subgraph A["Axis A — Business-domain groupings (working labels; ratification pending)"]
+    A1["CF-01 Tenant & Application Administration"]
+    A2["CF-02 Workflow & Execution"]
+    A3["CF-03 Commercial & Payments"]
+    A4["CF-04 Identity, Policy & Audit"]
+    A5["CF-05 Engagement, CRM & AI"]
+    A6["CF-06 Integrations, Assets, Support & Analytics"]
+  end
+  subgraph B["Axis B — Controlled execution patterns (mainline registry)"]
+    B1["XX01 authoritative-records"]
+    B2["XX02 authorization"]
+    B3["XX03 business-validation"]
+    B4["XX04 audit-evidence"]
+    B5["XX05 exception-handling"]
+    B6["XX06 governed-reporting"]
+  end
+  R["Requirement registry: 228 IDs / chapters 463–500"]
+  RT["Execution router dispatches by XX pattern"]
+  SV["Shared capability services and versioned data / API / event contracts"]
+  A1 -. "domain mapping pending" .-> R
+  A2 -. "domain mapping pending" .-> R
+  A3 -. "domain mapping pending" .-> R
+  A4 -. "domain mapping pending" .-> R
+  A5 -. "domain mapping pending" .-> R
+  A6 -. "domain mapping pending" .-> R
+  R --> B1
+  R --> B2
+  R --> B3
+  R --> B4
+  R --> B5
+  R --> B6
+  B1 --> RT
+  B2 --> RT
+  B3 --> RT
+  B4 --> RT
+  B5 --> RT
+  B6 --> RT
+  RT --> SV

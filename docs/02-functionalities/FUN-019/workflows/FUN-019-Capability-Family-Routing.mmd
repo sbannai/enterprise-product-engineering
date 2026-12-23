@@ -1,0 +1,30 @@
+flowchart TD
+  A[Canonical registry: 228 bindings] --> B[Resolve requirement ID]
+  B --> C[Read BRD / SRS / chapter / sequence / pattern / contracts]
+  C --> D[Validate binding and declared contracts]
+  D --> E[Validate trusted tenant / principal / correlation context]
+  E --> F{Pattern XX01–XX06?}
+  F -- XX01 --> G[Authoritative records]
+  F -- XX02 --> H[Authorization]
+  F -- XX03 --> I[Business validation]
+  F -- XX04 --> J[Audit evidence]
+  F -- XX05 --> K[Exception handling]
+  F -- XX06 --> L[Governed reporting]
+  F -- Unknown --> X[Reject]
+  G --> M[Execute supported operation]
+  H --> M
+  I --> M
+  J --> M
+  K --> M
+  L --> M
+  M --> N{Persistence mode}
+  N -- Memory --> O[In-memory stores]
+  N -- JSON file --> P[Local single-process stores]
+  N -- PostgreSQL --> Q[Explicit existing pool and applied schema]
+  Q --> R[Tenant transaction / audit / outbox where supported]
+  O --> S[Capability result]
+  P --> S
+  R --> S
+  S --> T[Requirement ID + pattern + status + result]
+  T --> U[Correlation and audit evidence]
+  U --> V[Independent business review and acceptance]

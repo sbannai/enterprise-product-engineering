@@ -1,0 +1,21 @@
+flowchart TD
+    A["Request to view or execute operation"] --> B["Authenticate actor"]
+    B --> C{"Identity valid?"}
+    C -->|No| X1["Deny: unauthenticated"]
+    C -->|Yes| D["Resolve trusted tenant and application"]
+    D --> E{"Actor assigned to active scope?"}
+    E -->|No| X2["Deny: scope assignment"]
+    E -->|Yes| F["Resolve active application role grants"]
+    F --> G{"Required operation permission granted?"}
+    G -->|No| X3["Deny: role permission"]
+    G -->|Yes| H{"Capability execution requested?"}
+    H -->|No| I["Apply resource scope and field redaction"]
+    H -->|Yes| J["Check capability.execute module entitlement"]
+    J --> K{"Entitled and module mapped?"}
+    K -->|No| X4["Deny or fail closed on unavailable gate"]
+    K -->|Yes| L["Apply operation-specific approval policy if required"]
+    L --> M{"Approval satisfied?"}
+    M -->|No| X5["Deny or await authorized approval"]
+    M -->|Yes| N["Dispatch through capability router"]
+    I --> O["Return permitted scoped view"]
+    N --> P["Return operation outcome and evidence"]

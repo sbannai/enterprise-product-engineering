@@ -1,0 +1,26 @@
+flowchart TD
+ A([Authorized administrator]) --> B[Resolve trusted tenant and application scope]
+ B --> C{Invite permission and role authority?}
+ C -- No --> D[Fail closed and audit denial]
+ C -- Yes --> E[Create invitation draft: recipient, scope, roles, expiry]
+ E --> F{Approval required?}
+ F -- Yes --> G[Authorized reviewer approves]
+ F -- No --> H[Issue random single-use token]
+ G --> H
+ H --> I[Persist token hash and invitation state]
+ I --> J[Send through approved delivery adapter]
+ J --> K{Delivery acknowledged?}
+ K -- No --> L[Record failure; controlled retry]
+ K -- Yes --> M[Mark sent; acceptance still pending]
+ M --> N[Recipient opens controlled acceptance flow]
+ N --> O[Authenticate with configured OIDC]
+ O --> P{Authenticated subject matches invitation?}
+ P -- No --> Q[Reject without disclosing other account data]
+ P -- Yes --> R{Token valid, unused, not expired/revoked?}
+ R -- No --> S[Show safe expired/revoked/invalid result]
+ R -- Yes --> T[Revalidate inviter authority and target scope]
+ T --> U[Commit acceptance, subject binding and approved access grant]
+ U --> V[Append audit events and confirm access]
+ L -. resend rotates token .-> H
+ W([Administrator revokes invitation]) --> X[Invalidate token and append revocation event]
+ Y([Expiry sweep]) --> Z[Mark pending invitation expired and append event]

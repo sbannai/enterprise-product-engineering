@@ -1,0 +1,22 @@
+flowchart TD
+ A[Open EPER wireframe workspace] --> B[Load default Product overview]
+ B --> C[Render canonical navigation]
+ C --> D[User selects destination or in-screen shortcut]
+ D --> E{Known screen key and target exists?}
+ E -- No --> F[Keep current screen and report safe navigation error]
+ E -- Yes --> G[Activate matching screen section]
+ G --> H[Update active navigation item]
+ H --> I[Update page title and breadcrumb]
+ I --> J{Viewport size}
+ J -- Desktop --> K[Full sidebar and labels]
+ J -- Tablet --> L[Compact sidebar and reflow]
+ J -- Mobile --> M[Sticky horizontally scrollable navigation]
+ K --> N[Continue local prototype interaction]
+ L --> N
+ M --> N
+ N --> O{Optional support API interaction?}
+ O -- No --> P[Remain in sample/preview mode]
+ O -- Yes --> Q[Explicit short-lived authorized credential and protected support API]
+ Q --> R[Handle access/network result separately]
+ P --> S[No claim of persistence or business acceptance]
+ R --> S

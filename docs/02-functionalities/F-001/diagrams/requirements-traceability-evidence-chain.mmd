@@ -1,0 +1,21 @@
+flowchart TD
+  R[Authoritative requirement ID] --> SRC[Approved BRD and SRS locator]
+  SRC --> HLD[Approved HLD locator]
+  HLD --> LLD[Approved LLD locator]
+  LLD --> CAP[Capability and implementation]
+  CAP --> DATA[Physical data schema and ownership]
+  CAP --> API[API operation and contract]
+  CAP --> EVT[Event schema and integration]
+  CAP --> UX[Role journey, screens and responsive variants]
+  DATA --> SEC[Security and privacy controls]
+  API --> SEC
+  EVT --> SEC
+  UX --> SEC
+  SEC --> TEST[Exact test case and execution evidence]
+  TEST --> ORACLE[Approved measurable acceptance oracle]
+  ORACLE --> UAT[Authorized business UAT and decision]
+  UAT --> OPS[Release, production and operations evidence]
+  OPS --> FREEZE[Authorized traceability freeze and closure]
+  HLD -. missing locator .-> OPEN[Keep row OPEN; no promotion]
+  TEST -. missing run evidence .-> OPEN
+  UAT -. not authorized .-> OPEN

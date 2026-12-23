@@ -1,0 +1,31 @@
+Control ID,Domain,Data Class,Control Objective,Observed Source Control,Assessment,Required Evidence,Owner Role,Priority,Status
+PRIV-001,Data inventory,C2-C4,Maintain complete field-level personal data inventory,Selected schemas reviewed but no full inventory,Gap,Approved inventory and data-flow map,Privacy Owner,P0,OPEN
+PRIV-002,Classification,C0-C4,Label data by sensitivity and purpose,No comprehensive classification tags found,Gap,Approved classification and field labels,Data Governance,P0,OPEN
+PRIV-003,Purpose and lawful basis,C3-C4,Document purpose and lawful basis for each processing activity,Not evidenced in reviewed source,Gap,Processing activity register and legal review,Privacy Legal,P0,OPEN
+PRIV-004,Notice,C3,Record notice version and presentation,Remote desktop consent schema only,Partial,Notice/version/presentation evidence,Product Privacy,P1,OPEN
+PRIV-005,Consent withdrawal,C3,Propagate withdrawal to dependent sessions and processors,Remote desktop consent has revoked_at,Partial,End-to-end withdrawal propagation test,Identity Owner,P1,OPEN
+PRIV-006,Subject identity,C3,Verify requestor and representative before disclosure,No DSR workflow evidenced,Gap,Proportionate verification and case audit,Privacy Operations,P0,OPEN
+PRIV-007,Access request,C3-C4,Search and disclose scoped personal data,No complete export service evidenced,Gap,Verified subject search/export evidence,Privacy Operations,P0,OPEN
+PRIV-008,Portability,C3,Provide usable machine-readable copy where applicable,Not evidenced,Gap,Approved export schema and secure delivery,Privacy Operations,P1,OPEN
+PRIV-009,Rectification,C3,Correct inaccurate personal data with provenance,No general correction workflow evidenced,Gap,Authorized correction and audit evidence,Domain Owners,P1,OPEN
+PRIV-010,Erasure,C3-C4,Erase eligible data while handling exceptions,Scoped provider-payload tombstone and asset deleted state,Partial,End-to-end erasure and verification by domain,Privacy Operations,P0,OPEN
+PRIV-011,Restriction,C3,Restrict processing while retaining data,No generalized restriction workflow evidenced,Gap,Enforced restriction state and tests,Domain Owners,P1,OPEN
+PRIV-012,Objection,C3,Record and enforce objection where applicable,Not evidenced,Gap,Decision and processing suppression evidence,Privacy Legal,P1,OPEN
+PRIV-013,Retention policy,C2-C4,Use approved purpose-specific schedule,Provider payload policy unresolved; no implicit expiry,Gap,Approved schedule with policy IDs/versions,Data Governance,P0,OPEN
+PRIV-014,Legal hold,C2-C4,Block deletion under active hold,Provider payload legal_hold guard source,Partial,Enterprise hold register and domain-wide enforcement,Legal Operations,P0,OPEN
+PRIV-015,Session expiry,C3,Expire and revoke browser sessions,Idle/absolute expiry and subject revocation,Source present,Exact-build tests and physical row cleanup policy,Identity Engineering,P1,OPEN
+PRIV-016,Login transaction expiry,C3,Limit OIDC transaction lifetime and replay,Short expiry and one-time consumption,Source present,Expired/consumed row cleanup and test evidence,Identity Engineering,P1,OPEN
+PRIV-017,Account closure,C2-C3,Separate access disablement from erasure,Audited active/inactive/suspended/disabled lifecycle,Source present,Account closure disposition workflow,Customer Operations,P0,OPEN
+PRIV-018,Application data,C2-C3,Define archive/export/erase per entity,ACTIVE/ARCHIVED state and tenant/app RLS,Partial,Per-entity retention and erasure semantics,Application Data Owner,P1,OPEN
+PRIV-019,Asset metadata,C2-C4,Revoke access and record deletion actor/time,Deleted lifecycle with deleted_by/deleted_at,Partial,Asset delete method and audit proof,Asset Owner,P0,OPEN
+PRIV-020,External asset bytes,C3-C4,Delete object versions/replicas and verify,Bytes external to PostgreSQL,Gap,Provider adapter delete and object absence proof,Storage Owner,P0,OPEN
+PRIV-021,Provider payload,C3-C4,Encrypt and dispose payload safely,AES-GCM keyring and audited tombstone,Partial,Policy resolver and bounded purge runner,Integration Owner,P0,OPEN
+PRIV-022,Provider key lifecycle,C4,Rotate keys without losing retained data,Versioned keyring design and rotation sequence,Partial,Rotation evidence and zero-reference retirement proof,Security Operations,P1,OPEN
+PRIV-023,Audit data,C2-C4,Minimize personal data while preserving integrity,Append-only hash-chain audit and key-name sanitizer,Partial,Allowlisted payload and approved retention/redaction,Audit Owner,P0,OPEN
+PRIV-024,Payments and receipts,C3-C4,Retain immutable financial records lawfully,Immutable receipt/PDF records,Partial,Finance/legal schedule and access restriction,Finance Owner,P0,OPEN
+PRIV-025,Support tickets,C2-C3,Control free-text retention and redaction,Ticket reply body stored with tenant/app scope,Gap,Ticket retention and privacy redaction tests,Support Owner,P1,OPEN
+PRIV-026,Remote desktop consent,C3,Scope consent to subject/application/session,Grant subject expiry/revocation and session FK,Partial,Notice version and withdrawal propagation,Product Privacy,P1,OPEN
+PRIV-027,Backups,C2-C4,Prevent indefinite copies and resurrection after restore,Local smoke only; production schedule absent,Gap,Backup retention, hold, deletion ledger replay and restore proof,Database Operations,P0,OPEN
+PRIV-028,Logs and analytics,C3-C4,Minimize identifiers and prevent content leakage,No full downstream inventory evidenced,Gap,Log/analytics schema review and redaction tests,Observability Owner,P1,OPEN
+PRIV-029,Processors,C2-C4,Propagate requests to connected processors,Provider connections and external references exist,Gap,Processor register and deletion acknowledgements,Vendor Management,P1,OPEN
+PRIV-030,Privacy governance,C2-C4,Approve and audit privacy decisions,No complete privacy owner workflow evidenced,Gap,Named owner, legal review, exception and release approval,Governance,P0,OPEN

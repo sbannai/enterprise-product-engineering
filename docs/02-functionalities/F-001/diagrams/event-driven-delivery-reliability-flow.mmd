@@ -1,0 +1,25 @@
+flowchart TD
+    A[Business command admitted] --> B[Authenticate and authorize tenant/application action]
+    B --> C[Validate command and expected version]
+    C --> D[Single DB transaction: business state + audit + immutable outbox event]
+    D --> E[Commit]
+    E --> F[Independent worker discovers authorized tenant/application scope]
+    F --> G[Claim bounded batch with lease and claim-generation fence]
+    G --> H[Check durable approval for exact event]
+    H --> I{Approved?}
+    I -->|No| J[Dead-letter for operator review]
+    I -->|Yes| K[Recheck approval at adapter side-effect boundary]
+    K --> L{Still approved?}
+    L -->|No| J
+    L -->|Yes| M[Dispatch using immutable event ID as idempotency key]
+    M --> N{Outcome confirmed?}
+    N -->|Success| O[Acknowledge only with live lease and matching generation]
+    N -->|Transient failure| P[Bounded exponential retry]
+    N -->|Permanent or attempts exhausted| J
+    N -->|Ambiguous or interrupted| Q[Do not falsely ack; allow lease-expiry recovery]
+    P --> G
+    Q --> G
+    J --> R[Authorized operator inspects root cause]
+    R --> S[Idempotent audited replay request]
+    S --> G
+    O --> T[Observe counters backlog and delivery evidence]

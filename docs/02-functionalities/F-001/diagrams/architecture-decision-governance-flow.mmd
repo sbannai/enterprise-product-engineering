@@ -1,0 +1,14 @@
+flowchart TD
+  START[Decision trigger or change request] --> CLASSIFY[Classify decision and affected scope]
+  CLASSIFY --> EVIDENCE[Collect source, risk and test evidence]
+  EVIDENCE --> IMPACT[Assess API, UI, data, security, events, operations and cost]
+  IMPACT --> PROPOSE[Create ADR with alternatives and consequences]
+  PROPOSE --> AUTH{Correct decision authority approves?}
+  AUTH -- No --> DEFER[Reject, defer or request clarification]
+  AUTH -- Yes --> IMPLEMENT[Implement through reviewed change]
+  IMPLEMENT --> VERIFY[Verify exact commit, environment and acceptance evidence]
+  VERIFY --> PASS{Evidence and gates pass?}
+  PASS -- No --> REMEDIATE[Remediate; keep decision open]
+  REMEDIATE --> IMPLEMENT
+  PASS -- Yes --> RECORD[Record approval, evidence and consequences]
+  RECORD --> REVIEW[Periodic review or superseding ADR]

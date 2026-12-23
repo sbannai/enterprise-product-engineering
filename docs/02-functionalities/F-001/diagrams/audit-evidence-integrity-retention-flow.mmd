@@ -1,0 +1,30 @@
+flowchart TD
+    A[Protected user or system action] --> B[Resolve trusted tenant application actor and roles]
+    B --> C[Authorize action and classify event]
+    C -->|Denied| D[Build denial audit event]
+    C -->|Allowed| E[Execute protected mutation]
+    E --> F[Commit mutation and audit evidence atomically]
+    D --> G[Append event with canonical envelope]
+    F --> G
+    G --> H[Acquire chain lock and read chain head]
+    H --> I[Hash event with predecessor]
+    I --> J[Insert append-only event and advance head]
+    J --> K[Commit before acknowledging protected success]
+    K --> L[Scheduled integrity verifier]
+    L --> M{Chain and coverage valid?}
+    M -->|No| N[Alert security and preserve incident evidence]
+    M -->|Yes| O[Create verification report and checkpoint]
+    O --> P[Governed encrypted archive with manifest]
+    P --> Q[Retention policy and legal-hold evaluation]
+    Q --> R{Hold active or retention period open?}
+    R -->|Yes| S[Preserve evidence and record review]
+    R -->|No| T[Authorized expiry and purge workflow]
+    T --> U[Deletion certificate and post-action audit event]
+    S --> V[Controlled search and export]
+    U --> V
+    V --> W[Scoped redacted export with manifest and checksum]
+    W --> X[Audit export access and preserve evidence]
+    N --> Y[Incident investigation and restore/recovery]
+    O --> Y
+    P --> Y
+    Y --> Z[Restore chain and verify against independent checkpoint]

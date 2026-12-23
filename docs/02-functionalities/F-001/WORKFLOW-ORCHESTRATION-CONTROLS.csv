@@ -1,0 +1,517 @@
+control_id,domain,scenario,expected_result,evidence_required,priority,status
+WF-001,Definition,Unauthorized designer edits a definition,Denied and audited,Negative API test and audit reference,P1,PROPOSED
+WF-002,Definition,Definition has unreachable or unhandled terminal path,Validation rejects with actionable findings,Validator test,P1,PROPOSED
+WF-003,Publication,Publish attempted without publish permission or required approval,Publication blocked,Role and publication test,P0,PROPOSED
+WF-004,Versioning,Published definition is mutated,Mutation rejected and digest unchanged,Immutability test,P0,PROPOSED
+WF-005,Versioning,New version published while old instances run,Active instances remain pinned,Two-version integration test,P0,PROPOSED
+WF-006,Scope,Cross-tenant instance access attempted,Denied without existence disclosure,RLS and API negative tests,P0,PROPOSED
+WF-007,Scope,Cross-application access attempted,Denied under approved application boundary,API and DB scope tests,P0,PROPOSED
+WF-008,Identity,Caller forges actor or tenant fields,Trusted context prevails,Authentication context test,P0,PROPOSED
+WF-009,Instance,Same start command is replayed,One instance and one protected effect,Concurrent idempotency test,P0,PROPOSED
+WF-010,Instance,Same key reused with different payload,Conflict and no second side effect,Conflict test,P0,PROPOSED
+WF-011,Transition,Illegal state transition requested,Rejected and state unchanged,State-machine tests,P0,PROPOSED
+WF-012,Transition,Stale expected version submitted,Conflict and no overwrite,Optimistic concurrency test,P0,PROPOSED
+WF-013,Task,Two actors claim one task concurrently,Exactly one claim succeeds,Two-session PostgreSQL test,P0,PROPOSED
+WF-014,Task,Revoked assignee or expired delegate acts,Action denied,Negative authorization test,P0,PROPOSED
+WF-015,Approval,Maker self-approves where prohibited,Decision denied and audited,Approval policy test,P0,PROPOSED
+WF-016,Approval,Approval command delivered twice,One immutable decision,Idempotency and uniqueness test,P0,PROPOSED
+WF-017,Approval,Material request data changes after approval,Policy invalidates or reopens approval,Approval invalidation test,P1,PROPOSED
+WF-018,Approval,Approval quorum incomplete,Downstream action is not dispatched,Quorum integration test,P0,PROPOSED
+WF-019,Delegation,Delegation used outside scope or after expiry,Action denied,Scope and expiry test,P0,PROPOSED
+WF-020,SLA,Task is reassigned,Clock follows policy with no silent reset,Clock calculation test,P1,PROPOSED
+WF-021,SLA,Pause/resume lacks reason or permission,Command rejected,Policy and audit test,P1,PROPOSED
+WF-022,SLA,Calendar version changes during active instance,Calculation remains reproducible,Calendar-version test,P1,PROPOSED
+WF-023,SLA,Timer event delivered more than once,One logical timeout/escalation,Duplicate delivery test,P0,PROPOSED
+WF-024,Exception,Transient dependency failure,Bounded retry and stable idempotency identity,Worker retry test,P0,PROPOSED
+WF-025,Exception,External outcome is ambiguous,Reconcile before replay,Fault-injection test,P0,PROPOSED
+WF-026,Exception,Retry budget exhausted,Configured exception or NEEDS_ATTENTION,Dead-letter test,P0,PROPOSED
+WF-027,Recovery,Expired worker lease is reclaimed,New fence blocks stale acknowledgement,Multi-worker PostgreSQL test,P0,PROPOSED
+WF-028,Recovery,Operator requeues an exception,Reason permission and idempotency required,Replay tests,P0,PROPOSED
+WF-029,Compensation,Compensation partially succeeds,Partial state visible and not marked complete,Multi-step compensation test,P0,PROPOSED
+WF-030,Compensation,Compensation command duplicated,Each action remains idempotent,Duplicate compensation test,P0,PROPOSED
+WF-031,Persistence,Database or required audit dependency fails,Protected transition fails closed,Fault-injection transaction test,P0,PROPOSED
+WF-032,Events,Outbox event delivered at least once,Consumer deduplicates stable event identity,Consumer replay test,P0,PROPOSED
+WF-033,Events,Outbox row exists without consumer acknowledgement,UI does not claim downstream completion,Status projection test,P1,PROPOSED
+WF-034,UX,Stale task page submits an action,Conflict preserves input and prevents overwrite,Browser E2E test,P1,PROPOSED
+WF-035,Audit,Approval or recovery decision corrected,Original immutable record retained,Audit history test,P1,PROPOSED
+WF-036,Operations,Escalation recipient unavailable,Approved fallback without authority bypass,Escalation fault test,P1,PROPOSED
+WF-037,Graph,Exclusive gateway has zero or multiple matching conditions,Explicit fallback or safe ambiguity failure; no arbitrary route,Gateway validator/runtime tests,P0,PROPOSED
+WF-038,Graph,Parallel split event is duplicated,One branch execution token per declared edge,Idempotent split integration test,P0,PROPOSED
+WF-039,Graph,Branch completion is concurrently duplicated,One durable branch completion and one join advance,Concurrency test,P0,PROPOSED
+WF-040,Graph,ALL join receives a failed branch,Configured failure policy; never premature success,Join policy integration test,P0,PROPOSED
+WF-041,Graph,ANY join succeeds while sibling remains active,Explicit cancel/drain policy is applied,Parallel cancellation test,P1,PROPOSED
+WF-042,Graph,N-of-M threshold is reached,Join advances once and remaining branches follow policy,Join threshold test,P1,PROPOSED
+WF-043,Graph,Late branch result arrives after cancellation,Result reconciled without reopening process,Stale-result test,P0,PROPOSED
+WF-044,Graph,Loop exceeds maximum iteration,Exhaustion route is taken and audited,Loop budget test,P0,PROPOSED
+WF-045,Graph,Loop has no exit condition,Definition validation rejects graph,Static graph validation test,P0,PROPOSED
+WF-046,Graph,Concurrent branches update same variable,Declared merge/conflict policy applies; no last-write-wins,Concurrent variable merge test,P0,PROPOSED
+WF-047,Subprocess,Child definition publishes a new version after parent start,Parent remains pinned to original child version,Subprocess version test,P1,PROPOSED
+WF-048,Subprocess,Parent cancels while child side effect is ambiguous,Reconcile before compensation or retry,Fault-injection integration test,P0,PROPOSED
+WF-049,Timer,Timer expires during suspension,Explicit configured clock policy is applied,Suspend/timer integration test,P1,PROPOSED
+WF-050,Cancellation,Cancellation races worker completion,Version/fencing yields one authoritative outcome,Race-condition test,P0,PROPOSED
+WF-051,Migration,Migration maps removed active node,Dry run blocks/excludes instance with reason,Migration dry-run test,P0,PROPOSED
+WF-052,Migration,Migration command is replayed,Idempotent outcome without duplicate mutation,Migration idempotency test,P0,PROPOSED
+WF-053,Migration,Migration batch hits invariant violation,Batch halts and migrated/pending sets remain explicit,Partial-batch recovery test,P0,PROPOSED
+WF-054,Migration,External side effect occurred after migration,Forward recovery or compensation; no blind rollback,Migration recovery test,P0,PROPOSED
+WF-055,Migration,Migration materially changes approved payload,Reapproval required by policy,Approval migration test,P0,PROPOSED
+WF-056,Graph,Graph acceptance scenario GRAPH-020 is evaluated against the catalog,All 20 graph scenarios have a corresponding control record,Control catalogue reconciliation,P1,PROPOSED
+WF-057,Expression,Expression contains executable source, eval or an unknown AST node,Publication rejected,AST parser/validator negative test,P0,PROPOSED
+WF-058,Expression,Expression references an undeclared variable,Type/contract validation fails,Schema validation test,P0,PROPOSED
+WF-059,Scope,Client forges tenant/application/actor context in process data,Trusted server context prevails; forged values rejected or ignored,Authentication and scope negative tests,P0,PROPOSED
+WF-060,Privacy,Expression reads secret or unauthorized classified field,Denied without value disclosure,Field-level authorization and redaction tests,P0,PROPOSED
+WF-061,Expression,Reference resolves to MISSING,UNKNOWN semantics applied; no implicit false,Evaluator truth-table test,P0,PROPOSED
+WF-062,Expression,Reference resolves to NULL,NULL remains distinct and UNKNOWN semantics apply,Evaluator truth-table test,P0,PROPOSED
+WF-063,Expression,Boolean operators combine UNKNOWN values,Ratified three-valued truth table is followed,Property-based truth-table test,P0,PROPOSED
+WF-064,Graph,Gateway receives multiple TRUE conditions,Ambiguity failure; no arbitrary route,Gateway evaluator integration test,P0,PROPOSED
+WF-065,Graph,Gateway conditions all resolve UNKNOWN,Explicit default/error route or safe failure,Gateway null/missing test,P0,PROPOSED
+WF-066,Expression,Decimal calculation exceeds declared precision/scale,Stable error; no undeclared rounding,Decimal boundary test,P1,PROPOSED
+WF-067,Expression,Expression invokes time/random/I/O or unapproved function,Function unavailable; evaluation blocked,Function registry negative test,P0,PROPOSED
+WF-068,Security,AST or evaluation exceeds configured budget,Bounded failure; no truncation or fallback,Resource-budget test,P0,PROPOSED
+WF-069,Versioning,Function semantics change after instance start,Existing instance uses pinned function version,Two-version replay test,P0,PROPOSED
+WF-070,Transformation,Transformation omits a required output field,Output rejected; no partial commit,Transformation schema test,P0,PROPOSED
+WF-071,Privacy,Transformation moves restricted data to lower classification,Blocked without approved declassification,Classification-flow test,P0,PROPOSED
+WF-072,Graph,Parallel branches write conflicting process-variable keys,Declared reducer/conflict policy; no last-write-wins,Concurrent merge test,P0,PROPOSED
+WF-073,Versioning,Process-data schema changes after instance start,Instance remains pinned to original schema,Schema pinning integration test,P0,PROPOSED
+WF-074,Replay,Pinned evaluator version is unavailable during replay,Replay blocked or approved compatibility path; no silent substitution,Replay compatibility test,P1,PROPOSED
+WF-075,Privacy,Evaluation error contains restricted field value,Response, log and audit metadata redact the value,Redaction negative test,P0,PROPOSED
+WF-076,Expression,Same canonical input is evaluated with pinned evaluator,Same typed result and digest,Deterministic replay test,P1,PROPOSED
+WF-077,Schema,Process input includes caller-supplied tenant/application/actor identity,Schema rejects trusted-context fields; server context remains authoritative,Schema and API negative tests,P0,PROPOSED
+WF-078,Schema,Unknown process-input property is submitted,Rejected or quarantined by explicit ingestion policy; never trusted implicitly,Schema strictness test,P0,PROPOSED
+WF-079,AST,AST contains an unknown node kind or operator,Publication validation fails closed,AST validator negative test,P0,PROPOSED
+WF-080,AST,AST nesting exceeds configured maximum,Bounded validation failure,AST depth-budget test,P0,PROPOSED
+WF-081,AST,AST references undeclared namespace/path,Validation fails with safe field identifier,Reference resolution test,P0,PROPOSED
+WF-082,Expression,String value is compared with DECIMAL without explicit conversion,Typed error; no implicit coercion,Type matrix test,P0,PROPOSED
+WF-083,Expression,Decimal values are compared at threshold boundary,Exact decimal semantics; no binary floating-point drift,Decimal boundary vectors,P0,PROPOSED
+WF-084,Expression,Division by zero occurs,Stable DIVIDE_BY_ZERO error; no partial state mutation,Arithmetic error test,P1,PROPOSED
+WF-085,Privacy,AST references secrets namespace,Denied without revealing secret reference/value,Namespace authorization test,P0,PROPOSED
+WF-086,Transformation,Two mappings target the same output field,Transformation rejected,Duplicate-target validation test,P0,PROPOSED
+WF-087,Transformation,Required output field is omitted or MISSING,Transformation rejected; no partial commit,Required-output vector,P0,PROPOSED
+WF-088,Transformation,Optional output field is explicitly NULL,NULL preserved only where schema/policy permits,Null-policy test,P1,PROPOSED
+WF-089,Canonicalization,Equivalent object key order is canonicalized under approved profile,Stable digest only under the same pinned canonicalization version,Canonicalization conformance vectors,P1,PROPOSED
+WF-090,Versioning,Schema identifier resolves to changed content under same version,Publication blocked; immutable version/digest enforced,Schema registry immutability test,P0,PROPOSED
+WF-091,Evaluation,Same AST and frozen snapshot are evaluated across supported runtimes,Same typed result under pinned semantic profile,Cross-runtime conformance vectors,P1,PROPOSED
+WF-092,Transformation,Transformation fails after computing intermediate fields,No partial output committed; stable error returned,Atomic transformation test,P0,PROPOSED
+WF-093,Command,StartInstance repeats with same idempotency key and digest,Original receipt returned; one process instance,Concurrent command idempotency test,P0,PROPOSED
+WF-094,Command,Same idempotency key is reused with a different payload,Conflict; no second mutation,Idempotency digest conflict test,P0,PROPOSED
+WF-095,Security,Caller supplies forged tenant/application/actor identity in command,Trusted server context prevails,Command authorization negative test,P0,PROPOSED
+WF-096,Versioning,Command references unpublished or changed definition digest,Rejected; no silent version substitution,Definition pinning test,P0,PROPOSED
+WF-097,Concurrency,CompleteTask uses stale expected version,Conflict; no overwrite,Optimistic concurrency test,P0,PROPOSED
+WF-098,Authorization,Task assignment is revoked after task page is opened,Action denied at submission,Action-time authorization test,P0,PROPOSED
+WF-099,Command,Command is accepted while worker is unavailable,Durable pending receipt; not shown as completed,Durable acceptance/recovery test,P0,PROPOSED
+WF-100,Concurrency,Cancel races with task completion,One authoritative aggregate outcome,Race-condition integration test,P0,PROPOSED
+WF-101,Timer,Timer delivery is duplicated,One logical timer transition,Duplicate timer delivery test,P0,PROPOSED
+WF-102,Retry,Retry requested for permanent validation failure,Retry denied,Retry-policy negative test,P0,PROPOSED
+WF-103,Retry,Retry requested while provider outcome is unknown,Reconciliation required first,Ambiguous outcome test,P0,PROPOSED
+WF-104,Recovery,Reconciliation evidence is missing or conflicting,Remains unresolved or NEEDS_ATTENTION,Reconciliation evidence test,P0,PROPOSED
+WF-105,Compensation,Compensation lacks separate approval,Denied; no side effect,Compensation authorization test,P0,PROPOSED
+WF-106,Compensation,Compensation is partially completed,Partial state visible; not marked compensated,Partial compensation test,P0,PROPOSED
+WF-107,Events,Event is delivered more than once,Consumer deduplicates by eventId,Consumer idempotency test,P0,PROPOSED
+WF-108,Events,Consumer receives unsupported event schema version,Safely quarantined; no guessed interpretation,Consumer schema compatibility test,P1,PROPOSED
+WF-109,Events,Outbox event is published but consumer has not acknowledged,UI does not claim consumer completion,Delivery status projection test,P1,PROPOSED
+WF-110,Recovery,Stale worker commits after lease fencing changes,Commit rejected,Worker fencing integration test,P0,PROPOSED
+WF-111,Authorization,Authorization is revoked before delayed command executes,Worker action-time check denies action,Delayed execution authorization test,P0,PROPOSED
+WF-112,Privacy,Event or log contains restricted source field,Value excluded or redacted,Event/log redaction test,P0,PROPOSED
+WF-113,Events,Unauthorized operator requests event replay,Replay denied and audited,Replay authorization test,P0,PROPOSED
+WF-114,Command,Command uses unsupported contract version,Stable version error; no mutation,Contract version test,P1,PROPOSED
+WF-115,Concurrency,Mutable aggregate command omits expected version,Request rejected,Command schema/handler test,P0,PROPOSED
+WF-116,Command,Command payload exceeds configured size,Bounded validation rejection,Payload limit test,P1,PROPOSED
+WF-117,Authorization,Unauthenticated user invokes protected workflow command,Denied; no side effect,Authentication negative test,P0,PROPOSED
+WF-118,Authorization,Caller forges tenant/application/role/permission fields,Trusted server context prevails,Trusted-context test,P0,PROPOSED
+WF-119,Authorization,User has permission but wrong application/resource scope,Denied without cross-scope disclosure,Scope authorization test,P0,PROPOSED
+WF-120,Policy,Policy service returns unavailable or INDETERMINATE,Fail closed; safe exception,Policy failure test,P0,PROPOSED
+WF-121,Separation of duties,Maker attempts to approve own material proposal,Denied,Maker-checker test,P0,PROPOSED
+WF-122,Separation of duties,Designer/publisher attempts business approval solely due to design role,Denied,Role separation test,P0,PROPOSED
+WF-123,Separation of duties,Requester/beneficiary attempts approval,Denied unless separately ratified exception,Conflict-of-interest test,P0,PROPOSED
+WF-124,Quorum,Same human submits duplicate approval through multiple sessions,Counts once,Distinct-principal quorum test,P0,PROPOSED
+WF-125,Quorum,Quorum includes revoked/inactive/conflicted approver,Ineligible decision excluded; quorum not falsely met,Eligibility snapshot test,P0,PROPOSED
+WF-126,Approval binding,Proposal changes after prior approvals,Old approvals no longer satisfy changed proposal,Proposal digest invalidation test,P0,PROPOSED
+WF-127,Approval binding,Approval references stale proposal digest,Rejected,Digest binding test,P0,PROPOSED
+WF-128,Quorum,N-of-M quorum has fewer than N distinct eligible approvals,Stage remains pending,Quorum boundary test,P0,PROPOSED
+WF-129,Approval stages,Later sequential stage receives decision before prior stage completes,Stage ordering enforced,Sequential stage test,P1,PROPOSED
+WF-130,Delegation,Delegate acts after expiry or revocation,Denied at action time,Delegation expiry/revocation test,P0,PROPOSED
+WF-131,Delegation,Delegate attempts sub-delegation,Denied under proposed default,Delegation policy test,P1,PROPOSED
+WF-132,Delegation,Delegate acts outside delegated resource/action scope,Denied,Delegation scope test,P0,PROPOSED
+WF-133,Delegation,Delegator lacks permission required by delegated action,Delegate cannot exceed delegator authority,Delegated authority test,P0,PROPOSED
+WF-134,Delegation,Delegator and delegate both attempt to count in same quorum,Explicit policy applied; default prevents double counting,Quorum delegation test,P1,PROPOSED
+WF-135,Authorization,Permission revoked after task page is loaded,Submission denied,Action-time authorization test,P0,PROPOSED
+WF-136,Worker security,Queued worker executes after initiating user's authority is revoked,Worker rechecks service/action policy; no inherited user privilege,Worker authorization test,P0,PROPOSED
+WF-137,Compensation,Compensation proposer attempts to be sole compensation approver,Denied,Compensation maker-checker test,P0,PROPOSED
+WF-138,Compensation,Compensation approved while target operation outcome unresolved,Execution blocked pending reconciliation,Reconciliation precondition test,P0,PROPOSED
+WF-139,Emergency access,Emergency override attempted without explicit grant,Denied and audited,Break-glass negative test,P0,PROPOSED
+WF-140,Audit authorization,Audit export attempted without scoped export permission,Denied; no data disclosure,Audit export scope test,P0,PROPOSED
+WF-141,SLA clock,24-hour elapsed SLA crosses weekend,Elapsed clock continues,Elapsed clock boundary test,P0,PROPOSED
+WF-142,Business calendar,Business SLA crosses non-working hours,Only calendar working intervals consumed,Business-time arithmetic test,P0,PROPOSED
+WF-143,Business calendar,Business SLA crosses holiday closure,Closure excluded using pinned calendar,Holiday calendar test,P0,PROPOSED
+WF-144,Business calendar,Calendar uses split shifts,Remaining duration resumes at next interval,Split-shift calculation test,P1,PROPOSED
+WF-145,Timezone,Deadline crosses daylight-saving gap,Deterministic documented resolution,DST gap test,P0,PROPOSED
+WF-146,Timezone,Deadline crosses repeated daylight-saving hour,Deterministic instant and audit trace,DST overlap test,P0,PROPOSED
+WF-147,Calendar validation,Calendar timezone missing or invalid,Activation/publication rejected,Calendar validation test,P0,PROPOSED
+WF-148,Calendar versioning,Calendar changes after SLA starts,Existing instance remains pinned absent approved migration,Pinned calendar test,P0,PROPOSED
+WF-149,SLA idempotency,Duplicate start event delivered,One SLA instance/clock only,Duplicate start event test,P0,PROPOSED
+WF-150,SLA completion,Completion recorded after due instant,Completion retained as late/breached,Late completion test,P0,PROPOSED
+WF-151,SLA authorization,Unauthorized actor requests pause,Denied and audited,Pause authorization test,P0,PROPOSED
+WF-152,SLA pause,Task queued or unassigned,Clock continues unless policy explicitly says otherwise,Implicit pause negative test,P0,PROPOSED
+WF-153,SLA idempotency,Repeated pause command submitted,Idempotent; no duplicate pause interval,Pause idempotency test,P1,PROPOSED
+WF-154,SLA pause,Pause cap expires,Configured resume/exception occurs,Pause cap test,P1,PROPOSED
+WF-155,Escalation,Escalation notification delivered twice,One logical escalation occurrence,Escalation dedupe test,P0,PROPOSED
+WF-156,Escalation,Recipient acknowledges alert,Clock continues unless acknowledgement is completion,Acknowledgement semantics test,P1,PROPOSED
+WF-157,Escalation,Escalation delivery fails,SLA unchanged; delivery failure surfaced,Notification failure test,P0,PROPOSED
+WF-158,Escalation,Task reassigned during escalation,New assignee still requires action-time authorization,Reassignment authorization test,P0,PROPOSED
+WF-159,Breach,Breach waiver approved,Breach history retained; waiver separately audited,Breach waiver audit test,P0,PROPOSED
+WF-160,Durable timer,Worker crashes after claiming timer,Lease/fencing enables safe recovery,Timer lease recovery test,P0,PROPOSED
+WF-161,Durable timer,Stale worker completes after lease expiry,Fencing prevents stale commit,Timer fencing test,P0,PROPOSED
+WF-162,Durable timer,Scheduler unavailable past due instant,Clock remains authoritative; overdue timer recovered once logically,Scheduler outage recovery test,P0,PROPOSED
+WF-163,Durable timer,Queue redelivers timer event,Consumer deduplicates by occurrence identity,Timer consumer dedupe test,P0,PROPOSED
+WF-164,Clock integrity,Clock skew exceeds configured bound,Side effects held; operational alert raised,Clock skew fault test,P0,PROPOSED
+WF-165,Policy migration,Policy migration changes due date,Simulation, approval and versioned migration required,SLA migration test,P0,PROPOSED
+WF-166,Timer recovery,Poison timer repeatedly fails,Bounded dead-letter/reconciliation path; not silently dropped,Poison timer test,P1,PROPOSED
+WF-167,Exception classification,Validation error is classified,Correction route; no blind retry,Classification disposition test,P0,PROPOSED
+WF-168,Retry policy,Transient dependency failure occurs,Bounded policy-controlled retry,Retry policy test,P0,PROPOSED
+WF-169,Retry policy,Retry budget exhausted,Operator or configured terminal route,Retry budget exhaustion test,P0,PROPOSED
+WF-170,Unknown outcome,Provider timeout occurs after request transmission,Outcome marked unknown; replay frozen,Unknown outcome containment test,P0,PROPOSED
+WF-171,Reconciliation,Reconciliation confirms operation applied,Workflow continues without duplicate side effect,Applied outcome reconciliation test,P0,PROPOSED
+WF-172,Reconciliation,Reconciliation confirms operation not applied,Retry considered only after eligibility checks,Not-applied reconciliation test,P0,PROPOSED
+WF-173,Reconciliation,Eventually consistent provider lookup returns not found,Remains unknown absent proof of non-application,Provider consistency contract test,P0,PROPOSED
+WF-174,Idempotency,Same idempotency key reused with different payload digest,Conflict; no second operation,Idempotency digest conflict test,P0,PROPOSED
+WF-175,Recovery,Worker crashes after provider success before local persistence,Reconciliation discovers applied outcome,Crash-window recovery test,P0,PROPOSED
+WF-176,Idempotency,Duplicate retry delivery arrives,One logical operation outcome,Duplicate retry delivery test,P0,PROPOSED
+WF-177,Authorization,Authorization revoked before retry worker runs,Action denied at execution time,Retry worker authorization test,P0,PROPOSED
+WF-178,Cancellation,Process cancelled while retry is scheduled,Retry suppressed; history retained,Cancelled retry suppression test,P0,PROPOSED
+WF-179,Integrity,Integrity/checksum failure occurs,Quarantine; no automatic replay,Integrity quarantine test,P0,PROPOSED
+WF-180,Dead letter,Poison event exceeds retry policy,Dead-letter with complete provenance,Dead-letter exhaustion test,P1,PROPOSED
+WF-181,Replay authorization,Unauthorized operator attempts replay,Denied and audited,Replay authorization test,P0,PROPOSED
+WF-182,Replay validation,Authorized replay uses incompatible schema,Rejected before side effect,Replay schema compatibility test,P0,PROPOSED
+WF-183,Compensation,Compensation proposed before original outcome reconciled,Proposal blocked,Compensation precondition test,P0,PROPOSED
+WF-184,Compensation,Compensation proposed for confirmed-not-applied operation,Rejected,Compensation eligibility test,P0,PROPOSED
+WF-185,Compensation SoD,Compensation maker attempts sole approval,Denied by separation of duties,Compensation approval SoD test,P0,PROPOSED
+WF-186,Compensation,Compensation provider outcome is unknown,Reconcile before compensation retry,Compensation unknown outcome test,P0,PROPOSED
+WF-187,Compensation,Compensation partially succeeds,Partial state and residual exposure recorded,Partial compensation test,P0,PROPOSED
+WF-188,Compensation,Compensation fails,Incident/operator path; original outcome retained,Compensation failure test,P0,PROPOSED
+WF-189,Worker fencing,Stale worker commits after lease expiry,Fencing rejects commit,Recovery worker fencing test,P0,PROPOSED
+WF-190,Recovery fairness,Recovery batch exceeds per-tenant budget,Backpressure and fair scheduling,Tenant recovery budget test,P1,PROPOSED
+WF-191,Operator evidence,Operator marks outcome applied without evidence,Denied or remains unresolved,Operator evidence gate test,P0,PROPOSED
+WF-192,Exception closure,Operator closes exception with open dependent work,Closure blocked,Exception closure precondition test,P0,PROPOSED
+WF-193,Privacy,Sensitive provider payload appears in error/log,Redaction prevents disclosure,Exception payload redaction test,P0,PROPOSED
+WF-194,Audit durability,Recovery service cannot persist audit record,Protected side effect fails closed,Recovery audit fail-closed test,P0,PROPOSED
+WF-195,Audit completeness,Protected action is committed,Attributable audit record durably linked,Audit linkage test,P0,PROPOSED
+WF-196,Audit durability,Protected action cannot persist mandatory audit intent,Action fails closed,Audit fail-closed test,P0,PROPOSED
+WF-197,Audit provenance,Caller forges actor, tenant or event timestamp,Trusted server metadata is authoritative,Trusted metadata test,P0,PROPOSED
+WF-198,Delegation traceability,Delegated approval is recorded,Actor and delegator both traceable,Delegation audit test,P0,PROPOSED
+WF-199,Worker traceability,Worker executes triggered action,Service identity and causation recorded separately,Worker provenance test,P0,PROPOSED
+WF-200,Event idempotency,Duplicate event is redelivered,One logical event identity; duplicate delivery deduped,Audit event dedupe test,P0,PROPOSED
+WF-201,Event ordering,Cross-service events arrive out of order,Causation/version semantics preserve trace,Causation ordering test,P0,PROPOSED
+WF-202,Integrity,Audit record content is modified,Integrity verification fails,Record digest verification test,P0,PROPOSED
+WF-203,Integrity,Audit record deleted or sequence truncated,Checkpoint/chain verification detects gap,Tamper/truncation test,P0,PROPOSED
+WF-204,Integrity,Records reordered or inserted,Integrity verification detects mismatch,Sequence integrity test,P0,PROPOSED
+WF-205,Key lifecycle,Signing key rotates,Historical records remain verifiable,Key rotation verification test,P0,PROPOSED
+WF-206,Key lifecycle,Signing key is revoked,Verification reports key status; evidence preserved,Key revocation test,P1,PROPOSED
+WF-207,Audit operations,Audit pipeline is delayed,Lag visible; no false completeness claim,Audit lag monitoring test,P1,PROPOSED
+WF-208,Outbox,Publisher crashes after send,At-least-once recovery without new logical event,Outbox crash recovery test,P0,PROPOSED
+WF-209,Audit reconciliation,Orphaned business/audit link detected,Gap recorded and investigated; history not rewritten,Audit reconciliation test,P0,PROPOSED
+WF-210,Privacy,Secret appears in event payload,Redaction prevents persistence/disclosure,Audit redaction test,P0,PROPOSED
+WF-211,Audit authorization,User queries another tenant's audit record,No cross-scope disclosure,Audit tenant isolation test,P0,PROPOSED
+WF-212,Evidence authorization,User accesses evidence object without permission,Denied and access attempt audited,Evidence access authorization test,P0,PROPOSED
+WF-213,Export authorization,Bulk export requested without required approval,Denied,Bulk export dual-control test,P0,PROPOSED
+WF-214,Legal hold,Legal hold is applied,Eligible disposal suspended and hold audited,Legal hold activation test,P0,PROPOSED
+WF-215,Retention,Retention expires while legal hold is active,Disposal blocked,Retention hold precedence test,P0,PROPOSED
+WF-216,Disposal,Authorized disposal occurs after hold release,Disposal audited; integrity consequences documented,Evidence disposal test,P0,PROPOSED
+WF-217,Compliance reporting,Report contains missing source records,Coverage gap disclosed; not reported as zero,Report completeness test,P0,PROPOSED
+WF-218,Export integrity,Export bundle is altered,Independent verification returns INVALID,Export tamper test,P0,PROPOSED
+WF-219,Export completeness,Export bundle omits required manifest item,Verification returns INCOMPLETE,Export manifest completeness test,P0,PROPOSED
+WF-220,Export verification,Audit integrity proof cannot be checked,Status UNVERIFIABLE, never VALID,Unverifiable proof test,P0,PROPOSED
+WF-221,Audit correction,Correction to historical event is required,New linked correction event; original preserved,Append-only correction test,P0,PROPOSED
+WF-222,Compliance reporting,Compliance report is generated,Scope, filters, logic, source versions and coverage included,Report provenance test,P1,PROPOSED
+WF-223,Audit availability,Audit store unavailable during privileged operation,Declared fail-closed policy enforced,Audit availability policy test,P0,PROPOSED
+WF-224,Time traceability,Report spans daylight-saving boundary,Explicit timezone and UTC interval semantics preserved,Report time boundary test,P1,PROPOSED
+WF-225,Tenant isolation,Tenant A requests Tenant B resource by guessed ID,Denied without existence disclosure,Cross-tenant IDOR test,P0,PROPOSED
+WF-226,Application isolation,Same tenant user lacks target application membership,Denied,Application membership test,P0,PROPOSED
+WF-227,Application isolation,Application A user requests Application B workflow,Denied absent explicit grant,Cross-application isolation test,P0,PROPOSED
+WF-228,Scope resolution,Caller changes tenant/application in request payload,Trusted context wins; mismatch denied,Forged scope test,P0,PROPOSED
+WF-229,Query isolation,Resource lookup performed by ID without scope predicate,Query/test gate detects unscoped access,Scoped repository query test,P0,PROPOSED
+WF-230,Ownership integrity,Application-scoped row omits tenant/application ownership,Constraint/validation rejects,Ownership constraint test,P0,PROPOSED
+WF-231,Referential integrity,Foreign key links resources across incompatible scopes,Constraint rejects,Composite ownership FK test,P0,PROPOSED
+WF-232,Database isolation,Runtime DB role attempts cross-scope read under RLS,Denied,Runtime-role RLS negative test,P0,PROPOSED
+WF-233,Connection pooling,Pooled DB connection reused after another tenant request,Scope context cleared/re-established; no leakage,Pooled scope context test,P0,PROPOSED
+WF-234,Credential isolation,Superuser/bypass-RLS credential used by runtime service,Deployment/configuration gate rejects,Runtime DB role audit,P0,PROPOSED
+WF-235,Capability isolation,Tenant-only capability grant presented as application isolation proof,Evidence gap remains open; no false pass,Capability scope inventory test,P0,PROPOSED
+WF-236,Capability policy,Capability explicitly tenant-wide,Access only follows ratified tenant-wide policy,Tenant-wide capability authorization test,P1,PROPOSED
+WF-237,Capability policy,Capability is application-scoped,Exact tenant/application grant required,Application capability scope test,P0,PROPOSED
+WF-238,Shared templates,Application starts shared published template,New instance belongs to consumer; source immutable,Shared template instantiation test,P1,PROPOSED
+WF-239,Shared templates,Application attempts to edit shared template source,Denied,Shared template immutability test,P0,PROPOSED
+WF-240,Ownership,Workflow instance attempts to change owner application,Denied; controlled federation required,Instance ownership immutability test,P0,PROPOSED
+WF-241,Approval isolation,Approver belongs to same tenant but different application,Ineligible absent explicit cross-app grant,Approval scope isolation test,P0,PROPOSED
+WF-242,Worker isolation,Timer/retry worker receives forged or stale scope metadata,Reject before side effect,Worker scope validation test,P0,PROPOSED
+WF-243,Idempotency isolation,Idempotency key reused across two applications,No collision or cross-app result disclosure,Scoped idempotency key test,P0,PROPOSED
+WF-244,Cache isolation,Cache key omits tenant/application scope,Isolation test detects collision,Scoped cache key test,P0,PROPOSED
+WF-245,Object storage isolation,Object reference from another application is requested,Denied,Object ownership authorization test,P0,PROPOSED
+WF-246,Search isolation,Search/count query spans inaccessible applications,Results/counts scoped before aggregation,Search aggregate isolation test,P0,PROPOSED
+WF-247,Federation,Cross-application handoff lacks destination inbound grant,Destination rejects,Federation grant negative test,P0,PROPOSED
+WF-248,Federation idempotency,Cross-application event is redelivered,Idempotent processing within destination scope,Federated event dedupe test,P0,PROPOSED
+WF-249,Federation revocation,Source federation grant revoked before next command,Subsequent command denied,Federation revocation test,P0,PROPOSED
+WF-250,Cross-tenant federation,Cross-tenant federation attempted without explicit trust,Denied,Cross-tenant trust negative test,P0,PROPOSED
+WF-251,Shared references,Shared template/reference version changes,Existing consumer version remains pinned unless adopted,Shared version pinning test,P1,PROPOSED
+WF-252,Lifecycle containment,Application suspended while timers/retries pending,Policy-controlled containment; no unauthorized side effect,Suspension queue containment test,P0,PROPOSED
+WF-253,Deprovisioning,Application deprovisioning begins with legal hold,Disposal blocked; hold evidence retained,Application hold lifecycle test,P0,PROPOSED
+WF-254,Ownership transfer,Ownership transfer attempted without approval and validation,Denied; no partial reassignment,Ownership transfer authorization test,P0,PROPOSED
+WF-255,Support access,Support operator requests business data without JIT grant,Denied and audited,JIT support access test,P0,PROPOSED
+WF-256,Backup and restore,Restore rehydrates tenant/application data,Isolation and ownership validation required before access,Restore isolation test,P0,PROPOSED
+WF-257,Version integrity,Published definition is edited in place,Mutation rejected; new immutable version required,Published definition immutability test,P0,PROPOSED
+WF-258,Version integrity,Same version identifier is submitted with changed digest,Integrity conflict; publication blocked,Version digest uniqueness test,P0,PROPOSED
+WF-259,Canonicalization,Definition digest uses unapproved canonicalization profile,Comparison rejected as incomparable,Canonicalization profile test,P0,PROPOSED
+WF-260,Concurrency,Two editors update same draft revision,Stale expected revision conflicts; no overwrite,Draft optimistic concurrency test,P1,PROPOSED
+WF-261,Approval binding,Candidate changes after approval,Approval invalidated by digest mismatch,Approval digest binding test,P0,PROPOSED
+WF-262,Separation of duties,Author attempts sole approval of own material change,Denied by maker-checker,Definition maker-checker test,P0,PROPOSED
+WF-263,Publication,Publisher submits digest other than approved digest,Publication denied,Publish digest binding test,P0,PROPOSED
+WF-264,Change governance,Semantic change is unclassified or ambiguous,Publication/adoption blocked pending review,Change classification negative test,P0,PROPOSED
+WF-265,Security governance,Security-critical change lacks security-owner approval,Publication/adoption blocked,Security change approval test,P0,PROPOSED
+WF-266,Instance pinning,New version is published while old instances run,Existing instances remain pinned,Active instance version pinning test,P0,PROPOSED
+WF-267,Version resolution,New instance resolves mutable latest alias,Alias resolves once to immutable version and digest,Alias resolution test,P0,PROPOSED
+WF-268,Dependency closure,Pinned evaluator or subprocess version is unavailable,Execution/replay blocked or approved compatibility bridge required,Dependency availability test,P0,PROPOSED
+WF-269,Dependency governance,Dependency changes without graph change,Dependency impact included in review,Dependency diff completeness test,P1,PROPOSED
+WF-270,Migration contract,Migration request omits source/target digest or scope,Request rejected,Migration manifest validation test,P0,PROPOSED
+WF-271,Migration preflight,Dry run detects an unmapped active node,Instance blocked/excluded with stable reason,Dry-run mapping coverage test,P0,PROPOSED
+WF-272,Migration preflight,Source state changes after dry run,Preview invalidated; rerun required,Preview freshness test,P0,PROPOSED
+WF-273,Migration authorization,Dry run passes but migration approval is absent,No mutation,Migration approval gate test,P0,PROPOSED
+WF-274,Migration authorization,Approval references another mapping digest,Execution denied,Mapping digest approval test,P0,PROPOSED
+WF-275,Concurrency,Task completes concurrently with migration,Expected-version conflict and safe re-evaluation,Migration task race test,P0,PROPOSED
+WF-276,Timer,Timer expires during migration,One authoritative outcome; no lost or duplicate timer,Migration timer race test,P0,PROPOSED
+WF-277,Worker security,Migration lease expires and stale worker resumes,Fence rejects stale commit,Migration worker fencing test,P0,PROPOSED
+WF-278,Idempotency,Per-instance migration command is replayed,Original outcome returned; no duplicate transition,Migration idempotency test,P0,PROPOSED
+WF-279,Partial progress,One instance fails inside bounded batch,Committed results explicit; failed instance unchanged,Partial batch recovery test,P0,PROPOSED
+WF-280,Operations,Migration batch is paused or aborted,Future work stops; committed progress preserved,Migration pause abort test,P1,PROPOSED
+WF-281,Approval binding,Approval payload materially changes in target version,Reapproval required under policy,Approval migration invalidation test,P0,PROPOSED
+WF-282,External effects,External provider outcome is unknown,Reconciliation required before migration-dependent retry or replay,Unknown outcome migration test,P0,PROPOSED
+WF-283,Recovery,Migration crosses irreversible external side effect,Pointer rollback does not claim reversal; forward fix or approved compensation,Irreversible migration recovery test,P0,PROPOSED
+WF-284,Isolation,Cross-application migration lacks destination authority,Denied without existence disclosure,Migration application isolation test,P0,PROPOSED
+WF-285,Isolation,Tenant-wide publisher attempts unauthorized application adoption,Denied by application scope policy,Application adoption authorization test,P0,PROPOSED
+WF-286,Deprecation,Deprecated version is selected for a new instance,Policy warning or denial; pinned active instances continue,Deprecated version adoption test,P1,PROPOSED
+WF-287,Retirement,Retirement requested while active instances or legal hold remain,Blocked or explicit exception required,Definition retirement guard test,P0,PROPOSED
+WF-288,Reporting,Migration report omits excluded or unresolved instances,Report marked incomplete; no full-completion claim,Migration report completeness test,P0,PROPOSED
+WF-289,Evidence,Evidence manifest digest mismatches migration records,Verification fails,Migration evidence integrity test,P0,PROPOSED
+WF-290,Emergency governance,Unauthorized actor requests emergency withdrawal,Denied and audited,Emergency withdrawal authorization test,P0,PROPOSED
+WF-291,Retention,Authorized audit requests retired definition,Immutable version and provenance remain retrievable,Retired definition retrieval test,P1,PROPOSED
+WF-292,Command observability,Command is durably accepted but processing has not completed,Dashboard shows accepted/pending and not business completion,Command state projection test,P0,PROPOSED
+WF-293,Metric integrity,Duplicate command or transition is observed,Metric counts logical operation under defined dedupe rule,Metric deduplication test,P1,PROPOSED
+WF-294,Data freshness,Late event arrives after report watermark,Report shows freshness impact and lineage,Late event reporting test,P1,PROPOSED
+WF-295,Telemetry schema,Signal lacks required schema version,Quarantined/rejected with quality metric; no silent parse,Telemetry schema validation test,P0,PROPOSED
+WF-296,Scope integrity,Tenant/application scope is absent or forged in telemetry,Trusted scope is not inferred from caller fields,Telemetry trusted scope test,P0,PROPOSED
+WF-297,Isolation,Dashboard aggregates inaccessible application data,Query denied or scoped before aggregation,Dashboard application isolation test,P0,PROPOSED
+WF-298,Privacy,Metric label contains email token or raw payload,Redaction/validation blocks emission,Telemetry sensitive label test,P0,PROPOSED
+WF-299,Metric cardinality,High-cardinality identifier is proposed as metric label,Catalogue rejects or transforms to approved bounded dimension,Metric cardinality policy test,P1,PROPOSED
+WF-300,Telemetry resilience,Metrics pipeline is unavailable,Workflow follows bounded telemetry-failure policy; loss visible,Telemetry outage fault test,P0,PROPOSED
+WF-301,Audit integrity,Authoritative audit event cannot be durably recorded,Protected transition follows audit fail-closed contract; diagnostic log not substituted,Audit dependency failure test,P0,PROPOSED
+WF-302,Tracing,Trace spans cross asynchronous worker/provider boundary,Correlation and causation linked without granting authority,Distributed trace propagation test,P1,PROPOSED
+WF-303,Metric correctness,Percentile dashboard combines incompatible populations,Invalid aggregation rejected,Histogram aggregation test,P1,PROPOSED
+WF-304,SLI quality,Low-volume SLI has insufficient sample,Report marks insufficient data; no false SLO pass,Low-volume SLI test,P1,PROPOSED
+WF-305,SLI coverage,SLO denominator excludes failed or missing telemetry,Coverage defect surfaced; no misleading success rate,SLI completeness test,P0,PROPOSED
+WF-306,Alerting,Sustained fast-burn error-budget condition occurs,One deduplicated actionable alert with playbook,Alert burn-rate test,P0,PROPOSED
+WF-307,Alerting,Transient failure resolves within persistence window,No unnecessary page; event remains observable,Alert hysteresis test,P1,PROPOSED
+WF-308,Alert routing,Alert recipient is unavailable,Approved escalation path used without authority bypass,Alert escalation fault test,P1,PROPOSED
+WF-309,Alert lifecycle,Alert condition recovers,Resolution recorded with recovery window and owner,Alert resolution test,P1,PROPOSED
+WF-310,Progress monitoring,Workflow waits on approved external business response,Not classified as stuck without policy basis,Legitimate wait classifier test,P0,PROPOSED
+WF-311,Progress monitoring,Workflow exceeds state-specific no-progress threshold,Explainable NO_PROGRESS alert; no automatic business mutation,No-progress detector test,P0,PROPOSED
+WF-312,Progress monitoring,Workflow is suspended by authorized policy,Dashboard distinguishes suspended from stalled,Suspended state projection test,P1,PROPOSED
+WF-313,Timer observability,Timer fires late or is delivered twice,Lag and deduplication visible; one logical transition,Timer observability test,P0,PROPOSED
+WF-314,Event observability,Outbox publishes but consumer has not acknowledged,Dashboard distinguishes published from consumed,Outbox consumer lag test,P0,PROPOSED
+WF-315,Provider observability,Provider outcome is unknown,Dedicated unresolved-outcome metric and reconciliation age,Unknown outcome metric test,P0,PROPOSED
+WF-316,Exception observability,Retry budget is exhausted,Quarantine exposure visible; no infinite retry,Retry exhaustion dashboard test,P0,PROPOSED
+WF-317,Recovery observability,Reconciliation queue exceeds approved threshold,Owned alert includes oldest age and affected-scope summary,Reconciliation backlog alert test,P0,PROPOSED
+WF-318,Compensation observability,Compensation is proposed or queued but incomplete,Dashboard does not report compensation complete,Compensation state projection test,P0,PROPOSED
+WF-319,Telemetry freshness,Telemetry source stops while dashboard cache remains healthy,Freshness/coverage warning prevents green status,Stale source detection test,P0,PROPOSED
+WF-320,Reporting integrity,Report has partial source coverage,PARTIAL/INCOMPLETE state and exclusions disclosed,Report completeness test,P0,PROPOSED
+WF-321,Reporting lineage,Late events restate historical business metric,Versioned report lineage and correction indicator retained,Report restatement test,P1,PROPOSED
+WF-322,Operational security,Operator opens recovery action from alert,Action-time authorization reason and audit required,Alert action authorization test,P0,PROPOSED
+WF-323,Runbook safety,Runbook retries ambiguous provider operation,Reconciliation required before replay,Runbook safety review test,P0,PROPOSED
+WF-324,Capacity reporting,Capacity forecast uses incomplete sample,Limitations and confidence disclosed; no guarantee implied,Capacity forecast quality test,P1,PROPOSED
+WF-325,Accessibility,Dashboard viewed on tablet/mobile or by keyboard,Responsive accessible status and drill-down retained,Dashboard accessibility test,P1,PROPOSED
+WF-326,Reporting isolation,Cross-tenant/application report is requested,Explicit reporting authority and safe aggregation enforced,Cross-scope report authorization test,P0,PROPOSED
+WF-327,Admin isolation,Tenant administrator opens another tenant application,Denied without existence disclosure,Tenant admin isolation test,P0,PROPOSED
+WF-328,Admin isolation,Application administrator requests sibling application control,Denied,Application admin scope test,P0,PROPOSED
+WF-329,Admin privacy,Platform administrator views tenant business payload without grant,Denied; operational metadata only,Platform payload access test,P0,PROPOSED
+WF-330,Trusted context,Caller forges tenant/application scope in admin command,Server-derived scope prevails,Admin trusted scope test,P0,PROPOSED
+WF-331,Authorization,Role assignment revoked after admin page loads,Action denied at submission,Admin action-time authorization test,P0,PROPOSED
+WF-332,Role governance,Role grant lacks required scope owner or expiry,Rejected,Role grant validation test,P0,PROPOSED
+WF-333,Separation of duties,Conflicted proposer attempts sole configuration approval,Denied by maker-checker,Configuration maker-checker test,P0,PROPOSED
+WF-334,Configuration integrity,Configuration changes after approval,Approval invalidated by digest mismatch,Configuration digest binding test,P0,PROPOSED
+WF-335,Configuration concurrency,Activation uses stale expected revision,Conflict; prior active configuration remains,Configuration optimistic concurrency test,P0,PROPOSED
+WF-336,Configuration dependency,Configuration references unavailable dependency,Activation blocked,Configuration dependency validation test,P0,PROPOSED
+WF-337,Secrets,Configuration embeds secret value rather than approved reference,Rejected and value redacted,Secret reference validation test,P0,PROPOSED
+WF-338,Security governance,Critical authorization/scope policy change lacks security approval,Activation denied,Critical configuration approval test,P0,PROPOSED
+WF-339,Time governance,Configuration scheduled for ambiguous timezone instant,Reject or deterministic ratified resolution,Effective-time validation test,P1,PROPOSED
+WF-340,Bulk administration,Bulk preview population changes before execution,Preview and approval invalidated,Bulk preview freshness test,P0,PROPOSED
+WF-341,Bulk administration,Bulk action partially fails,Committed/pending/failed outcomes reported separately,Partial bulk operation test,P0,PROPOSED
+WF-342,Bulk idempotency,Same bulk operation is replayed,Idempotent result; no duplicate mutation,Bulk idempotency test,P0,PROPOSED
+WF-343,Bulk isolation,Bulk action targets unauthorized applications,Out-of-scope items denied without disclosure,Bulk application isolation test,P0,PROPOSED
+WF-344,Operational controls,Admin disables new starts for an application,New starts blocked; existing instances follow explicit policy,Application start control test,P0,PROPOSED
+WF-345,Operational controls,Dispatch paused while provider outcome is unknown,No blind replay; reconcile before recovery,Dispatch containment test,P0,PROPOSED
+WF-346,Operational controls,Admin uses pause control to cancel instances,Rejected; cancellation authority is distinct,Control semantic validation test,P0,PROPOSED
+WF-347,Lifecycle containment,Tenant suspension begins with legal hold,Evidence/hold preserved; disposal blocked,Tenant suspension hold test,P0,PROPOSED
+WF-348,Lifecycle containment,Application resumes with pending side effects,Preflight and explicit dispatch policy required,Application resume preflight test,P0,PROPOSED
+WF-349,Delegation,Delegate acts after expiry or revocation,Denied at action time,Delegation action-time test,P0,PROPOSED
+WF-350,Delegation,Delegate attempts to expand delegated scope,Denied,Delegation scope expansion test,P0,PROPOSED
+WF-351,Delegation,Delegate attempts sub-delegation under default policy,Denied,Delegation chain negative test,P1,PROPOSED
+WF-352,Delegation,Delegator loses permission while delegate command is queued,Worker rechecks authority and denies,Delegated worker authorization test,P0,PROPOSED
+WF-353,Quorum,Delegator and delegate attempt separate quorum credit,No duplicate-human quorum credit,Delegated quorum test,P0,PROPOSED
+WF-354,Support access,JIT support access requested without case or purpose,Denied,JIT case binding test,P0,PROPOSED
+WF-355,Support isolation,Support operator attempts cross-application payload access,Denied absent explicit scoped grant,Support application scope test,P0,PROPOSED
+WF-356,Emergency access,Break-glass requested without ratified authority,Denied; no implicit emergency privilege,Break-glass authority negative test,P0,PROPOSED
+WF-357,Emergency access,Break-glass grant expires while session remains open,Privileged action denied and session authority terminated,Emergency expiry test,P0,PROPOSED
+WF-358,Emergency audit,Emergency action occurs,Immutable event notification and post-use review created,Emergency audit workflow test,P0,PROPOSED
+WF-359,Audit integrity,Audit service unavailable during privileged activation,Protected mutation fails closed,Admin audit dependency failure test,P0,PROPOSED
+WF-360,Reporting isolation,Admin search/count aggregates inaccessible applications,Scope applied before aggregation; no leakage,Admin aggregate isolation test,P0,PROPOSED
+WF-361,Reporting quality,Administrative report has stale or incomplete source data,Stale/partial state and exclusions disclosed,Admin report quality test,P1,PROPOSED
+WF-362,Webhook security,Webhook signature is invalid,Reject; no workflow mutation,Webhook signature negative test,P0,PROPOSED
+WF-363,Replay protection,Webhook timestamp/nonce is outside replay policy,Reject or quarantine; no mutation,Webhook replay window test,P0,PROPOSED
+WF-364,Inbound idempotency,Same event ID and digest is delivered twice,Idempotent duplicate acknowledgement,Inbox duplicate test,P0,PROPOSED
+WF-365,Inbound integrity,Same event ID arrives with different digest,Integrity conflict and quarantine,Inbox digest conflict test,P0,PROPOSED
+WF-366,Inbound isolation,Payload claims another tenant/application,Trusted registered scope prevails; mismatch rejected,Webhook scope binding test,P0,PROPOSED
+WF-367,Producer authorization,Producer sends unregistered event type,Reject and audit,Producer event allowlist test,P0,PROPOSED
+WF-368,Schema validation,Inbound event schema version is unsupported,Reject/quarantine; no state transition,Inbound schema compatibility test,P0,PROPOSED
+WF-369,Durable ingress,Ingress acknowledges before durable inbox receipt,Prohibited; acknowledge only after durable acceptance,Inbox durability test,P0,PROPOSED
+WF-370,Event lifecycle,Event accepted but downstream workflow is pending,Distinguish accepted from processed,Ingress processing state test,P1,PROPOSED
+WF-371,Callback correlation,Callback arrives before outbound operation correlation commits,Defer/reconcile safely; no orphan transition,Early callback race test,P0,PROPOSED
+WF-372,Callback idempotency,Callback is duplicated,Idempotent processing,Callback deduplication test,P0,PROPOSED
+WF-373,Callback ordering,Older callback arrives after terminal provider result,Ignore/quarantine stale event; preserve terminal state,Callback ordering test,P0,PROPOSED
+WF-374,Callback isolation,Callback refers to another application operation,Reject without cross-scope disclosure,Callback application scope test,P0,PROPOSED
+WF-375,Egress security,Connector destination is arbitrary/unapproved URL,Block before network dispatch,Connector destination allowlist test,P0,PROPOSED
+WF-376,Egress security,Redirect resolves to private or unapproved host,Block egress,Redirect SSRF prevention test,P0,PROPOSED
+WF-377,Transport security,Provider TLS certificate validation fails,Fail closed; no credential disclosure,Provider TLS negative test,P0,PROPOSED
+WF-378,Data minimization,Connector input mapping includes disallowed field,Validation rejects mapping,Connector field allowlist test,P0,PROPOSED
+WF-379,Response validation,Provider returns oversized or schema-invalid response,Bound and reject/quarantine with audit,Provider response validation test,P0,PROPOSED
+WF-380,Secret handling,Secret value appears in workflow definition or log,Reject/redact; no exposure,Connector secret leakage test,P0,PROPOSED
+WF-381,Outbound idempotency,Same idempotency key is reused with changed payload,Integrity conflict,Provider request digest binding test,P0,PROPOSED
+WF-382,Unknown outcome,Provider times out after request may have been applied,UNKNOWN_OUTCOME; reconcile before retry,Provider timeout ambiguity test,P0,PROPOSED
+WF-383,Retry safety,Transport proves request never left trusted boundary,Bounded retry under policy,Definite no-effect retry test,P1,PROPOSED
+WF-384,Provider rejection,Provider definitively rejects request with no side effect,Record definite rejection; no blind retry,Definite rejection mapping test,P1,PROPOSED
+WF-385,Idempotency retention,Provider idempotency retention window expired,Reconcile/manual review before side-effecting retry,Provider idempotency expiry test,P0,PROPOSED
+WF-386,Retry governance,Provider Retry-After exceeds approved limit,Apply bounded policy; no unbounded delay,Retry-After bound test,P1,PROPOSED
+WF-387,Fairness,Provider rate limit reached for one tenant,Fair throttling; unrelated tenants isolated,Per-tenant provider throttle test,P0,PROPOSED
+WF-388,Circuit breaker,Provider repeatedly fails,Circuit breaker isolates provider with controlled probes,Provider circuit breaker test,P0,PROPOSED
+WF-389,Credential rotation,Callback signing key rotates during overlap,Approved key versions accepted; revoked keys rejected,Webhook key rotation test,P0,PROPOSED
+WF-390,Reconciliation,Provider reconciliation returns pending,Keep unresolved and schedule bounded next check,Provider pending reconciliation test,P0,PROPOSED
+WF-391,Reconciliation,Provider lookup returns ambiguous not-found,Remain UNKNOWN; no assumption of no side effect,Ambiguous provider lookup test,P0,PROPOSED
+WF-392,Provider integrity,Two conflicting terminal provider outcomes arrive,Quarantine and require investigation,Conflicting provider outcome test,P0,PROPOSED
+WF-393,Connector versioning,Connector operation version is upgraded,Existing workflow pins remain unchanged,Connector version pinning test,P0,PROPOSED
+WF-394,Sandbox isolation,Production credential is referenced in local test fixture,Policy/secret scanning rejects exposure,Connector fixture secret scan test,P0,PROPOSED
+WF-395,Connector lifecycle,Connector retired with unresolved operations,New adoption blocked; safe reconciliation/continuation retained,Connector retirement drain test,P1,PROPOSED
+WF-396,Integration reporting,Integration report omits failed or quarantined deliveries,Report incomplete; no full-success claim,Integration evidence completeness test,P0,PROPOSED
+WF-397,Token validation,Token has invalid issuer signature or algorithm,Reject before business operation,Identity token validation negative test,P0,PROPOSED
+WF-398,Token audience,Token audience is not the workflow API,Reject,Token audience negative test,P0,PROPOSED
+WF-399,Token lifecycle,Expired or not-yet-valid token is presented,Reject,Token temporal validation test,P0,PROPOSED
+WF-400,Membership revocation,Revoked membership uses cached authorization,Deny within approved revocation bound,Authorization cache revocation test,P0,PROPOSED
+WF-401,Scope integrity,Client changes tenant/application ID in request,Trusted scope retained; mismatch denied,Request scope tampering test,P0,PROPOSED
+WF-402,Object isolation,Cross-tenant object ID is guessed,No data disclosure or mutation,Cross-tenant IDOR test,P0,PROPOSED
+WF-403,Fail-closed scope,Application scope is omitted from a query,Fail closed,Missing application scope test,P0,PROPOSED
+WF-404,Aggregate isolation,Aggregate endpoint includes inaccessible application rows,No count/facet leakage,Aggregate scope isolation test,P0,PROPOSED
+WF-405,Cache isolation,Cache key omits tenant/application scope,Detect isolation failure and block release,Cache key isolation test,P0,PROPOSED
+WF-406,Queue isolation,Queue message is routed to another tenant worker,Reject and audit,Queue tenant routing test,P0,PROPOSED
+WF-407,Confused deputy,Service identity attempts action beyond delegated scope,Deny beyond delegated scope,Service delegation boundary test,P0,PROPOSED
+WF-408,Separation of duties,User self-approves restricted request,Policy denies,Self approval negative test,P0,PROPOSED
+WF-409,Approval integrity,Approval is replayed for changed payload digest,Reject,Approval digest binding test,P0,PROPOSED
+WF-410,Delegation,Delegated grant is expired or revoked,Deny,Delegation expiry and revocation test,P0,PROPOSED
+WF-411,Expression sandbox,Workflow expression attempts dynamic code execution,Validation rejects,Expression sandbox negative test,P0,PROPOSED
+WF-412,Resource bounds,Workflow graph exceeds loop depth or cost budget,Reject or terminate safely within budget,Workflow resource budget test,P0,PROPOSED
+WF-413,Definition integrity,Published workflow content changes without new version,Integrity check fails,Published definition digest test,P0,PROPOSED
+WF-414,Worker fencing,Worker resumes with stale lease epoch,Stale write rejected,Worker fencing race test,P0,PROPOSED
+WF-415,Command idempotency,Duplicate completion command is submitted,Idempotent result; no duplicate side effect,Completion replay test,P0,PROPOSED
+WF-416,State race,Cancel races with provider completion callback,Deterministic resolution and audit,Cancel callback race test,P0,PROPOSED
+WF-417,Webhook integrity,Webhook has invalid signature or replay nonce,Reject; no workflow mutation,Webhook signature and replay test,P0,PROPOSED
+WF-418,Webhook scope,Webhook claims another tenant/application,Scope mismatch rejected,Webhook scope tampering test,P0,PROPOSED
+WF-419,SSRF prevention,Connector destination targets metadata/private address,Egress blocked,Connector SSRF negative test,P0,PROPOSED
+WF-420,Redirect security,Provider redirects to unapproved host,Redirect blocked,Provider redirect allowlist test,P0,PROPOSED
+WF-421,Provider output,Provider response contains script/injection payload,Sanitized; never executed as trusted content,Provider output encoding test,P0,PROPOSED
+WF-422,Unknown outcome,Provider timeout follows possible side effect,Unknown outcome; reconcile before retry,External side-effect ambiguity test,P0,PROPOSED
+WF-423,Secret hygiene,Secret is present in logs traces or export,Redaction/scanning blocks exposure,Secret leakage assurance test,P0,PROPOSED
+WF-424,File safety,Malicious archive expands beyond safe limits,Quarantine/reject under file policy,Archive expansion limit test,P0,PROPOSED
+WF-425,Attachment isolation,User downloads another application's attachment,Deny,Attachment application scope test,P0,PROPOSED
+WF-426,Audit availability,Audit writer unavailable during privileged mutation,Fail closed or approved durable pending state; no silent gap,Audit dependency failure test,P0,PROPOSED
+WF-427,Evidence integrity,Audit event modified after commitment,Integrity verification detects alteration,Audit tamper detection test,P0,PROPOSED
+WF-428,Report completeness,Report omits quarantined or failed operations,Completeness gate fails,Security report coverage test,P0,PROPOSED
+WF-429,Bulk authorization,Bulk admin request includes unauthorized items,Per-item denial; no privilege expansion,Bulk authorization negative test,P0,PROPOSED
+WF-430,Break-glass,Break-glass request lacks case scope or expiry,Deny,Break-glass mandatory fields test,P0,PROPOSED
+WF-431,Support accountability,Support operator impersonates user without trace,Deny; dual attribution required,Support dual attribution test,P0,PROPOSED
+WF-432,Credential revocation,Credential revoked while queued operation is pending,Dispatch rechecks policy and fails safely,Queued credential revocation test,P0,PROPOSED
+WF-433,Supply chain,Dependency includes known critical vulnerability,Release gate blocks or requires documented exception,Dependency vulnerability gate test,P0,PROPOSED
+WF-434,Alert privacy,Security alert contains cross-tenant payload data,Redaction and scoped alerting enforced,Alert payload privacy test,P0,PROPOSED
+WF-435,Restore security,Backup restore reintroduces revoked grants or credentials,Restore validation/revocation reconciliation required,Restore privilege reconciliation test,P0,PROPOSED
+WF-436,Incident recovery,Recovery replays ambiguous external operation,Reconciliation required before replay,Incident replay safety test,P0,PROPOSED
+WF-437,Performance baseline,Representative baseline workload executed,Stage latency throughput and resource profile recorded,Baseline workload report,P1,PROPOSED
+WF-438,Sustained peak,Approved peak workload sustained,Approved latency error and resource budgets met,Peak load report,P1,PROPOSED
+WF-439,Burst admission,Sudden burst exceeds normal arrival rate,Bounded queues and explicit admission behavior; no lost accepted work,Burst test report,P1,PROPOSED
+WF-440,Soak stability,Long-duration representative load,No unbounded memory connection timer or queue growth,Soak report,P1,PROPOSED
+WF-441,Scale-up,Demand increases in controlled steps,Throughput and resource scaling remain predictable,Scale-up report,P1,PROPOSED
+WF-442,Scale-down,Demand decreases and workers drain,No lost work or unsafe lease termination,Drain test report,P1,PROPOSED
+WF-443,Graph complexity,Maximum supported graph shape submitted,Complexity bounds enforced with bounded execution cost,Graph load test,P1,PROPOSED
+WF-444,Parallel fan-out,Parallel branches execute under load,Concurrency bounded; join and cancellation remain deterministic,Fan-out load test,P1,PROPOSED
+WF-445,Loop/subprocess,Bounded loops and nested subprocesses execute,Loop bounds and version pinning remain enforced,Graph stress test,P1,PROPOSED
+WF-446,Expression budgets,High-complexity AST evaluated,Depth node function and time budgets enforced,Expression benchmark,P1,PROPOSED
+WF-447,Large input,Upper-bound valid process input submitted,Payload limits and memory budgets enforced,Input boundary test,P1,PROPOSED
+WF-448,Task inbox,High concurrent task list reads,Pagination scope filters and query costs remain bounded,Task query load test,P1,PROPOSED
+WF-449,Approval contention,Concurrent decisions target shared workflow state,No lost update; conflict handling deterministic,Concurrency test,P1,PROPOSED
+WF-450,Timer burst,Many timers become due together,Lag visible; bounded catch-up; no early firing,Timer burst test,P1,PROPOSED
+WF-451,Timer recovery,Overdue timer backlog is released,Fair catch-up without starving new lifecycle work,Timer recovery test,P1,PROPOSED
+WF-452,Calendar calculations,Concurrent business-calendar and DST calculations,Time semantics remain correct under load,Calendar test,P1,PROPOSED
+WF-453,Outbox backlog,Publisher falls behind under load,Delivery recovers; committed events are not lost,Outbox load test,P1,PROPOSED
+WF-454,Duplicate event,Duplicate event deliveries occur at scale,Consumer idempotency prevents duplicate business effects,Event replay test,P1,PROPOSED
+WF-455,Callback ordering,Late and out-of-order callbacks arrive,Correlation and reconciliation prevent premature completion,Callback ordering test,P1,PROPOSED
+WF-456,Provider throttling,Provider returns rate-limit responses,Quota respected; bounded jittered retry without storm,Provider throttle test,P1,PROPOSED
+WF-457,Unknown provider outcome,Provider timeout leaves outcome uncertain,Reconciliation precedes any replay,Provider uncertainty test,P1,PROPOSED
+WF-458,Provider outage,External dependency becomes unavailable,Circuit breaker and bulkhead isolate failure,Dependency fault test,P1,PROPOSED
+WF-459,Database degradation,Database latency increases,Pool and queue bounds respected; delayed state visible,Database degradation test,P1,PROPOSED
+WF-460,Connection exhaustion,Database pool capacity is exhausted,Bounded wait and explicit failure/defer; no unbounded waiters,Pool exhaustion test,P1,PROPOSED
+WF-461,Queue partition skew,One queue partition becomes hot,Skew detected; backlog and fairness remain observable,Queue skew test,P1,PROPOSED
+WF-462,Worker lease loss,Worker crashes while holding lease,Fencing prevents stale completion; redelivery safe,Worker crash test,P1,PROPOSED
+WF-463,Worker rebalance,Workers restart or rebalance under load,Accepted commands remain durable and idempotently recoverable,Worker rebalance test,P1,PROPOSED
+WF-464,Tenant fairness,One tenant dominates arrivals,Per-tenant limits protect other tenants,Noisy-neighbor test,P1,PROPOSED
+WF-465,Application fairness,One application dominates within tenant,Application scope limits enforced independently,Application fairness test,P1,PROPOSED
+WF-466,Priority scheduling,Mixed priority classes compete,Approved priority policy avoids starvation,Priority load test,P2,PROPOSED
+WF-467,Bulk administration,Large admin batch submitted,Bounded batches resumable progress and audit maintained,Bulk operation test,P2,PROPOSED
+WF-468,Audit write load,High-volume state transitions generate evidence,Required audit durability retained; lag and failure visible,Audit load test,P1,PROPOSED
+WF-469,Reporting isolation,Large reports run with critical workflows,Reporting load isolated from lifecycle capacity,Reporting isolation test,P2,PROPOSED
+WF-470,Telemetry degradation,Telemetry backend slows or fails,Workflow safety preserved; telemetry loss detected,Telemetry fault test,P2,PROPOSED
+WF-471,Load generator validity,Generator approaches its own limits,Harness saturation detected; invalid runs not scored as system capacity,Harness validation report,P1,PROPOSED
+WF-472,Rolling drain,Maintenance drains workers during traffic,No work loss or duplicate side effects,Rolling drain test,P1,PROPOSED
+WF-473,Extended recovery,Extended interruption creates backlog,Catch-up bounded fair and observable,Recovery load test,P1,PROPOSED
+WF-474,Security under load,Peak traffic exercises security paths,Authorization isolation signature and replay protections remain effective,Security load test,P1,PROPOSED
+WF-475,Overload boundary,Demand exceeds supported capacity,Explicit reject/degrade before correctness or isolation failure,Overload boundary test,P1,PROPOSED
+WF-476,Reproducible evidence,Load test run is finalized,Commit config workload environment and harness manifest enables reproduction,Load test evidence manifest,P1,PROPOSED
+WF-477,Backup coverage,Backup schedule completes,Completion source coverage and age evidenced,Backup coverage report,P1,PROPOSED
+WF-478,Backup integrity,Backup integrity verification runs,Digest signature and catalog checks succeed,Backup integrity report,P1,PROPOSED
+WF-479,Backup immutability,Privileged actor attempts backup deletion or tampering,Independent protection detects or prevents unauthorized change,Backup protection exercise,P1,PROPOSED
+WF-480,Definition restore,Workflow definitions are restored,Immutable versions and dependency digests validate,Definition restore report,P1,PROPOSED
+WF-481,Instance restore,Workflow instances are restored,State and ownership invariants validate,Instance restore report,P1,PROPOSED
+WF-482,Inbox/idempotency restore,Inbox and idempotency records are restored,Duplicate delivery cannot repeat business effects,Inbox restore test,P1,PROPOSED
+WF-483,Outbox recovery,Outbox and consumer offsets are restored,Delivery reconciles without loss or unsafe duplicate effects,Outbox restore test,P1,PROPOSED
+WF-484,Timer restore,Timer state is restored,No due timer is lost fired early or fired twice,Timer restore test,P1,PROPOSED
+WF-485,Evidence object restore,Attachments and evidence objects are restored,Content digests and scoped access validate,Evidence restore test,P1,PROPOSED
+WF-486,Audit restore,Audit evidence and checkpoints are restored,Integrity verifies or evidence gap is declared,Audit restore test,P1,PROPOSED
+WF-487,Identity restore,Identity and grants are restored,Current revocations remain effective,Identity restore reconciliation,P1,PROPOSED
+WF-488,Connector restore,Connector configuration is restored,No dispatch before credential and endpoint revalidation,Connector restore gate,P1,PROPOSED
+WF-489,PITR/broker consistency,Database PITR leaves newer broker state,Outbox/offset reconciliation prevents duplicate or stranded transitions,PITR broker consistency test,P1,PROPOSED
+WF-490,Broker/database consistency,Broker restore leaves newer database state,Pending event reconciliation restores delivery safely,Broker restore consistency test,P1,PROPOSED
+WF-491,Worker fencing,Worker continues after failover,Stale fencing epoch blocks writes,Failover fencing test,P1,PROPOSED
+WF-492,Scheduler split brain,Two schedulers claim leadership,Lease/fencing prevents concurrent ownership,Scheduler leader election test,P1,PROPOSED
+WF-493,Durable retry,API fails after durable commit,Client retry returns idempotent acceptance/result,Post-commit failure test,P1,PROPOSED
+WF-494,Pre-commit failure,API fails before durable commit,No false durable-acceptance response,Pre-commit failure test,P1,PROPOSED
+WF-495,Queue outage,Queue becomes unavailable,Bounded backlog; no silent loss of accepted command,Queue outage recovery test,P1,PROPOSED
+WF-496,Database outage,Database becomes unavailable,Admission fails explicitly or approved durable alternate path used,Database outage test,P1,PROPOSED
+WF-497,Identity dependency outage,Identity provider is unavailable,Sensitive actions fail safely; no authorization bypass,Identity outage test,P1,PROPOSED
+WF-498,Key service outage,Secret/key service unavailable,Protected operations stop safely; no plaintext fallback,Key dependency outage test,P1,PROPOSED
+WF-499,Timer scheduler recovery,Timer scheduler is unavailable,Due work recovers with correct due-time/calendar semantics,Timer scheduler recovery test,P1,PROPOSED
+WF-500,Timer backlog recovery,Extended timer backlog accumulates,Fair bounded catch-up; no downstream retry storm,Timer backlog recovery test,P1,PROPOSED
+WF-501,Provider unknown outcome,Provider outcome unknown during recovery,Reconciliation before replay,Provider recovery reconciliation test,P1,PROPOSED
+WF-502,Late provider callback,Provider callback arrives after restore,Correlation and dedupe prevent invalid transition,Late callback restore test,P1,PROPOSED
+WF-503,Provider outage,External provider remains unavailable,Connector isolated; workflow explicitly pending/exception,Provider outage recovery test,P1,PROPOSED
+WF-504,Audit dependency outage,Audit store unavailable during recovery,Evidence gap visible and gated; no silent success claim,Audit recovery dependency test,P1,PROPOSED
+WF-505,Projection rebuild,Search/report projection is lost,Deterministic rebuild from verified source watermark,Projection rebuild test,P2,PROPOSED
+WF-506,Scope-safe restore,Tenant/application backup is restored,Ownership and isolation verified for every restored object,Scope isolation restore test,P1,PROPOSED
+WF-507,Revocation reconciliation,Revoked user/session appears in old backup,Revocation reconciliation prevents restored access,Revoked grant restore test,P1,PROPOSED
+WF-508,Credential rotation,Compromised connector credential appears in backup,Credential rotation/revocation before dispatch,Credential restore security test,P1,PROPOSED
+WF-509,Version compatibility,Recovery target has incompatible schema/application version,Restore blocked pending compatibility decision,Restore compatibility test,P1,PROPOSED
+WF-510,Key recovery,Backup key unavailable or corrupted,Restore fails closed and incident escalated,Key recovery test,P1,PROPOSED
+WF-511,Recovery isolation,Recovery environment risks data leakage,Isolation and access controls prevent unauthorized access,Recovery environment isolation test,P1,PROPOSED
+WF-512,Site/region recovery,Site or region outage occurs,Approved recovery path meets owner objectives or records gap,Site recovery exercise,P1,PROPOSED
+WF-513,RTO measurement,Recovery run exceeds approved RTO,Objective breach recorded and escalated,RTO measurement report,P1,PROPOSED
+WF-514,RPO measurement,Recovery point exceeds approved RPO,Data-loss exposure measured and escalated,RPO measurement report,P1,PROPOSED
+WF-515,Recovery sign-off,Recovery is declared complete,Technical security data and business evidence present,Recovery sign-off record,P1,PROPOSED
+WF-516,Post-recovery reconciliation,Recovery reconciliation is completed,Accepted commands terminal or explicitly pending/quarantined; exceptions owned,Recovery reconciliation report,P1,PROPOSED
