@@ -1,4 +1,5 @@
 import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
+import { readFileSync } from "node:fs";
 import type { Pool } from "pg";
 import { sendApiSuccess, sendApiError, sendApiLegacyJson, resolveApiRequestId } from "./api-response.js";
 import { createServer, type IncomingMessage, type ServerResponse, type Server } from "node:http";
@@ -88,6 +89,13 @@ import { handlePlatformProviderCatalogueRoute } from "./platform-provider-catalo
 import type { PostgresPeripheralTypeCatalogueRepository } from "../../packages/peripherals/postgres-peripheral-type-catalogue-repository.js";
 import { handlePlatformPeripheralTypeCatalogueRoute } from "./platform-peripheral-type-catalogue-route.js";
 
+
+
+const publicWebsiteFontAssets = new Map<string, Buffer>([
+  ["/assets/fonts/inter-latin-400-normal.woff2", readFileSync(new URL("../../../node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2", import.meta.url))],
+  ["/assets/fonts/inter-latin-600-normal.woff2", readFileSync(new URL("../../../node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2", import.meta.url))],
+  ["/assets/fonts/inter-latin-700-normal.woff2", readFileSync(new URL("../../../node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2", import.meta.url))],
+]);
 
 function acceptsVersionedJson(request: IncomingMessage): boolean {
   return (request.headers.accept ?? "").split(",").some((value) => {
@@ -2643,6 +2651,28 @@ export function createAppServer(options: { publicEnquiryStore?: PublicEnquirySto
       return;
     }
 
+    const publicWebsiteFont = publicWebsiteFontAssets.get(requestUrl.pathname);
+    if (publicWebsiteFont) {
+      if (request.method !== "GET" && request.method !== "HEAD") {
+        response.writeHead(405, {
+          "allow": "GET, HEAD",
+          "content-type": "text/plain; charset=utf-8",
+          "x-content-type-options": "nosniff",
+        });
+        response.end("Method Not Allowed");
+        return;
+      }
+      response.writeHead(200, {
+        "content-type": "font/woff2",
+        "content-length": String(publicWebsiteFont.length),
+        "cache-control": "public, max-age=31536000, immutable",
+        "x-content-type-options": "nosniff",
+        "cross-origin-resource-policy": "same-origin",
+      });
+      response.end(request.method === "HEAD" ? undefined : publicWebsiteFont);
+      return;
+    }
+
     if (isPublicWebsiteRequest(request)) {
       const websitePath = requestUrl.pathname;
       response.writeHead(200, {
@@ -2651,7 +2681,7 @@ export function createAppServer(options: { publicEnquiryStore?: PublicEnquirySto
         "x-content-type-options": "nosniff",
         "x-frame-options": "DENY",
         "referrer-policy": "strict-origin-when-cross-origin",
-        "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'",
+        "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; base-uri 'none'; frame-ancestors 'none'",
       });
       response.end(renderPublicWebsiteHtml(websitePath, requestUrl.searchParams.get("submitted") === "1"));
       return;
