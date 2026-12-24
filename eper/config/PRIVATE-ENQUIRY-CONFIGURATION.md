@@ -43,6 +43,26 @@ The live service needs its own runtime key injection. GitHub Actions repository
 secrets are not automatically available to a running Render service. Do not add
 private destinations or Meta credentials to ordinary workflow variables.
 
+## Public enquiry database and rate limiting
+
+Enable the submission route only after the dedicated database and migration are ready:
+
+- `EPER_PRIVATE_ENQUIRY_ENABLED=true`
+- `EPER_PRIVATE_ENQUIRY_DATABASE_URL` — dedicated PostgreSQL URL; never reuse the payment URL.
+- `EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY` — independent random secret of at least 32 characters. Keep it in the hosting provider's runtime secret store and rotate deliberately.
+
+The endpoint applies a database-backed fixed-window limit of five submissions per 15-minute window, keyed by an HMAC of the TCP peer address. It does not trust visitor-supplied `X-Forwarded-For` headers. If the hosting proxy makes every request appear to originate from one shared peer address, this limit will be shared by all visitors; validate the actual hosting network path before enabling the public endpoint. A proxy-aware client-IP policy must be explicitly designed and tested rather than trusting arbitrary forwarding headers.
+
+Run `npm run migrate:private-enquiry` with a migration-owner credential before enabling the route. Give the runtime role only these privileges (replace role names with the approved database roles):
+
+```sql
+GRANT INSERT ON public_website_enquiries TO eper_public_enquiry_runtime;
+GRANT INSERT, SELECT (key_hash, window_start, request_count), UPDATE (request_count)
+  ON public_website_enquiry_rate_limits TO eper_public_enquiry_runtime;
+```
+
+Do not grant the runtime role SELECT on enquiry content, DELETE, TRUNCATE, schema ownership, or access to unrelated tables. Use a separate migration-owner role. The rate-limit table contains keyed hashes rather than raw IP addresses; define and operate a retention cleanup policy for expired windows before production launch. If the rate-limit store or HMAC key is unavailable, the submission endpoint fails closed.
+
 ## Operational safeguards
 
 - Keep enquiry delivery disabled until the destination and provider setup are approved.
