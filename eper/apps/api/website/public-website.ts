@@ -104,22 +104,22 @@ export function isPublicWebsiteRequest(request: { url?: string }): boolean {
 export function renderPublicWebsiteHtml(pathname: string): string {
   const page = pages[pathname as keyof typeof pages];
   if (!page) {
-    throw new RangeError(\`Unknown public website route: \${pathname}\`);
+    throw new RangeError(`Unknown public website route: ${pathname}`);
   }
   const pageClass = pathname === "/website" ? "home" : pathname.slice("/website/".length).replace(/[^a-z0-9-]/g, "");
   const links = nav.map(([href, label]) =>
-    \`<a href="\${href}"\${href === pathname ? ' aria-current="page"' : ""}>\${label}</a>\`
+    `<a href="${href}"${href === pathname ? ' aria-current="page"' : ""}>${label}</a>`
   ).join("");
   const sections = page.sections.map(([heading, copy], index) =>
-    \`<section class="section"><span class="section-index" aria-hidden="true">\${String(index + 1).padStart(2, "0")}</span><h2>\${heading}</h2><p>\${copy}</p><span class="section-mark" aria-hidden="true"></span></section>\`
+    `<section class="section"><span class="section-index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span><h2>${heading}</h2><p>${copy}</p><span class="section-mark" aria-hidden="true"></span></section>`
   ).join("");
-  return \`<!doctype html>
+  return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="EPER is a platform for designing, governing and running configurable business applications.">
-<title>\${page.title} | EPER</title>
+<title>${page.title} | EPER</title>
 <style>
 :root{color-scheme:light;--ink:#142f38;--muted:#607780;--line:#dce8e8;--bg:#f4f7f8;--navy:#102f3c;--teal:#087f83;--aqua:#53c4b2;--soft:#e7f4f1;--shadow:0 24px 70px rgba(16,47,60,.10);--max:1240px}
 *{box-sizing:border-box}
@@ -191,9 +191,9 @@ footer{border-top:1px solid var(--line);background:rgba(255,255,255,.9)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 </style>
 </head>
-<body class="\${pageClass}">
-<header><div class="bar"><a class="brand" href="/website">EP<span>ER</span></a><nav aria-label="Main navigation">\${links}</nav></div></header>
-<main><section class="hero"><div class="hero-copy"><div class="eyebrow">\${page.eyebrow}</div><h1>\${page.title}</h1><p class="intro">\${page.intro}</p></div><div class="hero-visual" aria-hidden="true"><div class="orbit"></div><div class="visual-panel"><div class="visual-top"><i class="visual-dot"></i><i class="visual-dot"></i><i class="visual-dot"></i><i class="visual-line"></i></div><div class="visual-body"><div class="visual-side"><i></i><i></i><i></i><i></i><i></i></div><div class="visual-main"><div class="visual-banner"></div><div class="visual-tiles"><i></i><i></i><i></i></div><div class="visual-flow"><i></i><i></i><i></i></div></div></div></div></div></section><div class="grid">\${sections}</div></main>
+<body class="${pageClass}">
+<header><div class="bar"><a class="brand" href="/website">EP<span>ER</span></a><nav aria-label="Main navigation">${links}</nav></div></header>
+<main><section class="hero"><div class="hero-copy"><div class="eyebrow">${page.eyebrow}</div><h1>${page.title}</h1><p class="intro">${page.intro}</p></div><div class="hero-visual" aria-hidden="true"><div class="orbit"></div><div class="visual-panel"><div class="visual-top"><i class="visual-dot"></i><i class="visual-dot"></i><i class="visual-dot"></i><i class="visual-line"></i></div><div class="visual-body"><div class="visual-side"><i></i><i></i><i></i><i></i><i></i></div><div class="visual-main"><div class="visual-banner"></div><div class="visual-tiles"><i></i><i></i><i></i></div><div class="visual-flow"><i></i><i></i><i></i></div></div></div></div></div></section><div class="grid">${sections}</div></main>
 <footer><div class="foot">EPER · Build the application. Shape the workflow.</div></footer>
-</body></html>\`;
+</body></html>`;
 }
