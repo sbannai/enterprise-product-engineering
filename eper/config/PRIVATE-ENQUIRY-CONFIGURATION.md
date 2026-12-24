@@ -61,7 +61,14 @@ GRANT INSERT, SELECT (key_hash, window_start, request_count), UPDATE (request_co
   ON public_website_enquiry_rate_limits TO eper_public_enquiry_runtime;
 ```
 
-Do not grant the runtime role SELECT on enquiry content, DELETE, TRUNCATE, schema ownership, or access to unrelated tables. Use a separate migration-owner role. The rate-limit table contains keyed hashes rather than raw IP addresses; define and operate a retention cleanup policy for expired windows before production launch. If the rate-limit store or HMAC key is unavailable, the submission endpoint fails closed.
+Do not grant the runtime role SELECT on enquiry content, DELETE, TRUNCATE, schema ownership, or access to unrelated tables. Use a separate migration-owner role. The rate-limit table contains keyed hashes rather than raw IP addresses. Retain only the current and previous 15-minute windows plus a 24-hour operational buffer; run this cleanup daily using a separate maintenance credential, not the application runtime role:
+
+```sql
+DELETE FROM public_website_enquiry_rate_limits
+WHERE window_start < now() - interval '24 hours';
+```
+
+If the rate-limit store or HMAC key is unavailable, the submission endpoint fails closed.
 
 ## Operational safeguards
 
