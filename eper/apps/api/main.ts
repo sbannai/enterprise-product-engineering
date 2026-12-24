@@ -109,7 +109,7 @@ const privateEnquiryEnabled = process.env.EPER_PRIVATE_ENQUIRY_ENABLED === "true
 const privateEnquiryPool = privateEnquiryEnabled ? (() => {
   const connectionString = process.env.EPER_PRIVATE_ENQUIRY_DATABASE_URL?.trim();
   if (!connectionString) throw new Error("EPER_PRIVATE_ENQUIRY_DATABASE_URL_REQUIRED");
-  return createPostgresPaymentPool({ ...process.env, EPER_PAYMENT_DATABASE_URL: connectionString, DATABASE_URL: undefined });
+  return createPostgresPaymentPool({ ...process.env, EPER_PAYMENT_DATABASE_URL: connectionString, DATABASE_URL: undefined }, "eper-public-enquiry-api");
 })() : null;
 const publicEnquiryStore = privateEnquiryPool ? new PostgresPublicEnquiryStore(privateEnquiryPool) : undefined;
 if (applicationDataModelAdminEnabled && (!paymentPool || process.env.EPER_AUDIT_PERSISTENCE !== "postgres" ||
