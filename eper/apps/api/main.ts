@@ -4,6 +4,7 @@ import { createAppServer } from "./server.js";
 import { PostgresApplicationDataModelAuthoringService } from "../../packages/application-data/model-authoring.js";
 import { createPostgresPaymentPool } from "../../packages/payments/postgres-payment-runtime.js";
 import { PostgresPublicEnquiryStore } from "../../packages/private-enquiry/postgres-public-enquiry-store.js";
+import { loadPrivateEnquiryConfiguration } from "../../packages/private-enquiry/private-enquiry-config.js";
 import { PostgresPaymentStore } from "../../packages/payments/postgres-payment-store.js";
 import { PostgresCommercialTariffAdminStore } from "../../packages/pricing/postgres-commercial-tariff-admin-store.js";
 import { PostgresCustomerLifecycleStore } from "../../packages/identity/postgres-customer-lifecycle-store.js";
@@ -105,7 +106,9 @@ if (customerIdentityPersistenceMode !== "disabled" && customerIdentityPersistenc
 }
 const postgresDatabaseMode = postgresPaymentMode || postgresCapabilityMode || workflowExecutionEnabled || workflowRoleDelegationEnabled || workflowOutboxAdminEnabled || applicationDataModelAdminEnabled || commercialTariffAdminEnabled || customerLifecycleApiEnabled || platformCustomerAdminEnabled || platformApplicationRemediationEnabled || platformAdminCredentialsEnabled || providerCatalogueAdminEnabled || providerConnectionsEnabled || peripheralTypeCatalogueAdminEnabled || customerIdentityPersistenceMode === "postgres" || customerAssetPersistenceApiEnabled || peripheralApiEnabled || remoteDesktopApiEnabled;
 const paymentPool = postgresDatabaseMode ? createPostgresPaymentPool() : null;
-const privateEnquiryEnabled = process.env.EPER_PRIVATE_ENQUIRY_ENABLED === "true";
+const privateEnquiryConfiguration = loadPrivateEnquiryConfiguration();
+const privateEnquiryEnabled = privateEnquiryConfiguration.enquiry.enabled &&
+  process.env.EPER_PRIVATE_ENQUIRY_ENABLED === "true";
 const privateEnquiryPool = privateEnquiryEnabled ? (() => {
   const connectionString = process.env.EPER_PRIVATE_ENQUIRY_DATABASE_URL?.trim();
   if (!connectionString) throw new Error("EPER_PRIVATE_ENQUIRY_DATABASE_URL_REQUIRED");
