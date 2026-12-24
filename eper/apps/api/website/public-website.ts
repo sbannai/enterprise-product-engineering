@@ -4,9 +4,11 @@ const pages = {
     eyebrow: "EPER PLATFORM",
     intro: "A platform for designing, governing and running the applications your organisation needs.",
     sections: [
-      ["Build around your work", "Configure application data, roles, screens, workflows and rules around the way your teams operate."],
-      ["One governed lifecycle", "Move from design and validation to approval, publication and controlled runtime execution."],
-      ["Keep control in the right hands", "Separate authoring, approval and operational responsibilities with role-based access and auditability."]
+      ["Applications shaped around your operation", "Every organisation has processes that cross teams, roles, information and decisions. EPER provides a configurable foundation for bringing those elements into one application model. Define the information people work with, the steps they follow and the rules that guide each process—around the needs of the operation rather than a fixed, one-size-fits-all module."],
+      ["From definition to a controlled release", "An application is more than a collection of screens. Its data, roles, workflows, rules and integrations need to work together as one coherent definition. EPER brings these elements into a governed lifecycle: shape the definition, validate it, obtain the required approval and publish a version for operation."],
+      ["A clear boundary between design and operation", "Changes made while designing an application should not silently alter the version people are already using. EPER separates work in progress from published versions. This gives teams a defined point at which a change is reviewed and approved before it becomes part of operational execution."],
+      ["Responsibilities that remain visible", "Application creation, approval and day-to-day operation can involve different people. EPER is designed around role boundaries, controlled permissions and records of governed actions, helping organisations make responsibility part of the application lifecycle."],
+      ["A foundation for different business needs", "The same platform capabilities can support different application contexts. Teams can compose workflows, rules, data and user experiences for their own operating needs while retaining a consistent approach to definition, governance and execution."]
     ]
   },
   "/website/platform": {
@@ -14,9 +16,11 @@ const pages = {
     eyebrow: "PLATFORM",
     intro: "EPER brings application definition, workflow orchestration, rules, user experience and runtime execution into a governed lifecycle.",
     sections: [
-      ["Application definition", "Bring together the data model, workflows, rules, screens, access policies, integrations and release metadata."],
-      ["Publish with control", "Validate and approve an application definition before publishing an immutable version."],
-      ["Execute the published version", "Runtime execution uses published application versions, keeping drafts separate from live operation."]
+      ["Start with an application definition", "An EPER application brings together the elements required to describe how an operation should work. This includes its data model, roles, screens, workflows, rules, access policies, integrations and release information. Keeping these elements connected makes it easier to reason about the application as a whole instead of treating each configuration area as an isolated task."],
+      ["Design the experience and the process together", "The screens people use are only one part of the application. They need to reflect the process state, the information available to a role and the decisions that can be made at that point. EPER's designer, workflow and rule capabilities are intended to work together so that the user experience follows the defined operating process."],
+      ["Validate before publication", "A definition should be checked before it is promoted into use. Validation provides a checkpoint to identify incomplete or inconsistent configuration. The approval boundary then makes the release decision explicit, rather than treating every saved change as ready for operational use."],
+      ["Publish a version that can be operated", "Publication establishes a version of the application for runtime execution. Draft changes remain separate from the published definition, providing a clear distinction between proposed configuration and the version intended to run."],
+      ["Operate with governance in place", "Runtime activity takes place within defined access boundaries and application rules. Shared platform services support concerns such as identity, authorisation, audit, integrations, notifications and observability. The precise services used depend on the application being designed."]
     ]
   },
   "/website/capabilities": {
@@ -24,11 +28,12 @@ const pages = {
     eyebrow: "CAPABILITIES",
     intro: "Compose the capabilities required by each application instead of starting from a fixed catalogue of domain-specific modules.",
     sections: [
-      ["Workflow", "Model process state, assignments, lifecycle and transitions."],
-      ["Rule Engine", "Evaluate defined conditions and return explicit outcomes."],
-      ["Designer", "Define screens, field bindings, layouts, responsive variants and interaction states."],
-      ["Application data", "Configure application-owned data structures and controlled access."],
-      ["Platform services", "Use shared identity, authorisation, audit, integration, notifications and observability capabilities."]
+      ["Workflow", "Describe how work moves through an application. Model process states, assignments, transitions and the conditions under which work progresses. Workflow provides the structure for coordinating people and activities across a multi-step operation."],
+      ["Rule Engine", "Represent decision logic as defined rules rather than scattering conditions throughout an application. Rules evaluate configured conditions and produce explicit outcomes that can guide workflow behaviour and application decisions."],
+      ["Designer", "Define the screens through which people interact with an application. Screen design includes layouts, field bindings, role-aware experiences, responsive variants and interaction states, so the interface can reflect both the information and the task at hand."],
+      ["Application data", "Describe the information an application needs to capture and use. Application-owned data structures provide a foundation for records and operational context, while access to that information remains subject to the application's defined boundaries."],
+      ["Identity and authorisation", "Connect application activity to recognised identities and permissions. Access decisions need to be enforced by the application services, not merely hidden or shown in the interface. Role boundaries help keep responsibilities and available actions explicit."],
+      ["Shared platform services", "Applications may use common services for audit, integrations, notifications and observability. These capabilities provide reusable foundations while allowing each application to define the operational behaviour it requires."]
     ]
   },
   "/website/how-it-works": {
@@ -36,10 +41,11 @@ const pages = {
     eyebrow: "HOW IT WORKS",
     intro: "Shape an application, validate its definition, obtain approval, publish a version and operate against that published version.",
     sections: [
-      ["01 · Define", "Configure the application data model, roles, screens, workflows, rules and integrations."],
-      ["02 · Validate", "Check the application definition and resolve validation findings before approval."],
-      ["03 · Approve and publish", "Route the definition through the appropriate approval boundary and publish a version."],
-      ["04 · Operate", "Execute the published version with controlled access, audit records and managed exceptions."]
+      ["01 · Define the application", "Begin with the process and the people involved. Identify the roles, information, screens, workflow steps, decisions and integrations the application needs. Bring these elements into a connected application definition so that the intended behaviour can be reviewed as a whole."],
+      ["02 · Validate the definition", "Before release, check that the configured elements are sufficiently complete and consistent. Validation findings give the team an opportunity to correct issues while the application is still being prepared, rather than discovering avoidable gaps during operation."],
+      ["03 · Review and approve", "Route the proposed definition through the appropriate approval responsibility. The person or role authorised to approve a release should be distinct from the act of editing the configuration where the governance model requires that separation. Approval is an explicit decision, not an automatic consequence of saving."],
+      ["04 · Publish a version", "Once approved, publish the application definition as a version for runtime use. This creates a reference point for what has been released. Subsequent design work can proceed separately without silently changing the published version."],
+      ["05 · Operate and manage exceptions", "People use the application within their assigned roles and permissions. Operational activity can be subject to audit and defined exception-handling paths. When a change is needed, it follows the design, validation and approval lifecycle before a new version is published."]
     ]
   },
   "/website/use-cases": {
@@ -47,9 +53,10 @@ const pages = {
     eyebrow: "USE CASES",
     intro: "Illustrative examples of the kinds of operational applications teams can design with a configurable platform.",
     sections: [
-      ["Service operations", "Coordinate requests, assignments, approvals and resolution activities."],
-      ["Business process management", "Connect people, decisions, rules and records across multi-step processes."],
-      ["Partner and customer journeys", "Create role-aware experiences supported by governed workflows and application data."]
+      ["Service operations", "A service process may begin with a request, move through triage and assignment, require a decision or approval, and finish with resolution. An application can bring the request information, responsible roles, process states and decision rules into one managed flow. The exact steps and permissions are defined around the organisation's service model."],
+      ["Business process management", "Processes that span departments often involve hand-offs, conditional decisions and records that must remain connected. EPER can be used to define the workflow, the information collected at each stage and the rules that determine what happens next. This helps teams make the process explicit and easier to review."],
+      ["Partner and customer journeys", "External-facing journeys need to account for different participant roles and the information each role is permitted to access. An application can define role-aware screens and connect user actions to the underlying workflow and application data, with access decisions enforced by the application."],
+      ["Internal operational applications", "Organisations may need applications for coordination, approvals, tracking and other operational activities that do not fit neatly into an off-the-shelf product. EPER's configurable capabilities provide building blocks for shaping these applications while retaining a consistent lifecycle for validation, approval and publication."]
     ]
   },
   "/website/security-governance": {
@@ -57,10 +64,11 @@ const pages = {
     eyebrow: "SECURITY & GOVERNANCE",
     intro: "Application access and execution are governed through defined roles, server-side authorisation and controlled lifecycle transitions.",
     sections: [
-      ["Access boundaries", "Enforce tenant and application isolation on the server. Do not rely on UI visibility as an access control."],
-      ["Published versions", "Keep published application versions immutable and separate from drafts."],
-      ["Accountability and audit", "Record governed actions and preserve clear ownership for approvals and operational decisions."],
-      ["Controlled recovery", "Handle exceptions, retries and recovery through explicit, permission-checked paths."]
+      ["Access boundaries", "An application's access model should reflect its organisation, tenant, application and user-role boundaries. Authorisation must be enforced by the server for each protected operation. Hiding a control in the interface is not a substitute for checking whether the person making the request is permitted to perform that action."],
+      ["Separation of responsibilities", "The people who configure an application, approve its release and operate it may have different responsibilities. Explicit role boundaries help ensure that sensitive actions are performed by the appropriate people and that approval is not confused with routine editing."],
+      ["Published versions", "A published application version provides a controlled reference for runtime behaviour. Draft work remains separate from the released version, allowing proposed changes to be reviewed before they are promoted. This distinction supports predictable change management."],
+      ["Accountability and audit", "Governed actions should leave an appropriate record of what happened and who was responsible. Audit information supports review of approvals, changes and operational decisions. The records retained should align with the application's governance and operational requirements."],
+      ["Controlled exceptions and recovery", "Operational systems need defined ways to handle failures, retries and work that requires attention. Recovery actions should be explicit, permission-checked and traceable. They should not bypass the application's tenant, role or approval boundaries."]
     ]
   },
   "/website/resources": {
@@ -68,9 +76,10 @@ const pages = {
     eyebrow: "RESOURCES",
     intro: "Use these overview pages to understand the platform model, application lifecycle and capability areas.",
     sections: [
-      ["Platform overview", "Understand how application definition, governance and runtime fit together."],
-      ["Capability overview", "Explore workflow, rules, designer, application data and shared services."],
-      ["Lifecycle overview", "Follow the path from definition and validation through publication and runtime."]
+      ["Platform overview", "Start with the overall EPER model: how an application is defined, how its elements fit together and how a governed definition becomes a version for runtime execution. This is the best starting point for understanding the relationship between design-time work and operational use."],
+      ["Capability overview", "Explore the building blocks available when shaping an application, including workflow, rules, designer, application data and shared platform services. Consider how these capabilities combine to support a complete process rather than evaluating each one in isolation."],
+      ["Lifecycle overview", "Follow an application through definition, validation, approval, publication and operation. The lifecycle view explains where responsibilities change, why published versions are distinct from drafts and how proposed changes move through controlled release."],
+      ["Governance overview", "Understand the role of access boundaries, separation of responsibilities, audit and controlled recovery. These concerns are part of how an application is designed and operated, not a final layer added after the functional work is complete."]
     ]
   },
   "/website/contact": {
@@ -78,9 +87,9 @@ const pages = {
     eyebrow: "CONTACT",
     intro: "Discuss the application you want to shape, the teams involved and the governance your organisation requires.",
     sections: [
-      ["Discovery", "Describe the operational process, user roles and outcomes you want the application to support."],
-      ["Solution fit", "Review the workflow, data, integration and governance needs before defining scope."],
-      ["Next step", "Contact details and form submission will be enabled once an approved contact endpoint and privacy process are configured."]
+      ["Discovery", "Begin with the operating need. What process are you trying to improve or bring together? Which teams and roles take part? What information is needed, what decisions are made and where do hand-offs or approvals occur? A clear view of the current process provides a practical starting point."],
+      ["Solution fit", "Explore how the process could be represented through application data, screens, workflows and rules. Identify the access boundaries, integrations and governance responsibilities that need to be considered. The objective is to understand fit and scope before making assumptions about implementation."],
+      ["Next step", "A useful first discussion should establish the business context, the intended users, the process boundaries and the outcomes that matter. Contact details and form submission will be enabled once an approved contact endpoint and privacy process are configured."]
     ]
   }
 } as const;
