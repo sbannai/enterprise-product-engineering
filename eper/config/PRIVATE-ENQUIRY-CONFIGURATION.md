@@ -47,7 +47,8 @@ private destinations or Meta credentials to ordinary workflow variables.
 
 Enable the submission route only after the dedicated database and migration are ready:
 
-- `EPER_PRIVATE_ENQUIRY_ENABLED=true`
+- Set `enquiry.enabled: true` in the encrypted configuration and `EPER_PRIVATE_ENQUIRY_ENABLED=true` in the runtime environment. Both gates must be enabled before the API creates the dedicated enquiry database pool; either one being false leaves the route unavailable.
+- A present encrypted configuration is decrypted during API startup. The runtime must have SOPS installed and `SOPS_AGE_KEY_FILE` (or `SOPS_AGE_KEY`) injected even while the feature gate is off. Missing encrypted configuration defaults to disabled; a present file that cannot be decrypted or validated fails startup.
 - `EPER_PRIVATE_ENQUIRY_DATABASE_URL` — dedicated PostgreSQL URL; never reuse the payment URL.
 - `EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY` — independent random secret of at least 32 characters. Keep it in the hosting provider's runtime secret store and rotate deliberately.
 
