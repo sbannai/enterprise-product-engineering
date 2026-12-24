@@ -82,6 +82,22 @@ const pages = {
       ["Governance overview", "Understand the role of access boundaries, separation of responsibilities, audit and controlled recovery. These concerns are part of how an application is designed and operated, not a final layer added after the functional work is complete."]
     ]
   },
+  "/website/industries": {
+    title: "Applications for the way your industry works.",
+    eyebrow: "INDUSTRIES",
+    intro: "EPER's configurable application foundation can be shaped around the workflows, roles, information and governance needs found across different sectors. These are illustrative areas of fit, not claims of pre-built industry products.",
+    sections: [
+      ["Education", "Admissions, student services, academic administration, fee operations and coordination across institutions. Applications can connect role-based journeys, approvals, records and operational workflows."],
+      ["Healthcare", "Administrative and service coordination processes such as enquiries, appointments, internal requests, approvals and follow-up. Any clinical or regulated use requires domain-specific design, controls and validation."],
+      ["Banking and financial services", "Structured customer and internal operations involving onboarding, document collection, reviews, approvals, exception handling and traceable decisions. Regulatory obligations must be assessed for each deployment."],
+      ["Manufacturing", "Operational workflows for quality checks, maintenance requests, production support, material movement and issue escalation, shaped around the plant's roles and operating procedures."],
+      ["Retail and e-commerce", "Order-related operations, customer service, returns, partner coordination, inventory requests and approval flows across digital and physical channels."],
+      ["Logistics and supply chain", "Shipment coordination, dispatch processes, delivery exceptions, partner hand-offs, status updates and operational records across multiple teams."],
+      ["Construction and infrastructure", "Project coordination, site requests, contractor workflows, approvals, asset records, progress reporting and issue resolution across project participants."],
+      ["Professional and business services", "Client onboarding, case management, service delivery, internal approvals, document-driven processes and recurring operational workflows."],
+      ["Government and public services", "Application intake, citizen or stakeholder requests, case routing, departmental approvals and service tracking, subject to applicable public-sector security and compliance requirements."]
+    ]
+  },
   "/website/contact": {
     title: "Start with a discovery conversation.",
     eyebrow: "CONTACT",
@@ -100,6 +116,7 @@ const nav = [
   ["/website/capabilities", "Capabilities"],
   ["/website/how-it-works", "How it works"],
   ["/website/use-cases", "Use cases"],
+  ["/website/industries", "Industries"],
   ["/website/security-governance", "Security & Governance"],
   ["/website/resources", "Resources"],
   ["/website/contact", "Contact"]
@@ -193,16 +210,68 @@ h1{font-size:clamp(42px,5vw,68px);line-height:1.04;letter-spacing:-.065em;color:
 .security-governance .section{min-height:180px}
 .resources .section{min-height:185px}
 .contact .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-footer{border-top:1px solid var(--line);background:rgba(255,255,255,.9)}
-.foot{max-width:var(--max);margin:auto;padding:25px 32px;font-size:12px;letter-spacing:.025em;color:#6a8086}
-@media(max-width:980px){.bar{align-items:flex-start;flex-direction:column;gap:10px}.bar nav{justify-content:flex-start}main{padding:40px 22px 76px}.hero{grid-template-columns:minmax(0,1.2fr) minmax(190px,.8fr);gap:15px;padding:42px 36px;min-height:320px}.grid,.capabilities .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.how-it-works .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.bar{padding:13px 17px}.brand{font-size:25px}nav{width:100%;gap:3px 2px}nav a{font-size:11px;padding:7px 9px}.hero{display:block;padding:34px 23px 28px;border-radius:21px;margin-bottom:17px;min-height:0}.hero-visual{min-height:175px;margin-top:14px}.orbit{width:180px;height:180px}.visual-panel{width:230px;padding:12px}.visual-banner{height:34px}.visual-tiles i{height:25px}.grid,.capabilities .grid,.how-it-works .grid,.security-governance .grid,.contact .grid{grid-template-columns:1fr;gap:12px}.section,.how-it-works .section,.security-governance .section{min-height:0;padding:22px}.section-index{margin-bottom:15px}h1{font-size:clamp(36px,10vw,48px);margin:16px 0 14px}.intro{font-size:16px;line-height:1.7}main{padding:24px 15px 54px}.foot{padding:20px 17px}}
+footer{border-top:1px solid var(--line);background:#fff}
+.footer-wrap{max-width:var(--max);margin:auto;padding:54px 32px 42px;display:grid;grid-template-columns:1.15fr .9fr 1.2fr 1fr;gap:38px}
+.footer-brand .brand{font-size:31px}
+.footer-brand p{margin:13px 0 0;color:var(--navy);font-size:14px;font-weight:750}
+.footer-brand .footer-note{max-width:245px;color:var(--muted);font-size:12px;font-weight:450;line-height:1.7}
+.footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.footer-column h2{margin:4px 0 9px;color:var(--navy);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.footer-column>a{font-size:12px;color:#607780;text-decoration:none;line-height:1.5}
+.footer-column>a:hover{color:var(--teal);text-decoration:underline}
+.footer-column p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+.footer-column .footer-cta{display:inline-flex;align-items:center;gap:12px;margin-top:8px;padding:10px 16px;border-radius:999px;background:var(--navy);color:white;font-weight:750;text-decoration:none}
+.footer-column .footer-cta:hover{background:var(--teal);color:white;text-decoration:none}
+.footer-column .contact-pending{margin-top:8px;font-size:11px;color:#829399}
+.foot{max-width:var(--max);margin:auto;padding:19px 32px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:11px;letter-spacing:.025em;color:#6a8086}
+.foot a{color:#6a8086;text-decoration:none}
+.foot a:hover{color:var(--teal)}
+
+@media(max-width:980px){.footer-wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}.bar{align-items:flex-start;flex-direction:column;gap:10px}.bar nav{justify-content:flex-start}main{padding:40px 22px 76px}.hero{grid-template-columns:minmax(0,1.2fr) minmax(190px,.8fr);gap:15px;padding:42px 36px;min-height:320px}.grid,.capabilities .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.how-it-works .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.footer-wrap{grid-template-columns:1fr;gap:26px;padding:36px 20px 30px}.foot{padding:17px 20px;flex-wrap:wrap}.bar{padding:13px 17px}.brand{font-size:25px}nav{width:100%;gap:3px 2px}nav a{font-size:11px;padding:7px 9px}.hero{display:block;padding:34px 23px 28px;border-radius:21px;margin-bottom:17px;min-height:0}.hero-visual{min-height:175px;margin-top:14px}.orbit{width:180px;height:180px}.visual-panel{width:230px;padding:12px}.visual-banner{height:34px}.visual-tiles i{height:25px}.grid,.capabilities .grid,.how-it-works .grid,.security-governance .grid,.contact .grid{grid-template-columns:1fr;gap:12px}.section,.how-it-works .section,.security-governance .section{min-height:0;padding:22px}.section-index{margin-bottom:15px}h1{font-size:clamp(36px,10vw,48px);margin:16px 0 14px}.intro{font-size:16px;line-height:1.7}main{padding:24px 15px 54px}.foot{padding:20px 17px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body class="${pageClass}">
 <header><div class="bar"><a class="brand" href="/website">EP<span>ER</span></a><nav aria-label="Main navigation">${links}</nav></div></header>
 <main><section class="hero"><div class="hero-copy"><div class="eyebrow">${page.eyebrow}</div><h1>${page.title}</h1><p class="intro">${page.intro}</p></div><div class="hero-visual" aria-hidden="true"><div class="orbit"></div><div class="visual-panel"><div class="visual-top"><i class="visual-dot"></i><i class="visual-dot"></i><i class="visual-dot"></i><i class="visual-line"></i></div><div class="visual-body"><div class="visual-side"><i></i><i></i><i></i><i></i><i></i></div><div class="visual-main"><div class="visual-banner"></div><div class="visual-tiles"><i></i><i></i><i></i></div><div class="visual-flow"><i></i><i></i><i></i></div></div></div></div></div></section><div class="grid">${sections}</div></main>
-<footer><div class="foot">EPER · Build the application. Shape the workflow.</div></footer>
+<footer>
+<div class="footer-wrap">
+  <div class="footer-brand">
+    <a class="brand" href="/website">EP<span>ER</span></a>
+    <p>Build the application. Shape the workflow.</p>
+    <p class="footer-note">A configurable platform for designing, governing and operating business applications.</p>
+  </div>
+  <div class="footer-column">
+    <h2>Explore EPER</h2>
+    <a href="/website/platform">Platform</a>
+    <a href="/website/capabilities">Capabilities</a>
+    <a href="/website/how-it-works">How it works</a>
+    <a href="/website/use-cases">Use cases</a>
+    <a href="/website/security-governance">Security &amp; Governance</a>
+    <a href="/website/resources">Resources</a>
+  </div>
+  <div class="footer-column">
+    <h2>Industries</h2>
+    <a href="/website/industries">All industries</a>
+    <a href="/website/industries#education">Education</a>
+    <a href="/website/industries#healthcare">Healthcare</a>
+    <a href="/website/industries#financial-services">Banking &amp; Financial Services</a>
+    <a href="/website/industries#manufacturing">Manufacturing</a>
+    <a href="/website/industries#retail">Retail &amp; E-commerce</a>
+    <a href="/website/industries#logistics">Logistics &amp; Supply Chain</a>
+    <a href="/website/industries#construction">Construction &amp; Infrastructure</a>
+    <a href="/website/industries#professional-services">Professional Services</a>
+    <a href="/website/industries#public-services">Government &amp; Public Services</a>
+  </div>
+  <div class="footer-column footer-contact">
+    <h2>Get in touch</h2>
+    <p>Discuss your business process, application needs and governance requirements.</p>
+    <a class="footer-cta" href="/website/contact">Contact EPER <span aria-hidden="true">↗</span></a>
+    <p class="contact-pending">Business email and phone number will be added once confirmed.</p>
+  </div>
+</div>
+<div class="foot"><span>© 2026 EPER</span><span>Build the application. Shape the workflow.</span><a href="/website/security-governance">Security &amp; Governance</a></div>
+</footer>
 </body></html>`;
 }
