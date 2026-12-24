@@ -127,7 +127,7 @@ export function isPublicWebsiteRequest(request: { url?: string }): boolean {
   return Object.prototype.hasOwnProperty.call(pages, pathname);
 }
 
-export function renderPublicWebsiteHtml(pathname: string): string {
+export function renderPublicWebsiteHtml(pathname: string, enquirySubmitted = false): string {
   const page = pages[pathname as keyof typeof pages];
   if (!page) {
     throw new RangeError(`Unknown public website route: ${pathname}`);
@@ -141,6 +141,23 @@ export function renderPublicWebsiteHtml(pathname: string): string {
     const sectionId = pageClass === "industries" ? ` id="${industryAnchors[index]}"` : "";
     return `<section class="section"${sectionId}><span class="section-index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span><h2>${heading}</h2><div class="section-copy">${copy}</div><span class="section-mark" aria-hidden="true"></span></section>`;
   }).join("");
+  const contactForm = pathname === "/website/contact" ? `
+    <section class="enquiry-panel" aria-labelledby="enquiry-heading">
+      <div class="enquiry-copy"><span class="eyebrow">PRIVATE ENQUIRY</span><h2 id="enquiry-heading">Tell us what you are looking to build.</h2><p>Share a few details and the EPER team can follow up privately. Your contact details are not displayed on this website.</p>
+      ${enquirySubmitted ? '<p class="enquiry-success" role="status">Thank you. Your enquiry has been received.</p>' : ''}
+      </div>
+      <form class="enquiry-form" method="post" action="/api/public/enquiries">
+        <label>Your name<input name="name" autocomplete="name" maxlength="120" required></label>
+        <label>Work email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        <label>Organisation <span>(optional)</span><input name="organisation" autocomplete="organization" maxlength="160"></label>
+        <label>Phone <span>(optional)</span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+        <label class="full">What would you like to discuss?<input name="subject" maxlength="160" required></label>
+        <label class="full">Message<textarea name="message" rows="5" maxlength="5000" required></textarea></label>
+        <div class="enquiry-trap" aria-hidden="true"><label>Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <button type="submit">Send private enquiry</button>
+        <p class="enquiry-privacy">Please do not include passwords, payment details or other sensitive information.</p>
+      </form>
+    </section>` : "";
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -218,6 +235,20 @@ h1{font-size:clamp(42px,5vw,68px);line-height:1.04;letter-spacing:-.065em;color:
 .security-governance .section{min-height:180px}
 .resources .section{min-height:185px}
 .contact .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.enquiry-panel{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;margin-top:34px;padding:34px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:var(--shadow)}
+.enquiry-copy h2{font-size:30px;line-height:1.15;letter-spacing:-.045em;color:var(--navy);margin:18px 0 12px}
+.enquiry-copy p{color:var(--muted);font-size:14px}
+.enquiry-success{padding:12px 14px;border-radius:10px;background:#e8f5f1;color:#14525a!important;font-weight:750}
+.enquiry-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.enquiry-form label{display:flex;flex-direction:column;gap:6px;color:var(--navy);font-size:12px;font-weight:750}
+.enquiry-form label span{display:inline;color:var(--muted);font-weight:450}
+.enquiry-form input,.enquiry-form textarea{width:100%;border:1px solid #cbdcda;border-radius:9px;padding:12px;font:inherit;font-size:14px;color:var(--ink);background:#fbfdfd}
+.enquiry-form input:focus,.enquiry-form textarea:focus{outline:3px solid rgba(8,127,131,.16);border-color:var(--teal)}
+.enquiry-form .full{grid-column:1/-1}
+.enquiry-form button{justify-self:start;border:0;border-radius:999px;padding:13px 20px;background:var(--navy);color:#fff;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.enquiry-form button:hover{background:var(--teal)}
+.enquiry-privacy{align-self:center;margin:0;color:var(--muted);font-size:11px}
+.enquiry-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 footer{border-top:1px solid var(--line);background:#fff}
 .footer-wrap{max-width:var(--max);margin:auto;padding:54px 32px 42px;display:grid;grid-template-columns:1.15fr .9fr 1.2fr 1fr;gap:38px}
 .footer-brand .brand{font-size:31px}
@@ -247,7 +278,7 @@ footer{border-top:1px solid var(--line);background:#fff}
 </head>
 <body class="${pageClass}">
 <header><div class="bar"><a class="brand" href="/website">EP<span>ER</span></a><nav aria-label="Main navigation">${links}</nav></div></header>
-<main><section class="hero"><div class="hero-copy"><div class="eyebrow">${page.eyebrow}</div><h1>${page.title}</h1><p class="intro">${page.intro}</p></div><div class="hero-visual" aria-hidden="true"><div class="orbit"></div><div class="visual-panel"><div class="visual-top"><i class="visual-dot"></i><i class="visual-dot"></i><i class="visual-dot"></i><i class="visual-line"></i></div><div class="visual-body"><div class="visual-side"><i></i><i></i><i></i><i></i><i></i></div><div class="visual-main"><div class="visual-banner"></div><div class="visual-tiles"><i></i><i></i><i></i></div><div class="visual-flow"><i></i><i></i><i></i></div></div></div></div></div></section><div class="grid">${sections}</div></main>
+<main><section class="hero"><div class="hero-copy"><div class="eyebrow">${page.eyebrow}</div><h1>${page.title}</h1><p class="intro">${page.intro}</p></div><div class="hero-visual" aria-hidden="true"><div class="orbit"></div><div class="visual-panel"><div class="visual-top"><i class="visual-dot"></i><i class="visual-dot"></i><i class="visual-dot"></i><i class="visual-line"></i></div><div class="visual-body"><div class="visual-side"><i></i><i></i><i></i><i></i><i></i></div><div class="visual-main"><div class="visual-banner"></div><div class="visual-tiles"><i></i><i></i><i></i></div><div class="visual-flow"><i></i><i></i><i></i></div></div></div></div></div></section><div class="grid">${sections}</div>${contactForm}</main>
 <footer>
 <div class="footer-wrap">
   <div class="footer-brand">
