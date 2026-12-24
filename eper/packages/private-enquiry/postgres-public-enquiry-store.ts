@@ -5,6 +5,19 @@ import type { NormalizedPublicEnquiry, PublicEnquiryStore } from "./private-enqu
 export class PostgresPublicEnquiryStore implements PublicEnquiryStore {
   constructor(private readonly pool: Pick<Pool, "query">) {}
 
+  async consumeRateLimit(keyHash: string, windowStart: Date, limit: number): Promise<boolean> {
+    const result = await this.pool.query(
+      `INSERT INTO public_website_enquiry_rate_limits (key_hash, window_start, request_count)
+       VALUES ($1, $2::timestamptz, 1)
+       ON CONFLICT (key_hash, window_start)
+       DO UPDATE SET request_count = public_website_enquiry_rate_limits.request_count + 1
+       WHERE public_website_enquiry_rate_limits.request_count < $3
+       RETURNING request_count`,
+      [keyHash, windowStart.toISOString(), limit],
+    );
+    return (result.rowCount ?? result.rows.length) > 0;
+  }
+
   async create(enquiry: NormalizedPublicEnquiry): Promise<void> {
     await this.pool.query(
       `INSERT INTO public_website_enquiries
