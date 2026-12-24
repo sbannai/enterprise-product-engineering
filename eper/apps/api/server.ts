@@ -739,8 +739,15 @@ export function createAppServer(options: { publicEnquiryStore?: PublicEnquirySto
           "referrer-policy": "no-referrer",
         });
         response.end();
-      } catch {
-        sendJson(request, response, 503, { error: "public_enquiry_unavailable" });
+      } catch (error) {
+        const message = error instanceof Error ? error.message : "";
+        if (message === "FORM_BODY_TOO_LARGE") {
+          sendJson(request, response, 413, { error: "public_enquiry_too_large" });
+        } else if (message === "INVALID_FORM_FIELDS") {
+          sendJson(request, response, 400, { error: "invalid_public_enquiry" });
+        } else {
+          sendJson(request, response, 503, { error: "public_enquiry_unavailable" });
+        }
       }
       return;
     }
