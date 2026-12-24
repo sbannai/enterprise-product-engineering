@@ -136,9 +136,11 @@ export function renderPublicWebsiteHtml(pathname: string): string {
   const links = nav.map(([href, label]) =>
     `<a href="${href}"${href === pathname ? ' aria-current="page"' : ""}>${label}</a>`
   ).join("");
-  const sections = page.sections.map(([heading, copy], index) =>
-    `<section class="section"><span class="section-index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span><h2>${heading}</h2><p>${copy}</p><span class="section-mark" aria-hidden="true"></span></section>`
-  ).join("");
+  const industryAnchors = ["education", "healthcare", "financial-services", "manufacturing", "retail", "logistics", "construction", "professional-services", "public-services"];
+  const sections = page.sections.map(([heading, copy], index) => {
+    const sectionId = pageClass === "industries" ? ` id="${industryAnchors[index]}"` : "";
+    return `<section class="section"${sectionId}><span class="section-index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span><h2>${heading}</h2><p>${copy}</p><span class="section-mark" aria-hidden="true"></span></section>`;
+  }).join("");
   return `<!doctype html>
 <html lang="en">
 <head>
