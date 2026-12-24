@@ -284,7 +284,8 @@ footer{border-top:1px solid var(--line);background:#fff}
     <p class="contact-pending">Business email and phone number will be added once confirmed.</p>
   </div>
 </div>
-<div class="footer-bottom-cta"><div><h2>Have a process you want to improve?</h2><p>Bring your business requirements. Let’s explore how EPER could support your workflows.</p></div><a href="/website/contact">Discuss your application&nbsp; ↗</a></div>\n<div class="foot"><span>© 2026 EPER</span><span>Build the application. Shape the workflow.</span><a href="/website/security-governance">Security &amp; Governance</a></div>
+<div class="footer-bottom-cta"><div><h2>Have a process you want to improve?</h2><p>Bring your business requirements. Let’s explore how EPER could support your workflows.</p></div><a href="/website/contact">Discuss your application&nbsp; ↗</a></div>
+<div class="foot"><span>© 2026 EPER</span><span>Build the application. Shape the workflow.</span><a href="/website/security-governance">Security &amp; Governance</a></div>
 </footer>
 </body></html>`;
 }
