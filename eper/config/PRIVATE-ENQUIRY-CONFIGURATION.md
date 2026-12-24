@@ -54,12 +54,16 @@ Enable the submission route only after the dedicated database and migration are 
 
 The endpoint applies a database-backed fixed-window limit of five submissions per 15-minute window, keyed by an HMAC of the TCP peer address. It does not trust visitor-supplied `X-Forwarded-For` headers. If the hosting proxy makes every request appear to originate from one shared peer address, this limit will be shared by all visitors; validate the actual hosting network path before enabling the public endpoint. A proxy-aware client-IP policy must be explicitly designed and tested rather than trusting arbitrary forwarding headers.
 
-Run `npm run migrate:private-enquiry` with a migration-owner credential before enabling the route. Give the runtime role only these privileges (replace role names with the approved database roles):
+Before enabling the route:
 
-```sql
-GRANT INSERT ON public_website_enquiries TO eper_public_enquiry_runtime;
-GRANT INSERT, SELECT (key_hash, window_start, request_count), UPDATE (request_count)
-  ON public_website_enquiry_rate_limits TO eper_public_enquiry_runtime;
+1. Run `npm run migrate:private-enquiry` with the dedicated migration-owner credential.
+2. Apply `scripts/grant-private-enquiry-runtime.sql` using the table owner or an authorized database administrator.
+3. Verify the effective privileges for `eper_private_enquiry_runtime` on both tables. Do not enable the route until the checks pass.
+
+For example, execute the grants script using an authorized database-administration connection:
+
+```bash
+psql "$EPER_PRIVATE_ENQUIRY_DATABASE_ADMIN_URL" -v ON_ERROR_STOP=1 -f scripts/grant-private-enquiry-runtime.sql
 ```
 
 Do not grant the runtime role SELECT on enquiry content, DELETE, TRUNCATE, schema ownership, or access to unrelated tables. Use a separate migration-owner role. The rate-limit table contains keyed hashes rather than raw IP addresses. Retain only the current and previous 15-minute windows plus a 24-hour operational buffer; run this cleanup daily using a separate maintenance credential, not the application runtime role:
