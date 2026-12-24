@@ -48,6 +48,7 @@ export function validatePublicEnquiry(value: unknown): PublicEnquiryValidation {
 
 export interface PublicEnquiryStore {
   create(enquiry: NormalizedPublicEnquiry): Promise<void>;
+  consumeRateLimit(keyHash: string, windowStart: Date, limit: number): Promise<boolean>;
 }
 
 export async function recordPublicEnquiry(
