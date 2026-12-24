@@ -1,4 +1,4 @@
-import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import type { Pool } from "pg";
 import { sendApiSuccess, sendApiError, sendApiLegacyJson, resolveApiRequestId } from "./api-response.js";
 import { createServer, type IncomingMessage, type ServerResponse, type Server } from "node:http";
@@ -713,6 +713,19 @@ export function createAppServer(options: { publicEnquiryStore?: PublicEnquirySto
         return;
       }
       try {
+        const rateLimitKey = process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY?.trim() ?? "";
+        const remoteAddress = request.socket.remoteAddress ?? "";
+        if (rateLimitKey.length < 32 || !remoteAddress) {
+          sendJson(request, response, 503, { error: "public_enquiry_unavailable" });
+          return;
+        }
+        const windowMs = 15 * 60 * 1000;
+        const windowStart = new Date(Math.floor(Date.now() / windowMs) * windowMs);
+        const keyHash = createHmac("sha256", rateLimitKey).update(remoteAddress).digest("hex");
+        if (!await options.publicEnquiryStore.consumeRateLimit(keyHash, windowStart, 5)) {
+          sendJson(request, response, 429, { error: "public_enquiry_rate_limited" });
+          return;
+        }
         const fields = await readUrlEncodedForm(request, 16 * 1024);
         const result = await recordPublicEnquiry(fields, options.publicEnquiryStore, randomUUID);
         if (!result.ok) {
