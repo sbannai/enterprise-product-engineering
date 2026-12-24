@@ -98,11 +98,14 @@ const nav = [
 
 export function isPublicWebsiteRequest(request: { url?: string }): boolean {
   const pathname = new URL(request.url ?? "/", "http://localhost").pathname;
-  return pathname === "/website" || pathname.startsWith("/website/");
+  return Object.prototype.hasOwnProperty.call(pages, pathname);
 }
 
 export function renderPublicWebsiteHtml(pathname: string): string {
-  const page = pages[pathname as keyof typeof pages] ?? pages["/website"];
+  const page = pages[pathname as keyof typeof pages];
+  if (!page) {
+    throw new RangeError(`Unknown public website route: ${pathname}`);
+  }
   const links = nav.map(([href, label]) =>
     `<a href="${href}"${href === pathname ? ' aria-current="page"' : ""}>${label}</a>`
   ).join("");
