@@ -104,58 +104,96 @@ export function isPublicWebsiteRequest(request: { url?: string }): boolean {
 export function renderPublicWebsiteHtml(pathname: string): string {
   const page = pages[pathname as keyof typeof pages];
   if (!page) {
-    throw new RangeError(`Unknown public website route: ${pathname}`);
+    throw new RangeError(\`Unknown public website route: \${pathname}\`);
   }
+  const pageClass = pathname === "/website" ? "home" : pathname.slice("/website/".length).replace(/[^a-z0-9-]/g, "");
   const links = nav.map(([href, label]) =>
-    `<a href="${href}"${href === pathname ? ' aria-current="page"' : ""}>${label}</a>`
+    \`<a href="\${href}"\${href === pathname ? ' aria-current="page"' : ""}>\${label}</a>\`
   ).join("");
-  const sections = page.sections.map(([heading, copy]) =>
-    `<section class="section"><h2>${heading}</h2><p>${copy}</p></section>`
+  const sections = page.sections.map(([heading, copy], index) =>
+    \`<section class="section"><span class="section-index" aria-hidden="true">\${String(index + 1).padStart(2, "0")}</span><h2>\${heading}</h2><p>\${copy}</p><span class="section-mark" aria-hidden="true"></span></section>\`
   ).join("");
-  return `<!doctype html>
+  return \`<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="EPER is a platform for designing, governing and running configurable business applications.">
-<title>${page.title} | EPER</title>
+<title>\${page.title} | EPER</title>
 <style>
-:root{color-scheme:light;--ink:#183638;--muted:#607879;--line:#dce9e6;--bg:#f3f8f7;--navy:#123f43;--teal:#167c80;--soft:#e4f2ef;--mint:#c8e8df;--shadow:0 18px 48px rgba(18,63,67,.08)}
+:root{color-scheme:light;--ink:#142f38;--muted:#607780;--line:#dce8e8;--bg:#f4f7f8;--navy:#102f3c;--teal:#087f83;--aqua:#53c4b2;--soft:#e7f4f1;--shadow:0 24px 70px rgba(16,47,60,.10);--max:1240px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse at 85% 8%,rgba(200,232,223,.42),transparent 34%),var(--bg);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0;background:radial-gradient(ellipse at 92% 4%,rgba(83,196,178,.15),transparent 30%),linear-gradient(180deg,#f8fbfb 0%,var(--bg) 55%,#f7f9fa 100%);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--teal);text-underline-offset:4px}
 a:focus-visible{outline:3px solid #45b5a8;outline-offset:4px;border-radius:5px}
-header{position:relative;z-index:2;background:rgba(255,255,255,.94);border-bottom:1px solid rgba(220,233,230,.9);box-shadow:0 5px 24px rgba(18,63,67,.035)}
-.bar{max-width:1200px;margin:auto;padding:17px 28px;display:flex;align-items:center;justify-content:space-between;gap:28px}
-.brand{display:inline-flex;align-items:center;font-size:25px;font-weight:900;letter-spacing:-.055em;color:var(--navy);text-decoration:none}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(220,232,232,.85)}
+.bar{max-width:var(--max);margin:auto;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.brand{display:inline-flex;align-items:center;font-size:28px;font-weight:950;letter-spacing:-.07em;color:var(--navy);text-decoration:none}
 .brand span{color:var(--teal)}
-nav{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
-nav a{font-size:13px;font-weight:700;text-decoration:none;color:var(--muted);padding:8px 11px;border-radius:999px;transition:background .18s ease,color .18s ease}
+nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+nav a{font-size:12px;font-weight:750;text-decoration:none;color:#536d75;padding:9px 12px;border-radius:999px;transition:background .2s ease,color .2s ease,transform .2s ease}
 nav a[aria-current=page],nav a:hover{color:var(--navy);background:var(--soft)}
-main{max-width:1200px;margin:auto;padding:66px 28px 94px}
-.hero{position:relative;isolation:isolate;overflow:hidden;max-width:none;padding:54px clamp(26px,5vw,64px) 58px;margin:0 0 28px;border:1px solid rgba(200,232,223,.9);border-radius:26px;background:linear-gradient(115deg,#fff 0%,#f1faf7 58%,#e4f2ef 100%);box-shadow:var(--shadow)}
-.hero:after{content:"";position:absolute;z-index:-1;width:340px;height:340px;right:-95px;top:-170px;border:1px solid rgba(22,124,128,.15);border-radius:50%;box-shadow:0 0 0 35px rgba(22,124,128,.035),0 0 0 75px rgba(22,124,128,.025)}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11px;font-weight:850;letter-spacing:.16em;color:var(--teal)}
-.eyebrow:before{content:"";display:inline-block;width:22px;height:2px;border-radius:2px;background:var(--teal)}
-h1{font-size:clamp(38px,5.5vw,66px);line-height:1.06;letter-spacing:-.06em;color:var(--navy);max-width:850px;margin:18px 0 20px}
-.intro{font-size:clamp(17px,1.8vw,21px);line-height:1.7;color:var(--muted);max-width:760px;margin:0}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.section{position:relative;overflow:hidden;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:17px;padding:26px;min-height:178px;box-shadow:0 5px 18px rgba(18,63,67,.035);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
-.section:before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,var(--teal),#8bcfc0);opacity:.8}
-.section:hover{transform:translateY(-4px);border-color:#b8d9d1;box-shadow:0 16px 32px rgba(18,63,67,.09)}
-.section h2{font-size:18px;line-height:1.35;letter-spacing:-.025em;margin:2px 0 11px;color:var(--navy)}
-.section p{margin:0;color:var(--muted);font-size:15px;line-height:1.7}
-footer{border-top:1px solid var(--line);background:#fff;color:var(--muted)}
-.foot{max-width:1200px;margin:auto;padding:24px 28px;font-size:13px}
-@media(max-width:850px){.bar{align-items:flex-start;flex-direction:column;gap:12px}nav{justify-content:flex-start;margin-left:-8px;gap:5px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:42px 22px 72px}.hero{padding:42px 34px 46px}}
-@media(max-width:560px){.bar{padding:14px 18px}nav{width:100%;gap:4px 3px}nav a{font-size:12px;padding:7px 9px}.grid{grid-template-columns:1fr;gap:13px}.section{min-height:0;padding:22px}.hero{padding:34px 23px 38px;border-radius:19px;margin-bottom:18px}.hero:after{width:230px;height:230px;right:-130px;top:-120px}h1{font-size:clamp(35px,10vw,46px)}main{padding:25px 16px 54px}.foot{padding:20px 18px}}
+nav a:hover{transform:translateY(-1px)}
+main{max-width:var(--max);margin:auto;padding:58px 32px 100px}
+.hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(250px,.75fr);align-items:center;gap:32px;min-height:370px;padding:56px clamp(30px,5vw,70px);margin:0 0 30px;border:1px solid rgba(202,224,222,.9);border-radius:30px;background:linear-gradient(112deg,#fff 0%,#f2faf8 55%,#e4f4f0 100%);box-shadow:var(--shadow)}
+.hero:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(120deg,transparent 50%,rgba(8,127,131,.035) 100%);pointer-events:none}
+.hero-copy{position:relative;z-index:2}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:10px;font-weight:900;letter-spacing:.2em;color:var(--teal)}
+.eyebrow:before{content:"";display:inline-block;width:27px;height:2px;border-radius:2px;background:var(--aqua)}
+h1{font-size:clamp(42px,5vw,68px);line-height:1.04;letter-spacing:-.065em;color:var(--navy);max-width:790px;margin:20px 0 21px}
+.intro{font-size:clamp(17px,1.6vw,20px);line-height:1.75;color:#5b737b;max-width:720px;margin:0}
+.hero-visual{position:relative;min-height:245px;display:flex;align-items:center;justify-content:center;perspective:900px}
+.orbit{position:absolute;width:260px;height:260px;border:1px solid rgba(8,127,131,.18);border-radius:50%;box-shadow:0 0 0 24px rgba(8,127,131,.035),0 0 0 52px rgba(8,127,131,.025)}
+.orbit:before,.orbit:after{content:"";position:absolute;border-radius:50%;background:var(--aqua);box-shadow:0 0 0 7px rgba(83,196,178,.14)}
+.orbit:before{width:10px;height:10px;top:34px;right:28px}
+.orbit:after{width:7px;height:7px;bottom:35px;left:22px;background:#0b8586}
+.visual-panel{position:relative;width:min(100%,310px);padding:17px;border:1px solid rgba(255,255,255,.9);border-radius:18px;background:rgba(255,255,255,.88);box-shadow:0 25px 55px rgba(16,47,60,.16);transform:rotateY(-9deg) rotateX(3deg)}
+.visual-top{display:flex;align-items:center;gap:5px;padding-bottom:14px;border-bottom:1px solid #e7eeee}
+.visual-dot{width:6px;height:6px;border-radius:50%;background:#b8d5d1}
+.visual-line{height:7px;border-radius:10px;background:#e7f0ef;margin-left:auto;width:72px}
+.visual-body{display:grid;grid-template-columns:62px 1fr;gap:12px;padding-top:14px}
+.visual-side{display:grid;gap:7px;align-content:start}
+.visual-side i{height:7px;border-radius:8px;background:#e5f0ee}
+.visual-side i:nth-child(2){width:75%;background:#bce5dc}
+.visual-main{display:grid;gap:9px}
+.visual-banner{height:48px;border-radius:9px;background:linear-gradient(110deg,#e4f4ef,#ccebe2)}
+.visual-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.visual-tiles i{height:35px;border-radius:7px;background:#f0f5f4;border:1px solid #e4edeb}
+.visual-flow{display:flex;align-items:center;gap:5px;margin-top:2px}
+.visual-flow i{height:5px;flex:1;border-radius:8px;background:#b9dfd7}
+.visual-flow i:nth-child(2){background:#58bcae}
+.visual-flow i:nth-child(3){background:#d8eae6}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:section}
+.section{counter-increment:section;position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;min-height:205px;padding:27px 27px 25px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.94);box-shadow:0 7px 22px rgba(16,47,60,.045);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.section:before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--teal),#83d3c2);opacity:.85}
+.section-index{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:#e8f5f1;color:#087f83;font-size:11px;font-weight:900;letter-spacing:.05em;margin-bottom:21px}
+.section h2{font-size:19px;line-height:1.35;letter-spacing:-.035em;margin:0 0 10px;color:var(--navy)}
+.section p{margin:0;color:var(--muted);font-size:14px;line-height:1.75}
+.section-mark{position:absolute;right:22px;bottom:22px;width:26px;height:1px;background:#c4dfd9;transition:width .22s ease}
+.section:hover{transform:translateY(-5px);border-color:#b5d8d0;box-shadow:0 19px 38px rgba(16,47,60,.10)}
+.section:hover .section-mark{width:43px;background:var(--teal)}
+/* Page-specific composition: same approved copy, more intentional visual rhythm. */
+.platform .hero,.capabilities .hero,.how-it-works .hero,.use-cases .hero,.security-governance .hero,.resources .hero,.contact .hero{min-height:340px}
+.capabilities .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.capabilities .section:nth-child(4),.capabilities .section:nth-child(5){min-height:175px}
+.how-it-works .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.how-it-works .section{min-height:235px}
+.how-it-works .section-index{width:42px;height:42px;border-radius:50%;font-size:12px}
+.security-governance .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.security-governance .section{min-height:180px}
+.resources .section{min-height:185px}
+.contact .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+footer{border-top:1px solid var(--line);background:rgba(255,255,255,.9)}
+.foot{max-width:var(--max);margin:auto;padding:25px 32px;font-size:12px;letter-spacing:.025em;color:#6a8086}
+@media(max-width:980px){.bar{align-items:flex-start;flex-direction:column;gap:10px}.bar nav{justify-content:flex-start}main{padding:40px 22px 76px}.hero{grid-template-columns:minmax(0,1.2fr) minmax(190px,.8fr);gap:15px;padding:42px 36px;min-height:320px}.grid,.capabilities .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.how-it-works .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.bar{padding:13px 17px}.brand{font-size:25px}nav{width:100%;gap:3px 2px}nav a{font-size:11px;padding:7px 9px}.hero{display:block;padding:34px 23px 28px;border-radius:21px;margin-bottom:17px;min-height:0}.hero-visual{min-height:175px;margin-top:14px}.orbit{width:180px;height:180px}.visual-panel{width:230px;padding:12px}.visual-banner{height:34px}.visual-tiles i{height:25px}.grid,.capabilities .grid,.how-it-works .grid,.security-governance .grid,.contact .grid{grid-template-columns:1fr;gap:12px}.section,.how-it-works .section,.security-governance .section{min-height:0;padding:22px}.section-index{margin-bottom:15px}h1{font-size:clamp(36px,10vw,48px);margin:16px 0 14px}.intro{font-size:16px;line-height:1.7}main{padding:24px 15px 54px}.foot{padding:20px 17px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 </style>
 </head>
-<body>
-<header><div class="bar"><a class="brand" href="/website">EP<span>ER</span></a><nav aria-label="Main navigation">${links}</nav></div></header>
-<main><div class="hero"><div class="eyebrow">${page.eyebrow}</div><h1>${page.title}</h1><p class="intro">${page.intro}</p></div><div class="grid">${sections}</div></main>
+<body class="\${pageClass}">
+<header><div class="bar"><a class="brand" href="/website">EP<span>ER</span></a><nav aria-label="Main navigation">\${links}</nav></div></header>
+<main><section class="hero"><div class="hero-copy"><div class="eyebrow">\${page.eyebrow}</div><h1>\${page.title}</h1><p class="intro">\${page.intro}</p></div><div class="hero-visual" aria-hidden="true"><div class="orbit"></div><div class="visual-panel"><div class="visual-top"><i class="visual-dot"></i><i class="visual-dot"></i><i class="visual-dot"></i><i class="visual-line"></i></div><div class="visual-body"><div class="visual-side"><i></i><i></i><i></i><i></i><i></i></div><div class="visual-main"><div class="visual-banner"></div><div class="visual-tiles"><i></i><i></i><i></i></div><div class="visual-flow"><i></i><i></i><i></i></div></div></div></div></div></section><div class="grid">\${sections}</div></main>
 <footer><div class="foot">EPER · Build the application. Shape the workflow.</div></footer>
-</body></html>`;
+</body></html>\`;
 }
