@@ -1,4 +1,5 @@
 import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
+import { readFileSync } from "node:fs";
 import type { Pool } from "pg";
 import { sendApiSuccess, sendApiError, sendApiLegacyJson, resolveApiRequestId } from "./api-response.js";
 import { createServer, type IncomingMessage, type ServerResponse, type Server } from "node:http";
@@ -28,6 +29,7 @@ import { isCustomerPeripheralManagementUiRequest, customerPeripheralManagementUi
 import { wireframesUiHtml, isWireframesUiRequest } from "./wireframes-ui.js";
 import { customerPortalPreviewHtml, isCustomerPortalPreviewRequest } from "./customer-portal-preview.js";
 import { renderPublicWebsiteHtml, isPublicWebsiteRequest } from "./website/public-website.js";
+import { recordPublicEnquiry, type PublicEnquiryStore } from "../../packages/private-enquiry/private-enquiry-service.js";
 import { adminWorkflowUiHtml, isAdminWorkflowUiRequest } from "./admin-workflow-ui.js";
 import { workflowOutboxAdminUiHtml, isWorkflowOutboxAdminUiRequest } from "./workflow-outbox-admin-ui.js";
 import { adminSupportTicketUiHtml, isAdminSupportTicketUiRequest } from "./admin-support-ticket-ui.js";
@@ -88,6 +90,13 @@ import type { PostgresPeripheralTypeCatalogueRepository } from "../../packages/p
 import { handlePlatformPeripheralTypeCatalogueRoute } from "./platform-peripheral-type-catalogue-route.js";
 
 
+
+const publicWebsiteFontAssets = new Map<string, Buffer>([
+  ["/assets/fonts/inter-latin-400-normal.woff2", readFileSync(new URL("../../../node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2", import.meta.url))],
+  ["/assets/fonts/inter-latin-600-normal.woff2", readFileSync(new URL("../../../node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2", import.meta.url))],
+  ["/assets/fonts/inter-latin-700-normal.woff2", readFileSync(new URL("../../../node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2", import.meta.url))],
+]);
+
 function acceptsVersionedJson(request: IncomingMessage): boolean {
   return (request.headers.accept ?? "").split(",").some((value) => {
     const [mediaType, ...parameters] = value.split(";");
@@ -145,6 +154,27 @@ function sendMethodNotAllowed(request: IncomingMessage, response: ServerResponse
     "x-request-id": resolveApiRequestId(request),
   });
   response.end();
+}
+
+async function readUrlEncodedForm(request: IncomingMessage, maxBytes: number): Promise<Record<string, string>> {
+  const chunks: Buffer[] = [];
+  let size = 0;
+  for await (const chunk of request) {
+    const buffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+    size += buffer.length;
+    if (size > maxBytes) throw new Error("FORM_BODY_TOO_LARGE");
+    chunks.push(buffer);
+  }
+  const params = new URLSearchParams(Buffer.concat(chunks).toString("utf8"));
+  const allowed = new Set(["name", "email", "organisation", "phone", "subject", "message", "website"]);
+  const result: Record<string, string> = {};
+  for (const [key, value] of params) {
+    if (!allowed.has(key) || Object.prototype.hasOwnProperty.call(result, key)) {
+      throw new Error("INVALID_FORM_FIELDS");
+    }
+    result[key] = value;
+  }
+  return result;
 }
 
 async function readJson(request: IncomingMessage): Promise<Record<string, unknown>> {
@@ -542,7 +572,7 @@ function createConfiguredCapabilityServices(postgresPool?: Pool) {
   return createCapabilityServices({ persistence: "json-file", dataDirectory });
 }
 
-export function createAppServer(options: { capabilityPool?: Pool; invoiceAmountSource?: TrustedInvoiceAmountSource; paymentStore?: PostgresPaymentStore; receiptNumberSource?: TrustedReceiptNumberSource; transactionSnapshotSource?: TrustedTransactionSnapshotSource; allowLegacyPaymentLedgerForTests?: boolean; auditWriter?: AgentAuditWriter; agentDraftStore?: AgentDraftStore; assetDownloadResolver?: CustomerAssetDownloadResolver; assetStoragePort?: IntegrationPort<CustomerAssetDownloadRequest, { url: string; expiresAt: string }>; assetAuditWriter?: CustomerAssetAuditWriter; customerAssetRepository?: PostgresCustomerAssetRepository; assetUploadPort?: IntegrationPort<StorageUploadRequest, StorageUploadGrant>; assetUploadProviderCapabilities?: StorageUploadProviderCapabilities; assetUploadLookup?: (uploadSessionId: string, requestId: string, scope: { tenantId: string; applicationId: string }) => Promise<StorageUploadLookupOutcome>; assetUploadLookupPort?: IntegrationPort<StorageUploadLookupRequest, StorageUploadLookupResponse>; assetUploadVerification?: (request: StorageUploadVerificationRequest, requestId: string) => Promise<VerifiedStorageObject | null>; ticketStore?: PostgresTicketStore; actorApplicationAssignmentStore?: PostgresActorApplicationAssignmentStore; tenantApplicationAssignmentStore?: PostgresTenantApplicationAssignmentStore; customerIdentitySessionStore?: PostgresCustomerIdentitySessionStore; customerOidcClient?: ProviderNeutralOidcClient; customerOidcPublicOrigin?: string; customerCsrfSecret?: string; adminConfigurationStore?: PostgresAdminConfigurationStore; commercialTariffAdminStore?: PostgresCommercialTariffAdminStore; customerLifecycleStore?: PostgresCustomerLifecycleStore; moduleEntitlementService?: PostgresModuleEntitlementService; adminConfigEnvironment?: "production" | "uat" | "sandbox"; serviceVersion?: string; campaignSchedulerStore?: PostgresCampaignSchedulerStore; workflowRoleDefinitionStore?: PostgresWorkflowRoleDefinitionStore; workflowActorRoleAssignmentStore?: PostgresWorkflowActorRoleAssignmentStore; workflowRoleDelegationStore?: PostgresWorkflowRoleDelegationStore; platformCustomerAdminProvisioningStore?: PostgresPlatformCustomerAdminProvisioningStore; platformApplicationRemediationStore?: PostgresPlatformApplicationRemediationStore; platformAdminCredentialStore?: PostgresPlatformAdminCredentialStore; workflowDefinitionPublisher?: WorkflowDefinitionPublisher; workflowDefinitionDraftStore?: PostgresWorkflowDefinitionDraftStore; workflowExecutionService?: PostgresWorkflowExecutionService; workflowOutboxStore?: Pick<PostgresWorkflowOutboxStore, "listDeadLetters">; applicationDataModelAuthoringService?: PostgresApplicationDataModelAuthoringService; workflowOutboxReplay?: typeof replayWorkflowOutboxDeadLetter; providerConnectionRepository?: PostgresProviderConnectionRepository; providerValidationService?: ProviderConnectionValidationService; providerCatalogueRepository?: PostgresProviderCatalogueRepository; peripheralTypeCatalogueRepository?: PostgresPeripheralTypeCatalogueRepository; actionApprovalStore?: PostgresActionApprovalStore; actionApprovalAuthorizer?: ActionApprovalAuthorizer; peripheralService?: ApplicationPeripheralService; remoteDesktopService?: ApplicationRemoteDesktopService } = {}): Server {
+export function createAppServer(options: { publicEnquiryStore?: PublicEnquiryStore; capabilityPool?: Pool; invoiceAmountSource?: TrustedInvoiceAmountSource; paymentStore?: PostgresPaymentStore; receiptNumberSource?: TrustedReceiptNumberSource; transactionSnapshotSource?: TrustedTransactionSnapshotSource; allowLegacyPaymentLedgerForTests?: boolean; auditWriter?: AgentAuditWriter; agentDraftStore?: AgentDraftStore; assetDownloadResolver?: CustomerAssetDownloadResolver; assetStoragePort?: IntegrationPort<CustomerAssetDownloadRequest, { url: string; expiresAt: string }>; assetAuditWriter?: CustomerAssetAuditWriter; customerAssetRepository?: PostgresCustomerAssetRepository; assetUploadPort?: IntegrationPort<StorageUploadRequest, StorageUploadGrant>; assetUploadProviderCapabilities?: StorageUploadProviderCapabilities; assetUploadLookup?: (uploadSessionId: string, requestId: string, scope: { tenantId: string; applicationId: string }) => Promise<StorageUploadLookupOutcome>; assetUploadLookupPort?: IntegrationPort<StorageUploadLookupRequest, StorageUploadLookupResponse>; assetUploadVerification?: (request: StorageUploadVerificationRequest, requestId: string) => Promise<VerifiedStorageObject | null>; ticketStore?: PostgresTicketStore; actorApplicationAssignmentStore?: PostgresActorApplicationAssignmentStore; tenantApplicationAssignmentStore?: PostgresTenantApplicationAssignmentStore; customerIdentitySessionStore?: PostgresCustomerIdentitySessionStore; customerOidcClient?: ProviderNeutralOidcClient; customerOidcPublicOrigin?: string; customerCsrfSecret?: string; adminConfigurationStore?: PostgresAdminConfigurationStore; commercialTariffAdminStore?: PostgresCommercialTariffAdminStore; customerLifecycleStore?: PostgresCustomerLifecycleStore; moduleEntitlementService?: PostgresModuleEntitlementService; adminConfigEnvironment?: "production" | "uat" | "sandbox"; serviceVersion?: string; campaignSchedulerStore?: PostgresCampaignSchedulerStore; workflowRoleDefinitionStore?: PostgresWorkflowRoleDefinitionStore; workflowActorRoleAssignmentStore?: PostgresWorkflowActorRoleAssignmentStore; workflowRoleDelegationStore?: PostgresWorkflowRoleDelegationStore; platformCustomerAdminProvisioningStore?: PostgresPlatformCustomerAdminProvisioningStore; platformApplicationRemediationStore?: PostgresPlatformApplicationRemediationStore; platformAdminCredentialStore?: PostgresPlatformAdminCredentialStore; workflowDefinitionPublisher?: WorkflowDefinitionPublisher; workflowDefinitionDraftStore?: PostgresWorkflowDefinitionDraftStore; workflowExecutionService?: PostgresWorkflowExecutionService; workflowOutboxStore?: Pick<PostgresWorkflowOutboxStore, "listDeadLetters">; applicationDataModelAuthoringService?: PostgresApplicationDataModelAuthoringService; workflowOutboxReplay?: typeof replayWorkflowOutboxDeadLetter; providerConnectionRepository?: PostgresProviderConnectionRepository; providerValidationService?: ProviderConnectionValidationService; providerCatalogueRepository?: PostgresProviderCatalogueRepository; peripheralTypeCatalogueRepository?: PostgresPeripheralTypeCatalogueRepository; actionApprovalStore?: PostgresActionApprovalStore; actionApprovalAuthorizer?: ActionApprovalAuthorizer; peripheralService?: ApplicationPeripheralService; remoteDesktopService?: ApplicationRemoteDesktopService } = {}): Server {
   // Durable mode must never fall back to credential-embedded applicationIds.
   // main.ts wires and readiness-checks this store; keep the API factory fail-closed
   // as well for tests, alternate entry points, and future embedding scenarios.
@@ -675,6 +705,60 @@ export function createAppServer(options: { capabilityPool?: Pool; invoiceAmountS
 
   return createServer(async (request: IncomingMessage, response: ServerResponse) => {
     const requestUrl = new URL(request.url ?? "/", "http://localhost");
+
+    if (requestUrl.pathname === "/api/public/enquiries") {
+      if (request.method !== "POST") {
+        sendMethodNotAllowed(request, response, "POST");
+        return;
+      }
+      if (!options.publicEnquiryStore) {
+        sendJson(request, response, 503, { error: "public_enquiry_unavailable" });
+        return;
+      }
+      const contentType = (request.headers["content-type"] ?? "").split(";")[0]?.trim().toLowerCase();
+      if (contentType !== "application/x-www-form-urlencoded") {
+        sendJson(request, response, 415, { error: "unsupported_media_type" });
+        return;
+      }
+      try {
+        const rateLimitKey = process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY?.trim() ?? "";
+        const remoteAddress = request.socket.remoteAddress ?? "";
+        if (rateLimitKey.length < 32 || !remoteAddress) {
+          sendJson(request, response, 503, { error: "public_enquiry_unavailable" });
+          return;
+        }
+        const windowMs = 15 * 60 * 1000;
+        const windowStart = new Date(Math.floor(Date.now() / windowMs) * windowMs);
+        const keyHash = createHmac("sha256", rateLimitKey).update(remoteAddress).digest("hex");
+        if (!await options.publicEnquiryStore.consumeRateLimit(keyHash, windowStart, 5)) {
+          sendJson(request, response, 429, { error: "public_enquiry_rate_limited" });
+          return;
+        }
+        const fields = await readUrlEncodedForm(request, 16 * 1024);
+        const result = await recordPublicEnquiry(fields, options.publicEnquiryStore, randomUUID);
+        if (!result.ok) {
+          sendJson(request, response, 400, { error: "invalid_public_enquiry" });
+          return;
+        }
+        response.writeHead(303, {
+          location: "/website/contact?submitted=1",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "referrer-policy": "no-referrer",
+        });
+        response.end();
+      } catch (error) {
+        const message = error instanceof Error ? error.message : "";
+        if (message === "FORM_BODY_TOO_LARGE") {
+          sendJson(request, response, 413, { error: "public_enquiry_too_large" });
+        } else if (message === "INVALID_FORM_FIELDS") {
+          sendJson(request, response, 400, { error: "invalid_public_enquiry" });
+        } else {
+          sendJson(request, response, 503, { error: "public_enquiry_unavailable" });
+        }
+      }
+      return;
+    }
 
     if (await handlePlatformProviderCatalogueRoute(request, response, requestUrl.pathname, {
       credentialStore: options.platformAdminCredentialStore,
@@ -2567,16 +2651,39 @@ export function createAppServer(options: { capabilityPool?: Pool; invoiceAmountS
       return;
     }
 
+    const publicWebsiteFont = publicWebsiteFontAssets.get(requestUrl.pathname);
+    if (publicWebsiteFont) {
+      if (request.method !== "GET" && request.method !== "HEAD") {
+        response.writeHead(405, {
+          "allow": "GET, HEAD",
+          "content-type": "text/plain; charset=utf-8",
+          "x-content-type-options": "nosniff",
+        });
+        response.end("Method Not Allowed");
+        return;
+      }
+      response.writeHead(200, {
+        "content-type": "font/woff2",
+        "content-length": String(publicWebsiteFont.length),
+        "cache-control": "public, max-age=31536000, immutable",
+        "x-content-type-options": "nosniff",
+        "cross-origin-resource-policy": "same-origin",
+      });
+      response.end(request.method === "HEAD" ? undefined : publicWebsiteFont);
+      return;
+    }
+
     if (isPublicWebsiteRequest(request)) {
+      const websitePath = requestUrl.pathname;
       response.writeHead(200, {
         "content-type": "text/html; charset=utf-8",
-        "cache-control": "public, max-age=300",
+        "cache-control": websitePath === "/website/contact" ? "no-store" : "public, max-age=300",
         "x-content-type-options": "nosniff",
         "x-frame-options": "DENY",
         "referrer-policy": "strict-origin-when-cross-origin",
-        "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'",
+        "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; base-uri 'none'; frame-ancestors 'none'",
       });
-      response.end(renderPublicWebsiteHtml(new URL(request.url ?? "/", "http://localhost").pathname));
+      response.end(renderPublicWebsiteHtml(websitePath, requestUrl.searchParams.get("submitted") === "1"));
       return;
     }
 
