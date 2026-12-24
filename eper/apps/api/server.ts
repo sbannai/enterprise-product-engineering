@@ -2624,15 +2624,16 @@ export function createAppServer(options: { publicEnquiryStore?: PublicEnquirySto
     }
 
     if (isPublicWebsiteRequest(request)) {
+      const websitePath = requestUrl.pathname;
       response.writeHead(200, {
         "content-type": "text/html; charset=utf-8",
-        "cache-control": "public, max-age=300",
+        "cache-control": websitePath === "/website/contact" ? "no-store" : "public, max-age=300",
         "x-content-type-options": "nosniff",
         "x-frame-options": "DENY",
         "referrer-policy": "strict-origin-when-cross-origin",
         "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'",
       });
-      response.end(renderPublicWebsiteHtml(new URL(request.url ?? "/", "http://localhost").pathname));
+      response.end(renderPublicWebsiteHtml(websitePath, requestUrl.searchParams.get("submitted") === "1"));
       return;
     }
 
