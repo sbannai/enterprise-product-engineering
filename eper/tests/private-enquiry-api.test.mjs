@@ -264,3 +264,54 @@ test("oversized form body returns 413 without storing enquiry", async () => {
     else process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY = previousKey;
   }
 });
+
+test("unknown form fields return 400 without storing enquiry", async () => {
+  const previousKey = process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY;
+  process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY = HMAC_KEY;
+  const fake = fakeStore();
+
+  try {
+    await withServer({ publicEnquiryStore: fake.store }, async (base) => {
+      const body = new URLSearchParams(validForm);
+      body.set("unexpected", "must-not-be-accepted");
+
+      const response = await fetch(`${base}/api/public/enquiries`, {
+        method: "POST",
+        headers: { "content-type": "application/x-www-form-urlencoded" },
+        body,
+      });
+
+      assert.equal(response.status, 400);
+      assert.equal(fake.calls.enquiries.length, 0);
+    });
+  } finally {
+    if (previousKey === undefined) delete process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY;
+    else process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY = previousKey;
+  }
+});
+
+test("invalid submissions consume a rate-limit slot but are not stored", async () => {
+  const previousKey = process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY;
+  process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY = HMAC_KEY;
+  const fake = fakeStore();
+
+  try {
+    await withServer({ publicEnquiryStore: fake.store }, async (base) => {
+      const body = new URLSearchParams(validForm);
+      body.set("email", "not-an-email");
+
+      const response = await fetch(`${base}/api/public/enquiries`, {
+        method: "POST",
+        headers: { "content-type": "application/x-www-form-urlencoded" },
+        body,
+      });
+
+      assert.equal(response.status, 400);
+      assert.equal(fake.calls.rateLimit.length, 1);
+      assert.equal(fake.calls.enquiries.length, 0);
+    });
+  } finally {
+    if (previousKey === undefined) delete process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY;
+    else process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY = previousKey;
+  }
+});

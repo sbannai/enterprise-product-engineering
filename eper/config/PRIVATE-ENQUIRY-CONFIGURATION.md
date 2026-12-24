@@ -80,3 +80,33 @@ If the rate-limit store or HMAC key is unavailable, the submission endpoint fail
 - Back up the private identity securely; loss of the identity means the encrypted file
   cannot be decrypted.
 - Do not print decrypted configuration or enquiry payloads in application logs.
+
+### Daily rate-limit retention maintenance
+
+The application runtime role must never perform retention cleanup. Use a
+dedicated maintenance login, with permission to delete rows only from
+`public_website_enquiry_rate_limits`.
+
+Provision the maintenance role separately through the approved database
+administration process. For example, after creating the role:
+
+    GRANT USAGE ON SCHEMA public TO eper_private_enquiry_maintenance;
+    GRANT SELECT (window_start) ON public.public_website_enquiry_rate_limits
+      TO eper_private_enquiry_maintenance;
+    GRANT DELETE ON public.public_website_enquiry_rate_limits
+      TO eper_private_enquiry_maintenance;
+
+Do not grant this role access to enquiry content or unrelated tables. Store
+its database credential in the approved secret manager, separately from the
+application runtime and migration-owner credentials.
+
+Run the repository script once daily using that maintenance credential:
+
+    psql "$EPER_PRIVATE_ENQUIRY_MAINTENANCE_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/cleanup-private-enquiry-rate-limits.sql
+
+Schedule this command through the approved hosting or operations scheduler.
+Monitor execution failures. Do not add cleanup to the API request path or
+application runtime store.
+
+The script deletes only rate-limit records older than 24 hours. It never
+deletes enquiry submissions.
