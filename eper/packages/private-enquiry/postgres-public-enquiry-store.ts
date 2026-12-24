@@ -1,12 +1,21 @@
-import type { Pool } from "pg";
+import type { SqlPool } from "../payments/postgres-payment-store.js";
 import type { NormalizedPublicEnquiry, PublicEnquiryStore } from "./private-enquiry-service.js";
 
 /** Stores public enquiries without coupling this feature to payment or customer-identity roles. */
 export class PostgresPublicEnquiryStore implements PublicEnquiryStore {
-  constructor(private readonly pool: Pick<Pool, "query">) {}
+  constructor(private readonly pool: SqlPool) {}
+
+  private async query<Row = Record<string, unknown>>(sql: string, values: unknown[] = []) {
+    const client = await this.pool.connect();
+    try {
+      return await client.query<Row>(sql, values);
+    } finally {
+      client.release();
+    }
+  }
 
   async consumeRateLimit(keyHash: string, windowStart: Date, limit: number): Promise<boolean> {
-    const result = await this.pool.query(
+    const result = await this.query(
       `INSERT INTO public_website_enquiry_rate_limits (key_hash, window_start, request_count)
        VALUES ($1, $2::timestamptz, 1)
        ON CONFLICT (key_hash, window_start)
