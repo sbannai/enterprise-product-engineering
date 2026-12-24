@@ -13,7 +13,7 @@ const migrationDirectory = join(
   "private-enquiry",
   "migrations",
 );
-const migrationNamePattern = /^\\d{3}_[a-z0-9_]+\\.sql$/;
+const migrationNamePattern = /^\d{3}_[a-z0-9_]+\.sql$/;
 const ledgerTable = "public.private_enquiry_schema_migrations";
 const lockName = "eper:private-enquiry-schema-migrations";
 
@@ -80,7 +80,7 @@ export async function runMigrations(connectionString, options = {}) {
             `EPER_PRIVATE_ENQUIRY_MIGRATION_CHECKSUM_MISMATCH:${name}`,
           );
         }
-        process.stdout.write(`PRIVATE_ENQUIRY_MIGRATION_ALREADY_APPLIED:${name}\\n`);
+        process.stdout.write(`PRIVATE_ENQUIRY_MIGRATION_ALREADY_APPLIED:${name}\n`);
         continue;
       }
 
@@ -93,7 +93,7 @@ export async function runMigrations(connectionString, options = {}) {
           [name, checksum],
         );
         await client.query("COMMIT");
-        process.stdout.write(`PRIVATE_ENQUIRY_MIGRATION_APPLIED:${name}\\n`);
+        process.stdout.write(`PRIVATE_ENQUIRY_MIGRATION_APPLIED:${name}\n`);
       } catch (error) {
         await client.query("ROLLBACK");
         throw error;
