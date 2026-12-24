@@ -1,0 +1,22 @@
+{
+  "enquiry": {
+    "enabled": false,
+    "email": {
+      "enabled": false,
+      "destination": ""
+    },
+    "whatsapp": {
+      "enabled": false,
+      "destination": "",
+      "provider": "meta-cloud-api",
+      "phoneNumberId": "",
+      "accessToken": "",
+      "appSecret": "",
+      "verifyToken": ""
+    },
+    "security": {
+      "rateLimitEnabled": true,
+      "honeypotEnabled": true
+    }
+  }
+}
