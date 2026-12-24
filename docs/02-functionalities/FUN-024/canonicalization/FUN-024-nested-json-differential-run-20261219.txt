@@ -1,0 +1,26 @@
+FUN-024 nested JSON canonicalization differential run
+Date: 2026-12-19
+Seed: 20261219
+Python runtime: 3.13.5
+JavaScript runtime: Node.js v22.16.0
+Curated structures: 5
+Seeded generated nested JSON documents: 25,000
+Total complete canonical documents compared: 25,005
+Result: PASS — 25,005/25,005 exact complete canonical-string matches.
+
+Coverage:
+- Recursive nested plain objects and arrays
+- null and boolean values
+- mixed finite IEEE-754 binary64 values transported by raw 64-bit pattern
+- quotes, backslashes, control characters and U+2028 in strings and keys
+- BMP, supplementary-plane and combining-sequence Unicode keys
+- JavaScript UTF-16 code-unit key ordering
+- array-order preservation and recursive canonicalization
+
+Harness maintenance finding:
+Python str.splitlines() treats U+2028 as a line boundary. Since U+2028 may occur inside JSON string output, the checked-in harness was corrected to split records only on LF. The comparison corpus then passed without treating the Unicode character as a record separator.
+
+Evidence boundary:
+The 25,005-document run was executed in an isolated local reference process using a source-aligned local copy of the harness logic and the canonicalizer logic, not from a clean Git checkout. It is not a repository CI run, EPER application/runtime test, production acceptance, owner approval, or exhaustive proof. The committed harness is provided for repeatable execution from a checkout with Python 3.11+ and Node.js.
+
+No application/runtime code, DB, schema, migration, provider, credentials, network, worker, queue, deployment or cloud resource was changed. Business UAT remains HOLD — NOT AUTHORIZED.

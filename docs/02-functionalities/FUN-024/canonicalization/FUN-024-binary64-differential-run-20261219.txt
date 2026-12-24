@@ -1,0 +1,33 @@
+EPER FUN-024 IEEE-754 binary64 differential reference run
+Date: 2026-12-19
+Python runtime: 3.13.5
+JavaScript runtime: Node.js v22.16.0
+Seed: 20261219
+Harness: canonicalization/verify_binary64_differential.py
+Serializer: canonicalization/verify_canonicalization_vectors.py :: _js_number
+Vector set: 1.2.0-proposed (22 vectors)
+
+DEFECT DISCOVERY
+The initial exploratory differential over 100,000 seeded finite binary64 patterns found formatting mismatches for large integer-valued floats. The Python implementation expanded integer-valued floats to their exact Python integer, while ECMAScript JSON.stringify uses the shortest decimal representation that round-trips to the same IEEE-754 binary64 value.
+Representative mismatch:
+- binary64 bits: 43e0000000000000
+- Python exact-integer expansion: 9223372036854775808
+- Node JSON.stringify: 9223372036854776000
+The Python formatter was corrected to preserve shortest-round-trip repr(value) and normalize only ECMAScript's fixed/exponent notation thresholds. Python integer tokens continue to be rounded through binary64 before formatting.
+
+POST-FIX DIFFERENTIAL RESULT
+Curated IEEE-754 boundary patterns: 14
+Seeded random finite bit patterns: 1,000,000
+Total finite binary64 values compared: 1,000,014
+Exact Python/ECMAScript serialization matches: 1,000,014/1,000,014
+Result: PASS
+No mismatch observed in the post-fix corpus.
+
+The raw 64-bit patterns are passed to Node and reconstructed with Buffer.readDoubleBE, ensuring both runtimes compare exactly the same binary64 values without an intermediate decimal parse. NaN and infinities are excluded from the finite corpus; existing negative tests separately verify their rejection.
+
+CANONICALIZATION REGRESSION
+Proposed vector set v1.2.0: 22/22 canonical UTF-8 strings and SHA-256 digests matched after the formatter correction.
+Existing negative cases: 8/8 rejected as expected.
+
+EXECUTION BOUNDARY
+The differential was executed in isolated local reference processes using a local source-aligned copy of the Python serializer function and the checked-in harness logic. It was not executed from a clean Git checkout, through repository CI, or against EPER application runtime code. This is not production acceptance, formal proof, or exhaustive enumeration of all finite binary64 values. The initial failing run is retained in this record rather than hidden.
