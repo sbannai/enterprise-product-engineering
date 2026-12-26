@@ -137,7 +137,8 @@
       "030_workflow_outbox_needs_attention.sql": "3c48e97e0c5d5f195c636d5eec7ccbd5879d131e833f8dc937b610a4b902f736",
       "031_workflow_outbox_reconciliation_audit.sql": "e52c1bdfa2b2c9afcb5805aa92dd954d88c408ad7b5256e57675919393916260",
       "032_workflow_outbox_admin_access.sql": "d22a5d612614370e55e7e61cf6e4f910bcd95d84a15be1ab3ecb53cde2df1bb1",
-      "033_workflow_outbox_admin_authorization_function.sql": "4a9dbb9fc03af512945930b32b33b9537fa1a2ee956fd317b161d6b85a596040"
+      "033_workflow_outbox_admin_authorization_function.sql": "4a9dbb9fc03af512945930b32b33b9537fa1a2ee956fd317b161d6b85a596040",
+      "034_workflow_outbox_admin_authorization_scope.sql": "537ab0916112f69f22f295d593c005659a8e600af8e8edba22f9eaf930f82de9"
     }
   },
   "approval": {
