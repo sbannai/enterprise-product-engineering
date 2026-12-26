@@ -1,3 +1,4 @@
+import { DEFAULT_WORKFLOW_OUTBOX_MAX_ATTEMPTS } from "./workflow-outbox-retry-policy.js";
 import { WorkflowOutboxDispatchNotApprovedError } from "./workflow-outbox-errors.js";
 import {
   PostgresWorkflowOutboxStore,
@@ -75,7 +76,7 @@ export class WorkflowOutboxWorker {
     if (typeof options.workerId !== "string" || !/^[a-zA-Z0-9._-]{2,128}$/.test(options.workerId)) {
       throw new Error("WORKFLOW_OUTBOX_WORKER_ID_INVALID");
     }
-    this.maxAttempts = options.maxAttempts ?? 8;
+    this.maxAttempts = options.maxAttempts ?? DEFAULT_WORKFLOW_OUTBOX_MAX_ATTEMPTS;
     this.baseRetryDelaySeconds = options.baseRetryDelaySeconds ?? 5;
     this.maxRetryDelaySeconds = options.maxRetryDelaySeconds ?? 3600;
     this.leaseSeconds = options.leaseSeconds ?? 60;

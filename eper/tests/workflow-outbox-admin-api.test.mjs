@@ -4,15 +4,18 @@ import { createAppServer } from "../dist/apps/api/server.js";
 
 const EVENT_ID = "11111111-1111-4111-8111-111111111111";
 
-async function withServer(run, { permission = true, reconciliationError = null } = {}) {
+async function withServer(run, { permission = true, reconciliationError = null, maxAttempts } = {}) {
   const keys = [
-    "EPER_WORKFLOW_OUTBOX_ADMIN_API_ENABLED", "EPER_ADMIN_CONFIG_API_ENABLED",
+    "EPER_WORKFLOW_OUTBOX_ADMIN_API_ENABLED", "EPER_WORKFLOW_OUTBOX_MAX_ATTEMPTS",
+    "EPER_ADMIN_CONFIG_API_ENABLED",
     "EPER_ADMIN_CONFIG_PERSISTENCE", "EPER_CUSTOMER_ACTOR_ASSIGNMENT_PERSISTENCE",
     "EPER_AUDIT_PERSISTENCE", "EPER_ADMIN_CONFIG_IDENTITIES_JSON",
   ];
   const previous = Object.fromEntries(keys.map(key => [key, process.env[key]]));
   const token = "workflow-outbox-admin-test-token-00000000000001";
   process.env.EPER_WORKFLOW_OUTBOX_ADMIN_API_ENABLED = "true";
+  if (maxAttempts === undefined) delete process.env.EPER_WORKFLOW_OUTBOX_MAX_ATTEMPTS;
+  else process.env.EPER_WORKFLOW_OUTBOX_MAX_ATTEMPTS = String(maxAttempts);
   process.env.EPER_ADMIN_CONFIG_API_ENABLED = "true";
   process.env.EPER_ADMIN_CONFIG_PERSISTENCE = "postgres";
   process.env.EPER_CUSTOMER_ACTOR_ASSIGNMENT_PERSISTENCE = "postgres";
@@ -215,7 +218,9 @@ test("workflow outbox reconciliation validates input and records the authenticat
     assert.equal(calls.reconciliation[1].input.decision, "confirm_safe_to_retry");
     assert.equal(calls.reconciliation[0].input.idempotencyKey, "outbox-reconcile-key-0001");
     assert.equal(calls.reconciliation[1].input.idempotencyKey, "outbox-reconcile-key-0002");
-  });
+    assert.equal(calls.reconciliation[0].input.maxAttempts, 3);
+    assert.equal(calls.reconciliation[1].input.maxAttempts, 3);
+  }, { maxAttempts: 3 });
 });
 
 test("workflow outbox reconciliation maps state conflicts to HTTP 409", async () => {

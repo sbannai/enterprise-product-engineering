@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { DEFAULT_WORKFLOW_OUTBOX_MAX_ATTEMPTS } from "./workflow-outbox-retry-policy.js";
 import {
   appendAuditEventInTransaction,
   type AuditEnvironment,
@@ -100,7 +101,7 @@ export async function reconcileWorkflowOutboxNeedsAttention(
     throw new Error("WORKFLOW_OUTBOX_RECONCILIATION_IDEMPOTENCY_KEY_INVALID");
   }
 
-  const maxAttempts = input.maxAttempts ?? 8;
+  const maxAttempts = input.maxAttempts ?? DEFAULT_WORKFLOW_OUTBOX_MAX_ATTEMPTS;
   if (!Number.isSafeInteger(maxAttempts) || maxAttempts < 1 || maxAttempts > 100) {
     throw new Error("WORKFLOW_OUTBOX_RECONCILIATION_MAX_ATTEMPTS_INVALID");
   }

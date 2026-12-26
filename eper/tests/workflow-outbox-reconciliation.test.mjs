@@ -143,6 +143,37 @@ test("confirm safe to retry preserves attempts and only requeues within budget",
   assert.equal(update.values[3], 8);
 });
 
+test("reconciliation applies the configured retry budget", async () => {
+  const { pool, calls } = mockPool({ attempts: 4 });
+
+  await reconcileWorkflowOutboxNeedsAttention(pool, context, {
+    ...input,
+    decision: "confirm_safe_to_retry",
+    idempotencyKey: "reconciliation-configured-budget-0001",
+    maxAttempts: 5,
+  });
+
+  const update = calls.find(c => c.sql.includes("UPDATE eper_workflow_outbox_delivery"));
+  assert.equal(update.values[3], 5);
+});
+
+test("reconciliation rejects an event at the configured retry budget", async () => {
+  const { pool, calls } = mockPool({ attempts: 4 });
+
+  await assert.rejects(
+    () => reconcileWorkflowOutboxNeedsAttention(pool, context, {
+      ...input,
+      decision: "confirm_safe_to_retry",
+      idempotencyKey: "reconciliation-configured-exhausted-0001",
+      maxAttempts: 4,
+    }),
+    /WORKFLOW_OUTBOX_RECONCILIATION_RETRY_BUDGET_EXHAUSTED/,
+  );
+
+  assert.ok(!calls.some(c => c.sql.includes("INSERT INTO eper_audit_events")));
+  assert.ok(!calls.some(c => c.sql.includes("UPDATE eper_workflow_outbox_delivery")));
+});
+
 test("confirm safe to retry rejects exhausted retry budget without audit", async () => {
   const { pool, calls } = mockPool({ attempts: 8 });
 
