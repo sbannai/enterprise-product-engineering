@@ -139,6 +139,17 @@ const peripheralApplicationPool = peripheralApiEnabled ? (() => {
   return createPostgresPaymentPool({ ...process.env, EPER_PAYMENT_DATABASE_URL: connectionString, DATABASE_URL: undefined });
 })() : null;
 
+// Workflow outbox administration uses its own restricted database login.
+// It must never silently reuse the payment/database credential.
+const workflowOutboxAdminPool = workflowOutboxAdminEnabled ? (() => {
+  const connectionString = process.env.EPER_WORKFLOW_OUTBOX_ADMIN_DATABASE_URL?.trim();
+  if (!connectionString) throw new Error("EPER_WORKFLOW_OUTBOX_ADMIN_DATABASE_URL_REQUIRED");
+  return createPostgresPaymentPool(
+    { ...process.env, EPER_PAYMENT_DATABASE_URL: connectionString, DATABASE_URL: undefined },
+    "eper-workflow-outbox-admin-api",
+  );
+})() : null;
+
 async function assertPrivilegedPoolRole(
   pool: ReturnType<typeof createPostgresPaymentPool> | null,
   expectedRole: string,
@@ -181,6 +192,246 @@ async function assertPrivilegedPoolRole(
   } finally {
     client.release();
   }
+}
+
+
+async function assertWorkflowOutboxAdminPoolReady(
+  pool: ReturnType<typeof createPostgresPaymentPool>,
+  applicationPool: ReturnType<typeof createPostgresPaymentPool> | null,
+): Promise<void> {
+  await assertPrivilegedPoolRole(
+    pool,
+    "eper_workflow_outbox_admin_access",
+    [
+      "eper_workflow_outbox_events",
+      "eper_workflow_outbox_delivery",
+      "eper_workflow_outbox_replay_audit",
+      "eper_workflow_outbox_reconciliation_audit",
+      "eper_workflow_actor_role_assignment",
+      "eper_workflow_role_definition",
+      "eper_actor_application_assignment",
+      "eper_tenant_application_assignment",
+      "eper_audit_events",
+      "eper_audit_chain_head",
+    ],
+    "EPER_WORKFLOW_OUTBOX_ADMIN_DATABASE_ROLE_INVALID",
+  );
+
+  const client = await pool.connect();
+  let adminLoginRole = "";
+  try {
+    const result = await client.query<{
+      login_role: string;
+      grants_ok: boolean;
+    }>(`
+      SELECT current_user AS login_role,
+        (
+          has_table_privilege(current_user, 'public.eper_workflow_outbox_events', 'SELECT')
+          AND has_table_privilege(current_user, 'public.eper_workflow_outbox_delivery', 'SELECT')
+          AND has_column_privilege(current_user, 'public.eper_workflow_outbox_delivery', 'delivery_status', 'UPDATE')
+          AND has_column_privilege(current_user, 'public.eper_workflow_outbox_delivery', 'available_at', 'UPDATE')
+          AND has_column_privilege(current_user, 'public.eper_workflow_outbox_delivery', 'locked_at', 'UPDATE')
+          AND has_column_privilege(current_user, 'public.eper_workflow_outbox_delivery', 'locked_by', 'UPDATE')
+          AND has_column_privilege(current_user, 'public.eper_workflow_outbox_delivery', 'delivered_at', 'UPDATE')
+          AND has_column_privilege(current_user, 'public.eper_workflow_outbox_delivery', 'last_error', 'UPDATE')
+          AND has_column_privilege(current_user, 'public.eper_workflow_outbox_delivery', 'updated_at', 'UPDATE')
+          AND has_table_privilege(current_user, 'public.eper_workflow_outbox_replay_audit', 'SELECT')
+          AND has_table_privilege(current_user, 'public.eper_workflow_outbox_replay_audit', 'INSERT')
+          AND has_table_privilege(current_user, 'public.eper_workflow_outbox_reconciliation_audit', 'SELECT')
+          AND has_table_privilege(current_user, 'public.eper_workflow_outbox_reconciliation_audit', 'INSERT')
+          AND has_function_privilege(
+            current_user,
+            'public.eper_assert_workflow_outbox_admin_authorized(character varying, character varying, character varying)',
+            'EXECUTE'
+          )
+
+          AND NOT has_table_privilege(current_user, 'public.eper_actor_application_assignment', 'SELECT')
+          AND NOT has_table_privilege(current_user, 'public.eper_actor_application_assignment', 'UPDATE')
+          AND NOT has_table_privilege(current_user, 'public.eper_actor_application_assignment', 'INSERT')
+          AND NOT has_table_privilege(current_user, 'public.eper_actor_application_assignment', 'DELETE')
+          AND NOT has_table_privilege(current_user, 'public.eper_actor_application_assignment', 'TRUNCATE')
+          AND NOT has_any_column_privilege(current_user, 'public.eper_actor_application_assignment', 'SELECT')
+          AND NOT has_any_column_privilege(current_user, 'public.eper_actor_application_assignment', 'UPDATE')
+          AND NOT has_any_column_privilege(current_user, 'public.eper_actor_application_assignment', 'INSERT')
+
+          AND NOT has_table_privilege(current_user, 'public.eper_tenant_application_assignment', 'SELECT')
+          AND NOT has_table_privilege(current_user, 'public.eper_tenant_application_assignment', 'UPDATE')
+          AND NOT has_table_privilege(current_user, 'public.eper_tenant_application_assignment', 'INSERT')
+          AND NOT has_table_privilege(current_user, 'public.eper_tenant_application_assignment', 'DELETE')
+          AND NOT has_table_privilege(current_user, 'public.eper_tenant_application_assignment', 'TRUNCATE')
+          AND NOT has_any_column_privilege(current_user, 'public.eper_tenant_application_assignment', 'SELECT')
+          AND NOT has_any_column_privilege(current_user, 'public.eper_tenant_application_assignment', 'UPDATE')
+          AND NOT has_any_column_privilege(current_user, 'public.eper_tenant_application_assignment', 'INSERT')
+
+          AND NOT has_table_privilege(current_user, 'public.eper_workflow_actor_role_assignment', 'SELECT')
+          AND NOT has_table_privilege(current_user, 'public.eper_workflow_actor_role_assignment', 'UPDATE')
+          AND NOT has_table_privilege(current_user, 'public.eper_workflow_actor_role_assignment', 'INSERT')
+          AND NOT has_table_privilege(current_user, 'public.eper_workflow_actor_role_assignment', 'DELETE')
+          AND NOT has_table_privilege(current_user, 'public.eper_workflow_actor_role_assignment', 'TRUNCATE')
+          AND NOT has_any_column_privilege(current_user, 'public.eper_workflow_actor_role_assignment', 'SELECT')
+          AND NOT has_any_column_privilege(current_user, 'public.eper_workflow_actor_role_assignment', 'UPDATE')
+          AND NOT has_any_column_privilege(current_user, 'public.eper_workflow_actor_role_assignment', 'INSERT')
+
+          AND NOT has_table_privilege(current_user, 'public.eper_workflow_role_definition', 'SELECT')
+          AND NOT has_table_privilege(current_user, 'public.eper_workflow_role_definition', 'UPDATE')
+          AND NOT has_table_privilege(current_user, 'public.eper_workflow_role_definition', 'INSERT')
+          AND NOT has_table_privilege(current_user, 'public.eper_workflow_role_definition', 'DELETE')
+          AND NOT has_table_privilege(current_user, 'public.eper_workflow_role_definition', 'TRUNCATE')
+          AND NOT has_any_column_privilege(current_user, 'public.eper_workflow_role_definition', 'SELECT')
+          AND NOT has_any_column_privilege(current_user, 'public.eper_workflow_role_definition', 'UPDATE')
+          AND NOT has_any_column_privilege(current_user, 'public.eper_workflow_role_definition', 'INSERT')
+          AND has_table_privilege(current_user, 'public.eper_audit_events', 'INSERT')
+          AND has_table_privilege(current_user, 'public.eper_audit_chain_head', 'SELECT')
+          AND has_column_privilege(current_user, 'public.eper_audit_chain_head', 'last_event_hash', 'UPDATE')
+          AND has_column_privilege(current_user, 'public.eper_audit_chain_head', 'updated_at', 'UPDATE')
+        ) AS grants_ok
+    `);
+
+    const roleContract = await client.query<{
+      login_role_valid: boolean;
+      login_memberships_valid: boolean;
+      access_role_valid: boolean;
+      definer_role_valid: boolean;
+      definer_membership_empty: boolean;
+      authorization_function_owner_valid: boolean;
+      authorization_function_security_valid: boolean;
+      definer_owns_no_unexpected_objects: boolean;
+    }>(`
+      SELECT
+        COALESCE((
+          SELECT rolcanlogin
+             AND rolinherit
+             AND NOT rolsuper
+             AND NOT rolcreatedb
+             AND NOT rolcreaterole
+             AND NOT rolreplication
+             AND NOT rolbypassrls
+          FROM pg_catalog.pg_roles
+          WHERE rolname = current_user
+        ), false) AS login_role_valid,
+        COALESCE((
+          NOT EXISTS (
+            SELECT 1
+              FROM pg_catalog.pg_auth_members AS m
+              JOIN pg_catalog.pg_roles AS granted_role
+                ON granted_role.oid = m.roleid
+              JOIN pg_catalog.pg_roles AS member_role
+                ON member_role.oid = m.member
+             WHERE member_role.rolname = current_user
+               AND granted_role.rolname <> 'eper_workflow_outbox_admin_access'
+          )
+          AND pg_catalog.pg_has_role(
+            current_user, 'eper_workflow_outbox_admin_access', 'MEMBER'
+          )
+        ), false) AS login_memberships_valid,
+        COALESCE((
+          SELECT NOT rolcanlogin
+             AND NOT rolinherit
+             AND NOT rolsuper
+             AND NOT rolcreatedb
+             AND NOT rolcreaterole
+             AND NOT rolreplication
+             AND NOT rolbypassrls
+          FROM pg_catalog.pg_roles
+          WHERE rolname = 'eper_workflow_outbox_admin_access'
+        ), false) AS access_role_valid,
+        COALESCE((
+          SELECT NOT rolcanlogin
+             AND NOT rolinherit
+             AND NOT rolsuper
+             AND NOT rolcreatedb
+             AND NOT rolcreaterole
+             AND NOT rolreplication
+             AND NOT rolbypassrls
+          FROM pg_catalog.pg_roles
+          WHERE rolname = 'eper_workflow_outbox_admin_definer'
+        ), false) AS definer_role_valid,
+        NOT EXISTS (
+          SELECT 1
+          FROM pg_catalog.pg_auth_members AS m
+          JOIN pg_catalog.pg_roles AS granted_role
+            ON granted_role.oid = m.roleid
+          JOIN pg_catalog.pg_roles AS member_role
+            ON member_role.oid = m.member
+          WHERE granted_role.rolname = 'eper_workflow_outbox_admin_definer'
+             OR member_role.rolname = 'eper_workflow_outbox_admin_definer'
+        ) AS definer_membership_empty,
+        COALESCE((
+          SELECT pg_catalog.pg_get_userbyid(p.proowner) = 'eper_workflow_outbox_admin_definer'
+          FROM pg_catalog.pg_proc AS p
+          WHERE p.oid = pg_catalog.to_regprocedure(
+            'public.eper_assert_workflow_outbox_admin_authorized(character varying, character varying, character varying)'
+          )
+        ), false) AS authorization_function_owner_valid,
+        COALESCE((
+          SELECT p.prosecdef
+             AND p.proconfig @> ARRAY['search_path=pg_catalog', 'row_security=on']::text[]
+            FROM pg_catalog.pg_proc AS p
+           WHERE p.oid = pg_catalog.to_regprocedure(
+             'public.eper_assert_workflow_outbox_admin_authorized(character varying, character varying, character varying)'
+           )
+        ), false) AS authorization_function_security_valid,
+        NOT EXISTS (
+          SELECT 1
+            FROM pg_catalog.pg_class AS c
+            JOIN pg_catalog.pg_roles AS r ON r.oid = c.relowner
+           WHERE r.rolname = 'eper_workflow_outbox_admin_definer'
+        )
+        AND NOT EXISTS (
+          SELECT 1
+            FROM pg_catalog.pg_namespace AS n
+            JOIN pg_catalog.pg_roles AS r ON r.oid = n.nspowner
+           WHERE r.rolname = 'eper_workflow_outbox_admin_definer'
+        )
+        AND NOT EXISTS (
+          SELECT 1
+            FROM pg_catalog.pg_proc AS p
+            JOIN pg_catalog.pg_roles AS r ON r.oid = p.proowner
+           WHERE r.rolname = 'eper_workflow_outbox_admin_definer'
+             AND p.oid <> pg_catalog.to_regprocedure(
+               'public.eper_assert_workflow_outbox_admin_authorized(character varying, character varying, character varying)'
+             )
+        ) AS definer_owns_no_unexpected_objects
+    `);
+
+    const contract = roleContract.rows[0];
+    if (!contract ||
+        contract.login_role_valid !== true ||
+        contract.login_memberships_valid !== true ||
+        contract.access_role_valid !== true ||
+        contract.definer_role_valid !== true ||
+        contract.definer_membership_empty !== true ||
+        contract.authorization_function_owner_valid !== true ||
+        contract.authorization_function_security_valid !== true ||
+        contract.definer_owns_no_unexpected_objects !== true) {
+      throw new Error("EPER_WORKFLOW_OUTBOX_ADMIN_DATABASE_ROLE_INVALID");
+    }
+
+    if (!result.rows[0] || result.rows[0].grants_ok !== true) {
+      throw new Error("EPER_WORKFLOW_OUTBOX_ADMIN_DATABASE_GRANTS_INVALID");
+    }
+    adminLoginRole = result.rows[0].login_role;
+  } finally {
+    client.release();
+  }
+
+  if (applicationPool) {
+    const applicationClient = await applicationPool.connect();
+    try {
+      const applicationIdentity = await applicationClient.query<{ login_role: string }>(
+        "SELECT current_user AS login_role",
+      );
+      if (applicationIdentity.rows[0]?.login_role === adminLoginRole) {
+        throw new Error("EPER_WORKFLOW_OUTBOX_ADMIN_DATABASE_LOGIN_MUST_BE_SEPARATE");
+      }
+    } finally {
+      applicationClient.release();
+    }
+  }
+}
+
+if (workflowOutboxAdminPool) {
+  await assertWorkflowOutboxAdminPoolReady(workflowOutboxAdminPool, paymentPool);
 }
 
 if (peripheralApplicationPool) {
@@ -731,7 +982,10 @@ const remoteDesktopService = remoteDesktopApiEnabled && paymentPool &&
   : undefined;
 
 const server = createAppServer({
-  capabilityPool: (postgresCapabilityMode || workflowOutboxAdminEnabled) ? paymentPool as unknown as Pool : undefined,
+  capabilityPool: postgresCapabilityMode ? paymentPool as unknown as Pool : undefined,
+  workflowOutboxAdminPool: workflowOutboxAdminPool
+    ? workflowOutboxAdminPool as unknown as Pool
+    : undefined,
   paymentStore, invoiceAmountSource, receiptNumberSource, transactionSnapshotSource, auditWriter, assetAuditWriter, customerLifecycleStore,
   agentDraftStore, ticketStore, actorApplicationAssignmentStore, tenantApplicationAssignmentStore, customerIdentitySessionStore,
   customerOidcClient, customerOidcPublicOrigin, customerCsrfSecret, adminConfigurationStore, commercialTariffAdminStore, moduleEntitlementService, campaignSchedulerStore,
@@ -753,6 +1007,7 @@ async function shutdown(signal: string): Promise<void> {
       server.closeIdleConnections?.();
     });
     if (paymentPool) await paymentPool.end();
+    if (workflowOutboxAdminPool) await workflowOutboxAdminPool.end();
     if (platformAdminPool) await platformAdminPool.end();
     if (providerCataloguePool) await providerCataloguePool.end();
     if (peripheralTypeCataloguePool) await peripheralTypeCataloguePool.end();
