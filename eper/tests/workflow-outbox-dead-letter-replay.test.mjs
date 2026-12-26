@@ -15,8 +15,11 @@ function mockPool({ authorized = true, deadLetter = true, prior = null } = {}) {
   const client = {
     async query(sql, values = []) {
       calls.push({ sql, values });
-      if (sql.includes("FROM eper_workflow_actor_role_assignment")) {
-        return { rows: authorized ? [{ role_id: "workflow-admin" }] : [], rowCount: authorized ? 1 : 0 };
+      if (sql.includes("eper_assert_workflow_outbox_admin_authorized")) {
+        if (!authorized) {
+          throw new Error("EPER_WORKFLOW_OUTBOX_ADMIN_PERMISSION_DENIED");
+        }
+        return { rows: [{ role_id: "workflow-admin" }], rowCount: 1 };
       }
       if (sql.includes("FROM eper_workflow_outbox_replay_audit")) {
         return { rows: prior ? [prior] : [], rowCount: prior ? 1 : 0 };
@@ -42,7 +45,13 @@ test("dead-letter replay requires admin authorization and tenant-scoped RLS", as
   assert.equal(result.priorAttempts, 8);
   assert.equal(result.alreadyApplied, false);
   assert.ok(calls.some(c => c.sql.includes("set_config('eper.tenant_id'")));
-  assert.ok(calls.some(c => c.sql.includes("rd.permissions ? 'workflow:admin'")));
+  const authorizationCall = calls.find(
+    c => c.sql.includes("eper_assert_workflow_outbox_admin_authorized"),
+  );
+  assert.ok(authorizationCall, "database authorization function must be called");
+  assert.deepEqual(authorizationCall.values, [
+    context.tenantId, context.applicationId, context.actorId,
+  ]);
   assert.ok(calls.some(c => c.sql.includes("pg_advisory_xact_lock(hashtextextended($1, 0))")));
   assert.ok(calls.some(c => c.sql.includes("INSERT INTO eper_workflow_outbox_replay_audit")));
   const auditInsert = calls.find(c => c.sql.includes("INSERT INTO eper_audit_events"));
@@ -60,7 +69,7 @@ test("dead-letter replay denies actors without workflow admin", async () => {
   const { pool, calls } = mockPool({ authorized: false });
   await assert.rejects(
     () => replayWorkflowOutboxDeadLetter(pool, context, input),
-    /WORKFLOW_OUTBOX_REPLAY_PERMISSION_DENIED/,
+    /EPER_WORKFLOW_OUTBOX_ADMIN_PERMISSION_DENIED/,
   );
   assert.ok(!calls.some(c => c.sql.includes("INSERT INTO eper_workflow_outbox_replay_audit")));
   assert.ok(calls.some(c => c.sql === "ROLLBACK"));

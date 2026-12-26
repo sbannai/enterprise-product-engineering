@@ -4,7 +4,7 @@ import { createAppServer } from "../dist/apps/api/server.js";
 
 const EVENT_ID = "11111111-1111-4111-8111-111111111111";
 
-async function withServer(run, { permission = true } = {}) {
+async function withServer(run, { permission = true, reconciliationError = null } = {}) {
   const keys = [
     "EPER_WORKFLOW_OUTBOX_ADMIN_API_ENABLED", "EPER_ADMIN_CONFIG_API_ENABLED",
     "EPER_ADMIN_CONFIG_PERSISTENCE", "EPER_CUSTOMER_ACTOR_ASSIGNMENT_PERSISTENCE",
@@ -20,8 +20,14 @@ async function withServer(run, { permission = true } = {}) {
   process.env.EPER_ADMIN_CONFIG_IDENTITIES_JSON = JSON.stringify({
     [token]: { tenantId: "tenant-a", actorId: "admin-a" },
   });
-  const calls = { list: [], replay: [] };
+  const calls = { list: [], replay: [], needsAttention: [], reconciliation: [] };
+  const capabilityPool = {};
+  const workflowOutboxAdminPool = {};
+  calls.capabilityPool = capabilityPool;
+  calls.workflowOutboxAdminPool = workflowOutboxAdminPool;
   const server = createAppServer({
+    capabilityPool,
+    workflowOutboxAdminPool,
     tenantApplicationAssignmentStore: { async listActive(tenantId) {
       assert.equal(tenantId, "tenant-a"); return ["app-a"];
     } },
@@ -35,13 +41,29 @@ async function withServer(run, { permission = true } = {}) {
         return permission;
       },
     },
-    workflowOutboxStore: { async listDeadLetters(context, limit) {
-      calls.list.push({ context, limit });
-      return [{ event: { eventId: EVENT_ID }, lastError: "provider timeout", updatedAt: "2026-11-01T00:00:00.000Z" }];
-    } },
+    workflowOutboxStore: {
+      async listDeadLetters(context, limit) {
+        calls.list.push({ context, limit });
+        return [{ event: { eventId: EVENT_ID }, lastError: "provider timeout", updatedAt: "2026-11-01T00:00:00.000Z" }];
+      },
+      async listNeedsAttention(context, limit) {
+        calls.needsAttention.push({ context, limit });
+        return [{ eventId: EVENT_ID, eventType: "provider.dispatch", attempts: 3, errorCode: "WORKFLOW_OUTBOX_DISPATCH_OUTCOME_UNKNOWN", updatedAt: "2026-11-01T00:00:00.000Z" }];
+      },
+    },
     workflowOutboxReplay: async (pool, context, input) => {
       calls.replay.push({ pool, context, input });
       return { replayId: "replay-1", eventId: input.eventId, priorAttempts: 8, alreadyApplied: false };
+    },
+    workflowOutboxReconciliation: async (pool, context, input) => {
+      calls.reconciliation.push({ pool, context, input });
+      if (reconciliationError) throw new Error(reconciliationError);
+      return {
+        reconciliationId: "reconciliation-1",
+        eventId: input.eventId,
+        decision: input.decision,
+        alreadyApplied: input.decision === "confirm_delivered",
+      };
     },
   });
   try {
@@ -96,6 +118,8 @@ test("workflow outbox replay requires reason and idempotency and submits no prov
     }) });
     assert.equal(response.status, 202);
     assert.equal(calls.replay.length, 1);
+    assert.equal(calls.replay[0].pool, calls.workflowOutboxAdminPool);
+    assert.notEqual(calls.replay[0].pool, calls.capabilityPool);
     assert.equal(calls.replay[0].context.tenantId, "tenant-a");
     assert.equal(calls.replay[0].context.applicationId, "app-a");
     assert.equal(calls.replay[0].context.actorId, "admin-a");
@@ -106,6 +130,140 @@ test("workflow outbox replay requires reason and idempotency and submits no prov
   });
 });
 
+
+test("workflow outbox needs-attention list returns minimal diagnostics and applies limit", async () => {
+  await withServer(async (url, token, calls) => {
+    const response = await fetch(url + "/admin/applications/app-a/workflow-outbox/needs-attention?limit=25", {
+      headers: { authorization: "Bearer " + token },
+    });
+    assert.equal(response.status, 200);
+    const body = await response.json();
+    assert.equal(body.data.needsAttention[0].eventId, EVENT_ID);
+    assert.equal(body.data.needsAttention[0].errorCode, "WORKFLOW_OUTBOX_DISPATCH_OUTCOME_UNKNOWN");
+    assert.deepEqual(calls.needsAttention, [{
+      context: { tenantId: "tenant-a", applicationId: "app-a" }, limit: 25,
+    }]);
+  });
+});
+
+test("workflow outbox needs-attention list rejects invalid limits", async () => {
+  await withServer(async (url, token, calls) => {
+    const response = await fetch(url + "/admin/applications/app-a/workflow-outbox/needs-attention?limit=201", {
+      headers: { authorization: "Bearer " + token },
+    });
+    assert.equal(response.status, 400);
+    assert.equal(calls.needsAttention.length, 0);
+  });
+});
+
+test("workflow outbox needs-attention inspection denies users without workflow:admin", async () => {
+  await withServer(async (url, token, calls) => {
+    const response = await fetch(url + "/admin/applications/app-a/workflow-outbox/needs-attention", {
+      headers: { authorization: "Bearer " + token },
+    });
+    assert.equal(response.status, 403);
+    assert.equal(calls.needsAttention.length, 0);
+  }, { permission: false });
+});
+
+test("workflow outbox reconciliation validates input and records the authenticated admin actor", async () => {
+  await withServer(async (url, token, calls) => {
+    const path = url + "/admin/applications/app-a/workflow-outbox/needs-attention/" + EVENT_ID + "/reconcile";
+    const headers = { authorization: "Bearer " + token, "content-type": "application/json" };
+
+    const invalid = await fetch(path, {
+      method: "POST", headers,
+      body: JSON.stringify({ decision: "confirm_delivered", reason: "Checked" }),
+    });
+    assert.equal(invalid.status, 400);
+    assert.equal(calls.reconciliation.length, 0);
+
+    const delivered = await fetch(path, {
+      method: "POST", headers,
+      body: JSON.stringify({
+        decision: "confirm_delivered",
+        reason: "Provider delivery was independently verified.",
+        idempotencyKey: "outbox-reconcile-key-0001",
+      }),
+    });
+    assert.equal(delivered.status, 200);
+
+    const retry = await fetch(path, {
+      method: "POST", headers,
+      body: JSON.stringify({
+        decision: "confirm_safe_to_retry",
+        reason: "Provider confirms no delivery occurred; retry is safe.",
+        idempotencyKey: "outbox-reconcile-key-0002",
+      }),
+    });
+    assert.equal(retry.status, 200);
+
+    assert.equal(calls.reconciliation.length, 2);
+    assert.ok(calls.reconciliation.every(
+      call => call.pool === calls.workflowOutboxAdminPool
+    ));
+    assert.ok(calls.reconciliation.every(
+      call => call.pool !== calls.capabilityPool
+    ));
+    for (const call of calls.reconciliation) {
+      assert.equal(call.context.tenantId, "tenant-a");
+      assert.equal(call.context.applicationId, "app-a");
+      assert.equal(call.context.actorId, "admin-a");
+      assert.equal(call.input.eventId, EVENT_ID);
+    }
+    assert.equal(calls.reconciliation[0].input.decision, "confirm_delivered");
+    assert.equal(calls.reconciliation[1].input.decision, "confirm_safe_to_retry");
+    assert.equal(calls.reconciliation[0].input.idempotencyKey, "outbox-reconcile-key-0001");
+    assert.equal(calls.reconciliation[1].input.idempotencyKey, "outbox-reconcile-key-0002");
+  });
+});
+
+test("workflow outbox reconciliation maps state conflicts to HTTP 409", async () => {
+  const errors = [
+    "WORKFLOW_OUTBOX_RECONCILIATION_RETRY_BUDGET_EXHAUSTED",
+    "WORKFLOW_OUTBOX_RECONCILIATION_NOT_NEEDS_ATTENTION",
+  ];
+
+  for (const errorCode of errors) {
+    await withServer(async (url, token) => {
+      const response = await fetch(
+        url + "/admin/applications/app-a/workflow-outbox/needs-attention/" + EVENT_ID + "/reconcile",
+        {
+          method: "POST",
+          headers: {
+            authorization: "Bearer " + token,
+            "content-type": "application/json",
+          },
+          body: JSON.stringify({
+            decision: "confirm_safe_to_retry",
+            reason: "State conflict classification test.",
+            idempotencyKey: "outbox-conflict-key-0001",
+          }),
+        },
+      );
+      assert.equal(response.status, 409, errorCode);
+    }, { reconciliationError: errorCode });
+  }
+});
+
+test("workflow outbox reconciliation denies users without workflow:admin", async () => {
+  await withServer(async (url, token, calls) => {
+    const response = await fetch(
+      url + "/admin/applications/app-a/workflow-outbox/needs-attention/" + EVENT_ID + "/reconcile",
+      {
+        method: "POST",
+        headers: { authorization: "Bearer " + token, "content-type": "application/json" },
+        body: JSON.stringify({
+          decision: "confirm_delivered",
+          reason: "Verified delivery.",
+          idempotencyKey: "outbox-reconcile-key-0003",
+        }),
+      },
+    );
+    assert.equal(response.status, 403);
+    assert.equal(calls.reconciliation.length, 0);
+  }, { permission: false });
+});
 
 test("workflow outbox operator console is opt-in and served with restrictive browser headers", async () => {
   const previous = process.env.EPER_WORKFLOW_OUTBOX_ADMIN_API_ENABLED;

@@ -64,5 +64,9 @@ test("workflow migrations preserve the ordered worker-access, claim-generation, 
   assert.equal(names[applicationDataReconciliationDeadLetter + 1], "027_application_data_read_intents.sql");
   assert.equal(names[applicationDataReadIntents + 1], "028_application_peripheral_authorization.sql");
   assert.equal(names[peripheralAuthorization + 1], "029_workflow_publication_manifest.sql");
-  assert.equal(names.at(-1), "029_workflow_publication_manifest.sql");
+  assert.equal(names.at(-5), "029_workflow_publication_manifest.sql");
+  assert.equal(names.at(-4), "030_workflow_outbox_needs_attention.sql");
+  assert.equal(names.at(-3), "031_workflow_outbox_reconciliation_audit.sql");
+  assert.equal(names.at(-2), "032_workflow_outbox_admin_access.sql");
+  assert.equal(names.at(-1), "033_workflow_outbox_admin_authorization_function.sql");
 });

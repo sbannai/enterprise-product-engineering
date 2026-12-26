@@ -9,11 +9,13 @@ import { replayWorkflowOutboxDeadLetter } from "../dist/packages/workflows/workf
 const workerUrlA = process.env.EPER_WORKFLOW_OUTBOX_TEST_DATABASE_URL;
 const workerUrlB = process.env.EPER_WORKFLOW_OUTBOX_TEST_DATABASE_URL_B;
 const adminUrl = process.env.DATABASE_URL;
+const workflowAdminUrl = process.env.EPER_WORKFLOW_OUTBOX_ADMIN_DATABASE_URL;
 
 test("two restricted workers retry, dead-letter, audit-replay and redeliver one event idempotently", {
-  skip: !workerUrlA || !workerUrlB || !adminUrl,
+  skip: !workerUrlA || !workerUrlB || !adminUrl || !workflowAdminUrl,
 }, async () => {
   const admin = new pg.Pool({ connectionString: adminUrl, max: 1 });
+  const workflowAdmin = new pg.Pool({ connectionString: workflowAdminUrl, max: 2 });
   const poolA = new pg.Pool({
     connectionString: workerUrlA, max: 2, connectionTimeoutMillis: 5000,
     application_name: "eper-outbox-lifecycle-worker-a",
@@ -36,10 +38,20 @@ test("two restricted workers retry, dead-letter, audit-replay and redeliver one 
   const storeA = new PostgresWorkflowOutboxStore(poolA);
   const storeB = new PostgresWorkflowOutboxStore(poolB);
   const workerA = new WorkflowOutboxWorker(storeA, {
-    async dispatch() { throw new Error("synthetic transient receiver failure"); },
+    async dispatch() {
+      throw Object.assign(new Error("synthetic receiver failure"), {
+        disposition: "retryable",
+        code: "SYNTHETIC_RECEIVER_RETRYABLE",
+      });
+    },
   }, { workerId: "worker-life-a", maxAttempts: 2, baseRetryDelaySeconds: 0, maxRetryDelaySeconds: 1 });
   const workerB = new WorkflowOutboxWorker(storeB, {
-    async dispatch() { throw new Error("synthetic transient receiver failure"); },
+    async dispatch() {
+      throw Object.assign(new Error("synthetic receiver failure"), {
+        disposition: "retryable",
+        code: "SYNTHETIC_RECEIVER_RETRYABLE",
+      });
+    },
   }, { workerId: "worker-life-b", maxAttempts: 2, baseRetryDelaySeconds: 0, maxRetryDelaySeconds: 1 });
   const delivered = new Set();
   const replayWorker = new WorkflowOutboxWorker(storeA, {
@@ -110,11 +122,11 @@ test("two restricted workers retry, dead-letter, audit-replay and redeliver one 
 
     const first = await workerA.runOnce(context, 1);
     assert.deepEqual(first, {
-      claimed: 1, delivered: 0, retried: 1, deadLettered: 0, leaseLost: 0, interrupted: 0,
+      claimed: 1, delivered: 0, retried: 1, deadLettered: 0, needsAttention: 0, leaseLost: 0, interrupted: 0,
     });
     const second = await workerB.runOnce(context, 1);
     assert.deepEqual(second, {
-      claimed: 1, delivered: 0, retried: 0, deadLettered: 1, leaseLost: 0, interrupted: 0,
+      claimed: 1, delivered: 0, retried: 0, deadLettered: 1, needsAttention: 0, leaseLost: 0, interrupted: 0,
     });
 
     const replayContext = {
@@ -126,18 +138,18 @@ test("two restricted workers retry, dead-letter, audit-replay and redeliver one 
       reason: "Synthetic receiver recovered; integration replay",
       idempotencyKey: "lifecycle-replay-" + token.slice(0, 24),
     };
-    const replay = await replayWorkflowOutboxDeadLetter(admin, replayContext, replayInput);
+    const replay = await replayWorkflowOutboxDeadLetter(workflowAdmin, replayContext, replayInput);
     assert.equal(replay.eventId, eventId);
     assert.equal(replay.priorAttempts, 2);
     assert.equal(replay.alreadyApplied, false);
 
-    const duplicateReplay = await replayWorkflowOutboxDeadLetter(admin, replayContext, replayInput);
+    const duplicateReplay = await replayWorkflowOutboxDeadLetter(workflowAdmin, replayContext, replayInput);
     assert.equal(duplicateReplay.replayId, replay.replayId);
     assert.equal(duplicateReplay.alreadyApplied, true);
 
     const replayed = await replayWorker.runOnce(context, 1);
     assert.deepEqual(replayed, {
-      claimed: 1, delivered: 1, retried: 0, deadLettered: 0, leaseLost: 0, interrupted: 0,
+      claimed: 1, delivered: 1, retried: 0, deadLettered: 0, needsAttention: 0, leaseLost: 0, interrupted: 0,
     });
     const noDuplicate = await replayWorker.runOnce(context, 1);
     assert.equal(noDuplicate.claimed, 0);
@@ -173,6 +185,7 @@ test("two restricted workers retry, dead-letter, audit-replay and redeliver one 
   } finally {
     await poolA.end();
     await poolB.end();
+    await workflowAdmin.end();
     await admin.end();
   }
 });

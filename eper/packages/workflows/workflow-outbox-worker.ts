@@ -23,6 +23,7 @@ export interface WorkflowOutboxRunResult {
   delivered: number;
   retried: number;
   deadLettered: number;
+  needsAttention: number;
   leaseLost: number;
   interrupted: number;
 }
@@ -93,7 +94,7 @@ export class WorkflowOutboxWorker {
     });
     const result: WorkflowOutboxRunResult = {
       claimed: events.length, delivered: 0, retried: 0, deadLettered: events.deadLettered ?? 0,
-      leaseLost: 0, interrupted: 0,
+      needsAttention: 0, leaseLost: 0, interrupted: 0,
     };
     // Start every claim immediately, but do not let one bookkeeping failure detach sibling work.
     const settled = await Promise.allSettled(
@@ -190,33 +191,55 @@ export class WorkflowOutboxWorker {
         return;
       }
       const approvalDenied = error instanceof WorkflowOutboxDispatchNotApprovedError;
-      const message = approvalDenied
+      const outcome = error && typeof error === "object"
+        ? error as { disposition?: unknown; code?: unknown }
+        : undefined;
+      const safeCode = typeof outcome?.code === "string" &&
+        /^[A-Z0-9_]{3,100}$/.test(outcome.code)
+        ? outcome.code
+        : undefined;
+
+      // Unknown and malformed outcomes are ambiguous by default.
+      const retryable = !approvalDenied &&
+        outcome?.disposition === "retryable" && Boolean(safeCode);
+      const errorCode = approvalDenied
         ? error.code
-        : error instanceof Error ? error.message : "WORKFLOW_OUTBOX_DISPATCH_FAILED";
-      const delay = approvalDenied ? 0 : Math.min(
-        this.baseRetryDelaySeconds * (2 ** Math.max(0, event.attempts - 1)),
-        this.maxRetryDelaySeconds,
-      );
-      let failure;
+        : safeCode ?? "WORKFLOW_OUTBOX_DISPATCH_OUTCOME_UNKNOWN";
+
       try {
-        failure = await this.store.markFailed(context, event.eventId, {
+        if (!approvalDenied && !retryable) {
+          await this.store.markNeedsAttention(context, event.eventId, {
+            workerId: this.options.workerId,
+            claimGeneration: event.claimGeneration,
+            leaseSeconds: this.leaseSeconds,
+            errorCode,
+          });
+          result.needsAttention += 1;
+          return;
+        }
+
+        const delay = approvalDenied ? 0 : Math.min(
+          this.baseRetryDelaySeconds * (2 ** Math.max(0, event.attempts - 1)),
+          this.maxRetryDelaySeconds,
+        );
+        const failure = await this.store.markFailed(context, event.eventId, {
           workerId: this.options.workerId,
           claimGeneration: event.claimGeneration,
           leaseSeconds: this.leaseSeconds,
-          // A missing human approval is deterministic: park immediately for review.
           maxAttempts: approvalDenied ? event.attempts : this.maxAttempts,
           retryDelaySeconds: delay,
-          error: message,
+          error: errorCode,
         });
+        if (failure.status === "dead_letter") result.deadLettered += 1;
+        else result.retried += 1;
       } catch (failureError) {
-        if (failureError instanceof Error && failureError.message === "WORKFLOW_OUTBOX_LEASE_NOT_HELD") {
+        if (failureError instanceof Error &&
+            failureError.message === "WORKFLOW_OUTBOX_LEASE_NOT_HELD") {
           result.leaseLost += 1;
           return;
         }
         throw failureError;
       }
-      if (failure.status === "dead_letter") result.deadLettered += 1;
-      else result.retried += 1;
     } finally {
       if (heartbeat) clearInterval(heartbeat);
       if (renewalInFlight) await renewalInFlight;

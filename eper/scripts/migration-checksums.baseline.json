@@ -133,12 +133,16 @@
       "026_application_data_reconciliation_dead_letter.sql": "795370480c77727e97221d3891f3adb88d4685255672bf16e50d165ceeaeaa03",
       "027_application_data_read_intents.sql": "f1619d00d61d27a6903997f762da2a39ad0248de108528c0dccb53aed65f6c63",
       "028_application_peripheral_authorization.sql": "5915fd70c873d36a6e137a445602c17a8fa5be7e5ec88875dad5dc97782fa87a",
-      "029_workflow_publication_manifest.sql": "b86c89bf93462a33f06a4db3132d32b349b0502219b9ac2f2a2f534f8e3bcf6e"
+      "029_workflow_publication_manifest.sql": "b86c89bf93462a33f06a4db3132d32b349b0502219b9ac2f2a2f534f8e3bcf6e",
+      "030_workflow_outbox_needs_attention.sql": "3c48e97e0c5d5f195c636d5eec7ccbd5879d131e833f8dc937b610a4b902f736",
+      "031_workflow_outbox_reconciliation_audit.sql": "e52c1bdfa2b2c9afcb5805aa92dd954d88c408ad7b5256e57675919393916260",
+      "032_workflow_outbox_admin_access.sql": "d22a5d612614370e55e7e61cf6e4f910bcd95d84a15be1ab3ecb53cde2df1bb1",
+      "033_workflow_outbox_admin_authorization_function.sql": "4a9dbb9fc03af512945930b32b33b9537fa1a2ee956fd317b161d6b85a596040"
     }
   },
   "approval": {
     "approved": true,
     "approvedBy": "repository-owner",
-    "purpose": "PR #529 migration checksum validation"
+    "purpose": "Workflow outbox needs-attention, audited reconciliation, and restricted administrator authorization"
   }
 }

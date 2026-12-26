@@ -51,6 +51,21 @@ export interface WorkflowOutboxFailureResult {
   attempts: number;
 }
 
+export interface WorkflowOutboxNeedsAttentionOptions {
+  workerId: string;
+  claimGeneration: number;
+  leaseSeconds: number;
+  errorCode: string;
+}
+
+export interface WorkflowOutboxNeedsAttentionItem {
+  eventId: string;
+  eventType: WorkflowOutboxEventType;
+  attempts: number;
+  errorCode: string | null;
+  updatedAt: string;
+}
+
 export interface WorkflowOutboxDeadLetter {
   event: WorkflowOutboxEvent;
   lastError: string | null;
@@ -216,6 +231,69 @@ export class PostgresWorkflowOutboxStore {
 
 
   /** Read-only, tenant/application-scoped dead-letter inspection for an authorized admin surface. */
+
+  async listNeedsAttention(
+    context: WorkflowOutboxContext,
+    limit = 50,
+  ): Promise<WorkflowOutboxNeedsAttentionItem[]> {
+    if (!Number.isSafeInteger(limit) || limit < 1 || limit > 200) {
+      throw new Error("WORKFLOW_OUTBOX_INVALID_LIMIT");
+    }
+
+    await setRlsValidation(context);
+
+    const client = await this.pool.connect();
+    try {
+      await client.query("BEGIN");
+      await setRls(client, context);
+
+      const result = await client.query<{
+        event_id: string;
+        event_type: WorkflowOutboxEventType;
+        attempts: number | string;
+        error_code: string | null;
+        updated_at: string | Date;
+      }>(
+        `SELECT
+           d.event_id,
+           e.event_type,
+           d.attempts,
+           d.last_error AS error_code,
+           d.updated_at
+         FROM eper_workflow_outbox_delivery d
+         JOIN eper_workflow_outbox_events e
+           ON e.tenant_id = d.tenant_id
+          AND e.application_id = d.application_id
+          AND e.event_id = d.event_id
+         WHERE d.tenant_id = $1
+           AND d.application_id = $2
+           AND d.delivery_status = 'needs_attention'
+         ORDER BY d.updated_at ASC, d.event_id ASC
+         LIMIT $3`,
+        [context.tenantId, context.applicationId, limit],
+      );
+
+      await client.query("COMMIT");
+
+      return result.rows.map((row) => ({
+        eventId: row.event_id,
+        eventType: row.event_type,
+        attempts: Number(row.attempts),
+        errorCode: row.error_code,
+        updatedAt: new Date(row.updated_at).toISOString(),
+      }));
+    } catch (error) {
+      try {
+        await client.query("ROLLBACK");
+      } catch {
+        // Preserve the original error.
+      }
+      throw error;
+    } finally {
+      client.release();
+    }
+  }
+
   async listDeadLetters(
     context: WorkflowOutboxContext,
     limit = 50,
@@ -346,6 +424,71 @@ export class PostgresWorkflowOutboxStore {
       throw error;
     } finally { client.release(); }
   }
+
+  async markNeedsAttention(
+    context: WorkflowOutboxContext,
+    eventId: string,
+    options: WorkflowOutboxNeedsAttentionOptions,
+  ): Promise<void> {
+    validateUuid(eventId);
+    validateId(options.workerId, "workerId");
+    validateClaimGeneration(options.claimGeneration);
+
+    if (!Number.isSafeInteger(options.leaseSeconds) ||
+        options.leaseSeconds < 10 || options.leaseSeconds > 3600) {
+      throw new Error("WORKFLOW_OUTBOX_LEASE_SECONDS_INVALID");
+    }
+    if (typeof options.errorCode !== "string" ||
+        !/^[A-Z0-9_]{3,100}$/.test(options.errorCode)) {
+      throw new Error("WORKFLOW_OUTBOX_ERROR_CODE_INVALID");
+    }
+
+    setRlsValidation(context);
+
+    const client = await this.pool.connect();
+    try {
+      await client.query("BEGIN");
+      await setRls(client, context);
+
+      const result = await client.query<{ event_id: string }>(
+        `UPDATE eper_workflow_outbox_delivery
+            SET delivery_status = 'needs_attention',
+                locked_at = NULL,
+                locked_by = NULL,
+                last_error = $4,
+                updated_at = NOW()
+          WHERE tenant_id = $1
+            AND application_id = $2
+            AND event_id = $3
+            AND delivery_status = 'processing'
+            AND locked_by = $5
+            AND locked_at > clock_timestamp() - ($6::int * INTERVAL '1 second')
+            AND claim_generation = $7::bigint
+          RETURNING event_id`,
+        [
+          context.tenantId,
+          context.applicationId,
+          eventId,
+          options.errorCode,
+          options.workerId,
+          options.leaseSeconds,
+          options.claimGeneration,
+        ],
+      );
+
+      if (!result.rows[0]) {
+        throw new Error("WORKFLOW_OUTBOX_LEASE_NOT_HELD");
+      }
+
+      await client.query("COMMIT");
+    } catch (error) {
+      try { await client.query("ROLLBACK"); } catch { /* preserve original error */ }
+      throw error;
+    } finally {
+      client.release();
+    }
+  }
+
 }
 
 function validateClaimGeneration(value: number): void {

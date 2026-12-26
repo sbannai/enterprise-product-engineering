@@ -186,6 +186,18 @@ jobs:
           echo "EPER_WORKFLOW_OUTBOX_EXPECTED_DATABASE_ROLE=eper_workflow_outbox_worker_test" >> "$GITHUB_ENV"
           echo "EPER_WORKFLOW_OUTBOX_TEST_DATABASE_URL_B=postgres://eper_workflow_outbox_worker_test_b:${worker_password_b}@localhost:5432/eper_test" >> "$GITHUB_ENV"
           echo "EPER_WORKFLOW_OUTBOX_EXPECTED_DATABASE_ROLE_B=eper_workflow_outbox_worker_test_b" >> "$GITHUB_ENV"
+      - name: Provision isolated workflow outbox administrator login for audited reconciliation
+        shell: bash
+        run: |
+          set -euo pipefail
+          admin_password="$(openssl rand -hex 32)"
+          echo "::add-mask::$admin_password"
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "CREATE ROLE eper_outbox_admin WITH LOGIN INHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD '${admin_password}'"
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "GRANT CONNECT ON DATABASE eper_test TO eper_outbox_admin"
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "GRANT eper_workflow_outbox_admin_access TO eper_outbox_admin"
+          echo "EPER_WORKFLOW_OUTBOX_ADMIN_DATABASE_URL=postgres://eper_outbox_admin:${admin_password}@localhost:5432/eper_test" >> "$GITHUB_ENV"
+      - name: Verify dedicated workflow outbox administrator least-privilege grants
+        run: node --test tests/workflow-outbox-admin-access.integration.test.mjs
       - name: Verify dedicated workflow outbox login privileges on PostgreSQL 16
         run: node --test tests/workflow-outbox-worker-access.integration.test.mjs
       - name: Verify worker startup privilege gate with dedicated PostgreSQL 16 login
@@ -196,6 +208,8 @@ jobs:
         run: node --test tests/workflow-outbox-two-worker-concurrency.integration.test.mjs
       - name: Prove two-worker retry, dead-letter, audited replay and synthetic redelivery lifecycle
         run: node --test tests/workflow-outbox-retry-deadletter-replay.integration.test.mjs
+      - name: Prove ambiguous provider outcomes require audited administrator reconciliation
+        run: node --test tests/workflow-outbox-needs-attention-reconciliation.integration.test.mjs
       - name: Verify worker configuration, claim fencing, store and approval dispatcher contracts
         run: node --test tests/workflow-outbox-claim-generation-migration.test.mjs tests/workflow-outbox-worker-access-migration.test.mjs tests/workflow-outbox-store.test.mjs tests/workflow-outbox-worker-config.test.mjs tests/workflow-outbox-dispatcher-adapter.test.mjs tests/workflow-outbox-worker.test.mjs tests/workflow-outbox-dispatcher-module.test.mjs tests/workflow-outbox-worker-main.test.mjs
       - name: Live PostgreSQL workflow execution integration
