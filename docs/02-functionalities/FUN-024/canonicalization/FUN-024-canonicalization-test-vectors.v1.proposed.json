@@ -1,0 +1,612 @@
+{
+  "vectorSet": "EPER source-observed proposal hash vectors",
+  "vectorSetVersion": "1.2.0-proposed",
+  "status": "PROPOSED_REFERENCE_VECTORS_NOT_APPROVED",
+  "sourceBaselineCommit": "4697bf7a4718b1d36c211076b4185c5b590fa273",
+  "sourceFile": "eper/packages/approvals/action-approval-contracts.ts",
+  "sourceFunction": "hashActionProposal",
+  "algorithmProfile": "eper-source-canonical-json-v1-observed",
+  "hashAlgorithm": "SHA-256",
+  "encoding": "UTF-8",
+  "canonicalization": "The source canonical(value) implementation sorts object keys with JavaScript string comparison, serializes primitives with JSON.stringify, preserves array order, and rejects unsupported values/cycles.",
+  "hashProjectionFields": [
+    "proposalId",
+    "proposalVersion",
+    "tenantId",
+    "applicationId",
+    "actionType",
+    "sideEffectClass",
+    "targetType",
+    "targetId",
+    "requestedBy",
+    "requesterType",
+    "payload",
+    "idempotencyKey",
+    "createdAt",
+    "expiresAt",
+    "correlationId"
+  ],
+  "excludedFromHash": [
+    "payloadHash",
+    "any future schema registry metadata unless a separately approved algorithm version changes the projection"
+  ],
+  "vectors": [
+    {
+      "id": "V001_BASE",
+      "inputEnvelope": {
+        "proposalId": "proposal-001",
+        "proposalVersion": 1,
+        "tenantId": "tenant-01",
+        "applicationId": "app-01",
+        "actionType": "crm.contact.update",
+        "sideEffectClass": "crm_mutation",
+        "targetType": "contact",
+        "targetId": "contact-99",
+        "requestedBy": "human-requester",
+        "requesterType": "human",
+        "payload": {
+          "name": "Updated name",
+          "fields": [
+            "name",
+            "title"
+          ]
+        },
+        "idempotencyKey": "idem-proposal-001",
+        "createdAt": "2026-10-31T10:00:00.000Z",
+        "expiresAt": "2026-10-31T12:00:00.000Z",
+        "correlationId": "corr-001"
+      },
+      "canonicalUtf8": "{\"actionType\":\"crm.contact.update\",\"applicationId\":\"app-01\",\"correlationId\":\"corr-001\",\"createdAt\":\"2026-10-31T10:00:00.000Z\",\"expiresAt\":\"2026-10-31T12:00:00.000Z\",\"idempotencyKey\":\"idem-proposal-001\",\"payload\":{\"fields\":[\"name\",\"title\"],\"name\":\"Updated name\"},\"proposalId\":\"proposal-001\",\"proposalVersion\":1,\"requestedBy\":\"human-requester\",\"requesterType\":\"human\",\"sideEffectClass\":\"crm_mutation\",\"targetId\":\"contact-99\",\"targetType\":\"contact\",\"tenantId\":\"tenant-01\"}",
+      "sha256": "d931b87a5def7d9e856a60fdb19f027f2566cd3b1cef29626141aa996dda71cf",
+      "meaning": "Baseline source-shaped proposal envelope."
+    },
+    {
+      "id": "V002_OBJECT_KEY_ORDER_ONLY",
+      "inputEnvelope": {
+        "proposalId": "proposal-001",
+        "proposalVersion": 1,
+        "tenantId": "tenant-01",
+        "applicationId": "app-01",
+        "actionType": "crm.contact.update",
+        "sideEffectClass": "crm_mutation",
+        "targetType": "contact",
+        "targetId": "contact-99",
+        "requestedBy": "human-requester",
+        "requesterType": "human",
+        "payload": {
+          "fields": [
+            "name",
+            "title"
+          ],
+          "name": "Updated name"
+        },
+        "idempotencyKey": "idem-proposal-001",
+        "createdAt": "2026-10-31T10:00:00.000Z",
+        "expiresAt": "2026-10-31T12:00:00.000Z",
+        "correlationId": "corr-001"
+      },
+      "canonicalUtf8": "{\"actionType\":\"crm.contact.update\",\"applicationId\":\"app-01\",\"correlationId\":\"corr-001\",\"createdAt\":\"2026-10-31T10:00:00.000Z\",\"expiresAt\":\"2026-10-31T12:00:00.000Z\",\"idempotencyKey\":\"idem-proposal-001\",\"payload\":{\"fields\":[\"name\",\"title\"],\"name\":\"Updated name\"},\"proposalId\":\"proposal-001\",\"proposalVersion\":1,\"requestedBy\":\"human-requester\",\"requesterType\":\"human\",\"sideEffectClass\":\"crm_mutation\",\"targetId\":\"contact-99\",\"targetType\":\"contact\",\"tenantId\":\"tenant-01\"}",
+      "sha256": "d931b87a5def7d9e856a60fdb19f027f2566cd3b1cef29626141aa996dda71cf",
+      "meaning": "Different insertion order for object keys only; canonical bytes and digest must equal V001."
+    },
+    {
+      "id": "V003_TARGET_CHANGED",
+      "inputEnvelope": {
+        "proposalId": "proposal-001",
+        "proposalVersion": 1,
+        "tenantId": "tenant-01",
+        "applicationId": "app-01",
+        "actionType": "crm.contact.update",
+        "sideEffectClass": "crm_mutation",
+        "targetType": "contact",
+        "targetId": "contact-100",
+        "requestedBy": "human-requester",
+        "requesterType": "human",
+        "payload": {
+          "name": "Updated name",
+          "fields": [
+            "name",
+            "title"
+          ]
+        },
+        "idempotencyKey": "idem-proposal-001",
+        "createdAt": "2026-10-31T10:00:00.000Z",
+        "expiresAt": "2026-10-31T12:00:00.000Z",
+        "correlationId": "corr-001"
+      },
+      "canonicalUtf8": "{\"actionType\":\"crm.contact.update\",\"applicationId\":\"app-01\",\"correlationId\":\"corr-001\",\"createdAt\":\"2026-10-31T10:00:00.000Z\",\"expiresAt\":\"2026-10-31T12:00:00.000Z\",\"idempotencyKey\":\"idem-proposal-001\",\"payload\":{\"fields\":[\"name\",\"title\"],\"name\":\"Updated name\"},\"proposalId\":\"proposal-001\",\"proposalVersion\":1,\"requestedBy\":\"human-requester\",\"requesterType\":\"human\",\"sideEffectClass\":\"crm_mutation\",\"targetId\":\"contact-100\",\"targetType\":\"contact\",\"tenantId\":\"tenant-01\"}",
+      "sha256": "2c01ac290efe70c242557c8d903765060691e492f8c3d302fd8e5f27676724f4",
+      "meaning": "Material target identity change must change digest."
+    },
+    {
+      "id": "V004_ARRAY_ORDER_CHANGED",
+      "inputEnvelope": {
+        "proposalId": "proposal-001",
+        "proposalVersion": 1,
+        "tenantId": "tenant-01",
+        "applicationId": "app-01",
+        "actionType": "crm.contact.update",
+        "sideEffectClass": "crm_mutation",
+        "targetType": "contact",
+        "targetId": "contact-99",
+        "requestedBy": "human-requester",
+        "requesterType": "human",
+        "payload": {
+          "name": "Updated name",
+          "fields": [
+            "title",
+            "name"
+          ]
+        },
+        "idempotencyKey": "idem-proposal-001",
+        "createdAt": "2026-10-31T10:00:00.000Z",
+        "expiresAt": "2026-10-31T12:00:00.000Z",
+        "correlationId": "corr-001"
+      },
+      "canonicalUtf8": "{\"actionType\":\"crm.contact.update\",\"applicationId\":\"app-01\",\"correlationId\":\"corr-001\",\"createdAt\":\"2026-10-31T10:00:00.000Z\",\"expiresAt\":\"2026-10-31T12:00:00.000Z\",\"idempotencyKey\":\"idem-proposal-001\",\"payload\":{\"fields\":[\"title\",\"name\"],\"name\":\"Updated name\"},\"proposalId\":\"proposal-001\",\"proposalVersion\":1,\"requestedBy\":\"human-requester\",\"requesterType\":\"human\",\"sideEffectClass\":\"crm_mutation\",\"targetId\":\"contact-99\",\"targetType\":\"contact\",\"tenantId\":\"tenant-01\"}",
+      "sha256": "65f78a518bc9d185dc715484d656d4cb58eaef0e203789190eda17bb747592ae",
+      "meaning": "Array order is preserved; changing it changes digest."
+    },
+    {
+      "id": "V005_EXPLICIT_NULL",
+      "inputEnvelope": {
+        "proposalId": "proposal-001",
+        "proposalVersion": 1,
+        "tenantId": "tenant-01",
+        "applicationId": "app-01",
+        "actionType": "crm.contact.update",
+        "sideEffectClass": "crm_mutation",
+        "targetType": "contact",
+        "targetId": "contact-99",
+        "requestedBy": "human-requester",
+        "requesterType": "human",
+        "payload": {
+          "name": "Updated name",
+          "fields": [
+            "name",
+            "title"
+          ],
+          "nickname": null
+        },
+        "idempotencyKey": "idem-proposal-001",
+        "createdAt": "2026-10-31T10:00:00.000Z",
+        "expiresAt": "2026-10-31T12:00:00.000Z",
+        "correlationId": "corr-001"
+      },
+      "canonicalUtf8": "{\"actionType\":\"crm.contact.update\",\"applicationId\":\"app-01\",\"correlationId\":\"corr-001\",\"createdAt\":\"2026-10-31T10:00:00.000Z\",\"expiresAt\":\"2026-10-31T12:00:00.000Z\",\"idempotencyKey\":\"idem-proposal-001\",\"payload\":{\"fields\":[\"name\",\"title\"],\"name\":\"Updated name\",\"nickname\":null},\"proposalId\":\"proposal-001\",\"proposalVersion\":1,\"requestedBy\":\"human-requester\",\"requesterType\":\"human\",\"sideEffectClass\":\"crm_mutation\",\"targetId\":\"contact-99\",\"targetType\":\"contact\",\"tenantId\":\"tenant-01\"}",
+      "sha256": "bc7057d9d9fe5c4ac96d384ab240ec8245c44c0e83b895a0f760bd8f7f9271f5",
+      "meaning": "Explicit null is distinct from an absent property."
+    },
+    {
+      "id": "V006_STRING_ESCAPING",
+      "inputEnvelope": {
+        "proposalId": "proposal-001",
+        "proposalVersion": 1,
+        "tenantId": "tenant-01",
+        "applicationId": "app-01",
+        "actionType": "crm.contact.update",
+        "sideEffectClass": "crm_mutation",
+        "targetType": "contact",
+        "targetId": "contact-99",
+        "requestedBy": "human-requester",
+        "requesterType": "human",
+        "payload": {
+          "message": "line1\n\"quoted\"\\path"
+        },
+        "idempotencyKey": "idem-proposal-001",
+        "createdAt": "2026-10-31T10:00:00.000Z",
+        "expiresAt": "2026-10-31T12:00:00.000Z",
+        "correlationId": "corr-001"
+      },
+      "canonicalUtf8": "{\"actionType\":\"crm.contact.update\",\"applicationId\":\"app-01\",\"correlationId\":\"corr-001\",\"createdAt\":\"2026-10-31T10:00:00.000Z\",\"expiresAt\":\"2026-10-31T12:00:00.000Z\",\"idempotencyKey\":\"idem-proposal-001\",\"payload\":{\"message\":\"line1\\n\\\"quoted\\\"\\\\path\"},\"proposalId\":\"proposal-001\",\"proposalVersion\":1,\"requestedBy\":\"human-requester\",\"requesterType\":\"human\",\"sideEffectClass\":\"crm_mutation\",\"targetId\":\"contact-99\",\"targetType\":\"contact\",\"tenantId\":\"tenant-01\"}",
+      "sha256": "5251ed81d0104e1f1a475de4755644097d7dbd4a6fc1fc7d2ee2953d14d24e09",
+      "meaning": "JSON string escaping follows the source runtime's JSON.stringify behavior."
+    },
+    {
+      "id": "V007_UTF16_KEY_ORDER",
+      "inputEnvelope": {
+        "proposalId": "proposal-001",
+        "proposalVersion": 1,
+        "tenantId": "tenant-01",
+        "applicationId": "app-01",
+        "actionType": "crm.contact.update",
+        "sideEffectClass": "crm_mutation",
+        "targetType": "contact",
+        "targetId": "contact-99",
+        "requestedBy": "human-requester",
+        "requesterType": "human",
+        "payload": {
+          "": "bmp",
+          "𐀀": "astral"
+        },
+        "idempotencyKey": "idem-proposal-001",
+        "createdAt": "2026-10-31T10:00:00.000Z",
+        "expiresAt": "2026-10-31T12:00:00.000Z",
+        "correlationId": "corr-001"
+      },
+      "canonicalUtf8": "{\"actionType\":\"crm.contact.update\",\"applicationId\":\"app-01\",\"correlationId\":\"corr-001\",\"createdAt\":\"2026-10-31T10:00:00.000Z\",\"expiresAt\":\"2026-10-31T12:00:00.000Z\",\"idempotencyKey\":\"idem-proposal-001\",\"payload\":{\"𐀀\":\"astral\",\"\":\"bmp\"},\"proposalId\":\"proposal-001\",\"proposalVersion\":1,\"requestedBy\":\"human-requester\",\"requesterType\":\"human\",\"sideEffectClass\":\"crm_mutation\",\"targetId\":\"contact-99\",\"targetType\":\"contact\",\"tenantId\":\"tenant-01\"}",
+      "sha256": "d01cff197b1848567279e8a2995c365dae63c812c05efe77950a4151f07ce008",
+      "meaning": "Property ordering follows JavaScript string comparison over UTF-16 code units; this vector catches runtimes that sort Unicode code points instead."
+    },
+    {
+      "id": "V008_NO_UNICODE_NORMALIZATION",
+      "inputEnvelope": {
+        "proposalId": "proposal-001",
+        "proposalVersion": 1,
+        "tenantId": "tenant-01",
+        "applicationId": "app-01",
+        "actionType": "crm.contact.update",
+        "sideEffectClass": "crm_mutation",
+        "targetType": "contact",
+        "targetId": "contact-99",
+        "requestedBy": "human-requester",
+        "requesterType": "human",
+        "payload": {
+          "name": "Café"
+        },
+        "idempotencyKey": "idem-proposal-001",
+        "createdAt": "2026-10-31T10:00:00.000Z",
+        "expiresAt": "2026-10-31T12:00:00.000Z",
+        "correlationId": "corr-001"
+      },
+      "canonicalUtf8": "{\"actionType\":\"crm.contact.update\",\"applicationId\":\"app-01\",\"correlationId\":\"corr-001\",\"createdAt\":\"2026-10-31T10:00:00.000Z\",\"expiresAt\":\"2026-10-31T12:00:00.000Z\",\"idempotencyKey\":\"idem-proposal-001\",\"payload\":{\"name\":\"Café\"},\"proposalId\":\"proposal-001\",\"proposalVersion\":1,\"requestedBy\":\"human-requester\",\"requesterType\":\"human\",\"sideEffectClass\":\"crm_mutation\",\"targetId\":\"contact-99\",\"targetType\":\"contact\",\"tenantId\":\"tenant-01\"}",
+      "sha256": "34c6eaa45fd5e1f9866f17567efdcc02036441ba63ff64193ebb41cb2b4bdd48",
+      "meaning": "No Unicode normalization is performed; decomposed and precomposed strings remain distinct."
+    },
+    {
+      "id": "V009_NUMBER_ZERO",
+      "inputEnvelope": {
+        "proposalId": "proposal-001",
+        "proposalVersion": 1,
+        "tenantId": "tenant-01",
+        "applicationId": "app-01",
+        "actionType": "crm.contact.update",
+        "sideEffectClass": "crm_mutation",
+        "targetType": "contact",
+        "targetId": "contact-99",
+        "requestedBy": "human-requester",
+        "requesterType": "human",
+        "idempotencyKey": "idem-proposal-001",
+        "createdAt": "2026-10-31T10:00:00.000Z",
+        "expiresAt": "2026-10-31T12:00:00.000Z",
+        "correlationId": "corr-001",
+        "payload": {
+          "numericValue": 0
+        }
+      },
+      "canonicalUtf8": "{\"actionType\":\"crm.contact.update\",\"applicationId\":\"app-01\",\"correlationId\":\"corr-001\",\"createdAt\":\"2026-10-31T10:00:00.000Z\",\"expiresAt\":\"2026-10-31T12:00:00.000Z\",\"idempotencyKey\":\"idem-proposal-001\",\"payload\":{\"numericValue\":0},\"proposalId\":\"proposal-001\",\"proposalVersion\":1,\"requestedBy\":\"human-requester\",\"requesterType\":\"human\",\"sideEffectClass\":\"crm_mutation\",\"targetId\":\"contact-99\",\"targetType\":\"contact\",\"tenantId\":\"tenant-01\"}",
+      "sha256": "7f8ffd07847322e7176e2a729689976bc886f6413a6334042a12db1d09a8de30",
+      "meaning": "Zero is serialized as 0."
+    },
+    {
+      "id": "V010_NUMBER_NEGATIVE_ZERO",
+      "inputEnvelope": {
+        "proposalId": "proposal-001",
+        "proposalVersion": 1,
+        "tenantId": "tenant-01",
+        "applicationId": "app-01",
+        "actionType": "crm.contact.update",
+        "sideEffectClass": "crm_mutation",
+        "targetType": "contact",
+        "targetId": "contact-99",
+        "requestedBy": "human-requester",
+        "requesterType": "human",
+        "idempotencyKey": "idem-proposal-001",
+        "createdAt": "2026-10-31T10:00:00.000Z",
+        "expiresAt": "2026-10-31T12:00:00.000Z",
+        "correlationId": "corr-001",
+        "payload": {
+          "numericValue": 0
+        }
+      },
+      "canonicalUtf8": "{\"actionType\":\"crm.contact.update\",\"applicationId\":\"app-01\",\"correlationId\":\"corr-001\",\"createdAt\":\"2026-10-31T10:00:00.000Z\",\"expiresAt\":\"2026-10-31T12:00:00.000Z\",\"idempotencyKey\":\"idem-proposal-001\",\"payload\":{\"numericValue\":0},\"proposalId\":\"proposal-001\",\"proposalVersion\":1,\"requestedBy\":\"human-requester\",\"requesterType\":\"human\",\"sideEffectClass\":\"crm_mutation\",\"targetId\":\"contact-99\",\"targetType\":\"contact\",\"tenantId\":\"tenant-01\"}",
+      "sha256": "7f8ffd07847322e7176e2a729689976bc886f6413a6334042a12db1d09a8de30",
+      "meaning": "Negative zero is serialized as 0."
+    },
+    {
+      "id": "V011_NUMBER_FRACTION",
+      "inputEnvelope": {
+        "proposalId": "proposal-001",
+        "proposalVersion": 1,
+        "tenantId": "tenant-01",
+        "applicationId": "app-01",
+        "actionType": "crm.contact.update",
+        "sideEffectClass": "crm_mutation",
+        "targetType": "contact",
+        "targetId": "contact-99",
+        "requestedBy": "human-requester",
+        "requesterType": "human",
+        "idempotencyKey": "idem-proposal-001",
+        "createdAt": "2026-10-31T10:00:00.000Z",
+        "expiresAt": "2026-10-31T12:00:00.000Z",
+        "correlationId": "corr-001",
+        "payload": {
+          "numericValue": 1.5
+        }
+      },
+      "canonicalUtf8": "{\"actionType\":\"crm.contact.update\",\"applicationId\":\"app-01\",\"correlationId\":\"corr-001\",\"createdAt\":\"2026-10-31T10:00:00.000Z\",\"expiresAt\":\"2026-10-31T12:00:00.000Z\",\"idempotencyKey\":\"idem-proposal-001\",\"payload\":{\"numericValue\":1.5},\"proposalId\":\"proposal-001\",\"proposalVersion\":1,\"requestedBy\":\"human-requester\",\"requesterType\":\"human\",\"sideEffectClass\":\"crm_mutation\",\"targetId\":\"contact-99\",\"targetType\":\"contact\",\"tenantId\":\"tenant-01\"}",
+      "sha256": "537131a6b01d2d7f1aa0a73347d3d622bae946fa41f348e0025a9b493a41c793",
+      "meaning": "Finite fractional binary64 value."
+    },
+    {
+      "id": "V012_NUMBER_E_MINUS_6",
+      "inputEnvelope": {
+        "proposalId": "proposal-001",
+        "proposalVersion": 1,
+        "tenantId": "tenant-01",
+        "applicationId": "app-01",
+        "actionType": "crm.contact.update",
+        "sideEffectClass": "crm_mutation",
+        "targetType": "contact",
+        "targetId": "contact-99",
+        "requestedBy": "human-requester",
+        "requesterType": "human",
+        "idempotencyKey": "idem-proposal-001",
+        "createdAt": "2026-10-31T10:00:00.000Z",
+        "expiresAt": "2026-10-31T12:00:00.000Z",
+        "correlationId": "corr-001",
+        "payload": {
+          "numericValue": 0.000001
+        }
+      },
+      "canonicalUtf8": "{\"actionType\":\"crm.contact.update\",\"applicationId\":\"app-01\",\"correlationId\":\"corr-001\",\"createdAt\":\"2026-10-31T10:00:00.000Z\",\"expiresAt\":\"2026-10-31T12:00:00.000Z\",\"idempotencyKey\":\"idem-proposal-001\",\"payload\":{\"numericValue\":0.000001},\"proposalId\":\"proposal-001\",\"proposalVersion\":1,\"requestedBy\":\"human-requester\",\"requesterType\":\"human\",\"sideEffectClass\":\"crm_mutation\",\"targetId\":\"contact-99\",\"targetType\":\"contact\",\"tenantId\":\"tenant-01\"}",
+      "sha256": "bbe1b0133fc2f65866f933deeb824213d23fc841e22c6816642b4b19dc9b0532",
+      "meaning": "ECMAScript fixed-notation lower boundary."
+    },
+    {
+      "id": "V013_NUMBER_E_MINUS_7",
+      "inputEnvelope": {
+        "proposalId": "proposal-001",
+        "proposalVersion": 1,
+        "tenantId": "tenant-01",
+        "applicationId": "app-01",
+        "actionType": "crm.contact.update",
+        "sideEffectClass": "crm_mutation",
+        "targetType": "contact",
+        "targetId": "contact-99",
+        "requestedBy": "human-requester",
+        "requesterType": "human",
+        "idempotencyKey": "idem-proposal-001",
+        "createdAt": "2026-10-31T10:00:00.000Z",
+        "expiresAt": "2026-10-31T12:00:00.000Z",
+        "correlationId": "corr-001",
+        "payload": {
+          "numericValue": 1e-7
+        }
+      },
+      "canonicalUtf8": "{\"actionType\":\"crm.contact.update\",\"applicationId\":\"app-01\",\"correlationId\":\"corr-001\",\"createdAt\":\"2026-10-31T10:00:00.000Z\",\"expiresAt\":\"2026-10-31T12:00:00.000Z\",\"idempotencyKey\":\"idem-proposal-001\",\"payload\":{\"numericValue\":1e-7},\"proposalId\":\"proposal-001\",\"proposalVersion\":1,\"requestedBy\":\"human-requester\",\"requesterType\":\"human\",\"sideEffectClass\":\"crm_mutation\",\"targetId\":\"contact-99\",\"targetType\":\"contact\",\"tenantId\":\"tenant-01\"}",
+      "sha256": "f90e146ccc882427705ec55f7fec6901472baf18303108e1d6c8d8ebd59f9bbd",
+      "meaning": "ECMAScript exponent notation below lower boundary."
+    },
+    {
+      "id": "V014_NUMBER_E_20",
+      "inputEnvelope": {
+        "proposalId": "proposal-001",
+        "proposalVersion": 1,
+        "tenantId": "tenant-01",
+        "applicationId": "app-01",
+        "actionType": "crm.contact.update",
+        "sideEffectClass": "crm_mutation",
+        "targetType": "contact",
+        "targetId": "contact-99",
+        "requestedBy": "human-requester",
+        "requesterType": "human",
+        "idempotencyKey": "idem-proposal-001",
+        "createdAt": "2026-10-31T10:00:00.000Z",
+        "expiresAt": "2026-10-31T12:00:00.000Z",
+        "correlationId": "corr-001",
+        "payload": {
+          "numericValue": 100000000000000000000
+        }
+      },
+      "canonicalUtf8": "{\"actionType\":\"crm.contact.update\",\"applicationId\":\"app-01\",\"correlationId\":\"corr-001\",\"createdAt\":\"2026-10-31T10:00:00.000Z\",\"expiresAt\":\"2026-10-31T12:00:00.000Z\",\"idempotencyKey\":\"idem-proposal-001\",\"payload\":{\"numericValue\":100000000000000000000},\"proposalId\":\"proposal-001\",\"proposalVersion\":1,\"requestedBy\":\"human-requester\",\"requesterType\":\"human\",\"sideEffectClass\":\"crm_mutation\",\"targetId\":\"contact-99\",\"targetType\":\"contact\",\"tenantId\":\"tenant-01\"}",
+      "sha256": "dfbf892df548257bcab468ded3d151e5a1fdf0512be70ea054c8a124dfe6b6b7",
+      "meaning": "ECMAScript fixed notation upper boundary."
+    },
+    {
+      "id": "V015_NUMBER_E_21",
+      "inputEnvelope": {
+        "proposalId": "proposal-001",
+        "proposalVersion": 1,
+        "tenantId": "tenant-01",
+        "applicationId": "app-01",
+        "actionType": "crm.contact.update",
+        "sideEffectClass": "crm_mutation",
+        "targetType": "contact",
+        "targetId": "contact-99",
+        "requestedBy": "human-requester",
+        "requesterType": "human",
+        "idempotencyKey": "idem-proposal-001",
+        "createdAt": "2026-10-31T10:00:00.000Z",
+        "expiresAt": "2026-10-31T12:00:00.000Z",
+        "correlationId": "corr-001",
+        "payload": {
+          "numericValue": 1e+21
+        }
+      },
+      "canonicalUtf8": "{\"actionType\":\"crm.contact.update\",\"applicationId\":\"app-01\",\"correlationId\":\"corr-001\",\"createdAt\":\"2026-10-31T10:00:00.000Z\",\"expiresAt\":\"2026-10-31T12:00:00.000Z\",\"idempotencyKey\":\"idem-proposal-001\",\"payload\":{\"numericValue\":1e+21},\"proposalId\":\"proposal-001\",\"proposalVersion\":1,\"requestedBy\":\"human-requester\",\"requesterType\":\"human\",\"sideEffectClass\":\"crm_mutation\",\"targetId\":\"contact-99\",\"targetType\":\"contact\",\"tenantId\":\"tenant-01\"}",
+      "sha256": "803a18b50bdf816efcce64316e42c2c194b916d15e379a5028c2d78cea5fd61e",
+      "meaning": "ECMAScript exponent notation at upper boundary."
+    },
+    {
+      "id": "V016_NUMBER_MAX_SAFE_INTEGER",
+      "inputEnvelope": {
+        "proposalId": "proposal-001",
+        "proposalVersion": 1,
+        "tenantId": "tenant-01",
+        "applicationId": "app-01",
+        "actionType": "crm.contact.update",
+        "sideEffectClass": "crm_mutation",
+        "targetType": "contact",
+        "targetId": "contact-99",
+        "requestedBy": "human-requester",
+        "requesterType": "human",
+        "idempotencyKey": "idem-proposal-001",
+        "createdAt": "2026-10-31T10:00:00.000Z",
+        "expiresAt": "2026-10-31T12:00:00.000Z",
+        "correlationId": "corr-001",
+        "payload": {
+          "numericValue": 9007199254740991
+        }
+      },
+      "canonicalUtf8": "{\"actionType\":\"crm.contact.update\",\"applicationId\":\"app-01\",\"correlationId\":\"corr-001\",\"createdAt\":\"2026-10-31T10:00:00.000Z\",\"expiresAt\":\"2026-10-31T12:00:00.000Z\",\"idempotencyKey\":\"idem-proposal-001\",\"payload\":{\"numericValue\":9007199254740991},\"proposalId\":\"proposal-001\",\"proposalVersion\":1,\"requestedBy\":\"human-requester\",\"requesterType\":\"human\",\"sideEffectClass\":\"crm_mutation\",\"targetId\":\"contact-99\",\"targetType\":\"contact\",\"tenantId\":\"tenant-01\"}",
+      "sha256": "cc8588ab95ac2751a2fc4608e3c339b582bf580a0025d007bcfe1a55639f0048",
+      "meaning": "Largest JavaScript safe integer."
+    },
+    {
+      "id": "V017_NUMBER_SHORTEST_ROUNDTRIP",
+      "inputEnvelope": {
+        "proposalId": "proposal-001",
+        "proposalVersion": 1,
+        "tenantId": "tenant-01",
+        "applicationId": "app-01",
+        "actionType": "crm.contact.update",
+        "sideEffectClass": "crm_mutation",
+        "targetType": "contact",
+        "targetId": "contact-99",
+        "requestedBy": "human-requester",
+        "requesterType": "human",
+        "idempotencyKey": "idem-proposal-001",
+        "createdAt": "2026-10-31T10:00:00.000Z",
+        "expiresAt": "2026-10-31T12:00:00.000Z",
+        "correlationId": "corr-001",
+        "payload": {
+          "numericValue": 1.2345678901234567
+        }
+      },
+      "canonicalUtf8": "{\"actionType\":\"crm.contact.update\",\"applicationId\":\"app-01\",\"correlationId\":\"corr-001\",\"createdAt\":\"2026-10-31T10:00:00.000Z\",\"expiresAt\":\"2026-10-31T12:00:00.000Z\",\"idempotencyKey\":\"idem-proposal-001\",\"payload\":{\"numericValue\":1.2345678901234567},\"proposalId\":\"proposal-001\",\"proposalVersion\":1,\"requestedBy\":\"human-requester\",\"requesterType\":\"human\",\"sideEffectClass\":\"crm_mutation\",\"targetId\":\"contact-99\",\"targetType\":\"contact\",\"tenantId\":\"tenant-01\"}",
+      "sha256": "ba99b9ca9f0c15648bff0d174636b9fdb435781acb96da24547b4711c5da1fc6",
+      "meaning": "Shortest round-trip decimal representation."
+    },
+    {
+      "id": "V018_NUMBER_NEGATIVE_SMALL",
+      "inputEnvelope": {
+        "proposalId": "proposal-001",
+        "proposalVersion": 1,
+        "tenantId": "tenant-01",
+        "applicationId": "app-01",
+        "actionType": "crm.contact.update",
+        "sideEffectClass": "crm_mutation",
+        "targetType": "contact",
+        "targetId": "contact-99",
+        "requestedBy": "human-requester",
+        "requesterType": "human",
+        "idempotencyKey": "idem-proposal-001",
+        "createdAt": "2026-10-31T10:00:00.000Z",
+        "expiresAt": "2026-10-31T12:00:00.000Z",
+        "correlationId": "corr-001",
+        "payload": {
+          "numericValue": -0.0000012
+        }
+      },
+      "canonicalUtf8": "{\"actionType\":\"crm.contact.update\",\"applicationId\":\"app-01\",\"correlationId\":\"corr-001\",\"createdAt\":\"2026-10-31T10:00:00.000Z\",\"expiresAt\":\"2026-10-31T12:00:00.000Z\",\"idempotencyKey\":\"idem-proposal-001\",\"payload\":{\"numericValue\":-0.0000012},\"proposalId\":\"proposal-001\",\"proposalVersion\":1,\"requestedBy\":\"human-requester\",\"requesterType\":\"human\",\"sideEffectClass\":\"crm_mutation\",\"targetId\":\"contact-99\",\"targetType\":\"contact\",\"tenantId\":\"tenant-01\"}",
+      "sha256": "c6ce11ae3f42db339aa85a2c63f8821c852067477e1c614dbc9cd5d1187795a4",
+      "meaning": "Negative fixed-notation boundary value."
+    },
+    {
+      "id": "V019_BINARY64_ROUNDING",
+      "inputEnvelope": {
+        "proposalId": "proposal-001",
+        "proposalVersion": 1,
+        "tenantId": "tenant-01",
+        "applicationId": "app-01",
+        "actionType": "crm.contact.update",
+        "sideEffectClass": "crm_mutation",
+        "targetType": "contact",
+        "targetId": "contact-99",
+        "requestedBy": "human-requester",
+        "requesterType": "human",
+        "idempotencyKey": "idem-proposal-001",
+        "createdAt": "2026-10-31T10:00:00.000Z",
+        "expiresAt": "2026-10-31T12:00:00.000Z",
+        "correlationId": "corr-001",
+        "payload": {
+          "numericValue": 9007199254740993
+        }
+      },
+      "canonicalUtf8": "{\"actionType\":\"crm.contact.update\",\"applicationId\":\"app-01\",\"correlationId\":\"corr-001\",\"createdAt\":\"2026-10-31T10:00:00.000Z\",\"expiresAt\":\"2026-10-31T12:00:00.000Z\",\"idempotencyKey\":\"idem-proposal-001\",\"payload\":{\"numericValue\":9007199254740992},\"proposalId\":\"proposal-001\",\"proposalVersion\":1,\"requestedBy\":\"human-requester\",\"requesterType\":\"human\",\"sideEffectClass\":\"crm_mutation\",\"targetId\":\"contact-99\",\"targetType\":\"contact\",\"tenantId\":\"tenant-01\"}",
+      "sha256": "05c7e828c18d7ce434def8e402a9c64e462b79d6bbef5d4d9738a1b4a9dd5d55",
+      "meaning": "Integer JSON token 9007199254740993 rounds to 9007199254740992 in JavaScript binary64."
+    },
+    {
+      "id": "V020_ADJACENT_BINARY64_FRACTION",
+      "inputEnvelope": {
+        "proposalId": "proposal-001",
+        "proposalVersion": 1,
+        "tenantId": "tenant-01",
+        "applicationId": "app-01",
+        "actionType": "crm.contact.update",
+        "sideEffectClass": "crm_mutation",
+        "targetType": "contact",
+        "targetId": "contact-99",
+        "requestedBy": "human-requester",
+        "requesterType": "human",
+        "idempotencyKey": "idem-proposal-001",
+        "createdAt": "2026-10-31T10:00:00.000Z",
+        "expiresAt": "2026-10-31T12:00:00.000Z",
+        "correlationId": "corr-001",
+        "payload": {
+          "numericValue": 1.0000000000000002
+        }
+      },
+      "canonicalUtf8": "{\"actionType\":\"crm.contact.update\",\"applicationId\":\"app-01\",\"correlationId\":\"corr-001\",\"createdAt\":\"2026-10-31T10:00:00.000Z\",\"expiresAt\":\"2026-10-31T12:00:00.000Z\",\"idempotencyKey\":\"idem-proposal-001\",\"payload\":{\"numericValue\":1.0000000000000002},\"proposalId\":\"proposal-001\",\"proposalVersion\":1,\"requestedBy\":\"human-requester\",\"requesterType\":\"human\",\"sideEffectClass\":\"crm_mutation\",\"targetId\":\"contact-99\",\"targetType\":\"contact\",\"tenantId\":\"tenant-01\"}",
+      "sha256": "a62e86ed1230a94183e10cb81877aed8b67e7be0c0c35715169f6ae2ffb166c9",
+      "meaning": "Shortest round-trip representation for adjacent binary64 value."
+    },
+    {
+      "id": "V021_SUBNORMAL_UNDERFLOW",
+      "inputEnvelope": {
+        "proposalId": "proposal-001",
+        "proposalVersion": 1,
+        "tenantId": "tenant-01",
+        "applicationId": "app-01",
+        "actionType": "crm.contact.update",
+        "sideEffectClass": "crm_mutation",
+        "targetType": "contact",
+        "targetId": "contact-99",
+        "requestedBy": "human-requester",
+        "requesterType": "human",
+        "idempotencyKey": "idem-proposal-001",
+        "createdAt": "2026-10-31T10:00:00.000Z",
+        "expiresAt": "2026-10-31T12:00:00.000Z",
+        "correlationId": "corr-001",
+        "payload": {
+          "numericValue": 1e-324
+        }
+      },
+      "canonicalUtf8": "{\"actionType\":\"crm.contact.update\",\"applicationId\":\"app-01\",\"correlationId\":\"corr-001\",\"createdAt\":\"2026-10-31T10:00:00.000Z\",\"expiresAt\":\"2026-10-31T12:00:00.000Z\",\"idempotencyKey\":\"idem-proposal-001\",\"payload\":{\"numericValue\":0},\"proposalId\":\"proposal-001\",\"proposalVersion\":1,\"requestedBy\":\"human-requester\",\"requesterType\":\"human\",\"sideEffectClass\":\"crm_mutation\",\"targetId\":\"contact-99\",\"targetType\":\"contact\",\"tenantId\":\"tenant-01\"}",
+      "sha256": "7f8ffd07847322e7176e2a729689976bc886f6413a6334042a12db1d09a8de30",
+      "meaning": "JSON number 1e-324 underflows to positive zero in JavaScript binary64."
+    },
+    {
+      "id": "V022_MAX_FINITE_BINARY64",
+      "inputEnvelope": {
+        "proposalId": "proposal-001",
+        "proposalVersion": 1,
+        "tenantId": "tenant-01",
+        "applicationId": "app-01",
+        "actionType": "crm.contact.update",
+        "sideEffectClass": "crm_mutation",
+        "targetType": "contact",
+        "targetId": "contact-99",
+        "requestedBy": "human-requester",
+        "requesterType": "human",
+        "idempotencyKey": "idem-proposal-001",
+        "createdAt": "2026-10-31T10:00:00.000Z",
+        "expiresAt": "2026-10-31T12:00:00.000Z",
+        "correlationId": "corr-001",
+        "payload": {
+          "numericValue": 1.7976931348623157e+308
+        }
+      },
+      "canonicalUtf8": "{\"actionType\":\"crm.contact.update\",\"applicationId\":\"app-01\",\"correlationId\":\"corr-001\",\"createdAt\":\"2026-10-31T10:00:00.000Z\",\"expiresAt\":\"2026-10-31T12:00:00.000Z\",\"idempotencyKey\":\"idem-proposal-001\",\"payload\":{\"numericValue\":1.7976931348623157e+308},\"proposalId\":\"proposal-001\",\"proposalVersion\":1,\"requestedBy\":\"human-requester\",\"requesterType\":\"human\",\"sideEffectClass\":\"crm_mutation\",\"targetId\":\"contact-99\",\"targetType\":\"contact\",\"tenantId\":\"tenant-01\"}",
+      "sha256": "f2e2563d2fd701b61ce04ce68a9e1147b8b00e2b5af2d394f6c7dd82deaeaeb3",
+      "meaning": "Largest finite IEEE-754 binary64 value."
+    }
+  ],
+  "numericSerializationCoverage": {
+    "status": "PROPOSED_REFERENCE_VECTORS_NOT_APPROVED",
+    "cases": "zero negative-zero fractions exponent thresholds safe integer shortest-roundtrip adjacent binary64 value maximum finite binary64 binary64 rounding of unsafe integer tokens and subnormal underflow",
+    "note": "Numeric vectors are checked with JavaScript JSON.stringify semantics and the independent Python reference checker. They do not prove every possible binary64 edge case."
+  }
+}

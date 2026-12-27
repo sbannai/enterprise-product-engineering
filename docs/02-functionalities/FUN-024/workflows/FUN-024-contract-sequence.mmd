@@ -1,0 +1,48 @@
+sequenceDiagram
+ autonumber
+ participant SRC as Trusted Business Source
+ participant WF as Workflow Runtime
+ participant INT as Action Intent Handler
+ participant PROP as Proposal Store
+ participant POL as Host Policy
+ participant APR as Approval Store
+ participant EXE as Execution Service
+ participant OUT as Outbox
+ participant ADP as External Adapter
+ participant EXT as External System
+ participant AUD as Audit Evidence
+ SRC->>WF: Authenticated event + businessEventId
+ WF->>WF: Start pinned definition and commit transition
+ WF->>INT: Durable action intent + transitionId
+ INT->>PROP: Validate scope/schema/idempotency; create proposal
+ PROP-->>INT: proposalId/version/hash
+ INT->>AUD: Record proposal lineage
+ INT->>POL: Resolve approval requirement and policy version
+ alt Approval required
+   POL-->>APR: Authorized decision request
+   APR->>AUD: Persist decision and evidence
+   APR-->>EXE: Approval reference bound to proposal hash
+ else Approval not required
+   POL-->>EXE: Host policy decision reference
+ end
+ EXE->>POL: Fresh execution authorization and independent controls
+ POL-->>EXE: Allow/deny + policy version
+ alt Denied
+   EXE->>AUD: Record blocked execution
+ else Allowed
+   EXE->>EXE: Atomically claim execution with fencing
+   EXE->>OUT: Persist dispatch intent
+   OUT->>ADP: Dispatch with stable idempotency key
+   ADP->>EXT: External request
+   alt Definitive result
+     EXT-->>ADP: Authoritative result
+     ADP-->>EXE: Result + providerOperationId
+     EXE->>AUD: Persist result and correlation chain
+     EXE->>WF: Advance only after verified business outcome
+   else Ambiguous timeout
+     EXT--xADP: Response unavailable / unknown
+     ADP-->>EXE: Outcome unknown
+     EXE->>AUD: Record reconciliation required
+     Note over EXE,EXT: Do not blindly retry; reconcile using same operation identity
+   end
+ end

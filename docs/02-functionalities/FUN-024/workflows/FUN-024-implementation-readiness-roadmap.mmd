@@ -1,0 +1,30 @@
+flowchart TD
+  A["WP-00 Governance and scope"] --> B["WP-01 Domain action and event baseline"]
+  B --> C["WP-02 Contract, schema and digest"]
+  C --> D["WP-03 Identity and maker-checker"]
+  B --> E["WP-04 Risk, consent and finance controls"]
+  C --> F["WP-05 Persistence and transaction design"]
+  D --> F
+  F --> G["WP-06 Worker and recovery design"]
+  B --> H["WP-07 Privacy and audit foundation"]
+  C --> H
+  D --> I["WP-08 UX/UI completion"]
+  E --> I
+  G --> I
+  H --> I
+  E --> J{"Provider selected and approved?"}
+  G --> J
+  H --> J
+  J -->|Yes| K["WP-09 Provider certification design"]
+  J -->|No| L["Provider work parked; owner decision pending"]
+  I --> M["WP-10 Coordinated API/UI/DB implementation"]
+  F --> M
+  G --> M
+  H --> M
+  K --> M
+  L --> M
+  M --> N["WP-11 Exact-head verification and certification"]
+  N --> O["WP-12 Release and business acceptance"]
+  O --> P{"Explicit business owner authorization?"}
+  P -->|No| Q["HOLD — NOT AUTHORIZED"]
+  P -->|Yes| R["Authorized release/UAT decision"]

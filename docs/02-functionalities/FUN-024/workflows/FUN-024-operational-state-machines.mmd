@@ -1,0 +1,47 @@
+stateDiagram-v2
+  direction LR
+  [*] --> READY
+  READY --> CLAIMED: atomic scoped claim
+  CLAIMED --> DISPATCHING: fresh auth + controls + approval
+  CLAIMED --> READY: safe release before dispatch
+  CLAIMED --> DEAD_LETTERED: non-retryable / budget exhausted
+  DISPATCHING --> SUCCEEDED: authoritative completion
+  DISPATCHING --> ACCEPTED_PENDING: receiver accepted, not complete
+  DISPATCHING --> FAILED_FINAL: definitive terminal rejection
+  DISPATCHING --> OUTCOME_UNKNOWN: timeout / crash / uncertain send
+  ACCEPTED_PENDING --> SUCCEEDED: authoritative completion evidence
+  ACCEPTED_PENDING --> OUTCOME_UNKNOWN: status cannot be established
+  OUTCOME_UNKNOWN --> RECONCILING: scoped reconciliation claim
+  RECONCILING --> RECONCILED_SUCCEEDED: authoritative success
+  RECONCILING --> RECONCILED_NOT_APPLIED: authoritative non-application
+  RECONCILING --> ACCEPTED_PENDING: still pending
+  RECONCILING --> OUTCOME_UNKNOWN: evidence unavailable
+  RECONCILING --> QUARANTINED: conflict / unverifiable
+  RECONCILED_NOT_APPLIED --> CLAIMED: retry only after policy recheck
+  RECONCILED_SUCCEEDED --> [*]
+  SUCCEEDED --> COMPENSATION_REQUIRED: separate correction approved
+  COMPENSATION_REQUIRED --> COMPENSATED_PARTIAL: partial reversal
+  COMPENSATION_REQUIRED --> COMPENSATED_COMPLETE: complete reversal
+  COMPENSATED_PARTIAL --> [*]
+  COMPENSATED_COMPLETE --> [*]
+  FAILED_FINAL --> [*]
+  DEAD_LETTERED --> [*]
+  QUARANTINED --> [*]
+  state Outbox {
+    [*] --> PENDING
+    PENDING --> CLAIMED_EVENT: atomic lease
+    CLAIMED_EVENT --> DELIVERED: consumer durable acknowledgement
+    CLAIMED_EVENT --> RETRY_WAIT: transient pre-delivery failure
+    RETRY_WAIT --> PENDING: approved retry window
+    CLAIMED_EVENT --> DEAD_EVENT: bounded attempts exhausted
+    CLAIMED_EVENT --> QUARANTINED_EVENT: contract/security conflict
+  }
+  note right of OUTCOME_UNKNOWN
+    No blind retry.
+    Preserve same idempotency identity.
+    Reconcile before further dispatch.
+  end note
+  note right of CLAIMED
+    Every write/ack proves current claim generation.
+    Stale worker is fenced.
+  end note

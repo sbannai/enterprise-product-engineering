@@ -1,0 +1,29 @@
+flowchart TD
+  A[Trusted business event] --> B[Resolve registered action type and schema]
+  B --> C{Known action and supported version?}
+  C -- No --> X[Reject and audit]
+  C -- Yes --> D[Derive tenant, application, target and side-effect class]
+  D --> E{Payload allow-list and scope valid?}
+  E -- No --> X
+  E -- Yes --> F[Build immutable proposal and payload digest]
+  F --> G[Evaluate owner-approved risk and mandatory controls]
+  G --> H{Policy and controls available and allow?}
+  H -- No --> X
+  H -- Yes --> I{Approval required by policy?}
+  I -- Yes --> J[Maker-checker approval bound to proposal hash and policy version]
+  J --> K{Valid independent approval?}
+  K -- No --> X
+  K -- Yes --> L[Execution-time recheck and atomic claim]
+  I -- No --> L
+  L --> M{Current authorization, consent and controls valid?}
+  M -- No --> X
+  M -- Yes --> N{Dispatch explicitly enabled by authorized host?}
+  N -- No --> Y[Remain not dispatched]
+  N -- Yes --> O[Idempotent external dispatch]
+  O --> P{Authoritative outcome known?}
+  P -- Yes --> Q[Record completed or rejected outcome]
+  P -- No --> R[Mark ambiguous and reconcile]
+  R --> S[Retry only with same idempotency identity and safe receiver semantics]
+  Q --> T[Audit original and any compensation]
+  S --> T
+  Y --> T

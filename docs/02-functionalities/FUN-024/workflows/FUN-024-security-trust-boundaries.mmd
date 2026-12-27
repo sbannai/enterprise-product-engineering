@@ -1,0 +1,18 @@
+flowchart TD
+  A[External producer or user] --> B{Authenticate and derive trusted scope}
+  B -->|Denied| X[Reject and audit]
+  B -->|Accepted| C[Workflow runtime and version pin]
+  C --> D[Action proposal and canonical digest]
+  D --> E[Host authorization and independent controls]
+  E -->|Denied or unavailable| X
+  E -->|Allowed| F[Approval bound to proposal hash]
+  F --> G[Execution-time recheck and fenced claim]
+  G --> H[Approved adapter boundary]
+  H --> I[External provider]
+  I --> J[Authenticated callback or authoritative query]
+  J --> K{Outcome established?}
+  K -->|Yes| L[Reconciled outcome and audit evidence]
+  K -->|No or conflicting| M[Quarantine and operator reconciliation]
+  M --> K
+  L --> N[Scoped audit and evidence export]
+  X --> N

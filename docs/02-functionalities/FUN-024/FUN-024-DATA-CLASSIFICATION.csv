@@ -1,0 +1,15 @@
+data_id,element,proposed_class,allowed_purpose,handling_rule,retention_owner,status
+DATA-001,Tenant/application reference,INTERNAL,Scope enforcement and routing,Trusted reference only; enforce scope at every boundary,Platform,PENDING
+DATA-002,Human/service actor identity,CONFIDENTIAL,Authorization attribution and audit,Minimum stable identity and actor type; no impersonation,Identity,PENDING
+DATA-003,Workflow definition/transition,INTERNAL_OR_CONFIDENTIAL,Process execution and provenance,Version/digest; classify embedded fields,Workflow owner,PENDING
+DATA-004,Customer/employee target identifier,CONFIDENTIAL,Resolve authorized target,Opaque reference and need-to-know detail access,Domain/privacy,PENDING
+DATA-005,Action payload fields,CONFIDENTIAL_OR_RESTRICTED,Approved business action,Field allow-list minimization and protected storage,Domain/privacy,PENDING
+DATA-006,Approval reason/comment,CONFIDENTIAL,Decision rationale,Controlled reason codes; prohibit secrets/unnecessary personal data,Business/compliance,PENDING
+DATA-007,Provider credential/token/private key,RESTRICTED,Provider authentication,Secret custody only; never event/proposal/log/audit/export,Security,PENDING
+DATA-008,Provider account/endpoint mapping,CONFIDENTIAL,Approved provider routing,Protected versioned configuration,Integration/security,PENDING
+DATA-009,Idempotency key,CONFIDENTIAL,Deduplication,Protected value or safe fingerprint; no general log exposure,Integration,PENDING
+DATA-010,Provider request/response,CONFIDENTIAL_OR_RESTRICTED,Dispatch and reconciliation,Minimum digest/status/reference; raw body only with explicit approval,Integration/privacy,PENDING
+DATA-011,Callback/signature,CONFIDENTIAL_OR_RESTRICTED,Authenticity and outcome,Verify raw bytes; retain minimized evidence and redact secrets,Security/integration,PENDING
+DATA-012,Audit/evidence manifest,CONFIDENTIAL,Accountability and assurance,Integrity protected; scoped auditor access,Audit/compliance,PENDING
+DATA-013,Security incident evidence,CONFIDENTIAL_OR_RESTRICTED,Incident response,Separate incident access and retention,Security/legal,PENDING
+DATA-014,Evidence export,Same as included data,Owner-approved audit/regulatory purpose,Manifest minimization expiry recipient and access audit,Compliance,PENDING

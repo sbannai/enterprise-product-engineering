@@ -1,0 +1,38 @@
+EPER FUN-024 Python and Node canonicalization reference checks
+Date: 2026-12-19
+Proposed vector set: 1.2.0-proposed
+Source baseline: main commit 4697bf7a4718b1d36c211076b4185c5b590fa273
+Source function: eper/packages/approvals/action-approval-contracts.ts :: hashActionProposal
+Checked-in reference checker: canonicalization/verify_canonicalization_vectors.py
+Vector file: canonicalization/FUN-024-canonicalization-test-vectors.v1.proposed.json
+Execution boundary: isolated local reference processes against a reconstructed fixture matching the proposed committed 22 vector records. No EPER application import or repository CI execution.
+
+PYTHON 3.13.5
+- V001–V022: 22/22 canonical UTF-8 strings matched.
+- V001–V022: 22/22 SHA-256 digests matched.
+- Negative input cases: 8/8 rejected as expected (unsupported sentinel, NaN, positive infinity, negative infinity, tuple, set, cyclic array, cyclic object).
+- Exit status: 0.
+
+NODE.JS v22.16.0
+- ECMAScript JSON.stringify-compatible canonicalization and SHA-256.
+- V001–V022: 22/22 canonical strings and digests matched.
+- Exit status: 0.
+
+NUMERIC CASES V009–V022
+- Positive and negative zero; fractional binary64 values.
+- Fixed/exponent notation thresholds at 1e-6, 1e-7, 1e20 and 1e21.
+- Maximum safe integer; shortest-roundtrip decimal.
+- Unsafe integer JSON token 9007199254740993 rounding to binary64 9007199254740992.
+- Adjacent binary64 fraction 1.0000000000000002.
+- Subnormal token 1e-324 underflowing to positive zero.
+- Maximum finite binary64 value 1.7976931348623157e308.
+
+The Python checker was corrected to convert Python integer tokens through IEEE-754 binary64 before formatting, matching JavaScript number semantics rather than rejecting integers above the safe-integer boundary.
+
+LIMITATIONS
+- These were isolated reference checks against a reconstructed fixture matching the committed vector records, not a direct checkout or execution from the GitHub working tree.
+- No EPER runtime module, repository CI, production, provider, database, migration or deployment execution is claimed.
+- Numeric coverage is not exhaustive over every binary64 value.
+- Vector set, canonicalization profile and schema/hash policy remain proposed pending D-005/D-006 and other owner decisions.
+- FA-249–FA-270 are reference-only results, not product acceptance.
+- Business UAT remains HOLD — NOT AUTHORIZED.

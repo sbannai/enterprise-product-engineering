@@ -1,0 +1,101 @@
+{
+  "registryName": "EPER FUN-024 candidate action schema registry",
+  "registryVersion": "0.1.0-proposed",
+  "schemaDialect": "https://json-schema.org/draft/2020-12/schema",
+  "schemaDocument": "./FUN-024-action-proposal.schema.json",
+  "sourceHashProfile": "eper-source-canonical-json-v1-observed",
+  "status": "PROPOSED_NOT_REGISTERED",
+  "decisionsRequired": [
+    "D-002",
+    "D-003",
+    "D-005",
+    "D-006",
+    "D-026"
+  ],
+  "actionMappings": [
+    {
+      "actionId": "BA-001",
+      "actionTypeBinding": "PENDING_D-002",
+      "payloadSchemaRef": "#/$defs/BA001Payload",
+      "status": "PROPOSED_OWNER_REVIEW",
+      "notes": "Contains fail-closed placeholders for unapproved field/filter allow-lists."
+    },
+    {
+      "actionId": "BA-002",
+      "actionTypeBinding": "PENDING_D-002",
+      "payloadSchemaRef": "#/$defs/BA002Payload",
+      "status": "PROPOSED_OWNER_REVIEW",
+      "notes": "Action names, enums, constraints and owner-specific limits require approval."
+    },
+    {
+      "actionId": "BA-003",
+      "actionTypeBinding": "PENDING_D-002",
+      "payloadSchemaRef": "#/$defs/BA003Payload",
+      "status": "PROPOSED_OWNER_REVIEW",
+      "notes": "Action names, enums, constraints and owner-specific limits require approval."
+    },
+    {
+      "actionId": "BA-004",
+      "actionTypeBinding": "PENDING_D-002",
+      "payloadSchemaRef": "#/$defs/BA004Payload",
+      "status": "PROPOSED_OWNER_REVIEW",
+      "notes": "Action names, enums, constraints and owner-specific limits require approval."
+    },
+    {
+      "actionId": "BA-005",
+      "actionTypeBinding": "PENDING_D-002",
+      "payloadSchemaRef": "#/$defs/BA005Payload",
+      "status": "PROPOSED_OWNER_REVIEW",
+      "notes": "Action names, enums, constraints and owner-specific limits require approval."
+    },
+    {
+      "actionId": "BA-006",
+      "actionTypeBinding": "PENDING_D-002",
+      "payloadSchemaRef": "#/$defs/BA006Payload",
+      "status": "PROPOSED_OWNER_REVIEW",
+      "notes": "Action names, enums, constraints and owner-specific limits require approval."
+    },
+    {
+      "actionId": "BA-007",
+      "actionTypeBinding": "PENDING_D-002",
+      "payloadSchemaRef": "#/$defs/BA007Payload",
+      "status": "PROPOSED_OWNER_REVIEW",
+      "notes": "Action names, enums, constraints and owner-specific limits require approval."
+    },
+    {
+      "actionId": "BA-008",
+      "actionTypeBinding": "PENDING_D-002",
+      "payloadSchemaRef": "#/$defs/BA008Payload",
+      "status": "PROPOSED_OWNER_REVIEW",
+      "notes": "Contains fail-closed placeholders for unapproved field/filter allow-lists."
+    },
+    {
+      "actionId": "BA-009",
+      "actionTypeBinding": "PENDING_D-002",
+      "payloadSchemaRef": "#/$defs/BA009Payload",
+      "status": "PROPOSED_OWNER_REVIEW",
+      "notes": "Action names, enums, constraints and owner-specific limits require approval."
+    },
+    {
+      "actionId": "BA-010",
+      "actionTypeBinding": "PENDING_D-002",
+      "payloadSchemaRef": "#/$defs/BA010Payload",
+      "status": "PROPOSED_OWNER_REVIEW",
+      "notes": "Action names, enums, constraints and owner-specific limits require approval."
+    },
+    {
+      "actionId": "BA-011",
+      "actionTypeBinding": "PENDING_D-002",
+      "payloadSchemaRef": "#/$defs/BA011Payload",
+      "status": "BLOCKED_FAIL_CLOSED",
+      "notes": "No generic pass-through schema; action remains blocked until domain owner registers a complete contract."
+    },
+    {
+      "actionId": "BA-012",
+      "actionTypeBinding": "PENDING_D-002",
+      "payloadSchemaRef": "#/$defs/BA012Payload",
+      "status": "PROPOSED_OWNER_REVIEW",
+      "notes": "Action names, enums, constraints and owner-specific limits require approval."
+    }
+  ]
+}

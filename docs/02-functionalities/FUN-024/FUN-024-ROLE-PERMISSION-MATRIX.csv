@@ -1,0 +1,10 @@
+persona,view_queue,view_proposal,create_proposal,approve_proposal,reject_proposal,revoke_approval,execute_proposal,scope_constraint,policy_status
+Requester/maker,DENY_DEFAULT,CONDITIONAL_OWN_OR_SCOPED,CONSIDER, DENY_DEFAULT,DENY_DEFAULT,DENY_DEFAULT,DENY_DEFAULT,Authenticated tenant/application; own request visibility only if approved,PROPOSED
+Business approver/checker,CONSIDER,CONSIDER,DENY_DEFAULT,CONDITIONAL,DENY_DEFAULT_CONDITIONAL,DENY_DEFAULT,DENY_DEFAULT,Eligible checker and separation policy,PROPOSED
+Approval revoker,CONDITIONAL,CONSIDER,DENY_DEFAULT,DENY_DEFAULT,DENY_DEFAULT,CONDITIONAL,DENY_DEFAULT,Authorized scope and revocation reason,PROPOSED
+Execution worker,DENY_DEFAULT,CONDITIONAL_MINIMUM_FIELDS,DENY_DEFAULT,DENY_DEFAULT,DENY_DEFAULT,DENY_DEFAULT,CONDITIONAL_SERVICE_IDENTITY,Non-human job identity; current host policy and execution claim,PROPOSED
+Integration operator,CONDITIONAL,CONDITIONAL_OPERATIONAL_FIELDS,DENY_DEFAULT,DENY_DEFAULT,DENY_DEFAULT,DENY_DEFAULT,DENY_DEFAULT,Scoped operational access; no implied dispatch,PROPOSED
+Auditor/evidence reviewer,CONDITIONAL_READ_ONLY,CONDITIONAL_READ_ONLY,DENY_DEFAULT,DENY_DEFAULT,DENY_DEFAULT,DENY_DEFAULT,DENY_DEFAULT,Read-only scoped evidence access,PROPOSED
+Tenant/application administrator,CONDITIONAL,CONDITIONAL,DENY_DEFAULT, DENY_DEFAULT,DENY_DEFAULT,DENY_DEFAULT,DENY_DEFAULT,Host policy only; no implicit approval or execution,PROPOSED
+Platform/security policy owner,CONDITIONAL,CONDITIONAL,DENY_DEFAULT,DENY_DEFAULT,DENY_DEFAULT,DENY_DEFAULT,DENY_DEFAULT,Policy administration is separate from business approval,PROPOSED
+Emergency incident commander,CONDITIONAL,CONDITIONAL,DENY_DEFAULT,DENY_DEFAULT,DENY_DEFAULT,DENY_DEFAULT,DENY_DEFAULT,Incident coordination only; no implicit business action grant,PROPOSED
