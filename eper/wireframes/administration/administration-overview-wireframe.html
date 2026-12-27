@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EPER · Administration Overview — Design Preview</title>
+<style>
+
+
+
+
+:root{--navy:#17243a;--blue:#2858c7;--blue2:#eaf0ff;--ink:#172033;--muted:#68778d;--line:#e1e7f0;--bg:#f4f6fa;--white:#fff;--green:#18794e;--greenbg:#e8f6ef;--amber:#946200;--amberbg:#fff5d9;--red:#b42318;--redbg:#fff0ee;--shadow:0 8px 24px rgba(23,36,58,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{height:100vh;min-height:0;display:grid;grid-template-columns:236px minmax(0,1fr);overflow:hidden}.sidebar{background:var(--navy);color:#d9e2f1;padding:22px 16px;display:flex;flex-direction:column;gap:24px;position:sticky;top:0;height:100vh;overflow:hidden}.brand{display:flex;align-items:center;gap:10px;padding:2px 8px;color:white;font-weight:750;font-size:18px;letter-spacing:.2px}.brand-mark{width:30px;height:30px;border-radius:9px;background:#5279d7;display:grid;place-items:center;color:#fff;font-weight:800}.side-label{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:#93a4bd;padding:0 10px;margin-bottom:7px}.nav{display:grid;gap:4px}.nav a{color:#c8d3e4;text-decoration:none;padding:10px 11px;border-radius:9px;display:flex;gap:10px;align-items:center}.nav a.active{background:#293d5d;color:#fff}.nav a span:first-child{width:18px;text-align:center;opacity:.9}.side-foot{margin-top:auto;border-top:1px solid #35465e;padding:15px 9px 0;color:#9eacc1;font-size:12px}.main{min-width:0;height:100vh;display:flex;flex-direction:column;overflow:hidden}.topbar{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;gap:16px}.crumb{color:var(--muted);font-size:13px}.crumb strong{color:var(--ink);font-weight:650}.top-actions{display:flex;align-items:center;gap:10px}.avatar{width:32px;height:32px;border-radius:50%;background:#e6ecf8;color:#274b9b;display:grid;place-items:center;font-weight:700}.content{width:100%;max-width:1440px;margin:0 auto;padding:20px 30px 30px;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable}.eyebrow{font-size:11px;font-weight:750;letter-spacing:1.1px;text-transform:uppercase;color:var(--muted)}h1{font-size:25px;line-height:1.2;margin:5px 0 7px;letter-spacing:-.45px}.subtitle{color:var(--muted);margin:0;max-width:760px}.preview{display:inline-flex;align-items:center;gap:7px;border:1px solid #f0d98c;background:var(--amberbg);color:#785400;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:750;letter-spacing:.35px}.preview:before{content:"";width:6px;height:6px;border-radius:50%;background:#d69e19}.headrow{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:14px}.headrow.collapsed .heading-copy{display:none}.headrow.collapsed{align-items:center;margin-bottom:10px}.heading-toggle{border:1px solid var(--line);background:#fff;color:#334155;border-radius:9px;padding:7px 10px;font-weight:650;font-size:12px;white-space:nowrap}.heading-toggle .chevron{display:inline-block;margin-left:6px;transition:transform .2s}.headrow.collapsed .chevron{transform:rotate(-90deg)}.head-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;color:#334155;border-radius:9px;padding:9px 13px;font-weight:650}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn.danger{color:var(--red);border-color:#f0c7c2}.btn.small{padding:6px 9px;font-size:12px}.btn:disabled{opacity:.45;cursor:not-allowed}.scopebar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:18px}.scopebar label{font-size:12px;color:var(--muted);font-weight:650}.scope-tabs,.role-tabs,.status-tabs{display:flex;gap:5px;flex-wrap:wrap}.scope-tab,.role-tab,.status-tab{border:1px solid var(--line);background:#fff;color:#526176;border-radius:8px;padding:8px 11px;font-weight:650;font-size:12px}.scope-tab.active,.role-tab.active,.status-tab.active{background:var(--blue2);border-color:#b9cafa;color:var(--blue)}.role-tabs{background:#f6f8fc;border:1px solid var(--line);padding:4px;border-radius:10px}.role-tab{border-color:transparent;background:transparent}.role-tab.active{background:#fff;border-color:var(--line);box-shadow:0 1px 3px #17243a12}.scope-note{margin-left:auto;color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}.stat{padding:15px 16px}.stat-label{color:var(--muted);font-size:12px}.stat-value{font-size:25px;font-weight:750;margin:4px 0 2px;letter-spacing:-.5px}.stat-foot{font-size:11px;color:var(--muted)}.panel{margin-bottom:17px;overflow:hidden}.panel-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.panel-head h2{font-size:15px;margin:0}.group-toggle{margin-left:auto;border:1px solid var(--line);background:#fff;color:#526176;border-radius:8px;padding:6px 9px;font-size:11px;font-weight:700;white-space:nowrap}.group-toggle .chevron{display:inline-block;margin-left:5px;transition:transform .2s}.panel.group-collapsed>.panel-body{display:none}.panel.group-collapsed>.panel-head .chevron{transform:rotate(-90deg)}.panel-head p{margin:3px 0 0;color:var(--muted);font-size:12px}.panel-body{padding:16px 18px}.tabs{display:flex;gap:5px;border-bottom:1px solid var(--line);padding:0 18px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:thin;overscroll-behavior-x:contain}.tabs .tab{flex:0 0 auto}.tab{border:0;background:none;padding:12px 12px 11px;color:var(--muted);font-weight:650;border-bottom:2px solid transparent}.tab.active{color:var(--blue);border-color:var(--blue)}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:13px}.search{border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-width:220px;flex:1;max-width:340px}.filter{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 10px;color:#475569}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;color:var(--muted);font-size:10px;letter-spacing:.65px;text-transform:uppercase;font-weight:750;background:#fafbfd;padding:11px 13px;border-bottom:1px solid var(--line)}td{padding:13px;border-bottom:1px solid #edf0f5;font-size:12px}tr:last-child td{border-bottom:0}.secret-name{font-weight:700;color:#1d2a40;font-size:13px}.subline{font-size:11px;color:var(--muted);margin-top:3px}.mono{font:11px ui-monospace,SFMono-Regular,Consolas,monospace;color:#536177}.masked{letter-spacing:1.5px;color:#536177}.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:750}.pill:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}.pill.active{background:var(--greenbg);color:var(--green)}.pill.disabled{background:#eef1f5;color:#657287}.pill.pending{background:var(--amberbg);color:var(--amber)}.pill.revoked{background:var(--redbg);color:var(--red)}.actions{display:flex;gap:6px}.notice{padding:12px 14px;border-radius:10px;border:1px solid #d9e4fb;background:#f4f7ff;color:#3e5279;font-size:12px;margin-bottom:16px}.notice strong{color:#253d73}.notice.warn{background:#fff9e9;border-color:#f1dfa9;color:#745c20}.rolegrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rolecard{border:1px solid var(--line);border-radius:11px;padding:15px}.rolecard h3{font-size:13px;margin:0 0 5px}.rolecard p{font-size:12px;color:var(--muted);margin:0 0 9px}.rolecard ul{margin:0;padding-left:17px;font-size:12px;color:#475569}.rolecard li{margin:5px 0}.audit-row{display:grid;grid-template-columns:145px 1fr 130px;gap:12px;padding:11px 0;border-bottom:1px solid #edf0f5;font-size:12px}.audit-row:last-child{border-bottom:0}.audit-row .when,.audit-row .who{color:var(--muted)}.empty{padding:28px;text-align:center;color:var(--muted)}.hidden{display:none!important}.modal-backdrop{position:fixed;inset:0;background:rgba(13,24,42,.48);display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal-backdrop.open{display:flex}.modal{width:min(540px,100%);background:#fff;border-radius:15px;box-shadow:0 24px 80px rgba(0,0,0,.22);overflow:hidden}.modal-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modal-head h2{font-size:17px;margin:0}.modal-body{padding:19px 20px}.field{display:grid;gap:6px;margin-bottom:14px}.field label{font-size:12px;font-weight:700;color:#344256}.field input,.field select,.field textarea{width:100%;border:1px solid #d7deea;border-radius:8px;padding:10px 11px;color:var(--ink);background:#fff}.field small{font-size:11px;color:var(--muted)}.modal-foot{display:flex;justify-content:flex-end;gap:8px;padding:14px 20px;border-top:1px solid var(--line)}.close{border:0;background:none;color:var(--muted);font-size:21px}.toast{position:fixed;right:22px;bottom:22px;background:#17243a;color:#fff;padding:12px 16px;border-radius:10px;box-shadow:var(--shadow);display:none;z-index:8;font-size:13px}.toast.show{display:block}.footer-note{color:var(--muted);font-size:11px;margin-top:18px}.inner-tabs{margin:0 0 16px;padding:0;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;white-space:nowrap}.inner-tabs .tab{flex:0 0 auto}.inner-tabs .tab{font-size:12px}.inner-pane{padding-top:2px}
+
+.right-check{width:17px;height:17px;accent-color:var(--blue)}.right-row-denied{opacity:.58}.right-title{font-weight:700;color:#1d2a40}.right-desc{color:var(--muted);white-space:normal;min-width:260px}.right-scope{font-size:11px;color:#536177}.right-grant{display:flex;align-items:center;gap:8px}.right-grant input{width:17px;height:17px;accent-color:var(--blue)}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.scope-note{margin-left:0;width:100%}}
+@media(max-width:760px){.shell{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.sidebar{position:relative;height:auto;padding:12px 13px;gap:10px;overflow:hidden}.brand{padding:0 5px}.side-label,.side-foot{display:none}.nav{display:flex;overflow-x:auto}.nav a{white-space:nowrap;padding:8px 10px}.topbar{height:54px;flex:0 0 54px;padding:0 16px}.content{padding:16px 15px 25px}.headrow{display:block}.head-actions{margin-top:14px}.rolegrid{grid-template-columns:1fr}.audit-row{grid-template-columns:1fr;gap:3px}.stats{gap:9px}.stat{padding:12px}.stat-value{font-size:22px}}
+@media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.scopebar label{width:100%}.search{max-width:none;min-width:100%}}
+
+.exception-summary{padding:10px 12px;background:#f4f7ff;border:1px solid #d9e4fb;border-radius:9px;color:#3e5279;font-size:12px;margin-bottom:14px}.exception-builder{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px;border:1px solid var(--line);border-radius:11px;background:#fbfcfe}.exception-builder .field{margin:0}.exception-builder .field:first-child{grid-row:span 2}.exception-right-choices{display:grid;gap:5px;max-height:180px;overflow:auto;margin-top:8px}.exception-right-choice{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:7px;padding:7px 9px;text-align:left;color:#334155;font-size:11px}.exception-right-choice.active{border-color:#9bb7f4;background:var(--blue2);color:var(--blue)}.exception-right-choice small{display:block;color:var(--muted);font-family:ui-monospace,monospace}.exception-expired{color:var(--red);font-weight:700}.exception-result{font-weight:750}.exception-result.allow{color:var(--green)}.exception-result.deny{color:var(--red)}
+@media(max-width:760px){.exception-builder{grid-template-columns:1fr}.exception-builder .field:first-child{grid-row:auto}}
+
+
+.ua-user{width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:0;border-radius:9px;background:#fff;padding:10px;margin:2px 0;color:var(--ink)}.ua-user.active{background:var(--blue2);outline:1px solid #b9cafa}.ua-user .avatar{flex:0 0 32px}.ua-user span:nth-child(2){display:grid;flex:1;gap:2px}.ua-user strong{font-size:12px}.ua-user small{font-size:10px;color:var(--muted)}#uaRoleChoices{gap:8px;flex-wrap:wrap}#uaRoleChoices .role-tab{display:flex;align-items:center;gap:7px;padding:9px 11px}#uaRoleChoices input{accent-color:var(--blue)}
+
+.provider-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:16px}
+.provider-list{display:grid;gap:8px}
+.provider-item{border:1px solid var(--line);border-radius:10px;padding:12px 13px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;cursor:pointer;text-align:left;width:100%}
+.provider-item.active{border-color:#a9c2fa;background:#f6f8ff}
+.provider-item strong{font-size:13px;display:block}
+.provider-item small{font-size:11px;color:var(--muted);display:block;margin-top:3px}
+.detail-title{display:flex;align-items:center;gap:10px}
+.provider-logo{width:36px;height:36px;border-radius:10px;background:#edf2ff;color:#3157a4;display:grid;place-items:center;font-weight:800}
+.detail-kv{display:grid;grid-template-columns:140px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid #edf0f5;font-size:12px}
+.detail-kv:last-child{border-bottom:0}
+.capability-list{display:flex;gap:7px;flex-wrap:wrap}
+.capability{font-size:11px;background:#f1f4f9;border:1px solid #e2e8f0;border-radius:7px;padding:5px 8px;color:#42516a}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-grid .field{margin:0}
+@media(max-width:900px){.provider-grid{grid-template-columns:1fr}}
+@media(max-width:720px){.shell{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.sidebar{height:auto;padding:12px;gap:10px}.brand{padding:0 5px}.nav{display:flex;overflow-x:auto;white-space:nowrap}.nav a{flex:0 0 auto}.side-label,.side-foot{display:none}.main{height:calc(100vh - 60px)}.topbar{padding:0 15px;height:55px}.content{padding:16px 14px 24px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.headrow{align-items:flex-start}.form-grid{grid-template-columns:1fr}}
+
+.asset-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(310px,.75fr);gap:16px}
+.asset-list{display:grid;gap:8px}
+.asset-item{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}
+.asset-item.active{border-color:#a9c2fa;background:#f6f8ff}
+.asset-item strong{display:block;font-size:13px} .asset-item small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.asset-mark{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:9px;background:#edf2ff;color:#3157a4;font-weight:800}
+.asset-main{display:flex;align-items:center;gap:10px;min-width:0}
+.asset-main>span:last-child{min-width:0}
+.kv{display:grid;grid-template-columns:140px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid #edf0f5;font-size:12px}
+.kv:last-child{border:0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-grid .field{margin:0}
+.pills{display:flex;gap:7px;flex-wrap:wrap}
+.pilltag{font-size:11px;background:#f1f4f9;border:1px solid #e2e8f0;border-radius:7px;padding:5px 8px;color:#42516a}
+@media(max-width:900px){.asset-layout{grid-template-columns:1fr}}
+@media(max-width:720px){.shell{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.sidebar{height:auto;padding:12px;gap:10px}.brand{padding:0 5px}.nav{display:flex;overflow-x:auto;white-space:nowrap}.nav a{flex:0 0 auto}.side-label,.side-foot{display:none}.main{height:calc(100vh - 60px)}.topbar{padding:0 15px;height:55px}.content{padding:16px 14px 24px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.headrow{align-items:flex-start}.form-grid{grid-template-columns:1fr}}
+
+.steps{display:grid;grid-template-columns:repeat(7,minmax(118px,1fr));gap:8px;overflow-x:auto;padding-bottom:5px}
+.step{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;min-width:118px}
+.step .num{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.06em}
+.step strong{display:block;font-size:12px;margin-top:5px}
+.step small{display:block;font-size:10px;color:var(--muted);margin-top:3px}
+.step.done{border-color:#b7dfc5;background:#f4fbf6} .step.current{border-color:#9eb8f3;background:#f4f7ff}
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:16px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px} .form-grid .field{margin:0}
+.kv{display:grid;grid-template-columns:140px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid #edf0f5;font-size:12px} .kv:last-child{border:0}
+.action-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:14px}
+.timeline{display:grid;gap:0} .event{display:grid;grid-template-columns:18px 1fr;gap:10px;padding:0 0 15px} .event:last-child{padding-bottom:0}
+.dot{width:9px;height:9px;border-radius:50%;background:#2858c7;margin:4px auto;box-shadow:0 0 0 4px #edf2ff}
+.event strong{display:block;font-size:12px} .event small{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.state-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.state-card{border:1px solid var(--line);border-radius:10px;padding:12px} .state-card strong{font-size:12px;display:block} .state-card p{font-size:11px;color:var(--muted);margin:7px 0 0}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+@media(max-width:720px){.shell{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.sidebar{height:auto;padding:12px;gap:10px}.brand{padding:0 5px}.nav{display:flex;overflow-x:auto;white-space:nowrap}.nav a{flex:0 0 auto}.side-label,.side-foot{display:none}.main{height:calc(100vh - 60px)}.topbar{padding:0 15px;height:55px}.content{padding:16px 14px 24px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.headrow{align-items:flex-start}.form-grid{grid-template-columns:1fr}.state-grid{grid-template-columns:1fr}}
+
+.overview-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(290px,.75fr);gap:16px}
+.metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.metric{border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px}
+.metric .label{font-size:11px;color:var(--muted)} .metric .value{font-size:25px;font-weight:750;margin:8px 0 4px} .metric .hint{font-size:11px;color:var(--muted)}
+.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.quick{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;display:block;text-decoration:none;color:inherit;cursor:pointer;text-align:left}
+.quick strong{display:block;font-size:12px;margin-top:7px} .quick small{font-size:10px;color:var(--muted);display:block;margin-top:4px}
+.quick .symbol{width:30px;height:30px;border-radius:8px;background:#edf2ff;color:#3157a4;display:grid;place-items:center;font-weight:800}
+.barrow{display:grid;grid-template-columns:120px 1fr 35px;gap:10px;align-items:center;margin:12px 0;font-size:11px}
+.bar{height:8px;border-radius:20px;background:#edf1f6;overflow:hidden} .bar span{display:block;height:100%;border-radius:20px;background:#5279ce}
+.kv{display:grid;grid-template-columns:140px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid #edf0f5;font-size:12px} .kv:last-child{border:0}
+@media(max-width:950px){.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.overview-grid{grid-template-columns:1fr}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.shell{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.sidebar{height:auto;padding:12px;gap:10px}.brand{padding:0 5px}.nav{display:flex;overflow-x:auto;white-space:nowrap}.nav a{flex:0 0 auto}.side-label,.side-foot{display:none}.main{height:calc(100vh - 60px)}.topbar{padding:0 15px;height:55px}.content{padding:16px 14px 24px}.headrow{align-items:flex-start}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body>
+<div class="shell">
+<aside class="sidebar"><div class="brand"><span class="brand-mark">E</span> EPER</div><div><div class="side-label">Administration</div><nav class="nav">
+<a class="active" href="#"><span>⌂</span>Overview</a><a href="#"><span>◈</span>Providers</a><a href="#"><span>⇄</span>Provisioning</a><a href="#"><span>▦</span>Assets</a><a href="#"><span>▣</span>Secrets</a><a href="#"><span>♙</span>Roles &amp; Rights</a><a href="#"><span>⚙</span>Policies</a><a href="#"><span>≡</span>Audit</a>
+</nav></div><div class="side-foot">Product Administration<br>Design preview · No live data</div></aside>
+<main class="main"><header class="topbar"><div class="crumb">Administration / <strong>Overview</strong></div><div class="top-actions"><span class="preview">DESIGN PREVIEW</span><div class="avatar">SA</div></div></header>
+<div class="content">
+<div class="headrow" id="pageHeading"><div class="heading-copy"><div class="eyebrow">Product administration</div><h1>Administration Overview</h1><p class="subtitle">A consolidated view of provider integrations, provisioned assets, application access and governance activity.</p></div><div class="head-actions"><button class="btn" id="toggleHeading" aria-expanded="true">Collapse heading <span class="chevron">⌃</span></button><button class="btn" id="refresh">↻ Refresh preview</button></div></div>
+<div class="scopebar"><label>Dashboard scope</label><div class="scope-tabs" id="scopeTabs"><button class="scope-tab active" data-scope="product">Product-wide</button><button class="scope-tab" data-scope="connections">Connections</button><button class="scope-tab" data-scope="applications">Applications</button><button class="scope-tab" data-scope="governance">Governance</button></div><span class="scope-note">Super Admin · Product scope</span></div>
+<div class="metric-grid">
+<div class="metric"><div class="label">Provider definitions</div><div class="value">08</div><div class="hint">5 enabled · 3 under review</div></div>
+<div class="metric"><div class="label">Provider connections</div><div class="value">12</div><div class="hint"><span class="pill active">10 healthy</span> <span class="pill pending">2 attention</span></div></div>
+<div class="metric"><div class="label">Registered assets</div><div class="value">24</div><div class="hint">18 assigned to applications</div></div>
+<div class="metric"><div class="label">Open provisioning requests</div><div class="value">07</div><div class="hint">2 awaiting approval</div></div>
+</div>
+<div class="overview-grid">
+<div>
+<section class="panel"><div class="panel-head"><div><h2>Administration workspaces</h2><p>Navigate to the operational area that needs attention.</p></div></div><div class="panel-body"><div class="quick-grid">
+<button class="quick" data-go="providers"><span class="symbol">◈</span><strong>Provider Registry</strong><small>Definitions, connections and health</small></button>
+<button class="quick" data-go="provisioning"><span class="symbol">⇄</span><strong>Provisioning Engine</strong><small>Requests, approvals and execution</small></button>
+<button class="quick" data-go="assets"><span class="symbol">▦</span><strong>Asset Registry</strong><small>Inventory, assignments and lifecycle</small></button>
+<button class="quick" data-go="secrets"><span class="symbol">▣</span><strong>Secrets Management</strong><small>References, rotation and access</small></button>
+<button class="quick" data-go="access"><span class="symbol">♙</span><strong>Roles &amp; Rights</strong><small>Role grants and individual exceptions</small></button>
+<button class="quick" data-go="policies"><span class="symbol">⚙</span><strong>Policy Centre</strong><small>Rules, approvals and enforcement</small></button>
+<button class="quick" data-go="audit"><span class="symbol">≡</span><strong>Audit &amp; Evidence</strong><small>Decision and lifecycle traceability</small></button>
+<button class="quick" data-go="applications"><span class="symbol">▤</span><strong>Application Directory</strong><small>Membership and application scope</small></button>
+</div></div></section>
+<section class="panel"><div class="panel-head"><div><h2>Provisioning pipeline</h2><p>Illustrative distribution of requests across lifecycle stages.</p></div><button class="group-toggle" data-collapse>Collapse <span class="chevron">⌄</span></button></div><div class="panel-body">
+<div class="barrow"><span>Policy evaluation</span><div class="bar"><span style="width:28%"></span></div><strong>2</strong></div>
+<div class="barrow"><span>Awaiting approval</span><div class="bar"><span style="width:28%"></span></div><strong>2</strong></div>
+<div class="barrow"><span>Provisioning</span><div class="bar"><span style="width:42%"></span></div><strong>3</strong></div>
+<div class="barrow"><span>Validation</span><div class="bar"><span style="width:14%"></span></div><strong>1</strong></div>
+<div class="barrow"><span>Needs attention</span><div class="bar"><span style="width:14%"></span></div><strong>1</strong></div>
+</div></section>
+<section class="panel"><div class="panel-head"><div><h2>Application adoption</h2><p>Assets assigned and active usage by application.</p></div><button class="group-toggle" data-collapse>Collapse <span class="chevron">⌄</span></button></div><div class="panel-body">
+<div class="table-wrap"><table><thead><tr><th>Application</th><th>Assigned assets</th><th>Active usage</th><th>Attention</th></tr></thead><tbody>
+<tr><td><strong>EPER Core</strong></td><td>7</td><td><span class="pill active">6 active</span></td><td>—</td></tr>
+<tr><td><strong>WhatsApp Agent Tools</strong></td><td>3</td><td><span class="pill active">2 active</span></td><td><span class="pill pending">1 review</span></td></tr>
+<tr><td><strong>Public Website</strong></td><td>5</td><td><span class="pill active">5 active</span></td><td>—</td></tr>
+<tr><td><strong>Campaign Scheduler</strong></td><td>3</td><td><span class="pill active">2 active</span></td><td><span class="pill pending">1 review</span></td></tr>
+</tbody></table></div>
+</div></section>
+</div>
+<div>
+<section class="panel"><div class="panel-head"><div><h2>Needs attention</h2><p>Items requiring an administrator decision or investigation.</p></div><span class="pill pending">4 items</span></div><div class="panel-body">
+<div class="kv"><span><strong>Twilio connection</strong><br><span class="subline">Credential validation pending</span></span><span class="pill pending">Review</span></div>
+<div class="kv"><span><strong>WhatsApp asset</strong><br><span class="subline">Required configuration incomplete</span></span><span class="pill pending">Validate</span></div>
+<div class="kv"><span><strong>Provisioning request</strong><br><span class="subline mono">prv_2026_0042 · Approval required</span></span><span class="pill pending">Approve</span></div>
+<div class="kv"><span><strong>Policy review</strong><br><span class="subline">Quota and budget guard</span></span><span class="pill pending">Review</span></div>
+<div class="notice warn" style="margin-top:12px"><strong>Illustrative queue:</strong> These items are sample dashboard data, not live alerts or pending actions.</div>
+</div></section>
+<section class="panel"><div class="panel-head"><div><h2>Recent administration activity</h2><p>Latest governance and lifecycle events.</p></div><button class="group-toggle" data-collapse>Collapse <span class="chevron">⌄</span></button></div><div class="panel-body">
+<div class="timeline">
+<div class="event"><span class="dot"></span><div><strong>Provider connection validated</strong><small>Production AWS — Core · 25 Dec 2026, 09:10</small></div></div>
+<div class="event"><span class="dot"></span><div><strong>Provisioning approval requested</strong><small>prv_2026_0042 · 25 Dec 2026, 08:55</small></div></div>
+<div class="event"><span class="dot"></span><div><strong>Application asset assignment updated</strong><small>Customer Asset Storage · 24 Dec 2026, 16:30</small></div></div>
+<div class="event"><span class="dot"></span><div><strong>Secret reference rotated</strong><small>secret://provider/razorpay/prod · 24 Dec 2026, 14:05</small></div></div>
+<div class="event"><span class="dot"></span><div><strong>Role permission reviewed</strong><small>Technical Team · 23 Dec 2026, 11:20</small></div></div>
+</div><button class="btn small" style="margin-top:14px" data-go="audit">Open audit &amp; evidence</button>
+</div></section>
+<section class="panel"><div class="panel-head"><div><h2>Governance posture</h2><p>Control coverage indicators for this design preview.</p></div><button class="group-toggle" data-collapse>Collapse <span class="chevron">⌄</span></button></div><div class="panel-body">
+<div class="kv"><span>Default-deny authorization</span><span class="pill active">Enforced</span></div>
+<div class="kv"><span>Mandatory security policies</span><span class="pill active">Enforced</span></div>
+<div class="kv"><span>Secret values masked</span><span class="pill active">Enforced</span></div>
+<div class="kv"><span>Approval separation</span><span class="pill active">Enforced</span></div>
+<div class="kv"><span>Evidence completeness</span><span class="pill pending">Review required</span></div>
+</div></section>
+</div>
+</div>
+<p class="footer-note">Design preview only. Counts, application names, alerts and activity timestamps are illustrative. No live administrative data is retrieved and no actions are executed.</p>
+</div></main></div><div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+function toast(m){$('toast').textContent=m;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2300)}
+$('toggleHeading').onclick=()=>{const c=$('pageHeading').classList.toggle('collapsed');$('toggleHeading').setAttribute('aria-expanded',String(!c));$('toggleHeading').innerHTML=(c?'Expand':'Collapse')+' heading <span class="chevron">⌃</span>'};
+document.querySelectorAll('[data-collapse]').forEach(b=>b.onclick=()=>{const p=b.closest('.panel'),body=p.querySelector('.panel-body'),c=body.style.display==='none';body.style.display=c?'':'none';p.classList.toggle('group-collapsed',!c);b.setAttribute('aria-expanded',String(c));b.innerHTML=(c?'Collapse':'Expand')+' <span class="chevron">'+(c?'⌄':'›')+'</span>'});
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>toast('Navigation preview: '+b.dataset.go+' workspace.'));
+$('scopeTabs').addEventListener('click',e=>{const b=e.target.closest('[data-scope]');if(!b)return;document.querySelectorAll('[data-scope]').forEach(x=>x.classList.toggle('active',x===b));toast('Dashboard scope preview: '+b.textContent+'. Summary figures remain illustrative.')});
+$('refresh').onclick=()=>toast('Preview refreshed. No live data source is connected.');
+</script></body></html>

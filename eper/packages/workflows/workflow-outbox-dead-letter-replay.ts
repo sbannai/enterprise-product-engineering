@@ -67,23 +67,9 @@ export async function replayWorkflowOutboxDeadLetter(
     await client.query("BEGIN");
     await setRls(client, context);
     const authorization = await client.query<{ role_id: string }>(
-      `SELECT r.role_id
-         FROM eper_workflow_actor_role_assignment r
-         JOIN eper_actor_application_assignment aa
-           ON aa.tenant_id = r.tenant_id AND aa.application_id = r.application_id
-          AND aa.actor_id = r.actor_id AND aa.assignment_status = 'active'
-         JOIN eper_tenant_application_assignment ta
-           ON ta.tenant_id = r.tenant_id AND ta.application_id = r.application_id
-          AND ta.assignment_status = 'active'
-         JOIN eper_workflow_role_definition rd
-           ON rd.tenant_id = r.tenant_id AND rd.application_id = r.application_id
-          AND rd.role_id = r.role_id AND rd.role_status = 'active'
-        WHERE r.tenant_id = $1 AND r.application_id = $2 AND r.actor_id = $3
-          AND r.assignment_status = 'active' AND rd.permissions ? 'workflow:admin'
-        ORDER BY r.role_id LIMIT 1 FOR SHARE OF r, aa, ta, rd`,
+      `SELECT public.eper_assert_workflow_outbox_admin_authorized($1, $2, $3) AS role_id`,
       [context.tenantId, context.applicationId, context.actorId],
     );
-    if (!authorization.rows[0]) throw new Error("WORKFLOW_OUTBOX_REPLAY_PERMISSION_DENIED");
 
     // Serialize requests using the same tenant/application idempotency key.
     // A concurrent caller then observes the committed prior replay before it

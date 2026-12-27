@@ -30,6 +30,16 @@ if (!connectionString.trim()) {
     ledgerTable: "eper_application_data_schema_migrations",
     applicationName: "eper-application-data-migrations",
   });
+
+  // Workflow migrations depend on audit-owned tenant/application assignments,
+  // audit events, and database access roles.
+  await runMigrations(connectionString, {
+    directory: join(here, "..", "packages", "audit", "migrations"),
+    lockName: "eper:audit-schema-migrations",
+    ledgerTable: "eper_audit_schema_migrations",
+    applicationName: "eper-audit-migrations",
+  });
+
   await runMigrations(connectionString, {
     directory: join(here, "..", "packages", "workflows", "migrations"),
     lockName: "eper:workflow-schema-migrations",

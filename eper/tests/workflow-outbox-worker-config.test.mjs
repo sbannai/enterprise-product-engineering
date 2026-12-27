@@ -4,6 +4,7 @@ import {
   readWorkflowOutboxWorkerConfig,
   resolveWorkflowOutboxDispatcherModulePath,
 } from "../dist/packages/workflows/workflow-outbox-worker-config.js";
+import { readWorkflowOutboxMaxAttempts } from "../dist/packages/workflows/workflow-outbox-retry-policy.js";
 
 const validEnv = () => ({
   EPER_WORKFLOW_OUTBOX_WORKER_ENABLED: "true",
@@ -42,6 +43,24 @@ test("workflow outbox dispatcher module cannot escape the deployment dispatchers
   assert.throws(
     () => resolveWorkflowOutboxDispatcherModulePath("./dist/apps/worker/dispatchers/not-javascript.json"),
     /WORKFLOW_OUTBOX_DISPATCHER_MODULE_PATH_INVALID/,
+  );
+});
+
+test("worker and API share the same bounded retry budget", () => {
+  const env = validEnv();
+  env.EPER_WORKFLOW_OUTBOX_MAX_ATTEMPTS = "3";
+
+  assert.equal(readWorkflowOutboxMaxAttempts(env), 3);
+  assert.equal(readWorkflowOutboxWorkerConfig(env).maxAttempts, 3);
+  assert.equal(readWorkflowOutboxMaxAttempts({}), 8);
+
+  assert.throws(
+    () => readWorkflowOutboxMaxAttempts({ EPER_WORKFLOW_OUTBOX_MAX_ATTEMPTS: "0" }),
+    /EPER_WORKFLOW_OUTBOX_MAX_ATTEMPTS_OUT_OF_RANGE/,
+  );
+  assert.throws(
+    () => readWorkflowOutboxMaxAttempts({ EPER_WORKFLOW_OUTBOX_MAX_ATTEMPTS: "3.5" }),
+    /EPER_WORKFLOW_OUTBOX_MAX_ATTEMPTS_INVALID/,
   );
 });
 

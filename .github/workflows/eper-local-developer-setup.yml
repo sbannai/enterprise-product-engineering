@@ -35,6 +35,7 @@ on:
       - "eper/tests/**"
       - ".github/workflows/eper-local-developer-setup.yml"
       - ".github/workflows/eper-payment-postgres-integration.yml"
+      - "eper/wireframes/**"
   workflow_dispatch:
 
 permissions:

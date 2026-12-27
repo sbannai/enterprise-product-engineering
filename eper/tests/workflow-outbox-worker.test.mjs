@@ -32,12 +32,17 @@ test("outbox worker dispatches, retries transient failures and dead-letters exha
   const worker = new WorkflowOutboxWorker(store, {
     async dispatch(event) {
       dispatched.push(event.eventId);
-      if (event.eventType !== "workflow.instance.started") throw new Error("temporary receiver failure");
+      if (event.eventType !== "workflow.instance.started") {
+        throw Object.assign(new Error("synthetic receiver failure"), {
+          disposition: "retryable",
+          code: "SYNTHETIC_RECEIVER_RETRYABLE",
+        });
+      }
     },
   }, { workerId: "worker-01", maxAttempts: 2, baseRetryDelaySeconds: 3, maxRetryDelaySeconds: 30 });
 
   const result = await worker.runOnce({ tenantId: "tenant-01", applicationId: "app-01" }, 10);
-  assert.deepEqual(result, { claimed: 3, delivered: 1, retried: 1, deadLettered: 1, leaseLost: 0, interrupted: 0 });
+  assert.deepEqual(result, { claimed: 3, delivered: 1, retried: 1, deadLettered: 1, needsAttention: 0, leaseLost: 0, interrupted: 0 });
   assert.equal(dispatched.length, 3);
   assert.equal(calls.filter(call => call.method === "delivered").length, 1);
   assert.equal(calls.find(call => call.method === "delivered").claimGeneration, 1);
@@ -62,7 +67,7 @@ test("outbox worker includes claim-time dead-letter sweep in pass metrics", asyn
   const worker = new WorkflowOutboxWorker(store, { async dispatch() {} }, { workerId: "worker-01" });
   const result = await worker.runOnce({ tenantId: "tenant-01", applicationId: "app-01" }, 1);
   assert.deepEqual(result, {
-    claimed: 0, delivered: 0, retried: 0, deadLettered: 3, leaseLost: 0, interrupted: 0,
+    claimed: 0, delivered: 0, retried: 0, deadLettered: 3, needsAttention: 0, leaseLost: 0, interrupted: 0,
   });
 });
 
@@ -107,7 +112,7 @@ test("outbox worker renews a lease while a slow dispatch is running", async () =
   assert.deepEqual(calls[0], {
     eventId: event.eventId, workerId: "worker-01", leaseSeconds: 10,
   });
-  assert.deepEqual(result, { claimed: 1, delivered: 1, retried: 0, deadLettered: 0, leaseLost: 0, interrupted: 0 });
+  assert.deepEqual(result, { claimed: 1, delivered: 1, retried: 0, deadLettered: 0, needsAttention: 0, leaseLost: 0, interrupted: 0 });
 });
 
 test("outbox worker aborts dispatch and avoids acknowledging after lease ownership is lost", async () => {
@@ -128,7 +133,7 @@ test("outbox worker aborts dispatch and avoids acknowledging after lease ownersh
   }, { workerId: "worker-01", leaseSeconds: 10 });
   const result = await worker.runOnce({ tenantId: "tenant-01", applicationId: "app-01" }, 1);
   assert.deepEqual(calls, []);
-  assert.deepEqual(result, { claimed: 1, delivered: 0, retried: 0, deadLettered: 0, leaseLost: 1, interrupted: 0 });
+  assert.deepEqual(result, { claimed: 1, delivered: 0, retried: 0, deadLettered: 0, needsAttention: 0, leaseLost: 1, interrupted: 0 });
 });
 
 
@@ -157,23 +162,20 @@ test("outbox worker counts an expired delivery acknowledgement as lease loss", a
 
   assert.deepEqual(calls, [{ method: "delivered", leaseSeconds: 10, claimGeneration: event.claimGeneration }]);
   assert.deepEqual(result, {
-    claimed: 1, delivered: 0, retried: 0, deadLettered: 0, leaseLost: 1, interrupted: 0,
+    claimed: 1, delivered: 0, retried: 0, deadLettered: 0, needsAttention: 0, leaseLost: 1, interrupted: 0,
   });
 });
 
-test("outbox worker retries a dispatcher error matching the lease-loss sentinel", async () => {
+test("outbox worker parks a generic dispatcher error, even if its text matches the lease-loss sentinel", async () => {
   const event = events[0];
   const calls = [];
   const store = {
     async claim() { return [event]; },
     async renewLease() { return true; },
-    async markDelivered() {
-      calls.push({ method: "delivered" });
-      throw new Error("markDelivered must not run after dispatch failure");
-    },
-    async markFailed(_context, _eventId, options) {
-      calls.push({ method: "failed", options });
-      return { status: "pending", attempts: event.attempts };
+    async markDelivered() { throw new Error("must not acknowledge failed dispatch"); },
+    async markFailed() { calls.push("failed"); },
+    async markNeedsAttention(_context, _eventId, options) {
+      calls.push({ method: "needsAttention", options });
     },
   };
   const worker = new WorkflowOutboxWorker(store, {
@@ -186,11 +188,13 @@ test("outbox worker retries a dispatcher error matching the lease-loss sentinel"
     { tenantId: event.tenantId, applicationId: event.applicationId }, 1,
   );
 
-  assert.deepEqual(calls.map(call => call.method), ["failed"]);
-  assert.equal(calls[0].options.error, "WORKFLOW_OUTBOX_LEASE_NOT_HELD");
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].method, "needsAttention");
+  assert.equal(calls[0].options.errorCode, "WORKFLOW_OUTBOX_DISPATCH_OUTCOME_UNKNOWN");
   assert.equal(calls[0].options.leaseSeconds, 10);
   assert.deepEqual(result, {
-    claimed: 1, delivered: 0, retried: 1, deadLettered: 0, leaseLost: 0, interrupted: 0,
+    claimed: 1, delivered: 0, retried: 0, deadLettered: 0,
+    needsAttention: 1, leaseLost: 0, interrupted: 0,
   });
 });
 
@@ -204,8 +208,8 @@ test("outbox worker counts an expired failure acknowledgement as lease loss", as
       calls.push({ method: "delivered" });
       throw new Error("markDelivered must not run after dispatch failure");
     },
-    async markFailed(_context, _eventId, options) {
-      calls.push({ method: "failed", options });
+    async markNeedsAttention(_context, _eventId, options) {
+      calls.push({ method: "needsAttention", options });
       throw new Error("WORKFLOW_OUTBOX_LEASE_NOT_HELD");
     },
   };
@@ -218,11 +222,11 @@ test("outbox worker counts an expired failure acknowledgement as lease loss", as
   );
 
   assert.equal(calls.length, 1);
-  assert.equal(calls[0].method, "failed");
+  assert.equal(calls[0].method, "needsAttention");
   assert.equal(calls[0].options.leaseSeconds, 10);
   assert.equal(calls[0].options.claimGeneration, event.claimGeneration);
   assert.deepEqual(result, {
-    claimed: 1, delivered: 0, retried: 0, deadLettered: 0, leaseLost: 1, interrupted: 0,
+    claimed: 1, delivered: 0, retried: 0, deadLettered: 0, needsAttention: 0, leaseLost: 1, interrupted: 0,
   });
 });
 
@@ -249,7 +253,7 @@ test("outbox worker starts heartbeats for every claimed event without a serial l
   const result = await worker.runOnce({ tenantId: "tenant-01", applicationId: "app-01" }, 2);
   assert.equal(renewals.some(item => item.eventId === batch[0].eventId && item.claimGeneration === 1), true);
   assert.equal(renewals.some(item => item.eventId === batch[1].eventId && item.claimGeneration === 1), true, "later claimed events must not wait behind serial dispatch");
-  assert.deepEqual(result, { claimed: 2, delivered: 2, retried: 0, deadLettered: 0, leaseLost: 0, interrupted: 0 });
+  assert.deepEqual(result, { claimed: 2, delivered: 2, retried: 0, deadLettered: 0, needsAttention: 0, leaseLost: 0, interrupted: 0 });
 });
 
 
@@ -278,7 +282,7 @@ test("outbox worker propagates shutdown cancellation and leaves ambiguous claims
   shutdown.abort(new Error("host shutdown"));
   const result = await running;
   assert.deepEqual(calls, []);
-  assert.deepEqual(result, { claimed: 1, delivered: 0, retried: 0, deadLettered: 0, leaseLost: 0, interrupted: 1 });
+  assert.deepEqual(result, { claimed: 1, delivered: 0, retried: 0, deadLettered: 0, needsAttention: 0, leaseLost: 0, interrupted: 1 });
 });
 
 
@@ -289,7 +293,7 @@ test("outbox worker waits for sibling claims to settle before surfacing bookkeep
     async claim() { return batch; },
     async renewLease() { return true; },
     async markDelivered() {},
-    async markFailed() { throw new Error("database acknowledgement unavailable"); },
+    async markNeedsAttention() { throw new Error("database acknowledgement unavailable"); },
   };
   const worker = new WorkflowOutboxWorker(store, {
     async dispatch(event) {
@@ -320,7 +324,7 @@ test("outbox worker attaches partial counters when a sibling claim fails bookkee
     async claim() { return batch; },
     async renewLease() { return true; },
     async markDelivered() {},
-    async markFailed() { throw new Error("acknowledgement database unavailable"); },
+    async markNeedsAttention() { throw new Error("acknowledgement database unavailable"); },
   };
   const worker = new WorkflowOutboxWorker(store, {
     async dispatch(event) {
@@ -335,7 +339,7 @@ test("outbox worker attaches partial counters when a sibling claim fails bookkee
   }
   assert.match(failure?.message ?? "", /WORKFLOW_OUTBOX_CLAIM_PROCESSING_FAILED/);
   assert.deepEqual(failure.result, {
-    claimed: 2, delivered: 1, retried: 0, deadLettered: 0, leaseLost: 0, interrupted: 0,
+    claimed: 2, delivered: 1, retried: 0, deadLettered: 0, needsAttention: 0, leaseLost: 0, interrupted: 0,
   });
 });
 
@@ -363,7 +367,7 @@ test("outbox worker stops renewing a non-cooperative dispatch after shutdown", a
   shutdown.abort(new Error("host shutdown"));
   const result = await running;
   assert.deepEqual(result, {
-    claimed: 1, delivered: 0, retried: 0, deadLettered: 0, leaseLost: 0, interrupted: 1,
+    claimed: 1, delivered: 0, retried: 0, deadLettered: 0, needsAttention: 0, leaseLost: 0, interrupted: 1,
   }, "shutdown must release the worker pass even if the dispatcher ignores AbortSignal");
   await new Promise(resolve => setTimeout(resolve, 3_600));
   assert.deepEqual(renewals, [], "a non-cooperative dispatcher must not keep extending its lease after shutdown");
@@ -387,7 +391,7 @@ test("unapproved workflow outbox dispatch is parked immediately without transien
 
   const result = await worker.runOnce({ tenantId: event.tenantId, applicationId: event.applicationId }, 1);
   assert.deepEqual(result, {
-    claimed: 1, delivered: 0, retried: 0, deadLettered: 1, leaseLost: 0, interrupted: 0,
+    claimed: 1, delivered: 0, retried: 0, deadLettered: 1, needsAttention: 0, leaseLost: 0, interrupted: 0,
   });
   assert.equal(failures.length, 1);
   assert.equal(failures[0].maxAttempts, event.attempts);

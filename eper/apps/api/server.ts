@@ -16,8 +16,13 @@ import { PostgresWorkflowActorRoleAssignmentStore } from "../../packages/workflo
 import { WorkflowDefinitionPublisher, WorkflowDefinitionPublishError } from "../../packages/workflows/workflow-definition-publisher.js";
 import { PostgresWorkflowExecutionService, WorkflowExecutionError } from "../../packages/workflows/postgres-workflow-execution-service.js";
 import { PostgresWorkflowOutboxStore } from "../../packages/workflows/postgres-workflow-outbox-store.js";
+import { readWorkflowOutboxMaxAttempts } from "../../packages/workflows/workflow-outbox-retry-policy.js";
 import { PostgresWorkflowDefinitionDraftStore } from "../../packages/workflows/postgres-workflow-definition-draft-store.js";
 import { replayWorkflowOutboxDeadLetter, type WorkflowOutboxReplayContext } from "../../packages/workflows/workflow-outbox-dead-letter-replay.js";
+import {
+  reconcileWorkflowOutboxNeedsAttention,
+  type WorkflowOutboxReconciliationContext,
+} from "../../packages/workflows/workflow-outbox-reconciliation.js";
 import { AdminConfigurationConflictError, PostgresAdminConfigurationStore, type AdminConfigurationResource } from "../../packages/workflows/postgres-admin-configuration-store.js";
 import { PostgresModuleEntitlementService } from "../../packages/workflows/postgres-module-entitlement-service.js";
 import { PostgresCommercialTariffAdminStore, CommercialTariffAdminError } from "../../packages/pricing/postgres-commercial-tariff-admin-store.js";
@@ -572,7 +577,8 @@ function createConfiguredCapabilityServices(postgresPool?: Pool) {
   return createCapabilityServices({ persistence: "json-file", dataDirectory });
 }
 
-export function createAppServer(options: { publicEnquiryStore?: PublicEnquiryStore; publicEnquiryEnabled?: boolean; publicEnquiryRateLimitEnabled?: boolean; publicEnquiryHoneypotEnabled?: boolean; publicEnquiryRateLimitHmacKey?: string; capabilityPool?: Pool; invoiceAmountSource?: TrustedInvoiceAmountSource; paymentStore?: PostgresPaymentStore; receiptNumberSource?: TrustedReceiptNumberSource; transactionSnapshotSource?: TrustedTransactionSnapshotSource; allowLegacyPaymentLedgerForTests?: boolean; auditWriter?: AgentAuditWriter; agentDraftStore?: AgentDraftStore; assetDownloadResolver?: CustomerAssetDownloadResolver; assetStoragePort?: IntegrationPort<CustomerAssetDownloadRequest, { url: string; expiresAt: string }>; assetAuditWriter?: CustomerAssetAuditWriter; customerAssetRepository?: PostgresCustomerAssetRepository; assetUploadPort?: IntegrationPort<StorageUploadRequest, StorageUploadGrant>; assetUploadProviderCapabilities?: StorageUploadProviderCapabilities; assetUploadLookup?: (uploadSessionId: string, requestId: string, scope: { tenantId: string; applicationId: string }) => Promise<StorageUploadLookupOutcome>; assetUploadLookupPort?: IntegrationPort<StorageUploadLookupRequest, StorageUploadLookupResponse>; assetUploadVerification?: (request: StorageUploadVerificationRequest, requestId: string) => Promise<VerifiedStorageObject | null>; ticketStore?: PostgresTicketStore; actorApplicationAssignmentStore?: PostgresActorApplicationAssignmentStore; tenantApplicationAssignmentStore?: PostgresTenantApplicationAssignmentStore; customerIdentitySessionStore?: PostgresCustomerIdentitySessionStore; customerOidcClient?: ProviderNeutralOidcClient; customerOidcPublicOrigin?: string; customerCsrfSecret?: string; adminConfigurationStore?: PostgresAdminConfigurationStore; commercialTariffAdminStore?: PostgresCommercialTariffAdminStore; customerLifecycleStore?: PostgresCustomerLifecycleStore; moduleEntitlementService?: PostgresModuleEntitlementService; adminConfigEnvironment?: "production" | "uat" | "sandbox"; serviceVersion?: string; campaignSchedulerStore?: PostgresCampaignSchedulerStore; workflowRoleDefinitionStore?: PostgresWorkflowRoleDefinitionStore; workflowActorRoleAssignmentStore?: PostgresWorkflowActorRoleAssignmentStore; workflowRoleDelegationStore?: PostgresWorkflowRoleDelegationStore; platformCustomerAdminProvisioningStore?: PostgresPlatformCustomerAdminProvisioningStore; platformApplicationRemediationStore?: PostgresPlatformApplicationRemediationStore; platformAdminCredentialStore?: PostgresPlatformAdminCredentialStore; workflowDefinitionPublisher?: WorkflowDefinitionPublisher; workflowDefinitionDraftStore?: PostgresWorkflowDefinitionDraftStore; workflowExecutionService?: PostgresWorkflowExecutionService; workflowOutboxStore?: Pick<PostgresWorkflowOutboxStore, "listDeadLetters">; applicationDataModelAuthoringService?: PostgresApplicationDataModelAuthoringService; workflowOutboxReplay?: typeof replayWorkflowOutboxDeadLetter; providerConnectionRepository?: PostgresProviderConnectionRepository; providerValidationService?: ProviderConnectionValidationService; providerCatalogueRepository?: PostgresProviderCatalogueRepository; peripheralTypeCatalogueRepository?: PostgresPeripheralTypeCatalogueRepository; actionApprovalStore?: PostgresActionApprovalStore; actionApprovalAuthorizer?: ActionApprovalAuthorizer; peripheralService?: ApplicationPeripheralService; remoteDesktopService?: ApplicationRemoteDesktopService } = {}): Server {
+export function createAppServer(options: { publicEnquiryStore?: PublicEnquiryStore; publicEnquiryEnabled?: boolean; publicEnquiryRateLimitEnabled?: boolean; publicEnquiryHoneypotEnabled?: boolean; publicEnquiryRateLimitHmacKey?: string; capabilityPool?: Pool; workflowOutboxAdminPool?: Pool; invoiceAmountSource?: TrustedInvoiceAmountSource; paymentStore?: PostgresPaymentStore; receiptNumberSource?: TrustedReceiptNumberSource; transactionSnapshotSource?: TrustedTransactionSnapshotSource; allowLegacyPaymentLedgerForTests?: boolean; auditWriter?: AgentAuditWriter; agentDraftStore?: AgentDraftStore; assetDownloadResolver?: CustomerAssetDownloadResolver; assetStoragePort?: IntegrationPort<CustomerAssetDownloadRequest, { url: string; expiresAt: string }>; assetAuditWriter?: CustomerAssetAuditWriter; customerAssetRepository?: PostgresCustomerAssetRepository; assetUploadPort?: IntegrationPort<StorageUploadRequest, StorageUploadGrant>; assetUploadProviderCapabilities?: StorageUploadProviderCapabilities; assetUploadLookup?: (uploadSessionId: string, requestId: string, scope: { tenantId: string; applicationId: string }) => Promise<StorageUploadLookupOutcome>; assetUploadLookupPort?: IntegrationPort<StorageUploadLookupRequest, StorageUploadLookupResponse>; assetUploadVerification?: (request: StorageUploadVerificationRequest, requestId: string) => Promise<VerifiedStorageObject | null>; ticketStore?: PostgresTicketStore; actorApplicationAssignmentStore?: PostgresActorApplicationAssignmentStore; tenantApplicationAssignmentStore?: PostgresTenantApplicationAssignmentStore; customerIdentitySessionStore?: PostgresCustomerIdentitySessionStore; customerOidcClient?: ProviderNeutralOidcClient; customerOidcPublicOrigin?: string; customerCsrfSecret?: string; adminConfigurationStore?: PostgresAdminConfigurationStore; commercialTariffAdminStore?: PostgresCommercialTariffAdminStore; customerLifecycleStore?: PostgresCustomerLifecycleStore; moduleEntitlementService?: PostgresModuleEntitlementService; adminConfigEnvironment?: "production" | "uat" | "sandbox"; serviceVersion?: string; campaignSchedulerStore?: PostgresCampaignSchedulerStore; workflowRoleDefinitionStore?: PostgresWorkflowRoleDefinitionStore; workflowActorRoleAssignmentStore?: PostgresWorkflowActorRoleAssignmentStore; workflowRoleDelegationStore?: PostgresWorkflowRoleDelegationStore; platformCustomerAdminProvisioningStore?: PostgresPlatformCustomerAdminProvisioningStore; platformApplicationRemediationStore?: PostgresPlatformApplicationRemediationStore; platformAdminCredentialStore?: PostgresPlatformAdminCredentialStore; workflowDefinitionPublisher?: WorkflowDefinitionPublisher; workflowDefinitionDraftStore?: PostgresWorkflowDefinitionDraftStore; workflowExecutionService?: PostgresWorkflowExecutionService; workflowOutboxStore?: Pick<PostgresWorkflowOutboxStore, "listDeadLetters" | "listNeedsAttention">; applicationDataModelAuthoringService?: PostgresApplicationDataModelAuthoringService; workflowOutboxReplay?: typeof replayWorkflowOutboxDeadLetter; workflowOutboxReconciliation?: typeof reconcileWorkflowOutboxNeedsAttention; providerConnectionRepository?: PostgresProviderConnectionRepository; providerValidationService?: ProviderConnectionValidationService; providerCatalogueRepository?: PostgresProviderCatalogueRepository; peripheralTypeCatalogueRepository?: PostgresPeripheralTypeCatalogueRepository; actionApprovalStore?: PostgresActionApprovalStore; actionApprovalAuthorizer?: ActionApprovalAuthorizer; peripheralService?: ApplicationPeripheralService; remoteDesktopService?: ApplicationRemoteDesktopService } = {}): Server {
+  const workflowOutboxMaxAttempts = readWorkflowOutboxMaxAttempts(process.env);
   // Durable mode must never fall back to credential-embedded applicationIds.
   // main.ts wires and readiness-checks this store; keep the API factory fail-closed
   // as well for tests, alternate entry points, and future embedding scenarios.
@@ -880,6 +886,8 @@ export function createAppServer(options: { publicEnquiryStore?: PublicEnquirySto
     const workflowTransitionRoute = /^\/customer\/applications\/([A-Za-z0-9][A-Za-z0-9._-]{0,127})\/workflow-instances\/([0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})\/transitions$/i.exec(requestUrl.pathname);
     const workflowOutboxDeadLetters = /^\/admin\/applications\/([A-Za-z0-9][A-Za-z0-9._-]{0,127})\/workflow-outbox\/dead-letters$/.exec(requestUrl.pathname);
     const workflowOutboxReplayRoute = /^\/admin\/applications\/([A-Za-z0-9][A-Za-z0-9._-]{0,127})\/workflow-outbox\/dead-letters\/([0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})\/replay$/i.exec(requestUrl.pathname);
+    const workflowOutboxNeedsAttention = /^\/admin\/applications\/([A-Za-z0-9][A-Za-z0-9._-]{0,127})\/workflow-outbox\/needs-attention$/.exec(requestUrl.pathname);
+    const workflowOutboxNeedsAttentionReconcileRoute = /^\/admin\/applications\/([A-Za-z0-9][A-Za-z0-9._-]{0,127})\/workflow-outbox\/needs-attention\/([0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})\/reconcile$/i.exec(requestUrl.pathname);
     const actionProposalCollection = /^\/admin\/applications\/([A-Za-z0-9][A-Za-z0-9._-]{0,127})\/action-proposals$/.exec(requestUrl.pathname);
     const actionProposalDetail = /^\/admin\/applications\/([A-Za-z0-9][A-Za-z0-9._-]{0,127})\/action-proposals\/([A-Za-z0-9][A-Za-z0-9._-]{0,127})$/.exec(requestUrl.pathname);
     const actionProposalDecisions = /^\/admin\/applications\/([A-Za-z0-9][A-Za-z0-9._-]{0,127})\/action-proposals\/([A-Za-z0-9][A-Za-z0-9._-]{0,127})\/decisions$/.exec(requestUrl.pathname);
@@ -1316,7 +1324,7 @@ export function createAppServer(options: { publicEnquiryStore?: PublicEnquirySto
     }
 
 
-    if (workflowOutboxDeadLetters || workflowOutboxReplayRoute) {
+    if (workflowOutboxDeadLetters || workflowOutboxReplayRoute || workflowOutboxNeedsAttention || workflowOutboxNeedsAttentionReconcileRoute) {
       if (process.env.EPER_WORKFLOW_OUTBOX_ADMIN_API_ENABLED !== "true" ||
           process.env.EPER_ADMIN_CONFIG_API_ENABLED !== "true" ||
           process.env.EPER_ADMIN_CONFIG_PERSISTENCE !== "postgres" ||
@@ -1330,12 +1338,18 @@ export function createAppServer(options: { publicEnquiryStore?: PublicEnquirySto
           !options.workflowActorRoleAssignmentStore) {
         sendApiError(request, response, 503, "WORKFLOW_OUTBOX_ADMIN_UNAVAILABLE", "Workflow outbox administration is not configured."); return;
       }
-      const applicationId = (workflowOutboxDeadLetters ?? workflowOutboxReplayRoute)![1];
+      const applicationId = (workflowOutboxDeadLetters ?? workflowOutboxReplayRoute ?? workflowOutboxNeedsAttention ?? workflowOutboxNeedsAttentionReconcileRoute)![1];
       const outboxStore = options.workflowOutboxStore ??
-        (options.capabilityPool ? new PostgresWorkflowOutboxStore(options.capabilityPool as unknown as AuditSqlPool) : undefined);
+        (options.workflowOutboxAdminPool
+          ? new PostgresWorkflowOutboxStore(options.workflowOutboxAdminPool as unknown as AuditSqlPool)
+          : undefined);
       const replay = options.workflowOutboxReplay ??
-        (options.capabilityPool ? replayWorkflowOutboxDeadLetter : undefined);
-      if (!outboxStore || (workflowOutboxReplayRoute && !replay)) {
+        (options.workflowOutboxAdminPool ? replayWorkflowOutboxDeadLetter : undefined);
+      const reconciliation = options.workflowOutboxReconciliation ??
+        (options.workflowOutboxAdminPool ? reconcileWorkflowOutboxNeedsAttention : undefined);
+      if (!outboxStore ||
+          (workflowOutboxReplayRoute && (!replay || !options.workflowOutboxAdminPool)) ||
+          (workflowOutboxNeedsAttentionReconcileRoute && (!reconciliation || !options.workflowOutboxAdminPool))) {
         sendApiError(request, response, 503, "WORKFLOW_OUTBOX_ADMIN_UNAVAILABLE", "Workflow outbox persistence is not configured."); return;
       }
       try {
@@ -1355,6 +1369,47 @@ export function createAppServer(options: { publicEnquiryStore?: PublicEnquirySto
         }
         if (!isWorkflowAdmin) {
           sendApiError(request, response, 403, "WORKFLOW_OUTBOX_ADMIN_PERMISSION_REQUIRED", "The workflow administrator permission is required."); return;
+        }
+        if (workflowOutboxNeedsAttention) {
+          if (request.method !== "GET") { sendMethodNotAllowed(request, response, "GET"); return; }
+          const rawLimit = requestUrl.searchParams.get("limit");
+          const limit = rawLimit === null ? 50 : Number(rawLimit);
+          if (!Number.isSafeInteger(limit) || limit < 1 || limit > 200) {
+            sendApiError(request, response, 400, "WORKFLOW_OUTBOX_NEEDS_ATTENTION_LIMIT_INVALID", "The list limit must be between 1 and 200."); return;
+          }
+          const needsAttention = await outboxStore.listNeedsAttention({ tenantId: identity.tenantId, applicationId }, limit);
+          sendApiSuccess(request, response, 200, { needsAttention }); return;
+        }
+        if (workflowOutboxNeedsAttentionReconcileRoute) {
+          if (request.method !== "POST") { sendMethodNotAllowed(request, response, "POST"); return; }
+          const body = await readJson(request);
+          if (!allowedBodyKeys(body, ["decision", "reason", "idempotencyKey"]) ||
+              (body.decision !== "confirm_delivered" && body.decision !== "confirm_safe_to_retry") ||
+              typeof body.reason !== "string" || !body.reason.trim() || body.reason.length > 2000 ||
+              typeof body.idempotencyKey !== "string" || body.idempotencyKey.trim().length < 16 ||
+              body.idempotencyKey !== body.idempotencyKey.trim() || body.idempotencyKey.length > 128) {
+            sendApiError(request, response, 400, "WORKFLOW_OUTBOX_RECONCILIATION_INPUT_INVALID", "A valid decision, reason and unique idempotency key are required."); return;
+          }
+          const environment = options.adminConfigEnvironment ?? "sandbox";
+          const context: WorkflowOutboxReconciliationContext = {
+            tenantId: identity.tenantId,
+            applicationId,
+            actorId: identity.actorId,
+            correlationId: resolveApiRequestId(request),
+            environment,
+          };
+          const result = await reconciliation!(
+            options.workflowOutboxAdminPool as unknown as AuditSqlPool,
+            context,
+            {
+              eventId: workflowOutboxNeedsAttentionReconcileRoute[2],
+              decision: body.decision,
+              reason: body.reason,
+              idempotencyKey: body.idempotencyKey,
+              maxAttempts: workflowOutboxMaxAttempts,
+            },
+          );
+          sendApiSuccess(request, response, 200, { reconciliation: result }); return;
         }
         if (workflowOutboxDeadLetters) {
           if (request.method !== "GET") { sendMethodNotAllowed(request, response, "GET"); return; }
@@ -1379,7 +1434,7 @@ export function createAppServer(options: { publicEnquiryStore?: PublicEnquirySto
           tenantId: identity.tenantId, applicationId, actorId: identity.actorId,
           correlationId: resolveApiRequestId(request), environment,
         };
-        const result = await replay!(options.capabilityPool as unknown as AuditSqlPool, context, {
+        const result = await replay!(options.workflowOutboxAdminPool as unknown as AuditSqlPool, context, {
           eventId: workflowOutboxReplayRoute![2], workerId: "operator-" + randomUUID(),
           reason: body.reason, idempotencyKey: body.idempotencyKey,
         });
@@ -1394,7 +1449,7 @@ export function createAppServer(options: { publicEnquiryStore?: PublicEnquirySto
         }
         const status = /NOT_FOUND/.test(message) ? 404
           : /PERMISSION_DENIED/.test(message) ? 403
-          : /CONFLICT|IDEMPOTENCY|STATE_CONFLICT/.test(message) ? 409
+          : /CONFLICT|IDEMPOTENCY|STATE_CONFLICT|RETRY_BUDGET_EXHAUSTED|NOT_NEEDS_ATTENTION/.test(message) ? 409
           : /INVALID|REQUIRED/.test(message) ? 400 : 503;
         const code = message.toUpperCase().replace(/[^A-Z0-9_]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 64) || "WORKFLOW_OUTBOX_ADMIN_FAILED";
         sendApiError(request, response, status, code, "The workflow outbox operation could not be completed."); return;

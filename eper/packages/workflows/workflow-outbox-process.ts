@@ -66,7 +66,7 @@ export class WorkflowOutboxProcess {
   async run(signal: AbortSignal): Promise<void> {
     while (!signal.aborted) {
       const total: WorkflowOutboxRunResult & { contextsVisited: number } = {
-        claimed: 0, delivered: 0, retried: 0, deadLettered: 0, leaseLost: 0, interrupted: 0, contextsVisited: 0,
+        claimed: 0, delivered: 0, retried: 0, deadLettered: 0, needsAttention: 0, leaseLost: 0, interrupted: 0, contextsVisited: 0,
       };
       try {
         const listed = await this.contexts.listActiveContexts(signal);
@@ -90,6 +90,7 @@ export class WorkflowOutboxProcess {
             total.delivered += result.delivered;
             total.retried += result.retried;
             total.deadLettered += result.deadLettered;
+            total.needsAttention += result.needsAttention;
             total.leaseLost += result.leaseLost;
             total.interrupted += result.interrupted;
           } catch (error) {
@@ -98,6 +99,7 @@ export class WorkflowOutboxProcess {
               total.delivered += error.result.delivered;
               total.retried += error.result.retried;
               total.deadLettered += error.result.deadLettered;
+              total.needsAttention += error.result.needsAttention;
               total.leaseLost += error.result.leaseLost;
               total.interrupted += error.result.interrupted;
             }

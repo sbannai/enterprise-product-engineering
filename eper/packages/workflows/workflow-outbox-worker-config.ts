@@ -1,4 +1,5 @@
 import { isAbsolute, relative, resolve, sep } from "node:path";
+import { readWorkflowOutboxMaxAttempts } from "./workflow-outbox-retry-policy.js";
 
 export interface WorkflowOutboxWorkerConfig {
   databaseUrl: string;
@@ -123,7 +124,7 @@ export function readWorkflowOutboxWorkerConfig(
     batchSize: boundedInteger(env, "EPER_WORKFLOW_OUTBOX_BATCH_SIZE", 20, 1, 100),
     idlePollMs: boundedInteger(env, "EPER_WORKFLOW_OUTBOX_IDLE_POLL_MS", 1_000, 50, 60_000),
     maxContexts: boundedInteger(env, "EPER_WORKFLOW_OUTBOX_MAX_CONTEXTS", 1_000, 1, 10_000),
-    maxAttempts: boundedInteger(env, "EPER_WORKFLOW_OUTBOX_MAX_ATTEMPTS", 8, 1, 100),
+    maxAttempts: readWorkflowOutboxMaxAttempts(env),
     leaseSeconds: boundedInteger(env, "EPER_WORKFLOW_OUTBOX_LEASE_SECONDS", 60, 10, 3_600),
     baseRetryDelaySeconds,
     maxRetryDelaySeconds,
