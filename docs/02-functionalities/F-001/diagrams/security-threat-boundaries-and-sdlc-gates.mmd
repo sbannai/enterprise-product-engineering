@@ -1,0 +1,19 @@
+flowchart TD
+    A[Feature or change request] --> B[Asset data-flow and trust-boundary review]
+    B --> C[Threat model and abuse-case analysis]
+    C --> D[Security requirements and owner assigned]
+    D --> E[Secure implementation: auth validation least privilege secrets]
+    E --> F[Pull request: peer review and security checks]
+    F --> G[Tests: tenant RLS CSRF API abuse dependency IaC]
+    G --> H{All mandatory checks and risk gates pass?}
+    H -->|No| I[Block merge or release; create owned remediation]
+    I --> E
+    H -->|Yes| J[Build immutable artifact + SBOM + provenance]
+    J --> K[Protected environment approval]
+    K --> L[Deploy exact digest and verify configuration]
+    L --> M[Monitor security signals and audit integrity]
+    M --> N{Incident or drift detected?}
+    N -->|Yes| O[Contain revoke preserve evidence remediate]
+    O --> C
+    N -->|No| P[Periodic review and threat-model refresh]
+    P --> B

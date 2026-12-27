@@ -1,0 +1,24 @@
+flowchart TD
+    A[Policy source or change trigger] --> B[Register policy ID, owner role and scope]
+    B --> C[Draft version and source/obligation links]
+    C --> D[Impact and requirement/control traceability]
+    D --> E[Freeze candidate and content digest]
+    E --> F[Independent review and conflict checks]
+    F --> G{Findings or missing authority?}
+    G -->|Yes| H[Changes requested; record actions]
+    H --> C
+    G -->|No| I[Authorized decision binds exact version, digest and scope]
+    I --> J{Approved?}
+    J -->|No| K[Reject, defer or withdraw candidate]
+    J -->|Yes| L[Schedule effective date and audience]
+    L --> M[Publish immutable version and evidence]
+    M --> N[Communicate and track required acknowledgement]
+    N --> O[Monitor controls, exceptions and review triggers]
+    O --> P{Change, expiry, source update or incident?}
+    P -->|No| O
+    P -->|Yes| Q[Review impact and create successor version]
+    Q --> C
+    M --> R{Withdraw or retire?}
+    R -->|Yes| S[Authorized withdrawal/retirement and dependency impact]
+    S --> T[Preserve history, successor and retention evidence]
+    R -->|No| O

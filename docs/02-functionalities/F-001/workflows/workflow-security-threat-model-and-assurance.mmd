@@ -1,0 +1,19 @@
+flowchart TD
+ A[User, service or external provider] --> B[API, identity or integration boundary]
+ B --> C[Authenticate and validate token, signature and replay]
+ C -->|Invalid| X[Reject, rate limit and record safe security event]
+ C -->|Valid| D[Resolve trusted actor and tenant/application/resource scope]
+ D --> E[Authorize action and object at execution time]
+ E -->|Denied| X
+ E -->|Allowed| F[Validate definition, payload, schema and resource budgets]
+ F --> G[Durable command, inbox/outbox and expected-version check]
+ G --> H[Worker lease and fencing validation]
+ H --> I[Execute approved workflow transition or connector action]
+ I --> J[Persist state and append audit evidence]
+ J --> K[Monitor, alert and reconcile]
+ K --> L{Integrity or security incident?}
+ L -->|No| M[Continue governed lifecycle]
+ L -->|Yes| N[Contain: revoke, isolate, suspend or quarantine]
+ N --> O[Preserve evidence and verify scope]
+ O --> P[Reconcile uncertain effects and recover under approval]
+ P --> M

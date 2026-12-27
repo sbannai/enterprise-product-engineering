@@ -1,0 +1,52 @@
+flowchart TD
+  subgraph Customer[Customer application boundary]
+    A([Organizer requests meeting]) --> B[Authenticate; resolve actor, tenant, application and role]
+    B --> C{Organizer authorized?}
+    C -- No --> D[Reject and security-audit]
+    C -- Yes --> E[Load application conferencing settings]
+    E --> F{Direct connection or explicit sharing grant?}
+    F -- No --> G[Block provider use; guide authorized setup]
+    F -- Yes --> H[Resolve managed secret reference and OAuth scopes]
+    H --> I{Connection active and scopes sufficient?}
+    I -- No --> J[Fail closed; reconnect guidance]
+    I -- Yes --> K[Validate meeting details, timezone and participants]
+    K --> L{Request valid and policy compliant?}
+    L -- No --> M[Return field-level errors]
+    L -- Yes --> N[Persist versioned intent and idempotency key]
+  end
+  subgraph Integration[EPER integration boundary]
+    N --> O[Queue durable provider operation]
+    O --> P[Worker rechecks tenant, application, permission and connection version]
+    P --> Q{Authorization still valid?}
+    Q -- No --> R[Cancel operation and audit policy change]
+    Q -- Yes --> S[Invoke provider-neutral adapter]
+    S --> T{Provider response definitive?}
+    T -- Yes --> U{Operation succeeded?}
+    U -- Yes --> V[Normalize response; persist provider meeting reference]
+    U -- No --> W[Classify error; bounded retry policy]
+    T -- No --> X[Mark uncertain; never blindly replay create]
+    X --> Y[Reconcile provider state]
+    Y --> Z{Existing meeting confirmed?}
+    Z -- Yes --> V
+    Z -- No --> AA{Safe retry proven?}
+    AA -- Yes --> S
+    AA -- No --> AB[Escalate for controlled resolution]
+  end
+  subgraph Lifecycle[Meeting and participant lifecycle]
+    V --> AC[Apply participant visibility and join-link policy]
+    AC --> AD[Return authorized meeting details]
+    AD --> AE[Verify, deduplicate and process provider events]
+    AE --> AF[Reauthorize update/cancel; persist version and audit]
+    AF --> AG{Connection revoked or meeting cancelled?}
+    AG -- Yes --> AH[Apply revocation/cancellation policy; notify authorized users]
+    AG -- No --> AI[Continue synchronization and retention]
+    AH --> AJ([End])
+    AI --> AJ
+  end
+  D --> AJ
+  G --> AJ
+  J --> AJ
+  M --> AJ
+  R --> AJ
+  W --> AJ
+  AB --> AJ

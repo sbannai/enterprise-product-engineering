@@ -1,0 +1,17 @@
+flowchart TD
+  A[PostgreSQL primary] --> B[Logical backup]
+  A --> C[Base backup and WAL archive]
+  A --> D[HA standby replication]
+  B --> E[Independent encrypted retention]
+  C --> E
+  E --> F[Restore to isolated recovery target]
+  D --> G[Fence former primary]
+  G --> H[Promote standby; prove single writer]
+  F --> I[Schema, ledger, RLS, grants and data validation]
+  H --> J[Readiness, audit and tenant isolation]
+  I --> K[Payment/receipt reconciliation and application smoke]
+  J --> K
+  K --> L[Measure observed RPO and RTO]
+  L --> M{Owner approval and targets met?}
+  M -- No --> N[HOLD; remediate and preserve evidence]
+  M -- Yes --> O[Controlled recovery/cutover authorization]

@@ -1,0 +1,21 @@
+flowchart TD
+    A[Request or queued job arrives] --> B[Authenticate actor or service]
+    B --> C{Identity valid?}
+    C -- No --> X[Fail closed and audit denial]
+    C -- Yes --> D[Resolve trusted tenant and application context]
+    D --> E{Membership and assignment current?}
+    E -- No --> X
+    E -- Yes --> F[Check action permission]
+    F --> G{Authorized?}
+    G -- No --> X
+    G -- Yes --> H[Bind immutable trusted context]
+    H --> I[Repository and storage tenant predicates]
+    I --> J[Verify parent-child ownership]
+    J --> K{Scope consistent?}
+    K -- No --> X
+    K -- Yes --> L[Execute scoped operation]
+    L --> M{Async side effect?}
+    M -- Yes --> N[Persist provenance and revalidate at worker]
+    N --> O[Return scoped result and audit]
+    M -- No --> O
+    X --> P[Generic unavailable or denied response]

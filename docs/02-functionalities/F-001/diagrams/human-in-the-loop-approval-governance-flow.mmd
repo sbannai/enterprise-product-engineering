@@ -1,0 +1,22 @@
+flowchart TD
+  A[Action or automation proposal] --> B[Resolve trusted actor and scope]
+  B --> C[Load versioned decision policy]
+  C --> D{Permission and authority valid?}
+  D -- No --> X[DENY and append audit event]
+  D -- Yes --> E{Maker checker required?}
+  E -- Yes --> F[Collect independent approvals]
+  E -- No --> G[Evaluate quorum and evidence]
+  F --> G
+  G --> H{Quorum complete and evidence valid?}
+  H -- No --> P[HOLD / EXPIRE / ESCALATE]
+  H -- Yes --> I[Bind decision to subject digest and scope]
+  I --> J{Subject or policy changed?}
+  J -- Yes --> K[Invalidate; request fresh approval]
+  J -- No --> L[Recheck authority at execution boundary]
+  L --> M{Preconditions still valid?}
+  M -- No --> X
+  M -- Yes --> N[Execute authorized side effect]
+  N --> O[Record outcome and immutable audit linkage]
+  P --> O
+  K --> O
+  X --> O

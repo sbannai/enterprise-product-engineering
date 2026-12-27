@@ -1,0 +1,16 @@
+flowchart TD
+ A[Verified payment confirmed by F-005] --> B[Load immutable order and transaction snapshots]
+ B --> C{Payment eligible and scope valid?}
+ C -- No --> D[Reject issuance and audit]
+ C -- Yes --> E[Derive stable receipt identity and idempotency scope]
+ E --> F{Canonical receipt already exists?}
+ F -- Yes --> G[Return existing receipt]
+ F -- No --> H[Build immutable receipt snapshot]
+ H --> I[Render approved document bytes]
+ I --> J[Calculate SHA-256 digest]
+ J --> K[Persist receipt, snapshot, document and idempotency result]
+ K --> L{Commit and storage publication verified?}
+ L -- No --> M[Rollback or durable recovery; safe retry]
+ L -- Yes --> N[Record audit and receipt event]
+ N --> O[Authorize retrieval and verify digest]
+ O --> P[Return stored original bytes]

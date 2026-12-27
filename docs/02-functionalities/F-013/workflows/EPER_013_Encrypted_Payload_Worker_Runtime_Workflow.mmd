@@ -1,0 +1,43 @@
+flowchart TD
+  A([Provider payload received]) --> B[Resolve tenant, application, provider and operation]
+  B --> C{Request authorized?}
+  C -- No --> D[Reject and audit]
+  D --> Z([End])
+  C -- Yes --> E[Validate payload schema, size and classification]
+  E --> F{Payload valid?}
+  F -- No --> G[Reject invalid payload and audit]
+  G --> Z
+  F -- Yes --> H[Resolve approved key reference and active version]
+  H --> I{Key available and permitted?}
+  I -- No --> J[Fail closed; raise key availability event]
+  J --> Z
+  I -- Yes --> K[Encrypt payload with authenticated scope metadata]
+  K --> L[Persist ciphertext, durable job and outbox atomically]
+  L --> M{Transaction committed?}
+  M -- No --> N[Rollback and report failure]
+  N --> Z
+  M -- Yes --> O[Publish wake hint; durable store remains source of truth]
+  O --> P[Worker claims job with lease and fencing token]
+  P --> Q[Revalidate tenant, application, provider, purpose and key policy]
+  Q --> R{Authorization still valid?}
+  R -- No --> S[Cancel job and audit]
+  S --> Z
+  R -- Yes --> T[Decrypt in authorized context and verify integrity]
+  T --> U{Integrity valid?}
+  U -- No --> V[Quarantine payload and alert security]
+  V --> Z
+  U -- Yes --> W[Execute bounded operation]
+  W --> X{Outcome definitive?}
+  X -- No --> Y[Reconcile external outcome before replay]
+  Y --> AA{Safe retry proven and within bound?}
+  AA -- Yes --> AB[Schedule bounded retry]
+  AB --> P
+  AA -- No --> AC[Dead-letter or controlled escalation]
+  X -- Yes --> AD[Persist result with fencing check]
+  AD --> AE{Worker still owns valid lease?}
+  AE -- No --> AF[Reject stale completion]
+  AE -- Yes --> AG[Complete job and record audit]
+  AC --> AG
+  AF --> AG
+  AG --> AH[Apply retention and publish redacted metrics]
+  AH --> Z([End])

@@ -1,0 +1,22 @@
+flowchart TD
+  A[Admin requests scoped change] --> B[Resolve trusted identity, scope and resource ownership]
+  B --> C{Authorization and conflict checks}
+  C -->|Denied or indeterminate| D[Reject and audit]
+  C -->|Allowed| E[Validate configuration schema and dependencies]
+  E -->|Invalid| D
+  E -->|Valid| F[Build semantic diff and impact preview]
+  F --> G[Classify risk and determine approval gates]
+  G --> H[Independent review and digest-bound approval]
+  H -->|Rejected or stale| I[Return to draft; invalidate approval]
+  H -->|Approved| J[Activate with expected revision and idempotency]
+  J --> K{Activation result}
+  K -->|Committed| L[Record effective revision and evidence]
+  K -->|Conflict or partial| M[Preserve prior state; reconcile item outcomes]
+  N[Delegation/JIT request] --> O[Purpose, scope, expiry and authority checks]
+  O -->|Approved| P[Issue constrained grant]
+  O -->|Denied| D
+  P --> Q[Action-time authorization and audit]
+  R[Emergency request] --> S[Explicit authority and dual control]
+  S -->|Approved| T[Time-bounded monitored access]
+  S -->|Denied| D
+  T --> U[Independent post-use review and revocation]

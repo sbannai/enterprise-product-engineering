@@ -1,0 +1,33 @@
+flowchart TD
+ A([Razorpay webhook arrives]) --> B[Read bounded exact raw request body]
+ B --> C[Read X-Razorpay-Signature]
+ C --> D[Compute HMAC-SHA256 with webhook secret]
+ D --> E{Signature valid?}
+ E -- No --> X[401 reject; no parse or mutation]
+ E -- Yes --> F[Parse JSON]
+ F --> G{Valid JSON?}
+ G -- No --> Y[400 reject]
+ G -- Yes --> H{Event type payment.captured?}
+ H -- No --> I[200 acknowledge ignored; no capture]
+ H -- Yes --> J[Validate payment IDs, captured status, INR and amount]
+ J --> K{Payload valid?}
+ K -- No --> Y
+ K -- Yes --> L[Hash exact signed raw bytes for replay identity]
+ L --> M[Find persisted provider order]
+ M --> N{Order exists and amount matches?}
+ N -- No --> O[Retryable failure / conflict]
+ N -- Yes --> P[Validate immutable snapshot and receipt policy]
+ P --> Q{Ready to capture?}
+ Q -- No --> O
+ Q -- Yes --> R[Insert provider event identity and payload digest]
+ R --> S{Existing identity?}
+ S -- Same type and digest --> T[Duplicate; reuse existing receipt]
+ S -- Different type or digest --> U[409 event conflict]
+ S -- New identity --> V[Atomic capture and one receipt]
+ V --> W([200 processed])
+ T --> W
+ I --> W
+ X --> Z([Stop])
+ Y --> Z
+ O --> Z
+ U --> Z

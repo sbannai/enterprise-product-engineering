@@ -1,0 +1,35 @@
+flowchart TD
+    A([Customer / QA / Support / Approved UAT intake]) --> B[Validate record type, content and evidence metadata]
+    B --> C{Sensitive security or privacy report?}
+    C -- Yes --> D[Restrict visibility and escalate immediately]
+    C -- No --> E[Resolve trusted actor, tenant and application scope]
+    D --> E
+    E --> F{Identity and application access valid?}
+    F -- No --> G[Reject and audit]
+    G --> Z([End])
+    F -- Yes --> H[Create or import canonical issue record with provenance]
+    H --> I[Run duplicate detection and link candidate matches]
+    I --> J[Authorized triage: classify type, impact and severity]
+    J --> K{Qualifying defect with P1 evidence and rationale?}
+    K -- No --> L[Keep in feedback, support, feature or non-P1 workflow]
+    L --> M[Assign owner and permitted lifecycle]
+    K -- Yes --> N[Confirm P1 with trusted triage actor and audit]
+    N --> O[Set duplicate disposition and canonical link]
+    O --> P{Distinct, evidence-backed and owned?}
+    P -- No --> Q[Exclude from qualifying P1 count; retain reason]
+    Q --> M
+    P -- Yes --> R[Include once in canonical distinct P1 register]
+    R --> S[Recalculate count from persisted records]
+    S --> T{Count reaches 100 or owner revises threshold?}
+    T -- No --> U[Continue approved discovery and existing Dev/Test closure only]
+    T -- Yes --> V[Set gate to REVIEW REQUIRED]
+    V --> W[Owner reviews evidence, risks, dependencies and closure sequence]
+    W --> X{Explicit owner authorization for next scope?}
+    X -- No --> Y[Keep feature-development gate closed]
+    X -- Yes --> AA[Record approved scope and decision; do not auto-start work]
+    U --> M
+    Y --> M
+    AA --> M
+    M --> AB[Customer-visible updates / internal notes kept separate]
+    AB --> AC[Audit changes, evidence links, verification and closure]
+    AC --> Z

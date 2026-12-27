@@ -1,0 +1,31 @@
+Control ID,Control Area,Control Objective,Observed Evidence,Assessment,Required Evidence,Owner Role,Priority,Status
+API-001,Versioning,Publish explicit API version and lifecycle policy,Opt-in vendor media type v1; separate requirements /v1 path,Partial,Approved platform versioning and consumer migration policy,API Architecture,P0,OPEN
+API-002,Backward compatibility,Preserve legacy consumers during controlled migration,Legacy response bodies preserved by default,Source present,Consumer inventory and compatibility CI,API Architecture,P0,OPEN
+API-003,Deprecation,Require sunset plan and usage evidence,No complete consumer/deprecation register found,Gap,Approved deprecation workflow and telemetry,Product/API Owners,P1,OPEN
+API-004,OpenAPI,Maintain complete machine-readable API family schemas,Narrow read-only requirements-registry OpenAPI exists,Partial,Approved OpenAPI for every API family,API Governance,P0,OPEN
+API-005,Success envelope,Standardize JSON success shape,Shared helpers and v1 negotiation,Partial,All routes mapped and tested,API Engineering,P0,OPEN
+API-006,Error envelope,Stable safe error code/status semantics,Shared helpers bound messages/details,Partial,All direct writers and families tested,API Engineering,P0,OPEN
+API-007,Correlation,Propagate validated request ID consistently,Correlation validation and x-request-id/meta consistency,Source present,All API and async boundaries correlation propagation,Observability,P0,OPEN
+API-008,Response headers,No-store and nosniff on standard JSON,Shared response helper,Partial,Verify every JSON/binary/HTML writer and proxy,Web Security,P1,OPEN
+API-009,HTTP semantics,Correct status and bodyless 204/205/304,Helpers enforce bodyless responses,Source present,Route-by-route conformance tests,API Engineering,P0,OPEN
+API-010,Safe errors,Do not leak SQL stack traces secrets or tenant data,Safe error guidance and bounded detail helper,Partial,Negative leak tests for every family,Security,P0,OPEN
+API-011,Authentication,Use trusted server identity on protected APIs,Identity and provider contract source,Partial,Complete route/job/webhook inventory,Identity Security,P0,OPEN
+API-012,Authorization,Check operation permission and tenant/application scope,Provider connection route contract and identity stores,Partial,All operations mapped to permission/resource matrix,Authorization Engineering,P0,OPEN
+API-013,Request validation,Validate schemas before persistence or side effects,Contract guidance; route-specific validation exists,Partial,Complete schema and negative-test matrix,API Engineering,P0,OPEN
+API-014,Body limits,Bound payload bytes and parsing work,Response contract specifies 413 behavior,Not universally verified,Global and per-route body-limit tests,API Engineering,P0,OPEN
+API-015,Idempotency,Replay identical intent and reject changed payload,Selected workflow/ticket/asset/application-data operations,Partial,Per-operation inventory and concurrency tests,Domain Engineering,P0,OPEN
+API-016,Concurrency,Reject stale updates using expected version/ETag,Provider rotation/revoke and other selected stores,Partial,Resource-by-resource concurrency contract,Domain Engineering,P0,OPEN
+API-017,Retry policy,Classify transient and terminal failures,Provider driver outcomes and worker contracts,Partial,Per-provider bounded retry/backoff matrix,Integration Engineering,P1,OPEN
+API-018,Pagination,Bound list sizes and stable ordering,Requirements API limit 1..100 and offset,Partial,All list endpoints pagination contract/tests,API Engineering,P1,OPEN
+API-019,Filtering,Allowlist and bound query/filter complexity,Requirements API query max length and enumerated pattern,Partial,Per-route filter validation and query budgets,API Engineering,P1,OPEN
+API-020,Rate limiting,Enforce principal/tenant/route quotas,429 target described; shared implementation not found,Gap,Distributed limiter design implementation and tests,Platform Engineering,P0,OPEN
+API-021,Webhook authenticity,Verify provider signature and freshness,Provider connection contract says deferred,Gap,Raw-body signature tests and key rotation evidence,Integration Security,P0,OPEN
+API-022,Webhook replay,Deduplicate and persist provider deliveries,Webhook processing explicitly deferred,Gap,Durable inbox and replay/ordering tests,Integration Engineering,P0,OPEN
+API-023,Event contracts,Version schemas and define delivery semantics,Chapter 463 candidate packs only,Gap,Approved event catalogue and schema compatibility CI,Event Governance,P0,OPEN
+API-024,Outbox,Commit business state and event intent atomically,Workflow outbox operational contracts exist,Partial,Per-domain transactional outbox coverage map,Event Engineering,P0,OPEN
+API-025,Provider capability,Fail closed on missing/mismatched adapter methods,Provider storage driver contract validates capabilities,Source present,Provider conformance tests for each production adapter,Integration Engineering,P1,OPEN
+API-026,Provider lifecycle,Protect credential lifecycle and avoid secret exposure,Current provider connection slice synthetic-only,Gap,Approved secret-manager integration and real provider tests,Security Operations,P0,OPEN
+API-027,Async authorization,Recheck authorization before side effects,Workflow/worker contracts require dispatch boundary checks,Partial,Revocation race and dispatch negative tests,Worker Security,P0,OPEN
+API-028,Contract tests,Execute route-family contract tests on exact head,Many test sources exist,Not run in this increment,CI run URLs and exact commit-linked outputs,Quality Engineering,P0,OPEN
+API-029,Consumer compatibility,Validate generated clients and known consumers,No universal consumer inventory found,Gap,Consumer registry and compatibility tests,API Governance,P1,OPEN
+API-030,UX governance,Provide API catalogue and contract status UI,UX requirements added conceptually,Concept only,Editable responsive designs and design review,Product Design,P1,OPEN

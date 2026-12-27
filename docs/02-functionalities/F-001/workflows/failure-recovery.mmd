@@ -1,0 +1,35 @@
+flowchart TD
+    A["Request received"] --> B["Resolve trusted identity and scope"]
+    B --> C{"Context valid?"}
+    C -->|No| X1["Reject safely; audit denial where required"]
+    C -->|Yes| D["Resolve requirement binding"]
+    D --> E{"Binding exists and contract supported?"}
+    E -->|No| X2["Reject: invalid binding or contract"]
+    E -->|Yes| F["Authenticate and evaluate policy / entitlement"]
+    F --> G{"Authorized and entitled?"}
+    G -->|No| X3["Deny; no dispatch"]
+    G -->|Yes| H["Dispatch through pattern router"]
+    H --> I{"Service outcome known?"}
+    I -->|No| U["OUTCOME_UNKNOWN"]
+    I -->|Yes| J{"Business validation passed?"}
+    J -->|No| X4["Reject business transition"]
+    J -->|Yes| K["Begin governed transaction"]
+    K --> L["Persist business state"]
+    L --> M["Write mandatory audit and outbox"]
+    M --> N{"Atomic commit successful?"}
+    N -->|No, rollback confirmed| R["RETRYABLE_FAILURE or TERMINAL_FAILURE"]
+    N -->|Commit uncertain| U
+    N -->|Yes| O{"External delivery required?"}
+    O -->|No| P["COMPLETED"]
+    O -->|Yes| Q["PENDING_DELIVERY"]
+    Q --> S{"Delivery confirmed?"}
+    S -->|Yes| P
+    S -->|Transient failure| T["Bounded idempotent retry"]
+    T --> S
+    S -->|Retry exhausted| V["RECOVERY_REQUIRED / TERMINAL_FAILURE"]
+    U --> W["Reconcile by operation and idempotency reference"]
+    W -->|Committed| P
+    W -->|Not committed; safe to retry| T
+    W -->|Cannot determine| V
+    R -->|Eligible and within retry budget| T
+    R -->|Not eligible| V

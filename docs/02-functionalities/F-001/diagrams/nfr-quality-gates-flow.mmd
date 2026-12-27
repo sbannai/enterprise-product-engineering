@@ -1,0 +1,15 @@
+flowchart TD
+  NFR[Quality attribute requirement] --> OWNER[Assign owner, scope and impact]
+  OWNER --> TARGET{Threshold and measurement method approved?}
+  TARGET -- No --> PROPOSED[Proposed; not a release commitment]
+  TARGET -- Yes --> TEST[Build representative workload and test plan]
+  TEST --> RUN[Execute on approved non-production environment]
+  RUN --> EVIDENCE[Capture commit, environment, raw metrics and run ID]
+  EVIDENCE --> PASS{Acceptance threshold met?}
+  PASS -- No --> REMEDIATE[Remediate or seek explicit risk waiver]
+  REMEDIATE --> TEST
+  PASS -- Yes --> REVIEW[Independent QA, security and owner review]
+  REVIEW --> GATE{All applicable quality gates passed?}
+  GATE -- No --> OPEN[Keep NFR gate open]
+  GATE -- Yes --> APPROVE[Record measured pass and authority sign-off]
+  APPROVE --> MONITOR[Monitor SLI/SLO in operation]

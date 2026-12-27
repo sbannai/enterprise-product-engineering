@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">FUN-002 · Application Registry and Access Boundaries</title><desc id="desc">Target design: registry identity, tenant ownership and actor membership are independent, versioned and audited.</desc>
+<defs><style>
+.bg{fill:#f5f7fb}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.ink{fill:#172b4d;font-family:Arial,sans-serif}.muted{fill:#607089;font-family:Arial,sans-serif}.head{font-size:34px;font-weight:700}.sub{font-size:18px}.label{font-size:20px;font-weight:700}.small{font-size:15px}.blue{fill:#eaf2ff;stroke:#4779b8;stroke-width:2}.teal{fill:#e7f5f3;stroke:#16877a;stroke-width:2}.amber{fill:#fff5df;stroke:#c28b2c;stroke-width:2}.dark{fill:#183153}.white{fill:#fff;font-family:Arial,sans-serif}.line{stroke:#7890aa;stroke-width:2;fill:none}
+</style></defs>
+<rect class="bg" width="1600" height="900"/>
+<text x="64" y="72" class="ink head">FUN-002 · Application Registry and Access Boundaries</text>
+<text x="64" y="108" class="muted sub">Target design: registry identity, tenant ownership and actor membership are independent, versioned and audited.</text>
+
+<rect x="70" y="165" width="420" height="150" rx="18" class="blue"/><text x="280" y="210" text-anchor="middle" class="ink label">Application Registry</text><text x="280" y="247" text-anchor="middle" class="muted sub">Stable ID · Metadata · Lifecycle</text><text x="280" y="278" text-anchor="middle" class="muted sub">Immutable published versions</text>
+<rect x="590" y="165" width="420" height="150" rx="18" class="teal"/><text x="800" y="210" text-anchor="middle" class="ink label">Tenant Ownership</text><text x="800" y="247" text-anchor="middle" class="muted sub">Active / revoked assignment</text><text x="800" y="278" text-anchor="middle" class="muted sub">Commercial eligibility + limits</text>
+<rect x="1110" y="165" width="420" height="150" rx="18" class="blue"/><text x="1320" y="210" text-anchor="middle" class="ink label">Actor Membership</text><text x="1320" y="247" text-anchor="middle" class="muted sub">Active / revoked assignment</text><text x="1320" y="278" text-anchor="middle" class="muted sub">Tenant + actor + application</text>
+<path d="M490 240 H580 M1010 240 H1100" class="line"/>
+<rect x="360" y="390" width="880" height="130" rx="18" class="dark"/><text x="800" y="440" text-anchor="middle" class="white label">Shared Authorization Decision</text><text x="800" y="478" text-anchor="middle" class="white sub">Trusted identity + tenant ownership + actor membership + RBAC + entitlement</text>
+<path d="M280 315 V350 H800 V380 M800 315 V380 M1320 315 V350 H800" class="line"/>
+<rect x="130" y="610" width="390" height="120" rx="18" class="panel"/><text x="325" y="655" text-anchor="middle" class="ink label">Versioned PostgreSQL</text><text x="325" y="690" text-anchor="middle" class="muted sub">Expected-version concurrency</text>
+<rect x="605" y="610" width="390" height="120" rx="18" class="panel"/><text x="800" y="655" text-anchor="middle" class="ink label">Atomic Audit Trail</text><text x="800" y="690" text-anchor="middle" class="muted sub">Actor · action · outcome · correlation</text>
+<rect x="1080" y="610" width="390" height="120" rx="18" class="amber"/><text x="1275" y="655" text-anchor="middle" class="ink label">Governed UI / APIs</text><text x="1275" y="690" text-anchor="middle" class="muted sub">Registry CRUD is proposed / not evidenced</text>
+<path d="M800 520 V575 H325 V600 M800 575 V600 M800 575 H1275 V600" class="line"/>
+<text x="800" y="805" text-anchor="middle" class="muted sub">Repository evidence confirms assignment foundations; complete registry create/edit is not established.</text>
+
+</svg>

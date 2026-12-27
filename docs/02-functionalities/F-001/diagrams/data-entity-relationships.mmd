@@ -1,0 +1,66 @@
+flowchart LR
+  subgraph CAP["Capability persistence — tenant scope"]
+    AR["authoritative_records\nPK tenant_id + record_id"]
+    AP["authorization_policies\nPK tenant_id + policy_id"]
+    AE["audit_evidence\nPK tenant_id + evidence_id"]
+    EX["workflow_exceptions\nPK tenant_id + exception_id"]
+    GR["governed_reports\nPK tenant_id + report_id + publication_id"]
+    CO["transactional_outbox\nPK event_id"]
+    AR -. "governed write" .-> AE
+    AR -. "governed write" .-> CO
+    AP -. "governed write" .-> AE
+    AP -. "governed write" .-> CO
+  end
+
+  subgraph WF["Workflow persistence — tenant + application scope"]
+    WD["workflow_definition_versions"]
+    WI["workflow_instances"]
+    WT["workflow_transitions"]
+    ID["workflow_idempotency"]
+    WO["workflow_outbox_events"]
+    WOD["workflow_outbox_delivery"]
+    WD -->|"composite FK: definition version + digest"| WI
+    WI -->|"composite FK"| WT
+    WI -->|"composite FK"| ID
+    WT -->|"transition reference"| ID
+    WI -->|"composite FK"| WO
+    WT -->|"composite FK"| WO
+    WO -->|"event_id FK"| WOD
+  end
+
+  subgraph IAM["Application roles"]
+    RD["workflow_role_definition"]
+    RA["workflow_actor_role_assignment"]
+    RD -->|"tenant + app + role FK"| RA
+  end
+
+  subgraph APPROVAL["Governed action approval"]
+    PR["action_proposals"]
+    AG["action_approval_grants"]
+    AD["action_approval_decisions"]
+    EC["action_execution_claims"]
+    EE["action_execution_events"]
+    PR -->|"proposal + hash + requester"| AG
+    PR -->|"proposal + hash"| AD
+    AG -->|"approval + proposal binding"| AD
+    AG -->|"approval binding"| EC
+    PR -->|"idempotency binding"| EC
+    EC --> EE
+  end
+
+  subgraph AUD["Cross-cutting audit"]
+    AU["eper_audit_events\nappend-only hash chain"]
+    AH["eper_audit_chain_head"]
+    AU -->|"chain head maintained"| AH
+  end
+
+  AR -. "logical requirement / correlation refs" .-> AU
+  AP -. "logical audit reference" .-> AU
+  WI -. "application operation audit" .-> AU
+  RD -. "role mutation audit" .-> AU
+  PR -. "approval / execution audit refs" .-> AU
+
+  REG["Requirement registry XX01–XX06"] -. "requirementId / contract refs" .-> AR
+  REG -. "requirementId" .-> AP
+  REG -. "requirementId" .-> EX
+  REG -. "source requirement IDs" .-> GR

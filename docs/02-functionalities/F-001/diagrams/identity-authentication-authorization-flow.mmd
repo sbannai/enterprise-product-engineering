@@ -1,0 +1,24 @@
+flowchart TD
+    A[Browser requests sign-in] --> B[Create state nonce and PKCE transaction]
+    B --> C[Redirect to trusted OIDC provider]
+    C --> D[Callback validates browser state and one-time transaction]
+    D --> E[Exchange code and validate signature issuer audience time claims nonce]
+    E --> F{Identity token valid?}
+    F -->|No| G[Deny login and record safe security event]
+    F -->|Yes| H[Resolve active issuer+subject binding]
+    H --> I{Pre-provisioned binding active?}
+    I -->|No| J[Deny; require privileged provisioning]
+    I -->|Yes| K[Create opaque server-side session]
+    K --> L[Resolve current tenant and actor]
+    L --> M[Check tenant owns requested application]
+    M --> N{Tenant assignment active?}
+    N -->|No| O[Deny]
+    N -->|Yes| P[Check actor assigned to application]
+    P --> Q{Actor membership active?}
+    Q -->|No| O
+    Q -->|Yes| R[Resolve current scoped role and permission]
+    R --> S{Explicit permission and policy allow?}
+    S -->|No| O
+    S -->|Yes| T[Execute authorized operation and append audit evidence]
+    T --> U[Recheck authorization at async side-effect boundary]
+    U --> V[Logout, expiry or revocation invalidates future access]

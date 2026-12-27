@@ -1,0 +1,18 @@
+flowchart TD
+  A[Approve workload model and owners] --> B[Define representative profiles]
+  B --> C[Prepare isolated non-production environment]
+  C --> D[Validate data, dependencies and load generator]
+  D --> E[Run baseline and component tests]
+  E --> F[Run integrated load and peak tests]
+  F --> G[Run burst, stress and soak tests]
+  G --> H[Run degradation, fairness and recovery tests]
+  H --> I{Correctness invariants preserved?}
+  I -- No --> J[Stop, capture evidence and open defects]
+  I -- Yes --> K{Approved SLO and capacity targets met?}
+  K -- No --> L[Record NOT DEMONSTRATED; remediate and rerun]
+  K -- Yes --> M[Review evidence, bottlenecks and residual risk]
+  J --> N[No release or UAT promotion]
+  L --> N
+  M --> O{Owner sign-off and release gates complete?}
+  O -- No --> N
+  O -- Yes --> P[Submit evidence for separate release decision]

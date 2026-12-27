@@ -1,0 +1,39 @@
+flowchart TD
+ A([Customer opens portal]) --> B[Start trusted sign-in]
+ B --> C{Session valid?}
+ C -- No --> D[Show sign-in/session error]
+ D --> B
+ C -- Yes --> E[Bootstrap tenant and actor context]
+ E --> F[Load assigned applications]
+ F --> G{Tenant ownership and actor membership valid?}
+ G -- No --> H[Show safe empty or no-access state]
+ G -- Yes --> I[Load entitled modules]
+ I --> J[Open Asset Library]
+ J --> K[Load permitted manifest]
+ K --> L{Upload requested?}
+ L -- No --> M[Select asset action]
+ M --> N[Recheck current read/download permission]
+ N --> O{Authorized and lifecycle available?}
+ O -- Yes --> P[Serve authorized preview/download]
+ O -- No --> Q[Show safe denied/unavailable state]
+ L -- Yes --> R[Select file and enter metadata]
+ R --> S[Validate metadata, policy and upload permission]
+ S --> T{Valid and authorized?}
+ T -- No --> U[Show field error or denial; no grant]
+ T -- Yes --> V[Reserve durable upload session and fingerprint]
+ V --> W{Provider capability/outcome known?}
+ W -- No --> X[Reconcile same session; no duplicate create]
+ X --> W
+ W -- Yes --> Y[Issue scoped upload grant]
+ Y --> Z[Transfer and confirm server-side]
+ Z --> AA[Show received / scan pending]
+ AA --> AB[Consume authoritative F-020 lifecycle result]
+ AB --> AC{Clean and active?}
+ AC -- Yes --> AD[Mark eligible; recheck authorization on access]
+ AC -- No --> AE[Keep unavailable; quarantine/reject/escalate]
+ AD --> N
+ U --> R
+ H --> AF([End])
+ P --> AF
+ Q --> AF
+ AE --> AF

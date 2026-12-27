@@ -1,0 +1,16 @@
+flowchart TD
+    A[API change proposed] --> B[Link requirements and approved domain source]
+    B --> C[Define versioned OpenAPI request response error schemas]
+    C --> D[Define auth permission tenant scope and data classification]
+    D --> E[Define idempotency concurrency pagination and limits]
+    E --> F[Define events webhooks retry and outbox semantics]
+    F --> G[Compatibility and security review]
+    G --> H{Contract approved?}
+    H -->|No| I[Keep draft; resolve source and design decisions]
+    H -->|Yes| J[Implement route and consumer changes]
+    J --> K[Run schema lint contract security and integration tests]
+    K --> L{Exact-head evidence passes?}
+    L -->|No| M[Fix findings; keep release gate open]
+    L -->|Yes| N[Publish version and migration/deprecation guidance]
+    N --> O[Monitor usage errors quotas and compatibility]
+    O --> P[Controlled release and rollback readiness]

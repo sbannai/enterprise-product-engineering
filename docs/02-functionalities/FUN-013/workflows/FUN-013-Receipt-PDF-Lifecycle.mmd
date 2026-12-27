@@ -1,0 +1,23 @@
+flowchart TD
+ A([Captured payment and issued receipt]) --> B[Resolve tenant-scoped public receipt ID]
+ B --> C{Receipt exists for tenant?}
+ C -- No --> X[404; no disclosure]
+ C -- Yes --> D[Confirm linked order captured]
+ D --> E{Captured and provider payment present?}
+ E -- No --> Y[409 receipt unavailable]
+ E -- Yes --> F[Load persisted PDF bytes and digest]
+ F --> G{PDF bytes present?}
+ G -- No --> H[Require persisted immutable transaction snapshot]
+ H --> I{Trusted snapshot available?}
+ I -- No --> Z[503 fail closed]
+ I -- Yes --> J[Render canonical PDF]
+ J --> K[Persist exact bytes and SHA-256 once]
+ K --> L[Reload canonical stored bytes]
+ G -- Yes --> M[Use stored bytes]
+ L --> N[Recompute SHA-256]
+ M --> N
+ N --> O{Digest valid and matches?}
+ O -- No --> Z
+ O -- Yes --> P[Send application/pdf attachment]
+ P --> Q([Authorized download complete])
+ R([Retry download]) --> B

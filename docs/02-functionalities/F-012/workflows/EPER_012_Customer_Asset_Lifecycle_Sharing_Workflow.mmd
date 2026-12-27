@@ -1,0 +1,34 @@
+flowchart TD
+  A([Upload requested]) --> B[Resolve actor, tenant, application and permission]
+  B --> C{Upload authorized?}
+  C -- No --> D[Reject and audit]
+  D --> Z([End])
+  C -- Yes --> E[Create expiring idempotent upload reservation]
+  E --> F[Validate metadata, type, size, quota and expected digest]
+  F --> G{Reservation and metadata valid?}
+  G -- No --> H[Reject reservation or request correction]
+  H --> Z
+  G -- Yes --> I[Receive bytes into isolated quarantine]
+  I --> J[Verify checksum and run security scan]
+  J --> K{Scan verdict clean?}
+  K -- Suspicious / unavailable --> L[Keep quarantined; deny all customer access]
+  L --> M[Alert and audit; await authorized review]
+  M --> Z
+  K -- Rejected --> N[Mark rejected and retain evidence]
+  N --> Z
+  K -- Clean --> O[Commit asset metadata, version and storage reference]
+  O --> P{Commit successful?}
+  P -- No --> Q[Reconcile reservation and object; prevent duplicate asset]
+  Q --> Z
+  P -- Yes --> R[Expose asset to authorized repository views]
+  R --> S{Requested operation}
+  S -- Search / metadata --> T[Apply tenant and application scope]
+  S -- Preview / download --> U[Reauthorize current permission and issue controlled delivery]
+  S -- Share --> V[Create least-privilege expiring grant]
+  S -- Revoke --> W[Revoke grant or link]
+  T --> X[Audit lifecycle event]
+  U --> X
+  V --> X
+  W --> X
+  X --> Y[Apply retention, archive and legal-hold rules]
+  Y --> Z([End])

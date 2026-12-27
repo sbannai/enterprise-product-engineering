@@ -1,0 +1,22 @@
+flowchart TD
+ A[Approved business requirement] --> B[Assign / preserve stable requirement ID]
+ B --> C[Link controlled BRD and SRS versions]
+ C --> D[Set chapter and sequence]
+ D --> E[Map pattern, capability and service]
+ E --> F[Link data / API / event contracts]
+ F --> G[Validate required fields and registry invariants]
+ G --> H{Structural checks pass?}
+ H -- No --> I[Record defect; reject change]
+ H -- Yes --> J[Resolve BRD/SRS and contract artifacts]
+ J --> K{All references resolved and approved?}
+ K -- No --> L[Open traceability gap with owner]
+ K -- Yes --> M[Review downstream router/service impact]
+ M --> N[Peer and owner approval]
+ N --> O[Commit canonical registry change]
+ O --> P[Regenerate 228-row catalogue]
+ P --> Q[Run invariant and catalogue-parity tests]
+ Q --> R{CI checks pass?}
+ R -- No --> S[Correct change; retain review trail]
+ R -- Yes --> T[Publish versioned registry and evidence]
+ T --> U[Independent business acceptance]
+ U --> V[Maintain lifecycle and change history]

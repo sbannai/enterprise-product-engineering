@@ -1,0 +1,31 @@
+Control ID,Control Area,Control Objective,Observed Evidence,Assessment,Required Evidence,Owner Role,Priority,Status
+EVT-001,Event catalogue,Govern event type owner producer consumer and lifecycle,Workflow event type allowlist; no complete enterprise catalogue,Partial,Approved event registry and ownership map,Event Governance,P0,OPEN
+EVT-002,Schema versioning,Version event payload schema and compatibility,Workflow event_version column,Partial,Schema registry and consumer compatibility CI,Event Architecture,P0,OPEN
+EVT-003,Transactional outbox,Commit state audit and event intent atomically,PostgreSQL workflow outbox and linked transition refs,Partial,Producer-by-producer transaction traceability,Domain Engineering,P0,OPEN
+EVT-004,Immutable event,Prevent mutation of event payload and identity,Outbox event mutation protection,Source present,Live DB trigger/privilege verification,Database Security,P0,OPEN
+EVT-005,Tenant isolation,Scope events and delivery state by tenant/application,RLS policies and scoped store context,Source present,Live FORCE RLS and worker role tests,Database Security,P0,OPEN
+EVT-006,Claim concurrency,Prevent duplicate simultaneous claims,FOR UPDATE SKIP LOCKED bounded claim query,Source present,Two-login exact-head integration CI evidence,Quality Engineering,P0,OPEN
+EVT-007,Lease fencing,Reject stale worker ack after takeover,Monotonic claim_generation checked on lease/ack/fail,Source present,Exact-head takeover and stale-owner tests,Worker Engineering,P0,OPEN
+EVT-008,Delivery semantics,Declare at-least-once and deduplicate by event ID,Worker contract requires eventId idempotency,Source present,Production receiver durable dedupe evidence,Integration Engineering,P0,OPEN
+EVT-009,Retry budget,Bound attempts and retry delay,Max attempts 1..100 and exponential capped delay,Source present,Approved provider-specific retry policy,Integration Operations,P1,OPEN
+EVT-010,Lease recovery,Recover expired processing and exhausted attempts,Claim-time dead-letter sweep and lease takeover,Source present,Crash/restart operational exercise,Worker Operations,P0,OPEN
+EVT-011,Cancellation,Do not falsely ack interrupted/ambiguous dispatch,AbortSignal and lease-loss handling,Source present,Provider cancellation behavior and ambiguity tests,Integration Security,P0,OPEN
+EVT-012,Ordering,Preserve required aggregate ordering,Claim sort by availability/event ID only; strict ordering not proven,Gap,Per-domain ordering decision and gap-handling tests,Event Architecture,P1,OPEN
+EVT-013,Approval gate,Authorize exact event before external effect,Host and adapter double approval check,Source present,Revocation race and downstream authorization evidence,Security,P0,OPEN
+EVT-014,Least privilege,Separate restricted worker DB login and role,NOLOGIN group migration and startup role verifier,Source present,Provisioned LOGIN and deployed grant/RLS evidence,Database Security,P0,OPEN
+EVT-015,Dispatcher isolation,Require explicit approved dispatcher module,No default/no-op dispatcher; path realpath checks,Source present,Approved production adapter and credential resolver,Integration Engineering,P0,OPEN
+EVT-016,Dead-letter,Expose terminal delivery failures safely,Scoped inspection and dead-letter status,Source present,Operations ownership and alert response evidence,Worker Operations,P0,OPEN
+EVT-017,Replay authorization,Require active membership and workflow admin permission,Replay service rechecks role and scope in transaction,Source present,Exact-head negative authorization tests,Security,P0,OPEN
+EVT-018,Replay idempotency,Prevent duplicate replay requests,Replay ledger unique key and same-event replay result,Source present,Concurrent replay integration CI evidence,Quality Engineering,P0,OPEN
+EVT-019,Replay audit,Atomically record replay and global audit event,Replay ledger and audit chain in one transaction,Source present,Audit-chain integrity and retention certification,Audit Assurance,P0,OPEN
+EVT-020,Worker supervision,Restart and gracefully stop independent process,Host process supports SIGINT/SIGTERM and pool close,Partial,Deployment supervisor and shutdown exercise,Platform Operations,P0,OPEN
+EVT-021,Observability,Monitor backlog retry dead letters lease loss and errors,Pass callbacks expose counters,Partial,Connected metrics/log sink and alert routing,Observability,P0,OPEN
+EVT-022,Provider idempotency,Prevent repeated external side effects,Contract requires eventId idempotency; no concrete production dispatcher,Gap,Receiver dedupe store and provider proof,Integration Engineering,P0,OPEN
+EVT-023,Webhook intake,Authenticate and dedupe inbound provider events,Provider API contract marks webhook processing deferred,Gap,Signature verification durable inbox replay tests,Integration Security,P0,OPEN
+EVT-024,Consumer compatibility,Support old/new schema versions safely,Event version field; full consumer registry not evidenced,Gap,Schema registry and producer-consumer matrix,Event Governance,P1,OPEN
+EVT-025,Poison message policy,Classify permanent failures and escalation,Attempt budget/dead-letter mechanism exists,Partial,Per-event terminal classification and operator runbook,Worker Operations,P1,OPEN
+EVT-026,Retention,Define event/payload/replay/audit retention,Replay audit append-only source; retention schedule not evidenced,Gap,Approved retention and legal hold policy,Governance,P1,OPEN
+EVT-027,Capacity,Bound batch concurrency and provider rates,Bounded batch and config limits,Partial,Measured load/capacity and provider quota matrix,Platform Engineering,P1,OPEN
+EVT-028,End-to-end tests,Execute retry/replay/concurrency/authorization tests on exact head,Integration test sources exist and can skip without DB URLs,Not run in this increment,CI run IDs exact SHA and non-skipped outputs,Quality Engineering,P0,OPEN
+EVT-029,UI/UX,Design Delivery Operations queue and responsive states,Admin operations/API contract and UI source exist,Partial,Editable designs journeys responsive variants and review,Product Design,P1,OPEN
+EVT-030,Production readiness,Enable only after dispatcher role secrets supervisor alerts and approval,Worker docs explicitly disabled pending prerequisites,Not production-ready,Approved deployment evidence and release gate,Release Governance,P0,OPEN

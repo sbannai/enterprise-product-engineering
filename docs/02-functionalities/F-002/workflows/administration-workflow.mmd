@@ -1,0 +1,31 @@
+flowchart TD
+  subgraph CP["Platform control plane — Platform Admin"]
+    A["Authenticate Platform Admin"] --> B["Create / select tenant"]
+    B --> C["Validate tenant details and uniqueness"]
+    C --> D["Register / select application"]
+    D --> E["Assign application to tenant"]
+    E --> F["Assign approved plan and entitlements"]
+    F --> G["Resolve access and lifecycle state"]
+    G --> H{"Assignment valid and authorized?"}
+    H -- No --> I["Reject and record audit outcome"]
+  end
+  subgraph GUARD["Server-enforced security boundary"]
+    J["Trusted server-side identity"]
+    K["Tenant + application scope"]
+    L["Deny by default"]
+  end
+  subgraph OP["Customer operational plane — Customer Admin"]
+    M["Sign in"] --> N["My Applications — assigned only"]
+    N --> O["Select assigned application"]
+    O --> P["Application settings"]
+    P --> Q["Validate role + scope + entitlement + config schema"]
+    Q --> R{"Validation passes?"}
+    R -- Yes --> S["Persist versioned configuration + audit"]
+    S --> T["Return sanitized status"]
+    R -- No --> U["Safe validation error; reject + audit"]
+  end
+  G --> J
+  J --> K --> L
+  L --> M
+  H -- Yes --> M
+  Q -. authorization context .-> J

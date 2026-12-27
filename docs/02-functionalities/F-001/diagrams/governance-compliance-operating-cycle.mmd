@@ -1,0 +1,23 @@
+flowchart TD
+    A[Authoritative source or control change identified] --> B[Register source, version, scope and owner]
+    B --> C{Qualified applicability review complete?}
+    C -->|No| D[NOT ASSESSED / interpretation pending]
+    D --> E[Escalate to authorized legal or compliance owner]
+    E --> C
+    C -->|Yes| F[Record applicability decision and rationale]
+    F --> G[Decompose obligation into control objectives]
+    G --> H[Map obligation to EPER requirements, controls, data and processes]
+    H --> I[Assign accountable owner, operator and independent tester]
+    I --> J[Define evidence, population, cadence and freshness triggers]
+    J --> K[Assess design and implementation]
+    K --> L[Collect operational evidence for declared period]
+    L --> M[Independent effectiveness review]
+    M --> N{Evidence supports claim?}
+    N -->|No| O[Record gap, finding, owner and due date]
+    O --> P[Remediate / approved exception process]
+    P --> J
+    N -->|Yes| Q[Record bounded effectiveness conclusion]
+    Q --> R[Schedule review and monitor source changes]
+    R --> S{New trigger or review due?}
+    S -->|Yes| B
+    S -->|No| R

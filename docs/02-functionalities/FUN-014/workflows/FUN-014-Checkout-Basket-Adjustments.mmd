@@ -1,0 +1,17 @@
+flowchart TD
+ A([Customer opens checkout]) --> B[Owning application resolves authoritative basket or fee transaction]
+ B --> C[Return tenant, application, reference and source version]
+ C --> D[Return line items and signed adjustments]
+ D --> E[Validate source provenance and payable status]
+ E --> F[Validate each quantity × unit price = line total]
+ F --> G[Validate adjustment kinds and signs]
+ G --> H[Reconcile lines + adjustments = payable total]
+ H --> I{Snapshot valid and same amount authority?}
+ I -- No --> X[Reject; no order creation]
+ I -- Yes --> J[Return detached trusted snapshot]
+ J --> K[Reserve payment order with immutable snapshot]
+ K --> L[Provider order creation]
+ L --> M[Capture and receipt reuse order-time snapshot]
+ M --> N([Finance and customer receipt reconcile to basket])
+ O([Basket changes before reservation]) --> P[Refresh source version and require customer review]
+ P --> B

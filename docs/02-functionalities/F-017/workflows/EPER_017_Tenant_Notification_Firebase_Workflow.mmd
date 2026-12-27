@@ -1,0 +1,46 @@
+flowchart TD
+  A["Authenticated user opens My Applications"] --> B["Select assigned application"]
+  B --> C{"Trusted tenant/app context and permission valid?"}
+  C -- No --> D["Deny and audit"]
+  C -- Yes --> E["Open Alerts & Notifications"]
+  E --> F{"Firebase topology"}
+  F --> G["Shared project mapping"]
+  F --> H["Dedicated project"]
+  G --> I["Resolve opaque credential reference"]
+  H --> I
+  I --> J{"Connection metadata valid?"}
+  J -- No --> K["Show safe validation error; remain disabled"]
+  J -- Yes --> L["Configure event rules, templates, audiences and preferences"]
+  L --> M["Preview synthetic payload"]
+  M --> N{"Sandbox test explicitly requested?"}
+  N -- No --> O["Save draft configuration"]
+  N -- Yes --> P["Authorize allowlisted test recipient"]
+  P --> Q["Sandbox-only test adapter"]
+  Q --> R["Record test outcome and audit"]
+  O --> S["Configuration remains disabled until approved enablement"]
+  R --> S
+  S --> T["Runtime event arrives"]
+  T --> U["Validate registered event, schema and application scope"]
+  U --> V{"Valid and enabled?"}
+  V -- No --> W["Reject or suppress; audit safe reason"]
+  V -- Yes --> X["Deduplicate by scoped idempotency key"]
+  X --> Y["Resolve recipients and recheck membership, consent, preferences"]
+  Y --> Z{"Eligible recipient/channel?"}
+  Z -- No --> AA["Persist suppression outcome"]
+  Z -- Yes --> AB["Persist durable in-app notification and delivery intent"]
+  AB --> AC["In-app inbox available"]
+  AB --> AD["FCM dispatcher"]
+  AD --> AE["Reauthorize app, actor and consent before send"]
+  AE --> AF{"Still eligible and credential valid?"}
+  AF -- No --> AG["Suppress/fail closed and audit"]
+  AF -- Yes --> AH["Send minimal safe FCM payload"]
+  AH --> AI{"Provider result"}
+  AI -- Accepted --> AJ["Record provider ID and attempt"]
+  AI -- Retryable failure --> AK["Bounded retry with backoff and TTL"]
+  AI -- Terminal failure --> AL["Record safe terminal failure"]
+  AK --> AH
+  AJ --> AM["Update delivery history and metrics"]
+  AL --> AM
+  AG --> AM
+  AA --> AM
+  W --> AM

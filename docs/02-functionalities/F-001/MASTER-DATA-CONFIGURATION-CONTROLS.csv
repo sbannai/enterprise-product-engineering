@@ -1,0 +1,37 @@
+Control ID,Domain,Control Objective,Source Evidence,Assessment,Required Evidence,Accountable Role (Proposed),Priority,Status
+MDM-001,Tenant Lifecycle,Approve canonical tenant lifecycle states and transitions,CP-001 draft states differ from account status enum,Partial,Owner-approved canonical state machine and mapping,Customer Operations Owner,P0,OPEN
+MDM-002,Tenant Identity,Maintain unique immutable tenant identity,Customer lifecycle and tenant account source patterns,Partial,Duplicate/immutability tests and owner policy,Customer Data Owner,P0,OPEN
+MDM-003,Onboarding,Require authorized request and provisioning checks,CP-001 business lifecycle draft,Design only,Approved onboarding workflow and evidence,Customer Operations Owner,P1,OPEN
+MDM-004,Activation,Verify identity audit settings and entitlement prerequisites,Separate source mechanisms exist,Partial,Integrated activation acceptance evidence,Service Owner,P0,OPEN
+MDM-005,Suspension,Block protected authentication/actions while preserving obligations,Customer lifecycle status store and tenant auth boundaries,Partial,End-to-end suspension tests and impact matrix,Identity Owner,P0,OPEN
+MDM-006,Reactivation,Require authorized review of risk credentials and entitlements,No complete reactivation workflow evidenced,Gap,Approved reactivation procedure and tests,Customer Operations Owner,P1,OPEN
+MDM-007,Archival,Distinguish archive from deletion/decommission,CP-001 lifecycle draft; account status store lacks equivalent state,Gap,Approved archive state and retention evidence,Data Owner,P0,OPEN
+MDM-008,Decommission,Inventory and reconcile all tenant data/dependencies before closure,No complete tenant decommission workflow evidenced,Gap,End-to-end inventory and independent sign-off,Customer Operations Owner,P0,OPEN
+MDM-009,Tenant Assignment,Use durable tenant-to-application allowlist,Assignment store and migration 008,Source present,Exact-head integration and live authorization evidence,Application Owner,P0,OPEN
+MDM-010,Actor Membership,Keep actor assignment separate from tenant application ownership,Identity/assignment source docs,Partial,Complete cross-layer negative tests,Identity Owner,P0,OPEN
+MDM-011,Scope Enforcement,Verify tenant/application scope on every read/write/job,Customer settings architecture and scoped stores,Partial,Route/job inventory and cross-tenant test evidence,Security Owner,P0,OPEN
+MDM-012,Customer Settings,Keep customer-wide settings tenant-scoped,Migration 003 and settings store,Source present,Database grants/RLS and runtime test evidence,Configuration Owner,P1,OPEN
+MDM-013,Application Settings,Scope settings by tenant/application/key,Migration 003 and settings store,Source present,Application isolation and assignment checks,Application Owner,P0,OPEN
+MDM-014,Admin Configuration,Version tenant configuration and audit atomically,Admin configuration store and tests,Source present,Exact-head CI and DB integration evidence,Platform Admin Owner,P0,OPEN
+MDM-015,Concurrency,Reject stale expected-version writes,Admin/settings/lifecycle/assignment stores,Source present,Concurrency integration tests and conflict evidence,Configuration Owner,P1,OPEN
+MDM-016,Secret Handling,Reject raw secrets from settings and store references only,Settings store and provider migration 012,Source present,Secret-manager runtime evidence and negative tests,Security Owner,P0,OPEN
+MDM-017,Credential Lifecycle,Scope rotate/revoke references by tenant/application/integration/environment,Credential reference schema and architecture,Partial,Rotation/revocation operational evidence,Integration Owner,P0,OPEN
+MDM-018,Master Data,Assign accountable owner and steward per master entity,No complete enterprise ownership register evidenced,Gap,Approved owner/steward/custodian matrix,Data Governance Owner,P0,OPEN
+MDM-019,Data Dictionary,Maintain canonical definitions and keys,No complete enterprise dictionary evidenced,Gap,Versioned data dictionary,Data Governance Owner,P1,OPEN
+MDM-020,Lineage,Record sources transformations and downstream consumers,Partial source-level lineage only,Gap,Approved lineage register and change impact workflow,Data Governance Owner,P1,OPEN
+MDM-021,Reference Catalogue,Govern module/provider/peripheral/role/tariff catalogues,Domain-specific catalogues and lifecycle mechanisms,Partial,Unified catalogue inventory and policies,Catalogue Owner,P1,OPEN
+MDM-022,Schema Governance,Version and validate configuration schemas,Peripheral schema catalogue has immutable versions; other stores vary,Partial,Common schema policy and version compatibility tests,Architecture Owner,P0,OPEN
+MDM-023,Publication,Require approved catalogue publication and deprecation,Peripheral draft/published/deprecated lifecycle and tariff approvals,Partial,Per-domain approver and transition evidence,Catalogue Owner,P1,OPEN
+MDM-024,Commercial Data,Bind tenant tariff acceptance to exact tariff version,Migration 011 history and commercial store,Source present,Finance approval and reconciliation evidence,Finance Owner,P0,OPEN
+MDM-025,Entitlements,Separate catalogue status from tenant entitlement and permissions,Migration 004 module/price/entitlement/permission tables,Source present,End-to-end authorization/entitlement tests,Product Owner,P0,OPEN
+MDM-026,Data Quality,Define completeness uniqueness validity consistency and timeliness rules,No common quality framework evidenced,Gap,Approved rule catalogue and defect workflow,Data Steward,P1,OPEN
+MDM-027,Duplicate Resolution,Prevent and resolve duplicate authoritative master records,No enterprise duplicate resolution process evidenced,Gap,Approved match/merge process and audit evidence,Data Steward,P1,OPEN
+MDM-028,Data Reconciliation,Reconcile authoritative and derived/consumer records,Partial usage and tariff evaluation source,Partial,Scheduled reconciliation reports and disposition,Data Owner,P1,OPEN
+MDM-029,Retention,Map retention/legal holds to tenant data domains,Privacy/retention analysis indicates gaps,Gap,Approved retention/hold matrix,Privacy/Data Owner,P0,OPEN
+MDM-030,Data Erasure,Separate decommission from authorized erasure/tombstoning,Provider payload tombstone source; no general tenant erasure,Partial,Domain-complete erasure workflow and verification,Privacy Owner,P0,OPEN
+MDM-031,Audit,Record before/after digests and actor/scope for config changes,Stores append audit transactionally,Partial,Complete route coverage and integrity verification,Audit Owner,P0,OPEN
+MDM-032,Access Control,Verify RLS grants owner and privileged access for each table,Some migrations establish roles/policies; full catalog review not done,Partial,Live catalog audit and negative tests,Security/DB Owner,P0,OPEN
+MDM-033,Environment Separation,Scope settings and credentials by environment,Credential reference uniqueness includes environment,Partial,Runtime environment isolation evidence,Integration Owner,P1,OPEN
+MDM-034,Change Control,Assess dependencies and compatibility before configuration activation,Cross-resource version validation exists in admin store,Partial,Full config dependency graph and rollback evidence,Configuration Owner,P1,OPEN
+MDM-035,Archival Recovery,Verify archived data backup restore and access policy,No complete tenant archive certification,Gap,Restore and access validation,Operations Owner,P1,OPEN
+MDM-036,Independent Assurance,Review master-data and configuration control effectiveness,No complete independent review evidence,Gap,Independent test report and owner sign-off,Assurance Owner,P0,OPEN

@@ -1,0 +1,24 @@
+flowchart TD
+  A([Authorized user opens Workflow Runs]) --> B[Resolve trusted identity and application scope]
+  B --> C{Read permission and active assignment?}
+  C -- No --> D[Fail closed; avoid existence disclosure]
+  C -- Yes --> E[Query paged run projection]
+  E --> F[Load authorized run detail]
+  F --> G[Read append-only transition history]
+  G --> H[Redact sensitive payload fields]
+  H --> I[Render canonical instance status and timeline]
+  I --> J[Render event-delivery diagnostics separately]
+  J --> K{Refresh requested?}
+  K -- No --> L([Read-only history view])
+  K -- Yes --> M[Re-query using stable cursor and scope]
+  M --> N{Query succeeds and history consistent?}
+  N -- No --> O[Show safe error / stale / integrity warning]
+  O --> L
+  N -- Yes --> I
+
+  subgraph WriteSide[Execution write side — distinct from history reads]
+    P([Start or transition request]) --> Q[Validate trusted scope, role, expected version and idempotency]
+    Q --> R[Commit instance projection + transition + idempotency + audit atomically]
+    R --> S[Outbox delivery lifecycle recorded separately]
+  end
+  S -. refresh shows committed state .-> E

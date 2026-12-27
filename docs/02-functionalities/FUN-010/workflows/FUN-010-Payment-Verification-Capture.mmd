@@ -1,0 +1,31 @@
+flowchart TD
+ A([Payer returns from checkout]) --> B[Authenticate and resolve tenant]
+ B --> C[Parse order ID, payment ID and signature]
+ C --> D{HMAC signature valid?}
+ D -- No --> X[Reject; no provider lookup or state change]
+ D -- Yes --> E[Load order within authenticated tenant]
+ E --> F{Order exists?}
+ F -- No --> X
+ F -- Yes --> G[Fetch payment from Razorpay]
+ G --> H{Provider IDs, amount, currency and captured status match?}
+ H -- No --> X
+ H -- Yes --> I[Load immutable order-time snapshot]
+ I --> J{Snapshot and receipt policy valid?}
+ J -- No --> Y[Fail closed; no PAID response]
+ J -- Yes --> K[Atomically capture verified payment and issue/reuse one receipt]
+ K --> L{Already captured with same payment?}
+ L -- Yes --> M[Return existing payment and receipt identity]
+ L -- No --> N[Persist PAID state and receipt]
+ M --> O([Return verified status])
+ N --> O
+ P([Razorpay webhook]) --> Q[Verify HMAC over raw body]
+ Q --> R{Signature valid?}
+ R -- No --> X
+ R -- Yes --> S[Parse payment.captured event]
+ S --> T[Hash signed raw payload for replay key]
+ T --> U[Load order; validate amount, currency, payment ID]
+ U --> V[Validate immutable snapshot and receipt policy]
+ V --> W[Atomically deduplicate event, capture order and issue one receipt]
+ W --> O
+ Y --> Z([Blocked / reconciliation])
+ X --> Z

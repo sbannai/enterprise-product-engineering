@@ -1,0 +1,41 @@
+flowchart TD
+  A([Start: authorized administrator]) --> B{Trusted identity valid?}
+  B -- No --> X[Reject and audit denial]
+  B -- Yes --> C{Platform registry permission?}
+  C -- No --> Y[Allow tenant-scoped view only]
+  C -- Yes --> D[Enter application identity and metadata]
+  D --> E[Validate ID, slug, owner and configuration schema]
+  E --> F{Validation passed?}
+  F -- No --> D
+  F -- Yes --> G{Duplicate ID or slug?}
+  G -- Yes --> H[Return conflict; do not create partial record]
+  G -- No --> I[Create versioned draft registry record]
+  I --> J[Review policy and required approval]
+  J --> K{Approved and publishable?}
+  K -- No --> L[Keep draft; record decision]
+  K -- Yes --> M[Publish immutable application version]
+  M --> N{Assign to tenant?}
+  N -- No --> O[Catalogue available to authorized platform admins]
+  N -- Yes --> P[Resolve tenant from trusted admin identity]
+  P --> Q[Check customer active, accepted tariff and app limit]
+  Q --> R{Eligible?}
+  R -- No --> S[Reject assignment; preserve registry; audit]
+  R -- Yes --> T[Versioned tenant assignment + atomic audit]
+  T --> U[Grant actor membership separately]
+  U --> V{Tenant ownership and actor grant both active?}
+  V -- No --> W[Deny application access]
+  V -- Yes --> Z[Authorize access through shared identity/RBAC]
+  Z --> AA[Manage metadata/configuration as new version]
+  AA --> AB[Audit mutation; preserve history]
+  AB --> AC{Suspend or retire requested?}
+  AC -- No --> AA
+  AC -- Yes --> AD[Impact and reference check; approval]
+  AD --> AE{Safe transition?}
+  AE -- No --> AF[Block; explain dependencies]
+  AE -- Yes --> AG[Versioned lifecycle transition; audit]
+  AG --> AH([End])
+
+  style X fill:#fff0f0,stroke:#b42318,color:#7f1d1d
+  style H fill:#fff7e6,stroke:#b7791f,color:#6b4600
+  style S fill:#fff7e6,stroke:#b7791f,color:#6b4600
+  style W fill:#fff0f0,stroke:#b42318,color:#7f1d1d

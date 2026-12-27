@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+<title id="title">FUN-002 · Desktop Registry Wireframe</title><desc id="desc">Proposed low-fidelity responsive design · application registry CRUD is not currently evidenced.</desc>
+<defs><style>
+.bg{fill:#f5f7fb}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.ink{fill:#172b4d;font-family:Arial,sans-serif}.muted{fill:#607089;font-family:Arial,sans-serif}.head{font-size:34px;font-weight:700}.sub{font-size:18px}.label{font-size:20px;font-weight:700}.small{font-size:15px}.blue{fill:#eaf2ff;stroke:#4779b8;stroke-width:2}.teal{fill:#e7f5f3;stroke:#16877a;stroke-width:2}.amber{fill:#fff5df;stroke:#c28b2c;stroke-width:2}.dark{fill:#183153}.white{fill:#fff;font-family:Arial,sans-serif}.line{stroke:#7890aa;stroke-width:2;fill:none}
+</style></defs>
+<rect class="bg" width="1440" height="900"/>
+<text x="64" y="72" class="ink head">FUN-002 · Desktop Registry Wireframe</text>
+<text x="64" y="108" class="muted sub">Proposed low-fidelity responsive design · application registry CRUD is not currently evidenced.</text>
+
+ <rect x="48" y="145" width="1344" height="82" rx="12" class="dark"/>
+ <text x="68" y="180" class="white" font-size="26" font-weight="700">Application Registry</text>
+ <rect x="48" y="260" width="1344" height="66" rx="10" class="panel"/>
+ <text x="66" y="301" class="muted sub">Search applications…</text>
+ <rect x="48" y="342" width="1344" height="56" rx="10" class="blue"/>
+ <text x="66" y="378" class="ink label">+ Register application</text>
+ <rect x="48" y="420" width="1344" height="150" rx="12" class="panel"/>
+ <text x="66" y="460" class="ink label">Warehouse Operations</text>
+ <text x="66" y="493" class="muted small">app-warehouse · v3 · Active</text>
+ <text x="66" y="528" class="muted small">Tenant assignments: scoped view</text>
+ <rect x="66" y="548" width="140" height="34" rx="8" class="teal"/>
+ <text x="78" y="571" class="ink small">View details</text>
+ <rect x="48" y="590" width="1344" height="150" rx="12" class="panel"/>
+ <text x="66" y="630" class="ink label">Application details</text>
+ <text x="66" y="665" class="muted small">Identity · versions · tenant access</text>
+ <text x="66" y="695" class="muted small">Actor membership · audit history</text>
+ <text x="48" y="866" class="muted small">Concept wireframe only · no live application data</text>
+ 
+</svg>

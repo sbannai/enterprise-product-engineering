@@ -1,0 +1,22 @@
+flowchart TD
+    A[Identify risk, decision or requested delegation] --> B[Register scope, cause, event and consequence]
+    B --> C[Confirm accountable risk owner and affected control owner]
+    C --> D{Named owner and authority evidenced?}
+    D -->|No| E[Unassigned / authority unknown]
+    E --> F[Escalate; preserve conservative state]
+    F --> C
+    D -->|Yes| G[Assess inherent risk using approved method]
+    G --> H[Compare with approved appetite and tolerance]
+    H --> I{Within approved tolerance?}
+    I -->|No| J[Escalate to authorized risk authority]
+    J --> K{Authorized bounded decision?}
+    K -->|No| L[HOLD affected activity]
+    K -->|Yes| M[Record treatment or time-bound acceptance]
+    I -->|Yes| N[Record treatment, controls and monitoring]
+    M --> O[Bind decision to scope, owner, evidence and expiry]
+    N --> O
+    O --> P[Schedule review and monitor triggers]
+    P --> Q{Expiry, breach, change or review due?}
+    Q -->|Yes| R[Reassess; renew only by new authorized decision]
+    R --> G
+    Q -->|No| P

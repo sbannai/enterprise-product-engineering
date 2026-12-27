@@ -1,0 +1,21 @@
+flowchart TD
+    A[Create tenant, application, master record or configuration] --> B[Resolve trusted owner and scope]
+    B --> C[Validate identity, schema, reference values and lifecycle]
+    C --> D{Tenant/application assignment valid?}
+    D -->|No| E[Reject and record safe audit outcome]
+    D -->|Yes| F[Check expected version and dependencies]
+    F --> G{Approval required?}
+    G -->|Yes| H[Independent authorized review]
+    G -->|No| I[Apply policy controls]
+    H --> J{Approved for exact version and scope?}
+    J -->|No| E
+    J -->|Yes| I
+    I --> K[Persist versioned change and audit atomically]
+    K --> L[Verify quality, isolation and downstream compatibility]
+    L --> M[Publish/activate or retain pending state]
+    M --> N[Monitor, reconcile and review lifecycle]
+    N --> O{Suspend, archive or decommission?}
+    O -->|No| P[Continue governed operation]
+    O -->|Yes| Q[Inventory dependencies, holds, obligations and pending work]
+    Q --> R[Controlled suspension / archival / decommission]
+    R --> S[Separate authorized erasure and verification where applicable]

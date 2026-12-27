@@ -1,0 +1,31 @@
+Control ID,Threat ID,Control Area,Control Objective,Observed Evidence,Assessment,Required Evidence,Owner Role,Priority,Status
+SEC-001,THR-001,Asset inventory,Classify tenant data and system assets,Partial architecture and source inventory,Partial,Approved asset register and data classification,Security Owner,P0,OPEN
+SEC-002,THR-001,Route authorization,Authorize every resource read/write/export,Identity assignments and scoped service patterns,Partial,Complete route-to-resource map and negative tests,API Security,P0,OPEN
+SEC-003,THR-001,Database isolation,Prevent cross-tenant reads/writes,Scoped RLS and tenant isolation test sources,Partial,Live catalog/grant/RLS proof across all schemas,Database Security,P0,OPEN
+SEC-004,THR-002,Session lifecycle,Protect and revoke browser sessions,Opaque session design and secure cookie source,Partial,Exact-build OIDC/session E2E and revocation evidence,Identity Engineering,P0,OPEN
+SEC-005,THR-003,CSRF/origin,Reject cross-site unsafe browser requests,Session-bound HMAC double-submit and exact origin source/tests,Source present,Complete route coverage and browser E2E,Application Security,P0,OPEN
+SEC-006,THR-004,Policy integrity,Prevent client-supplied policy installation,Policy injection and principal impersonation negative tests,Source present,Exact-head test run and trusted policy governance,Authorization Owner,P0,OPEN
+SEC-007,THR-005,Object authorization,Prevent IDOR across resource types,Resource-scoped authorizers in selected packages,Partial,Exhaustive endpoint/resource test matrix,API Security,P0,OPEN
+SEC-008,THR-006,Privilege boundary,Prevent role escalation and admin confusion,Scoped roles and separate platform-admin design,Partial,Delegation ceiling and live privilege review,Identity Governance,P0,OPEN
+SEC-009,THR-007,RLS privilege,Prevent runtime RLS bypass,Worker role verifier checks attributes and FORCE RLS,Partial,All runtime identities and database families certified,Database Security,P0,OPEN
+SEC-010,THR-008,Secrets,Prevent credential disclosure and misuse,Secret channel requirements documented; no provider bundled,Gap,Secret scan alerts provider rotation and redaction proof,Security Operations,P0,OPEN
+SEC-011,THR-009,API abuse,Bound request rate size and processing time,Validation in selected handlers; no common limiter found,Gap,Platform-wide rate quotas and abuse test results,API Platform,P0,OPEN
+SEC-012,THR-010,SSRF/egress,Constrain provider-controlled network destinations,Provider synthetic contract and AWS egress review,Partial,URL/DNS/IP/redirect policy and integration tests,Integration Security,P0,OPEN
+SEC-013,THR-011,Webhook integrity,Authenticate and dedupe inbound provider events,Webhook durable processing deferred in provider contract,Gap,Signed timestamped webhook inbox and replay tests,Integration Security,P0,OPEN
+SEC-014,THR-012,Async idempotency,Prevent duplicate provider side effects,At-least-once outbox and event ID idempotency contract,Partial,Production receiver dedupe and ambiguous outcome test,Integration Engineering,P0,OPEN
+SEC-015,THR-013,Audit integrity,Detect tampering omission and chain break,Append-only and hash-chain source,Partial,Scheduled verifier signed checkpoints and off-host retention,Audit Assurance,P0,OPEN
+SEC-016,THR-014,Dependency risk,Detect vulnerable or malicious dependencies,Lockfile and npm ci; explicit scan not found in reviewed workflows,Gap,Automated dependency alerts and scan report,Supply Chain Security,P1,OPEN
+SEC-017,THR-015,Workflow security,Constrain CI tokens actions and secrets,Release/integrated workflows specify contents read,Partial,All workflows action SHA pinning and org settings review,DevSecOps,P0,OPEN
+SEC-018,THR-016,Artifact provenance,Bind artifact to reviewed source and digest,RC image commit tag and package checksum,Partial,Signed provenance SBOM and digest promotion,Release Engineering,P1,OPEN
+SEC-019,THR-017,Environment separation,Prevent cross-environment config/identity use,Separate worker config and UAT gate proposal,Partial,Runtime config attestation and drift tests,Platform Security,P0,OPEN
+SEC-020,THR-018,Upload safety,Constrain files and scanner authority,Upload policy/recovery/scanner test source,Partial,Storage ACL scan fail-closed and rollout evidence,Asset Security,P1,OPEN
+SEC-021,THR-019,Financial integrity,Use trusted financial amount/receipt sources,Trusted authority interfaces and tests,Partial,End-to-end authority/reconciliation proof,Payments Security,P0,OPEN
+SEC-022,THR-020,UAT exposure,Prevent public unauthorized execution,Proposal says do not enable public bearer route,Source policy present,Protected path approval and session authorization,Release Governance,P0,OPEN
+SEC-023,THR-014,SBOM,Inventory components and provenance,No SBOM workflow/report evidenced,Gap,Per-release SBOM retained with artifact,Supply Chain Security,P1,OPEN
+SEC-024,THR-015,Branch protection,Require review and verified checks,GitHub settings not inspected,Unknown,Rulesets branch protection CODEOWNERS evidence,Repository Governance,P0,OPEN
+SEC-025,THR-015,Action pinning,Prevent mutable third-party action references,Reviewed workflows use version tags for several actions,Partial,Pin third-party actions to full commit SHAs,DevSecOps,P1,OPEN
+SEC-026,THR-013,Incident response,Contain breach and preserve evidence,No tested incident exercise reviewed,Gap,Approved playbooks and tabletop evidence,Security Operations,P1,OPEN
+SEC-027,THR-009,Abuse monitoring,Detect credential stuffing and API abuse,No common platform abuse telemetry evidenced,Gap,Alerts dashboards and response ownership,Security Operations,P1,OPEN
+SEC-028,THR-008,Secret rotation,Revoke and rotate compromised credentials,Rotation procedure not evidenced in reviewed scope,Gap,Rotation runbook and tested revocation,Security Operations,P0,OPEN
+SEC-029,THR-016,Release integrity,Promote immutable artifact with signed attestation,RC artifact checksum; no signed provenance evidenced,Partial,Signed attestation and deploy digest verification,Release Engineering,P1,OPEN
+SEC-030,THR-020,Security acceptance,Require explicit risk signoff before UAT/release,Hosted UAT proposal remains not approved; B01 blocked,Source policy present,Formal approval and all gate evidence,Release Governance,P0,OPEN

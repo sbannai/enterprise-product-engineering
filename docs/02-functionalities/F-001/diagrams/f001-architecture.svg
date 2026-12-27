@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">F-001 EPER execution architecture</title>
+<desc id="desc">Application registry and configuration feed a governed execution router, which checks policy before dispatching to six capability families and then persists state, audits events, and returns a standardized response.</desc>
+<defs>
+  <style>
+    .bg{fill:#f7f9fc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.navy{fill:#102a43}.teal{fill:#087e8b}.blue{fill:#e8f1fb;stroke:#3973a8;stroke-width:2}.green{fill:#e7f5f2;stroke:#16877a;stroke-width:2}.red{fill:#fff0f0;stroke:#c44;stroke-width:2}.t{font:600 22px Arial,sans-serif;fill:#17324d}.small{font:16px Arial,sans-serif;fill:#526477}.white{fill:#fff}.line{stroke:#53718b;stroke-width:3;fill:none;marker-end:url(#arrow)}
+  </style>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#53718b"/></marker>
+</defs>
+<rect class="bg" width="1600" height="900"/>
+<text x="70" y="66" class="navy" font-family="Arial" font-size="34" font-weight="700">F-001 · One Registry, One Router, Six Capability Families</text>
+<text x="70" y="100" class="small">Target architecture — implementation and acceptance require evidence</text>
+<rect x="70" y="150" width="230" height="88" rx="14" class="blue"/><text x="185" y="185" text-anchor="middle" class="t">Application</text><text x="185" y="213" text-anchor="middle" class="t">Registry & Config</text>
+<rect x="365" y="150" width="230" height="88" rx="14" class="blue"/><text x="480" y="185" text-anchor="middle" class="t">User / API</text><text x="480" y="213" text-anchor="middle" class="t">Request</text>
+<rect x="660" y="150" width="250" height="88" rx="14" class="blue"/><text x="785" y="185" text-anchor="middle" class="t">Trusted Identity</text><text x="785" y="213" text-anchor="middle" class="t">& Context</text>
+<rect x="975" y="140" width="250" height="108" rx="16" class="navy"/><text x="1100" y="185" text-anchor="middle" class="white" font-family="Arial" font-size="26" font-weight="700">Execution</text><text x="1100" y="218" text-anchor="middle" class="white" font-family="Arial" font-size="26" font-weight="700">Router</text>
+<path class="line" d="M300 194 H355 M595 194 H650 M910 194 H965"/>
+<rect x="1300" y="150" width="230" height="88" rx="14" class="green"/><text x="1415" y="185" text-anchor="middle" class="t">Policy &</text><text x="1415" y="213" text-anchor="middle" class="t">Entitlements</text><path class="line" d="M1225 194 H1290"/>
+<rect x="1300" y="275" width="230" height="65" rx="12" class="red"/><text x="1415" y="315" text-anchor="middle" class="t">Deny → Reject + Audit</text><path class="line" d="M1415 238 V265"/>
+<text x="70" y="390" class="navy" font-family="Arial" font-size="26" font-weight="700">Six capability families</text>
+<g>
+<rect x="70" y="425" width="460" height="78" rx="12" class="blue"/><text x="95" y="472" class="t">CF-01 · Tenant & Application Administration</text>
+<rect x="570" y="425" width="460" height="78" rx="12" class="blue"/><text x="595" y="472" class="t">CF-02 · Workflow & Execution</text>
+<rect x="1070" y="425" width="460" height="78" rx="12" class="blue"/><text x="1095" y="472" class="t">CF-03 · Commercial & Payments</text>
+<rect x="70" y="530" width="460" height="78" rx="12" class="blue"/><text x="95" y="577" class="t">CF-04 · Identity, Policy & Audit</text>
+<rect x="570" y="530" width="460" height="78" rx="12" class="blue"/><text x="595" y="577" class="t">CF-05 · Engagement, CRM & AI</text>
+<rect x="1070" y="530" width="460" height="78" rx="12" class="blue"/><text x="1095" y="577" class="t">CF-06 · Integrations, Assets, Support & Analytics</text>
+</g>
+<path class="line" d="M1415 340 V380 H800 V415"/>
+<rect x="300" y="675" width="1000" height="78" rx="14" class="green"/><text x="800" y="723" text-anchor="middle" class="t">Domain Services → PostgreSQL / Durable Execution → Audit / Events → Standardized Response</text>
+<path class="line" d="M800 610 V665"/>
+<text x="70" y="825" class="small">Design note: family names are working labels pending confirmation against the controlled capability registry.</text>
+</svg>

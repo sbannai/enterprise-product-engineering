@@ -1,0 +1,27 @@
+flowchart TD
+    A["Application Registry"] --> B["Application Configuration"]
+    B --> C["User Action / API Request"]
+    C --> D["Authenticate and Resolve Trusted Context"]
+    D --> E["Validate Operation and Contract"]
+    E --> F["Execution Router"]
+    F --> G["Policy and Entitlement Check"]
+    G --> H{"Authorized?"}
+    H -->|No| I["Reject and Audit"]
+    H -->|Yes| J{"Resolve Capability"}
+    J --> K1["CF-01 Tenant and Application"]
+    J --> K2["CF-02 Workflow and Execution"]
+    J --> K3["CF-03 Commercial and Payments"]
+    J --> K4["CF-04 Identity, Policy and Audit"]
+    J --> K5["CF-05 Engagement, CRM and AI"]
+    J --> K6["CF-06 Integrations, Assets, Support and Analytics"]
+    K1 --> L["Domain Service / Adapter"]
+    K2 --> L
+    K3 --> L
+    K4 --> L
+    K5 --> L
+    K6 --> L
+    L --> M["Validate Business Invariants"]
+    M --> N["Persist Protected State"]
+    N --> O["Record Audit and Durable Events"]
+    O --> P["Standardized Response"]
+    P --> Q["Calling Application"]

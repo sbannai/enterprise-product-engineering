@@ -1,0 +1,15 @@
+flowchart TD
+  REQ[Requirement and logical DATA contract] --> MAP[Approved requirement-to-entity mapping]
+  MAP --> MIG[Versioned PostgreSQL migration]
+  MIG --> TABLE[Physical table, keys, constraints and indexes]
+  TABLE --> SCOPE[Tenant/application RLS and database roles]
+  TABLE --> TX[Store transaction and idempotency]
+  TX --> AUD[Audit evidence and outbox]
+  SCOPE --> NEG[Cross-tenant and cross-application negative tests]
+  AUD --> ROLLBACK[Rollback and integrity tests]
+  NEG --> LIVE[Live catalog and migration-ledger evidence]
+  ROLLBACK --> LIVE
+  LIVE --> REVIEW[DBA, security and design authority review]
+  REVIEW --> ACCEPT{Approved and evidence complete?}
+  ACCEPT -- No --> OPEN[Keep mapping OPEN]
+  ACCEPT -- Yes --> TRACE[Promote exact requirement data locator]

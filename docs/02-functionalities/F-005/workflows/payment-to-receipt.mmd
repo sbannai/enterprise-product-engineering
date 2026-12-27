@@ -1,0 +1,28 @@
+flowchart TD
+  A["Select authorized payable item"] --> B["Resolve trusted server amount + currency"]
+  B --> C["Show checkout summary"]
+  C --> D{"User confirms?"}
+  D -- No --> X["Exit without charge"]
+  D -- Yes --> E["Create durable idempotent payment intent"]
+  E --> F["Approved gateway adapter creates provider order"]
+  F --> G["Customer completes provider checkout"]
+  G --> H["Receive callback / query provider"]
+  H --> I["Authenticate event; match merchant, order, amount, currency"]
+  I --> J{"Verified and matches?"}
+  J -- No --> K["Reject / quarantine / audit"]
+  J -- Yes --> L["Persist transaction state durably and idempotently"]
+  L --> M{"Confirmed paid?"}
+  M -- No --> N["Pending / failed / unknown; no paid receipt"]
+  N --> O["Reconciliation worker"]
+  O --> H
+  M -- Yes --> P["Generate receipt from confirmed transaction"]
+  P --> Q["Authorize view/download"]
+  Q --> R["Audit and notify"]
+  subgraph SAFETY["Financial safety controls"]
+    S["Timeout is not failure"]
+    T["No blind retry or second charge"]
+    U["No receipt before verified durable payment"]
+  end
+  S -.-> O
+  T -.-> O
+  U -.-> P

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1120" viewBox="0 0 1800 1120" role="img" aria-labelledby="title desc">
+<title id="title">EPER F-005 Payment Integration and Receipt Generation</title>
+<desc id="desc">Payment flow from trusted payable item and amount through checkout, idempotent intent, approved gateway, callback verification, durable transaction confirmation, receipt generation and authorized download. Pending and uncertain outcomes enter reconciliation; failures never issue paid receipts.</desc>
+<defs>
+ <linearGradient id="navy" x2="1" y2="0"><stop stop-color="#082c49"/><stop offset="1" stop-color="#15547e"/></linearGradient>
+ <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#eaf5fc"/><stop offset="1" stop-color="#dceef8"/></linearGradient>
+ <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#174766"/></marker>
+ <style>
+ .head{font:700 40px Arial;fill:white}.sub{font:600 22px Arial;fill:#123a59}.panel{font:700 26px Arial;fill:white}
+ .node{fill:#fff;stroke:#1c557c;stroke-width:2;rx:15}.nt{font:700 18px Arial;fill:#103650;text-anchor:middle}
+ .small{font:16px Arial;fill:#173e58;text-anchor:middle}.arr{stroke:#174766;stroke-width:3;fill:none;marker-end:url(#arrow)}
+ .foot{font:700 21px Arial;fill:#103650;text-anchor:middle}
+ </style>
+</defs>
+<rect width="1800" height="1120" fill="#f7fbfe"/><rect width="1800" height="82" fill="url(#navy)"/>
+<text x="42" y="56" class="head">EPER  |  F-005 — Payment Integration &amp; Receipt Generation</text>
+<rect x="70" y="102" width="1660" height="54" rx="15" fill="#e4f2fa"/>
+<text x="900" y="137" class="sub" text-anchor="middle">Secure, auditable, tenant-aware payment processing with verified confirmation and receipt generation</text>
+<rect x="30" y="185" width="1740" height="470" rx="22" fill="url(#blue)" stroke="#b6d3e5"/>
+<rect x="30" y="185" width="1740" height="58" rx="20" fill="url(#navy)"/>
+<text x="900" y="224" class="panel" text-anchor="middle">END-TO-END PAYMENT TO RECEIPT LIFECYCLE</text>
+<g>
+ <rect class="node" x="55" y="295" width="185" height="105"/><text class="nt" x="147" y="337"><tspan x="147">Select payable</tspan><tspan x="147" dy="25">item</tspan><tspan x="147" dy="23" class="small">Fee / order / invoice</tspan></text>
+ <rect class="node" x="275" y="295" width="185" height="105"/><text class="nt" x="367" y="337"><tspan x="367">Resolve trusted</tspan><tspan x="367" dy="25">amount + currency</tspan></text>
+ <rect class="node" x="495" y="295" width="185" height="105"/><text class="nt" x="587" y="337"><tspan x="587">Checkout</tspan><tspan x="587" dy="25">confirmation</tspan></text>
+ <rect class="node" x="715" y="295" width="185" height="105"/><text class="nt" x="807" y="337"><tspan x="807">Create durable</tspan><tspan x="807" dy="25">idempotent intent</tspan></text>
+ <rect class="node" x="935" y="295" width="185" height="105"/><text class="nt" x="1027" y="337"><tspan x="1027">Approved gateway</tspan><tspan x="1027" dy="25">adapter</tspan></text>
+ <rect class="node" x="1155" y="295" width="185" height="105"/><text class="nt" x="1247" y="337"><tspan x="1247">Provider checkout</tspan><tspan x="1247" dy="25">+ callback</tspan></text>
+ <rect class="node" x="1375" y="295" width="185" height="105"/><text class="nt" x="1467" y="337"><tspan x="1467">Authenticate +</tspan><tspan x="1467" dy="25">verify payment</tspan></text>
+ <path class="arr" d="M240 347H270 M460 347H490 M680 347H710 M900 347H930 M1120 347H1150 M1340 347H1370"/>
+ <rect x="1580" y="295" width="165" height="105" rx="15" fill="#e2f6e9" stroke="#15934e" stroke-width="2"/>
+ <text class="nt" x="1662" y="337"><tspan x="1662">Durable</tspan><tspan x="1662" dy="25">paid state</tspan></text>
+ <path class="arr" d="M1560 347H1575"/>
+ <rect x="1375" y="470" width="185" height="95" rx="15" fill="#e2f6e9" stroke="#15934e" stroke-width="2"/>
+ <text class="nt" x="1467" y="510"><tspan x="1467">Generate receipt</tspan><tspan x="1467" dy="25">only after paid</tspan></text>
+ <rect x="1580" y="470" width="165" height="95" rx="15" fill="#e2f6e9" stroke="#15934e" stroke-width="2"/>
+ <text class="nt" x="1662" y="510"><tspan x="1662">Authorized</tspan><tspan x="1662" dy="25">view / download</tspan></text>
+ <path class="arr" d="M1662 400V445H1467V465 M1560 517H1575"/>
+ <rect x="610" y="485" width="600" height="90" rx="15" fill="#fff4df" stroke="#d18b22" stroke-width="2"/>
+ <text class="nt" x="910" y="520"><tspan x="910">Pending / unknown / timeout → reconciliation worker</tspan><tspan x="910" dy="27">Query provider, match transaction and update state; never blind re-charge</tspan></text>
+ <path d="M1467 400V445H1215V530H1210" stroke="#b66c12" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+ <text x="900" y="620" class="small">Failure, mismatch or unverified outcome → reject/quarantine + audit; never issue a paid receipt.</text>
+</g>
+<rect x="35" y="700" width="540" height="245" rx="20" fill="#f0f7fb" stroke="#bdd5e4"/>
+<rect x="35" y="700" width="540" height="52" rx="18" fill="#12537b"/><text x="305" y="735" class="panel" text-anchor="middle">TRANSACTION STATES</text>
+<text x="75" y="795" class="nt" text-anchor="start">Created → Pending → Processing → Paid</text>
+<text x="75" y="835" class="nt" text-anchor="start">Failed • Cancelled • Expired</text>
+<text x="75" y="875" class="nt" text-anchor="start">Unknown / Reconciliation Required</text>
+<text x="75" y="915" class="nt" text-anchor="start">Refunded / Partially Refunded</text>
+<rect x="630" y="700" width="540" height="245" rx="20" fill="#eff9f4" stroke="#b9dec9"/>
+<rect x="630" y="700" width="540" height="52" rx="18" fill="#08745f"/><text x="900" y="735" class="panel" text-anchor="middle">CRITICAL CONTROLS</text>
+<text x="670" y="795" class="nt" text-anchor="start">✓ Server-side amount and currency</text>
+<text x="670" y="835" class="nt" text-anchor="start">✓ Authenticated callback + event replay protection</text>
+<text x="670" y="875" class="nt" text-anchor="start">✓ Tenant/application isolation</text>
+<text x="670" y="915" class="nt" text-anchor="start">✓ Durable transaction + audit + receipt linkage</text>
+<rect x="1225" y="700" width="540" height="245" rx="20" fill="#fff8e9" stroke="#e4c98d"/>
+<rect x="1225" y="700" width="540" height="52" rx="18" fill="#8b5b13"/><text x="1495" y="735" class="panel" text-anchor="middle">FINANCIAL SAFETY RULES</text>
+<text x="1265" y="795" class="nt" text-anchor="start">! Timeout is not proof of payment failure</text>
+<text x="1265" y="835" class="nt" text-anchor="start">! Reconcile before any retry / second charge</text>
+<text x="1265" y="875" class="nt" text-anchor="start">! No receipt for pending or unknown state</text>
+<text x="1265" y="915" class="nt" text-anchor="start">! Never trust browser redirect as proof</text>
+<rect x="70" y="980" width="1660" height="65" rx="16" fill="#e7f1f7" stroke="#b9d1df"/>
+<text x="900" y="1008" class="foot">F-005 PLANNING BASELINE: 35% — PARTIAL TECHNICAL FOUNDATION</text>
+<text x="900" y="1034" class="small">Candidate payment-store CI is not end-to-end acceptance; sandbox checkout, callback, receipt and download evidence remain required.</text>
+<rect x="0" y="1070" width="1800" height="50" fill="url(#navy)"/>
+<text x="900" y="1103" class="panel" text-anchor="middle">F-005 | Draft specification | Business UAT HOLD — NOT AUTHORIZED</text>
+</svg>

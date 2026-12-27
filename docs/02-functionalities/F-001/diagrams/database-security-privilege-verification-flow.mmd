@@ -1,0 +1,19 @@
+flowchart TD
+  LOGIN[Runtime login identity] --> ATTR[Role attributes and memberships]
+  ATTR --> GROUP[NOLOGIN least-privilege group]
+  GROUP --> ACL[Schema, table, column, sequence and function grants]
+  ACL --> RLS[ENABLE/FORCE RLS policies]
+  RLS --> CTX[Transaction-local tenant/application context]
+  CTX --> AUTH[Service authorization and permission check]
+  AUTH --> TX[Scoped transaction]
+  TX --> AUD[Append-only audit and outbox]
+  ACL --> DEF[SECURITY DEFINER review]
+  DEF --> SAFE[Owner, fixed search_path, tenant guard]
+  RLS --> NEG[Cross-tenant and cross-application denial tests]
+  NEG --> LIVE[Read-only live catalog evidence]
+  AUD --> LIVE
+  SAFE --> LIVE
+  LIVE --> REVIEW[DBA and security review]
+  REVIEW --> ACCEPT{All controls evidenced?}
+  ACCEPT -- No --> OPEN[Keep DBSEC findings OPEN]
+  ACCEPT -- Yes --> GATE[Record approved security evidence]
