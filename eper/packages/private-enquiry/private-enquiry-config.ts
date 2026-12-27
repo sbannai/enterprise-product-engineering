@@ -17,6 +17,7 @@ export interface PrivateEnquiryConfiguration {
     };
     security: {
       rateLimitEnabled: boolean;
+      rateLimitHmacKey: string;
       honeypotEnabled: boolean;
     };
   };
@@ -35,7 +36,7 @@ const EMPTY_CONFIGURATION: PrivateEnquiryConfiguration = {
       appSecret: "",
       verifyToken: "",
     },
-    security: { rateLimitEnabled: true, honeypotEnabled: true },
+    security: { rateLimitEnabled: true, rateLimitHmacKey: "", honeypotEnabled: true },
   },
 };
 
@@ -87,6 +88,7 @@ export function validatePrivateEnquiryConfiguration(value: unknown): PrivateEnqu
       },
       security: {
         rateLimitEnabled: requiredBoolean(security.rateLimitEnabled, "enquiry.security.rateLimitEnabled"),
+        rateLimitHmacKey: requiredString(security.rateLimitHmacKey, "enquiry.security.rateLimitHmacKey"),
         honeypotEnabled: requiredBoolean(security.honeypotEnabled, "enquiry.security.honeypotEnabled"),
       },
     },
@@ -103,6 +105,9 @@ export function validatePrivateEnquiryConfiguration(value: unknown): PrivateEnqu
   )) {
     throw new Error("PRIVATE_ENQUIRY_CONFIG_INVALID:whatsapp_credentials_required");
   }
+  if (config.enquiry.enabled && config.enquiry.security.rateLimitEnabled && config.enquiry.security.rateLimitHmacKey.length < 32) {
+    throw new Error("PRIVATE_ENQUIRY_CONFIG_INVALID:rate_limit_hmac_key_required");
+  }
   return config;
 }
 
@@ -112,18 +117,25 @@ export function validatePrivateEnquiryConfiguration(value: unknown): PrivateEnqu
  * Missing configuration fails closed: enquiry delivery remains disabled.
  */
 export function loadPrivateEnquiryConfiguration(
-  filePath = process.env.EPER_PRIVATE_ENQUIRY_CONFIG_FILE ?? "config/private-enquiry.enc.json",
+  filePath?: string,
+  environment: NodeJS.ProcessEnv = process.env,
+  requireFile = false,
 ): PrivateEnquiryConfiguration {
-  const absolutePath = resolve(filePath);
-  if (!existsSync(absolutePath)) return structuredClone(EMPTY_CONFIGURATION);
-  if (!process.env.SOPS_AGE_KEY && !process.env.SOPS_AGE_KEY_FILE) {
+  const absolutePath = resolve(
+    filePath ?? environment.EPER_PRIVATE_ENQUIRY_CONFIG_FILE ?? "config/private-enquiry.enc.json",
+  );
+  if (!existsSync(absolutePath)) {
+    if (requireFile) throw new Error("PRIVATE_ENQUIRY_CONFIG_FILE_REQUIRED");
+    return structuredClone(EMPTY_CONFIGURATION);
+  }
+  if (!environment.SOPS_AGE_KEY && !environment.SOPS_AGE_KEY_FILE) {
     throw new Error("PRIVATE_ENQUIRY_CONFIG_DECRYPTION_KEY_REQUIRED");
   }
   let plaintext: string;
   try {
     plaintext = execFileSync("sops", ["--decrypt", absolutePath], {
       encoding: "utf8",
-      env: process.env,
+      env: environment,
       stdio: ["ignore", "pipe", "ignore"],
       timeout: 10_000,
       maxBuffer: 64 * 1024,

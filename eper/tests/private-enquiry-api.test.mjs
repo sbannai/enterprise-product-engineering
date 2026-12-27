@@ -4,6 +4,17 @@ import { createAppServer } from "../dist/apps/api/server.js";
 
 const HMAC_KEY = "test-only-private-enquiry-hmac-key-32";
 
+function enquiryOptions(store, overrides = {}) {
+  return {
+    publicEnquiryStore: store,
+    publicEnquiryEnabled: true,
+    publicEnquiryRateLimitEnabled: true,
+    publicEnquiryHoneypotEnabled: true,
+    publicEnquiryRateLimitHmacKey: HMAC_KEY,
+    ...overrides,
+  };
+}
+
 const validForm = new URLSearchParams({
   name: "A Visitor",
   email: "visitor@example.com",
@@ -50,13 +61,10 @@ function fakeStore({ allowed = true } = {}) {
 }
 
 test("valid public enquiry is rate-limited, stored and redirected", async () => {
-  const previousKey = process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY;
-  process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY = HMAC_KEY;
 
   const fake = fakeStore();
 
-  try {
-    await withServer({ publicEnquiryStore: fake.store }, async (base) => {
+    await withServer(enquiryOptions(fake.store), async (base) => {
       const response = await fetch(`${base}/api/public/enquiries`, {
         method: "POST",
         headers: {
@@ -79,23 +87,14 @@ test("valid public enquiry is rate-limited, stored and redirected", async () => 
       assert.equal(fake.calls.enquiries[0].email, "visitor@example.com");
       assert.equal(fake.calls.enquiries[0].name, "A Visitor");
     });
-  } finally {
-    if (previousKey === undefined) {
-      delete process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY;
-    } else {
-      process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY = previousKey;
-    }
-  }
 });
 
 test("missing rate-limit HMAC key fails closed without storing enquiry", async () => {
-  const previousKey = process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY;
-  delete process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY;
-
   const fake = fakeStore();
 
-  try {
-    await withServer({ publicEnquiryStore: fake.store }, async (base) => {
+  await withServer(
+    enquiryOptions(fake.store, { publicEnquiryRateLimitHmacKey: "" }),
+    async (base) => {
       const response = await fetch(`${base}/api/public/enquiries`, {
         method: "POST",
         headers: { "content-type": "application/x-www-form-urlencoded" },
@@ -108,22 +107,15 @@ test("missing rate-limit HMAC key fails closed without storing enquiry", async (
       });
       assert.equal(fake.calls.rateLimit.length, 0);
       assert.equal(fake.calls.enquiries.length, 0);
-    });
-  } finally {
-    if (previousKey !== undefined) {
-      process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY = previousKey;
-    }
-  }
+    },
+  );
 });
 
 test("rate-limit denial returns 429 and does not store enquiry", async () => {
-  const previousKey = process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY;
-  process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY = HMAC_KEY;
 
   const fake = fakeStore({ allowed: false });
 
-  try {
-    await withServer({ publicEnquiryStore: fake.store }, async (base) => {
+    await withServer(enquiryOptions(fake.store), async (base) => {
       const response = await fetch(`${base}/api/public/enquiries`, {
         method: "POST",
         headers: { "content-type": "application/x-www-form-urlencoded" },
@@ -137,23 +129,13 @@ test("rate-limit denial returns 429 and does not store enquiry", async () => {
       assert.equal(fake.calls.rateLimit.length, 1);
       assert.equal(fake.calls.enquiries.length, 0);
     });
-  } finally {
-    if (previousKey === undefined) {
-      delete process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY;
-    } else {
-      process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY = previousKey;
-    }
-  }
 });
 
 test("unsupported content type returns 415", async () => {
-  const previousKey = process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY;
-  process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY = HMAC_KEY;
 
   const fake = fakeStore();
 
-  try {
-    await withServer({ publicEnquiryStore: fake.store }, async (base) => {
+    await withServer(enquiryOptions(fake.store), async (base) => {
       const response = await fetch(`${base}/api/public/enquiries`, {
         method: "POST",
         headers: { "content-type": "application/json" },
@@ -164,13 +146,6 @@ test("unsupported content type returns 415", async () => {
       assert.equal(fake.calls.rateLimit.length, 0);
       assert.equal(fake.calls.enquiries.length, 0);
     });
-  } finally {
-    if (previousKey === undefined) {
-      delete process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY;
-    } else {
-      process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY = previousKey;
-    }
-  }
 });
 
 test("missing enquiry store returns 503", async () => {
@@ -189,12 +164,9 @@ test("missing enquiry store returns 503", async () => {
 });
 
 test("duplicate form fields return 400 without storing enquiry", async () => {
-  const previousKey = process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY;
-  process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY = HMAC_KEY;
   const fake = fakeStore();
 
-  try {
-    await withServer({ publicEnquiryStore: fake.store }, async (base) => {
+    await withServer(enquiryOptions(fake.store), async (base) => {
       const body = new URLSearchParams(validForm);
       body.append("email", "second@example.com");
 
@@ -207,19 +179,12 @@ test("duplicate form fields return 400 without storing enquiry", async () => {
       assert.equal(response.status, 400);
       assert.equal(fake.calls.enquiries.length, 0);
     });
-  } finally {
-    if (previousKey === undefined) delete process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY;
-    else process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY = previousKey;
-  }
 });
 
 test("honeypot submission returns 400 without storing enquiry", async () => {
-  const previousKey = process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY;
-  process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY = HMAC_KEY;
   const fake = fakeStore();
 
-  try {
-    await withServer({ publicEnquiryStore: fake.store }, async (base) => {
+    await withServer(enquiryOptions(fake.store), async (base) => {
       const body = new URLSearchParams(validForm);
       body.set("website", "bot-filled");
 
@@ -232,19 +197,12 @@ test("honeypot submission returns 400 without storing enquiry", async () => {
       assert.equal(response.status, 400);
       assert.equal(fake.calls.enquiries.length, 0);
     });
-  } finally {
-    if (previousKey === undefined) delete process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY;
-    else process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY = previousKey;
-  }
 });
 
 test("oversized form body returns 413 without storing enquiry", async () => {
-  const previousKey = process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY;
-  process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY = HMAC_KEY;
   const fake = fakeStore();
 
-  try {
-    await withServer({ publicEnquiryStore: fake.store }, async (base) => {
+    await withServer(enquiryOptions(fake.store), async (base) => {
       const body = new URLSearchParams({
         ...Object.fromEntries(validForm),
         message: "x".repeat(17 * 1024),
@@ -259,19 +217,12 @@ test("oversized form body returns 413 without storing enquiry", async () => {
       assert.equal(response.status, 413);
       assert.equal(fake.calls.enquiries.length, 0);
     });
-  } finally {
-    if (previousKey === undefined) delete process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY;
-    else process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY = previousKey;
-  }
 });
 
 test("unknown form fields return 400 without storing enquiry", async () => {
-  const previousKey = process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY;
-  process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY = HMAC_KEY;
   const fake = fakeStore();
 
-  try {
-    await withServer({ publicEnquiryStore: fake.store }, async (base) => {
+    await withServer(enquiryOptions(fake.store), async (base) => {
       const body = new URLSearchParams(validForm);
       body.set("unexpected", "must-not-be-accepted");
 
@@ -284,19 +235,12 @@ test("unknown form fields return 400 without storing enquiry", async () => {
       assert.equal(response.status, 400);
       assert.equal(fake.calls.enquiries.length, 0);
     });
-  } finally {
-    if (previousKey === undefined) delete process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY;
-    else process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY = previousKey;
-  }
 });
 
 test("invalid submissions consume a rate-limit slot but are not stored", async () => {
-  const previousKey = process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY;
-  process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY = HMAC_KEY;
   const fake = fakeStore();
 
-  try {
-    await withServer({ publicEnquiryStore: fake.store }, async (base) => {
+    await withServer(enquiryOptions(fake.store), async (base) => {
       const body = new URLSearchParams(validForm);
       body.set("email", "not-an-email");
 
@@ -310,8 +254,4 @@ test("invalid submissions consume a rate-limit slot but are not stored", async (
       assert.equal(fake.calls.rateLimit.length, 1);
       assert.equal(fake.calls.enquiries.length, 0);
     });
-  } finally {
-    if (previousKey === undefined) delete process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY;
-    else process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY = previousKey;
-  }
 });

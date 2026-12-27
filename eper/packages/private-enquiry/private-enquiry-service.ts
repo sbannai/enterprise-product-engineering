@@ -28,11 +28,11 @@ const clean = (value: unknown, max: number): string | null =>
     ? value.trim()
     : null;
 
-export function validatePublicEnquiry(value: unknown): PublicEnquiryValidation {
+export function validatePublicEnquiry(value: unknown, options: { honeypotEnabled?: boolean } = {}): PublicEnquiryValidation {
   if (!value || typeof value !== "object" || Array.isArray(value)) return { ok: false, reason: "invalid_input" };
   const input = value as Record<string, unknown>;
   // Honeypot: bots that populate the hidden field are rejected without revealing the trap.
-  if (typeof input.website === "string" && input.website.trim()) return { ok: false, reason: "invalid_input" };
+  if (options.honeypotEnabled !== false && typeof input.website === "string" && input.website.trim()) return { ok: false, reason: "invalid_input" };
   const name = clean(input.name, 120);
   const email = clean(input.email, 254);
   const organisation = input.organisation === undefined || input.organisation === "" ? null : clean(input.organisation, 160);
@@ -56,8 +56,9 @@ export async function recordPublicEnquiry(
   store: PublicEnquiryStore,
   createId: () => string,
   now: () => Date = () => new Date(),
+  options: { honeypotEnabled?: boolean } = {},
 ): Promise<{ ok: true; enquiryId: string } | { ok: false }> {
-  const validated = validatePublicEnquiry(input);
+  const validated = validatePublicEnquiry(input, options);
   if (!validated.ok) return { ok: false };
   const id = createId();
   await store.create({ id, ...validated.value, createdAt: now().toISOString() });

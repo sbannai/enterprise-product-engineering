@@ -16,7 +16,8 @@
     },
     "security": {
       "rateLimitEnabled": true,
-      "honeypotEnabled": true
+      "honeypotEnabled": true,
+      "rateLimitHmacKey": ""
     }
   }
 }

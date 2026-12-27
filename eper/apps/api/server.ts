@@ -572,7 +572,7 @@ function createConfiguredCapabilityServices(postgresPool?: Pool) {
   return createCapabilityServices({ persistence: "json-file", dataDirectory });
 }
 
-export function createAppServer(options: { publicEnquiryStore?: PublicEnquiryStore; capabilityPool?: Pool; invoiceAmountSource?: TrustedInvoiceAmountSource; paymentStore?: PostgresPaymentStore; receiptNumberSource?: TrustedReceiptNumberSource; transactionSnapshotSource?: TrustedTransactionSnapshotSource; allowLegacyPaymentLedgerForTests?: boolean; auditWriter?: AgentAuditWriter; agentDraftStore?: AgentDraftStore; assetDownloadResolver?: CustomerAssetDownloadResolver; assetStoragePort?: IntegrationPort<CustomerAssetDownloadRequest, { url: string; expiresAt: string }>; assetAuditWriter?: CustomerAssetAuditWriter; customerAssetRepository?: PostgresCustomerAssetRepository; assetUploadPort?: IntegrationPort<StorageUploadRequest, StorageUploadGrant>; assetUploadProviderCapabilities?: StorageUploadProviderCapabilities; assetUploadLookup?: (uploadSessionId: string, requestId: string, scope: { tenantId: string; applicationId: string }) => Promise<StorageUploadLookupOutcome>; assetUploadLookupPort?: IntegrationPort<StorageUploadLookupRequest, StorageUploadLookupResponse>; assetUploadVerification?: (request: StorageUploadVerificationRequest, requestId: string) => Promise<VerifiedStorageObject | null>; ticketStore?: PostgresTicketStore; actorApplicationAssignmentStore?: PostgresActorApplicationAssignmentStore; tenantApplicationAssignmentStore?: PostgresTenantApplicationAssignmentStore; customerIdentitySessionStore?: PostgresCustomerIdentitySessionStore; customerOidcClient?: ProviderNeutralOidcClient; customerOidcPublicOrigin?: string; customerCsrfSecret?: string; adminConfigurationStore?: PostgresAdminConfigurationStore; commercialTariffAdminStore?: PostgresCommercialTariffAdminStore; customerLifecycleStore?: PostgresCustomerLifecycleStore; moduleEntitlementService?: PostgresModuleEntitlementService; adminConfigEnvironment?: "production" | "uat" | "sandbox"; serviceVersion?: string; campaignSchedulerStore?: PostgresCampaignSchedulerStore; workflowRoleDefinitionStore?: PostgresWorkflowRoleDefinitionStore; workflowActorRoleAssignmentStore?: PostgresWorkflowActorRoleAssignmentStore; workflowRoleDelegationStore?: PostgresWorkflowRoleDelegationStore; platformCustomerAdminProvisioningStore?: PostgresPlatformCustomerAdminProvisioningStore; platformApplicationRemediationStore?: PostgresPlatformApplicationRemediationStore; platformAdminCredentialStore?: PostgresPlatformAdminCredentialStore; workflowDefinitionPublisher?: WorkflowDefinitionPublisher; workflowDefinitionDraftStore?: PostgresWorkflowDefinitionDraftStore; workflowExecutionService?: PostgresWorkflowExecutionService; workflowOutboxStore?: Pick<PostgresWorkflowOutboxStore, "listDeadLetters">; applicationDataModelAuthoringService?: PostgresApplicationDataModelAuthoringService; workflowOutboxReplay?: typeof replayWorkflowOutboxDeadLetter; providerConnectionRepository?: PostgresProviderConnectionRepository; providerValidationService?: ProviderConnectionValidationService; providerCatalogueRepository?: PostgresProviderCatalogueRepository; peripheralTypeCatalogueRepository?: PostgresPeripheralTypeCatalogueRepository; actionApprovalStore?: PostgresActionApprovalStore; actionApprovalAuthorizer?: ActionApprovalAuthorizer; peripheralService?: ApplicationPeripheralService; remoteDesktopService?: ApplicationRemoteDesktopService } = {}): Server {
+export function createAppServer(options: { publicEnquiryStore?: PublicEnquiryStore; publicEnquiryEnabled?: boolean; publicEnquiryRateLimitEnabled?: boolean; publicEnquiryHoneypotEnabled?: boolean; publicEnquiryRateLimitHmacKey?: string; capabilityPool?: Pool; invoiceAmountSource?: TrustedInvoiceAmountSource; paymentStore?: PostgresPaymentStore; receiptNumberSource?: TrustedReceiptNumberSource; transactionSnapshotSource?: TrustedTransactionSnapshotSource; allowLegacyPaymentLedgerForTests?: boolean; auditWriter?: AgentAuditWriter; agentDraftStore?: AgentDraftStore; assetDownloadResolver?: CustomerAssetDownloadResolver; assetStoragePort?: IntegrationPort<CustomerAssetDownloadRequest, { url: string; expiresAt: string }>; assetAuditWriter?: CustomerAssetAuditWriter; customerAssetRepository?: PostgresCustomerAssetRepository; assetUploadPort?: IntegrationPort<StorageUploadRequest, StorageUploadGrant>; assetUploadProviderCapabilities?: StorageUploadProviderCapabilities; assetUploadLookup?: (uploadSessionId: string, requestId: string, scope: { tenantId: string; applicationId: string }) => Promise<StorageUploadLookupOutcome>; assetUploadLookupPort?: IntegrationPort<StorageUploadLookupRequest, StorageUploadLookupResponse>; assetUploadVerification?: (request: StorageUploadVerificationRequest, requestId: string) => Promise<VerifiedStorageObject | null>; ticketStore?: PostgresTicketStore; actorApplicationAssignmentStore?: PostgresActorApplicationAssignmentStore; tenantApplicationAssignmentStore?: PostgresTenantApplicationAssignmentStore; customerIdentitySessionStore?: PostgresCustomerIdentitySessionStore; customerOidcClient?: ProviderNeutralOidcClient; customerOidcPublicOrigin?: string; customerCsrfSecret?: string; adminConfigurationStore?: PostgresAdminConfigurationStore; commercialTariffAdminStore?: PostgresCommercialTariffAdminStore; customerLifecycleStore?: PostgresCustomerLifecycleStore; moduleEntitlementService?: PostgresModuleEntitlementService; adminConfigEnvironment?: "production" | "uat" | "sandbox"; serviceVersion?: string; campaignSchedulerStore?: PostgresCampaignSchedulerStore; workflowRoleDefinitionStore?: PostgresWorkflowRoleDefinitionStore; workflowActorRoleAssignmentStore?: PostgresWorkflowActorRoleAssignmentStore; workflowRoleDelegationStore?: PostgresWorkflowRoleDelegationStore; platformCustomerAdminProvisioningStore?: PostgresPlatformCustomerAdminProvisioningStore; platformApplicationRemediationStore?: PostgresPlatformApplicationRemediationStore; platformAdminCredentialStore?: PostgresPlatformAdminCredentialStore; workflowDefinitionPublisher?: WorkflowDefinitionPublisher; workflowDefinitionDraftStore?: PostgresWorkflowDefinitionDraftStore; workflowExecutionService?: PostgresWorkflowExecutionService; workflowOutboxStore?: Pick<PostgresWorkflowOutboxStore, "listDeadLetters">; applicationDataModelAuthoringService?: PostgresApplicationDataModelAuthoringService; workflowOutboxReplay?: typeof replayWorkflowOutboxDeadLetter; providerConnectionRepository?: PostgresProviderConnectionRepository; providerValidationService?: ProviderConnectionValidationService; providerCatalogueRepository?: PostgresProviderCatalogueRepository; peripheralTypeCatalogueRepository?: PostgresPeripheralTypeCatalogueRepository; actionApprovalStore?: PostgresActionApprovalStore; actionApprovalAuthorizer?: ActionApprovalAuthorizer; peripheralService?: ApplicationPeripheralService; remoteDesktopService?: ApplicationRemoteDesktopService } = {}): Server {
   // Durable mode must never fall back to credential-embedded applicationIds.
   // main.ts wires and readiness-checks this store; keep the API factory fail-closed
   // as well for tests, alternate entry points, and future embedding scenarios.
@@ -711,7 +711,7 @@ export function createAppServer(options: { publicEnquiryStore?: PublicEnquirySto
         sendMethodNotAllowed(request, response, "POST");
         return;
       }
-      if (!options.publicEnquiryStore) {
+      if (options.publicEnquiryEnabled !== true || !options.publicEnquiryStore) {
         sendJson(request, response, 503, { error: "public_enquiry_unavailable" });
         return;
       }
@@ -721,21 +721,23 @@ export function createAppServer(options: { publicEnquiryStore?: PublicEnquirySto
         return;
       }
       try {
-        const rateLimitKey = process.env.EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY?.trim() ?? "";
-        const remoteAddress = request.socket.remoteAddress ?? "";
-        if (rateLimitKey.length < 32 || !remoteAddress) {
-          sendJson(request, response, 503, { error: "public_enquiry_unavailable" });
-          return;
-        }
-        const windowMs = 15 * 60 * 1000;
-        const windowStart = new Date(Math.floor(Date.now() / windowMs) * windowMs);
-        const keyHash = createHmac("sha256", rateLimitKey).update(remoteAddress).digest("hex");
-        if (!await options.publicEnquiryStore.consumeRateLimit(keyHash, windowStart, 5)) {
-          sendJson(request, response, 429, { error: "public_enquiry_rate_limited" });
-          return;
+        if (options.publicEnquiryRateLimitEnabled !== false) {
+          const rateLimitKey = options.publicEnquiryRateLimitHmacKey?.trim() ?? "";
+          const remoteAddress = request.socket.remoteAddress ?? "";
+          if (rateLimitKey.length < 32 || !remoteAddress) {
+            sendJson(request, response, 503, { error: "public_enquiry_unavailable" });
+            return;
+          }
+          const windowMs = 15 * 60 * 1000;
+          const windowStart = new Date(Math.floor(Date.now() / windowMs) * windowMs);
+          const keyHash = createHmac("sha256", rateLimitKey).update(remoteAddress).digest("hex");
+          if (!await options.publicEnquiryStore.consumeRateLimit(keyHash, windowStart, 5)) {
+            sendJson(request, response, 429, { error: "public_enquiry_rate_limited" });
+            return;
+          }
         }
         const fields = await readUrlEncodedForm(request, 16 * 1024);
-        const result = await recordPublicEnquiry(fields, options.publicEnquiryStore, randomUUID);
+        const result = await recordPublicEnquiry(fields, options.publicEnquiryStore, randomUUID, undefined, { honeypotEnabled: options.publicEnquiryHoneypotEnabled !== false });
         if (!result.ok) {
           sendJson(request, response, 400, { error: "invalid_public_enquiry" });
           return;
@@ -2683,7 +2685,7 @@ export function createAppServer(options: { publicEnquiryStore?: PublicEnquirySto
         "referrer-policy": "strict-origin-when-cross-origin",
         "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; base-uri 'none'; frame-ancestors 'none'",
       });
-      response.end(renderPublicWebsiteHtml(websitePath, requestUrl.searchParams.get("submitted") === "1"));
+      response.end(renderPublicWebsiteHtml(websitePath, requestUrl.searchParams.get("submitted") === "1", options.publicEnquiryEnabled === true && Boolean(options.publicEnquiryStore)));
       return;
     }
 

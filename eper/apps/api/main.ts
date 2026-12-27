@@ -4,7 +4,7 @@ import { createAppServer } from "./server.js";
 import { PostgresApplicationDataModelAuthoringService } from "../../packages/application-data/model-authoring.js";
 import { createPostgresPaymentPool } from "../../packages/payments/postgres-payment-runtime.js";
 import { PostgresPublicEnquiryStore } from "../../packages/private-enquiry/postgres-public-enquiry-store.js";
-import { loadPrivateEnquiryConfiguration } from "../../packages/private-enquiry/private-enquiry-config.js";
+import { resolvePrivateEnquiryConfiguration } from "../../packages/private-enquiry/private-enquiry-config-resolver.js";
 import { PostgresPaymentStore } from "../../packages/payments/postgres-payment-store.js";
 import { PostgresCommercialTariffAdminStore } from "../../packages/pricing/postgres-commercial-tariff-admin-store.js";
 import { PostgresCustomerLifecycleStore } from "../../packages/identity/postgres-customer-lifecycle-store.js";
@@ -106,7 +106,7 @@ if (customerIdentityPersistenceMode !== "disabled" && customerIdentityPersistenc
 }
 const postgresDatabaseMode = postgresPaymentMode || postgresCapabilityMode || workflowExecutionEnabled || workflowRoleDelegationEnabled || workflowOutboxAdminEnabled || applicationDataModelAdminEnabled || commercialTariffAdminEnabled || customerLifecycleApiEnabled || platformCustomerAdminEnabled || platformApplicationRemediationEnabled || platformAdminCredentialsEnabled || providerCatalogueAdminEnabled || providerConnectionsEnabled || peripheralTypeCatalogueAdminEnabled || customerIdentityPersistenceMode === "postgres" || customerAssetPersistenceApiEnabled || peripheralApiEnabled || remoteDesktopApiEnabled;
 const paymentPool = postgresDatabaseMode ? createPostgresPaymentPool() : null;
-const privateEnquiryConfiguration = loadPrivateEnquiryConfiguration();
+const privateEnquiryConfiguration = await resolvePrivateEnquiryConfiguration();
 const privateEnquiryEnabled = privateEnquiryConfiguration.enquiry.enabled &&
   process.env.EPER_PRIVATE_ENQUIRY_ENABLED === "true";
 const privateEnquiryPool = privateEnquiryEnabled ? (() => {
@@ -743,6 +743,10 @@ const remoteDesktopService = remoteDesktopApiEnabled && paymentPool &&
 
 const server = createAppServer({
   publicEnquiryStore,
+  publicEnquiryEnabled: privateEnquiryEnabled,
+  publicEnquiryRateLimitEnabled: privateEnquiryConfiguration.enquiry.security.rateLimitEnabled,
+  publicEnquiryHoneypotEnabled: privateEnquiryConfiguration.enquiry.security.honeypotEnabled,
+  publicEnquiryRateLimitHmacKey: privateEnquiryConfiguration.enquiry.security.rateLimitHmacKey,
   capabilityPool: (postgresCapabilityMode || workflowOutboxAdminEnabled) ? paymentPool as unknown as Pool : undefined,
   paymentStore, invoiceAmountSource, receiptNumberSource, transactionSnapshotSource, auditWriter, assetAuditWriter, customerLifecycleStore,
   agentDraftStore, ticketStore, actorApplicationAssignmentStore, tenantApplicationAssignmentStore, customerIdentitySessionStore,

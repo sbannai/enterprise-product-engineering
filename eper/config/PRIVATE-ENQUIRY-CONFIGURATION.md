@@ -11,7 +11,7 @@ SOPS-encrypted JSON file. Never commit the decrypted file or an age identity.
 
 ## Key setup
 
-1. Install the SOPS and age command-line tools in the trusted configuration workstation and the runtime image.
+1. Install SOPS and age on the trusted configuration workstation. Install the SOPS binary in the API runtime image; the age private identity is supplied separately at runtime.
 2. Generate an age identity once: `age-keygen -o ~/.config/sops/age/keys.txt`.
 3. Keep the private identity file offline or in the hosting provider's protected secret store. Never commit it.
 4. The EPER setup recipient is recorded in `config/private-enquiry.age-recipient.txt`. This is public information and is safe to commit; use it when encrypting. The matching private identity is supplied separately to each runtime.
@@ -24,14 +24,18 @@ SOPS-encrypted JSON file. Never commit the decrypted file or an age identity.
 ## Runtime
 
 Set `SOPS_AGE_KEY_FILE` to the protected path of the age private identity, or provide
-`SOPS_AGE_KEY` through the runtime's secret injection mechanism. Install the SOPS
-binary in the runtime image. The application reads
+`SOPS_AGE_KEY` through a protected runtime injection mechanism. Never copy the
+private identity into the image or repository. The application reads
 `config/private-enquiry.enc.json` by default; override the path with
 `EPER_PRIVATE_ENQUIRY_CONFIG_FILE` if required.
 
-The loader fails closed if the encrypted file is absent (all channels disabled),
-if the decryption identity is absent, or if decryption/schema validation fails.
-It suppresses SOPS stderr and never includes credential values in its errors.
+Locally, a missing encrypted configuration defaults to disabled. In production,
+when `EPER_PRIVATE_ENQUIRY_ENABLED` is not exactly `true`, the enquiry feature
+remains disabled without requiring decryption. When that production gate is
+`true`, the encrypted file and age identity are required; missing files,
+missing identities, decryption failures, disabled enquiry configuration, and
+schema validation failures stop startup. The loader suppresses SOPS stderr and
+never includes credential values in its errors.
 
 ## GitHub Actions and hosting
 
@@ -48,9 +52,9 @@ private destinations or Meta credentials to ordinary workflow variables.
 Enable the submission route only after the dedicated database and migration are ready:
 
 - Set `enquiry.enabled: true` in the encrypted configuration and `EPER_PRIVATE_ENQUIRY_ENABLED=true` in the runtime environment. Both gates must be enabled before the API creates the dedicated enquiry database pool; either one being false leaves the route unavailable.
-- A present encrypted configuration is decrypted during API startup. The runtime must have SOPS installed and `SOPS_AGE_KEY_FILE` (or `SOPS_AGE_KEY`) injected even while the feature gate is off. Missing encrypted configuration defaults to disabled; a present file that cannot be decrypted or validated fails startup.
+- In production, if `EPER_PRIVATE_ENQUIRY_ENABLED` is not exactly `true`, the route remains disabled and the encrypted configuration is not decrypted. If the gate is `true`, startup requires the encrypted configuration, age identity, and a valid configuration with `enquiry.enabled: true`.
 - `EPER_PRIVATE_ENQUIRY_DATABASE_URL` — dedicated PostgreSQL URL; never reuse the payment URL.
-- `EPER_PRIVATE_ENQUIRY_RATE_LIMIT_HMAC_KEY` — independent random secret of at least 32 characters. Keep it in the hosting provider's runtime secret store and rotate deliberately.
+- The rate-limit HMAC key is `enquiry.security.rateLimitHmacKey` inside the SOPS-encrypted configuration. It must be an independent random secret of at least 32 characters. Do not inject it through a separate environment variable; rotate it by updating and re-encrypting the configuration.
 
 The endpoint applies a database-backed fixed-window limit of five submissions per 15-minute window, keyed by an HMAC of the TCP peer address. It does not trust visitor-supplied `X-Forwarded-For` headers. If the hosting proxy makes every request appear to originate from one shared peer address, this limit will be shared by all visitors; validate the actual hosting network path before enabling the public endpoint. A proxy-aware client-IP policy must be explicitly designed and tested rather than trusting arbitrary forwarding headers.
 
@@ -100,9 +104,10 @@ administration process. For example, after creating the role:
     GRANT DELETE ON public.public_website_enquiry_rate_limits
       TO eper_private_enquiry_maintenance;
 
-Do not grant this role access to enquiry content or unrelated tables. Store
-its database credential in the approved secret manager, separately from the
-application runtime and migration-owner credentials.
+Do not grant this role access to enquiry content or unrelated tables. Supply
+its database credential through a protected operational credential-injection
+mechanism, separately from the application runtime and migration-owner
+credentials. Do not commit the credential or expose it in logs.
 
 Run the repository script once daily using that maintenance credential:
 

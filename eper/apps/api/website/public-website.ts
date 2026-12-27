@@ -127,7 +127,7 @@ export function isPublicWebsiteRequest(request: { url?: string }): boolean {
   return Object.prototype.hasOwnProperty.call(pages, pathname);
 }
 
-export function renderPublicWebsiteHtml(pathname: string, enquirySubmitted = false): string {
+export function renderPublicWebsiteHtml(pathname: string, enquirySubmitted = false, enquiryAvailable = false): string {
   const page = pages[pathname as keyof typeof pages];
   if (!page) {
     throw new RangeError(`Unknown public website route: ${pathname}`);
@@ -141,7 +141,7 @@ export function renderPublicWebsiteHtml(pathname: string, enquirySubmitted = fal
     const sectionId = pageClass === "industries" ? ` id="${industryAnchors[index]}"` : "";
     return `<section class="section"${sectionId}><span class="section-index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span><h2>${heading}</h2><div class="section-copy">${copy}</div><span class="section-mark" aria-hidden="true"></span></section>`;
   }).join("");
-  const contactForm = pathname === "/website/contact" ? `
+  const contactForm = pathname === "/website/contact" ? (enquiryAvailable ? `
     <section class="enquiry-panel" aria-labelledby="enquiry-heading">
       <div class="enquiry-copy"><span class="eyebrow">PRIVATE ENQUIRY</span><h2 id="enquiry-heading">Tell us what you are looking to build.</h2><p>Share a few details and the EPER team can follow up privately. Your contact details are not displayed on this website.</p>
       ${enquirySubmitted ? '<p class="enquiry-success" role="status">Thank you. Your enquiry has been received.</p>' : ''}
@@ -157,7 +157,10 @@ export function renderPublicWebsiteHtml(pathname: string, enquirySubmitted = fal
         <button type="submit">Send private enquiry</button>
         <p class="enquiry-privacy">Please do not include passwords, payment details or other sensitive information.</p>
       </form>
-    </section>` : "";
+    </section>` : `
+    <section class="enquiry-panel" aria-labelledby="enquiry-heading">
+      <div class="enquiry-copy"><span class="eyebrow">PRIVATE ENQUIRY</span><h2 id="enquiry-heading">Private enquiries are temporarily unavailable.</h2><p>Please try again later.</p></div>
+    </section>`) : "";
   return `<!doctype html>
 <html lang="en">
 <head>

@@ -15,7 +15,7 @@ const validDisabledConfiguration = {
       appSecret: "",
       verifyToken: "",
     },
-    security: { rateLimitEnabled: true, honeypotEnabled: true },
+    security: { rateLimitEnabled: true, rateLimitHmacKey: "", honeypotEnabled: true },
   },
 };
 
