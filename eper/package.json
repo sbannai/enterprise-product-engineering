@@ -26,13 +26,15 @@
     "observe:postgres-capacity": "node scripts/postgres-capacity-db-observer.mjs",
     "migrate:application-data": "node scripts/migrate-application-data.mjs",
     "start:application-data-reconciliation-worker": "node dist/apps/worker/application-data-reconciliation-main.js",
-    "start:application-data-executor-worker": "node dist/apps/worker/application-data-executor-main.js"
+    "start:application-data-executor-worker": "node dist/apps/worker/application-data-executor-main.js",
+    "migrate:private-enquiry": "node scripts/migrate-private-enquiry.mjs"
   },
   "devDependencies": {
     "@types/node": "20.14.15",
     "typescript": "5.6.3"
   },
   "dependencies": {
+    "@fontsource/inter": "^5.3.2",
     "pg": "8.22.0"
   }
 }
